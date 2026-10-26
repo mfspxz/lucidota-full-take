@@ -1,0 +1,57 @@
+# Vector Quantization in Vector Databases: How Qdrant Fits 1 Billion Vectors in Your RAM | by Anjaneya Sahu | Medium
+
+9 min read, Apr 17, 2026
+
+## The Day Our Vector Database Tried to Eat Our Budget Alive
+
+We had a semantic search product. Embeddings from OpenAI's text-embedding-3-large. A beautiful HNSW index. Searches returning in ~10ms. Life was good. Then our dataset crossed 10 million vectors. Suddenly, our engineers stopped sleeping. Our AWS bill tripled. The r7g.16xlarge with 512GB of RAM — the one we joked would last us "years" — had a 70% memory utilization before we even loaded the app.
+
+## The Memory Explosion: Let's Do the Math Nobody Talks About
+
+A single vector from text-embedding-3-large has 3,072 dimensions. Each dimension is a float32 — 4 bytes. 1 vector = 3,072 × 4 bytes = ~12 KB. Scale: 1M ~12 GB, 10M ~120 GB, 100M ~1.2 TB, 1B ~12 TB. That's just the raw vectors. Add your HNSW graph structure (another 20–40% overhead), your payload index, your WAL — and you're looking at 1.5–2× that number. HNSW requires vectors to be in RAM during search. You can't page them from disk and maintain sub-100ms latency. The vectors need to be hot, in memory, right now. So what do you do when you have 500 million vectors and $0 left in the cloud budget? You quantize.
+
+## The Breakthrough: Losing Precision, Winning Everything Else
+
+Vector Quantization (VQ) is a decades-old technique from signal processing and data compression. The core idea: Instead of storing every vector in full precision, store an approximation. Make that approximation good enough that searches still work. Gain massive wins in memory and speed. When Qdrant implemented quantization, the numbers looked like this: Scalar Quantization (SQ8): 4× memory reduction, ~1% recall drop. Binary Quantization (BQ): 32× memory reduction, 5–10% recall drop (before rescoring). Product Quantization (PQ): 8–64× reduction, tunable accuracy. Those aren't theoretical benchmarks. Teams have used these to take 1TB deployments to 30GB — without changing a single line of application code.
+
+## The Intuition: Think of It Like Color Palettes
+
+Imagine you have a photograph with 16 million unique colors. If you had to compress it, you wouldn't throw away random pixels. You'd build a color palette of 256 representative colors, then replace every pixel with the closest color from your palette. The image still looks almost right. Vector Quantization does the same thing — but in 1,536 dimensions instead of 3 color channels. Your original vector space has infinite precision. Quantization maps that space to a codebook of representative vectors. Every real vector gets replaced with a reference to its nearest codeword. Similarity search happens on the compressed representation. You get back approximate results — close enough to be useful.
+
+## Scalar Quantization (SQ8)
+
+The simplest and most commonly deployed form. Every float32 value in a vector (ranging roughly from -1.0 to 1.0) gets mapped to a uint8 (0–255). quantized_value = round((original - min) / (max - min) × 255). The compression ratio is exactly 4× (from 32-bit to 8-bit). The distance calculations become integer arithmetic, which modern CPUs (and especially SIMD instruction sets like AVX-512) execute dramatically faster than floating-point math. Accuracy loss? For most production embedding models, around 0.5–1% drop in recall@10. That's noise. When to use it: Almost always. It's Qdrant's recommended default. Free speed and memory gains with near-zero accuracy cost.
+
+## Product Quantization (PQ)
+
+PQ doesn't quantize the whole vector at once. Instead, it splits the vector into sub-vectors and quantizes each piece independently. Algorithm: 1. Split your 1536-dim vector into, say, 64 segments of 24 dimensions each. 2. Run k-means clustering on each segment independently → 256 centroids per segment. 3. Each segment now maps to a 1-byte code (0–255). 4. Your 1536-dim float32 vector → 64 bytes. That's a 96× compression on storage. Your original vector was 6,144 bytes (1536 × 4). After PQ: 64 bytes. The distance between two PQ-compressed vectors is approximated using precomputed distance tables — one table per segment. Distance lookup becomes a table fetch, not a full dot product. This is called Asymmetric Distance Computation (ADC).
+
+## Binary Quantization (BQ)
+
+The most extreme — and most controversial — form. Each float32 dimension is mapped to a single bit: positive → 1, negative → 0. A 1536-dim vector becomes 192 bytes. That's a 32× compression. Distance computation becomes a bitwise XOR + popcount operation — among the fastest instructions a CPU can execute. The catch? You need embedding models where the dimension values are roughly centered around zero and have meaningful sign separation. OpenAI's text-embedding-3 models, Cohere's embed-v3, and Mistral embeddings all work remarkably well with BQ. Older models often don't. The trick that makes BQ usable in production: oversampling + rescoring.
+
+## Production Insight: Oversampling and Rescoring
+
+Here's the pattern that every serious Qdrant deployment uses to recover accuracy: 1. Search with quantized vectors — fast but approximate. Retrieve top-N candidates (e.g., N=200 instead of 10). 2. Rescore with original vectors — load full float32 vectors for just those 200 candidates and compute exact distances. 3. Return top-10 from the rescored set. This is called oversampling + rescoring. It costs a bit more compute, but you get near-perfect recall while keeping the quantized index in RAM. The math: instead of computing 1M dot products at full float32 precision, you compute 1M cheap quantized distances + 200 exact distances. The quantized pass filters 99.98% of candidates. The rescore pass fixes the ordering for the survivors. In Qdrant, this is controlled by the rescore parameter in quantization search config. Enabling it typically recovers 95–99% of original recall even with Binary Quantization. The key insight: Quantization isn't about replacing exact search. It's about pre-filtering at scale so exact computation stays tractable.
+
+## Qdrant's Implementation
+
+HNSW + Quantization = Multiplicative Wins. Qdrant's HNSW graph navigates the vector space using quantized distances for the graph traversal itself. Graph traversal (the slow part of HNSW) uses fast quantized ops. Only the final candidates get rescored with full precision. You get logarithmic complexity and quantized speed.
+
+On-disk original vectors: Qdrant can store original vectors on-disk (using memory-mapped files) while keeping the quantized index fully in RAM. When rescoring is needed, it reads only the top-N candidates from disk — not the whole dataset. Example configuration: Quantized index: 8 GB in RAM; Original vectors: 60 GB on NVMe SSD; Effective dataset: 500M vectors; Total RAM used: ~10 GB. That's a deployment that would have been economically impossible 3 years ago.
+
+Collection-level configuration, not a flag: Quantization in Qdrant is configured at collection creation time. You choose the quantization type, and Qdrant handles the codebook training, index building, and search integration automatically.
+
+## Code: Production-Ready Qdrant with Quantization (essential lines)
+
+Setup: pip install qdrant-client openai; docker run -p 6333:6333 qdrant/qdrant. Create a collection with Scalar Quantization: QdrantClient(host="localhost", port=6333); create_collection(collection_name="docs_sq8", vectors_config=VectorParams(size=1536, distance=Distance.COSINE), quantization_config=ScalarQuantization(scalar=ScalarQuantizationConfig(type=ScalarType.INT8, quantile=0.99, always_ram=True))). Insert vectors: upsert PointStruct(id, vector, payload) in batches of 256. Search with quantization + rescoring: search(collection_name="docs_sq8", query_vector, limit=10, search_params=QuantizationSearchParams(ignore=False, rescore=True, oversampling=3.0)). Binary Quantization collection: BinaryQuantizationConfig(always_ram=True); search with rescore=True, oversampling=4.0 (binary needs more oversampling to recover recall). Product Quantization collection: ProductQuantizationConfig(compression=CompressionRatio.X32, always_ram=True). Memory estimator: float32_bytes = num_vectors * dim * 4; sq8_bytes = num_vectors * dim * 1; binary_bytes = num_vectors * ceil(dim/8); for 10,000,000 vectors at dim 1536: float32 61.44 GB, sq8 15.36 GB, binary 1.92 GB.
+
+## The Opinion Nobody Wants to Hear (But Needs To)
+
+We're in an era where model quality is commoditizing faster than infrastructure quality. GPT-4 vs Claude vs Gemini? The gap is shrinking every quarter. But the engineers who figured out how to serve 1 billion vectors in 8 GB of RAM? They're building moats that last. Infra is the competitive advantage. Models are becoming the commodity. The companies that win aren't just the ones with the best embeddings. They're the ones who can search 500M vectors at 10ms latency for $200/month instead of $20,000/month. Vector Quantization is not an optimization detail. It's the line between a product that scales and one that dies at Series B.
+
+Tweetable Insights: "A 32× compression with 96% recall isn't a tradeoff. It's a business decision disguised as math." "You don't need better hardware to serve 10× more users. You need to stop storing float32 where uint8 works fine." "Binary Quantization: your 1536-dim vector, now 192 bytes, still finds the right answer 96% of the time. The future arrived early."
+
+## Closing
+
+If you're building anything that touches semantic search, RAG pipelines, recommendation systems, or multimodal retrieval — you will hit the memory wall. It's not a question of if. It's when. Vector Quantization is the answer. Not a hack, not a compromise — a principled engineering solution backed by decades of signal processing research, now implemented with production-grade tooling in Qdrant. Start with SQ8. It's almost always the right default. Move to Binary Quantization with rescoring when you're working with OpenAI or Cohere embeddings at scale. Use PQ when you need to push the absolute limits of memory efficiency. And remember: the goal isn't perfect recall. The goal is good enough recall at the cost structure that lets your company survive. The engineers who truly understand their data — and are willing to trade a fraction of a percent of recall for 32× memory reduction — are the ones who build systems that last. Quantize early. Quantize deliberately. And always rescore.

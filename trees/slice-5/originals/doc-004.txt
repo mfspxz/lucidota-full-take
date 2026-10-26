@@ -1,0 +1,126 @@
+# Chronotome: Real-Time Topic Modeling for Streaming Embedding Spaces
+
+Matte Lim, Harvard University; Catherine Yeh, Harvard University; Martin Wattenberg, Harvard University / Google Research; Fernanda Viégas, Harvard University / Google Research; Panagiotis Michalatos, Harvard University. First two authors contributed equally.
+
+## Abstract
+
+Many real-world datasets – from an artist's body of work to a person's social media history – exhibit meaningful semantic changes over time that are difficult to capture with existing dimensionality reduction methods. To address this gap, we introduce a visualization technique that combines force-based projection and streaming clustering methods to build a spatial-temporal map of embeddings. Applying this technique, we create Chronotome, a tool for interactively exploring evolving themes in time-based data – in real time. We demonstrate the utility of our approach through use cases on text and image data, showing how it offers a new lens for understanding the aesthetics and semantics of temporal datasets.
+
+Keywords: Dynamic topic modeling, embedding visualization, clustering methods, temporal data, spring force models.
+
+## Introduction
+
+Real-world datasets, such as an artist's evolving body of work or a person's social media timeline, often reveal meaningful semantic changes over time. Dimensionality reduction (DR) and clustering techniques are a powerful way to visualize contextual, topical relationships, however, they are typically designed for static, one-shot embeddings and cannot easily capture the rich dynamics of temporal data. Thus, our work is motivated by the question: How might we create a visual, interpretable map of embeddings that reflects how a dataset evolves over time? Toward this goal, we design a visualization technique that integrates force-based projection with streaming clustering to build a 3D spatial-temporal embedding map. Unlike traditional DR approaches, which tend to either support progressive data inclusion (e.g., incremental PCA) or produce more coherent layouts (e.g., UMAP, t-SNE), our method aims to provide both interpretability in structure and continuity over time. A key aspect of our approach is encoding time along the Z-axis, enabling a rotatable embedding space that visualizes overarching data trends and fine-grained, time-dependent trajectories. We apply this technique to create Chronotome, an interactive tool for real-time exploration of evolving patterns, themes, and structures in temporal datasets. Through use cases on text and image data, including Bill Gates' tweets and Picasso's paintings, we showcase how Chronotome can help users surface insights that unfold across time, and point to interesting relationships between local and global semantic trends.
+
+## 1 Related Work
+
+Temporal data visualization: dynamic network visualizations depict relationship-based data such as social networks, transportation routes, and neuron connections. Sankey diagrams and parallel coordinate plots visualize the flow of multiple categories or variables over time. More organic illustrations of topic flow can be created using stacked visualizations such as ThemeRiver or Streamgraphs.
+
+(Incremental) dimensionality reduction: DR techniques distill rich, semantic insights from high-dimensional data to visualize in low-dimensional spaces – especially when combined with clustering techniques (e.g., K-means, DBSCAN, HDBSCAN). DR also allows discovery of new, latent data structures, rather than relying on pre-defined themes. However, because conventional DR methods like UMAP and t-SNE are designed to create static embedding plots, it can be difficult to capture dynamic relationships over time. Some work has proposed more streaming-based approaches to DR, such as incremental PCA, to allow adding new data progressively, but these methods tend to produce less interpretable and coherent visualizations. We draw inspiration from Parametric UMAP as an approach to DR that satisfies both temporal and interpretability goals. Still, it is not a real-time process that can be witnessed and inspected visually by users, which we aim to address.
+
+Dynamic topic modeling: a family of NLP methods that capture how topics in text data evolve, often used to support temporal visualizations. Latent Dirichlet Allocation (LDA) uses a Bayesian approach to discover latent topics. Newer methods such as BERTopic combine embeddings from pre-trained transformer models, clustering methods, and class-based TF-IDF to generate more coherent topic representations. Researchers have also created streaming approaches to allow incremental, real-time topic modeling (e.g., Online LDA, BERTrend), which we take inspiration from in this work.
+
+## 2 Technique
+
+Our visualization technique involves performing force-based dimensionality reduction in the X-Y plane, projecting time onto the Z-axis, and incrementally adding and clustering batches of data. We use a force-based approach because it enables (1) real-time visualization and understanding of DR processes, and (2) fast, flexible embedding manipulation and experimentation. As input, we take data tuples of the form x_i = (t_i, o_i, e_i), where t_i is a timestamp, o_i is the data object (e.g., text or image), and e_i is its vector embedding. The output is a graph G, where each node corresponds to a data point x_i and is embedded in 3D space. G's layout evolves dynamically to reflect changes in content and time.
+
+### 2.1 Dimensionality Reduction in X-Y Plane
+
+We construct a graph G of the data using a spring force model to resolve the positions of nodes in the X-Y plane, similar to classical force-directed approaches. Every node is connected by an edge, with spring forces that encourage the spatial distance between nodes to match their semantic distance. Specifically, for each node pair (i,j), we define a target distance d_ideal(i,j) = 1 - s(i,j), where s(i,j) is the cosine similarity between embeddings e_i and e_j, and spring constant k(i,j) = s(i,j), which makes semantically similar nodes exert stronger forces. For each edge, the force applied follows Hooke's Law: F_ij = k(i,j) * (d_ideal(i,j) - d_current(i,j)), where d_current(i,j) is the current Euclidean distance between nodes i and j. This idea is equivalent to metric multidimensional scaling, where gradient descent is performed to minimize the squared error of the real and projected distance between pairs of points. The system minimizes overall energy by iteratively applying a Newtonian move function that updates node positions in real time based on the sum of forces acting upon them. To gain a better signal for DR, a threshold tau is applied when calculating the edge forces on nodes. Tau acts as a filter such that only node pairs with a high enough cosine similarity s(i,j) > tau generate attractive spring forces. Otherwise, a high repulsive force is applied. Tau is dynamically adjusted with tau = mu + (log N / log C) * sigma, where mu and sigma are the mean and standard deviation of all edge similarities, N is the number of nodes, and C is a tunable constant (currently set to ln(21) based on experimentation). This dynamic filtering relaxes constraints imposed by less relevant edges and prioritizes semantically meaningful ones. Thus, outlier nodes that fall below the threshold are pushed towards the perimeter of the graph.
+
+### 2.2 Time Projection Onto Z-Axis
+
+To incorporate temporal information, we project time onto the Z-axis. Data is batched based on a user-specified timestep T (e.g., 3 months), with each batch corresponding to a discrete slice of time (e.g., January 1, 2025 to March 31, 2025). Nodes in the same batch are assigned the same Z-coordinate. For instance, a node with timestamp t_i = February 20, 2025 would be assigned to the January – March 2025 batch and placed at the corresponding Z-level. In this way, our approach enables simultaneous exploration of both semantic and structural relationships (X–Y plane) and temporal data progression (Z-axis).
+
+### 2.3 Incremental Data Visualization
+
+When a data batch is added, new nodes and edges are created in the graph. As before, the spring constant k(i,j) for each edge is computed upon node addition and proportional to the cosine similarity between embeddings. Then, the move function resolves the X-Y location of each node. Each node i has mass m_i, which controls how strongly it responds to force, helping to stabilize the graph layout as points are added. The mass of prior nodes is also scaled by multiplier beta as new batches arrive to minimize sudden global position changes, with m_i = m_0 * beta^(b_current - b_initial), where m_0 is the original node mass, b_initial is the batch index when the node was first added, and b_current is the current batch index. We set beta = 1.618 (golden ratio), chosen empirically to balance node stability and reactivity. With this approach, nodes become more resistant to movement over time, but are not fixed as their positions remain responsive to the forces introduced by new data. This ensures that the layout evolves smoothly and dynamically, as each node's position reflects both its semantic similarity to other nodes and the graph's structural arrangement at the timestep it was added.
+
+### 2.4 Clustering and Graph Evolution
+
+At each timestep, we perform clustering on the X-Y 2D embedding plane to reveal latent structures. Clusterings are stored per timestep in order to visualize how node positions and clusters shift over time. This enables the various views of the graph. Since the dataset grows monotonically, we also track each cluster's "parent cluster" from the previous timestep to support continuity. This enables cluster splits to be visualized as forked subclusters in later timesteps.
+
+### 2.5 Limitations
+
+One limitation of using a fully connected graph is that edges scale at O(n^2) times the number of nodes, which puts a computational ceiling on our current method (n ≈ 1000 points). Improving scalability and supporting cluster merges (in addition to splits) are both important next steps.
+
+## 3 Chronotome Design
+
+Applying our technique, we created Chronotome, an interactive visualization tool for exploring how datasets evolve over time. Chronotome contains two main interface components. (A) The rotatable Embedding Plot allows users to explore topic clusters in real time. Currently, the interface is in Playback mode, where users can visualize how nodes moved over time via the timestep slider. There is a filterable legend on the left, and additional visualization controls on the right. (B) Clicking on a cluster label in the legend opens the Data Gallery, where users can view all data objects (e.g., text or images) in that cluster.
+
+### 3.1.1 Embedding Plot
+
+The Embedding Plot contains our rotatable embedding visualization, where users can explore topic clusters over time. Each node in the embedding represents an object (e.g., text or image) from the current dataset (e.g., Picasso's paintings). Images are visualized directly, while text objects are represented by points. Node sizes are adjustable to control visual clutter. On the left, there is a filterable cluster legend, which displays topic labels and the proportion of the dataset represented by each cluster. Points categorized as "misc" do not meaningfully belong to any cluster at the current timestep. Colors are assigned randomly to new clusters, but child clusters inherit color from their parent. On the right, we provide controls to customize the visualization and add new data points. Here, the user can toggle the visibility of convex hulls (cluster outlines at each timestep) and delta cones (3D tunnels connecting convex hulls). If the "Label with LLM" checkbox is selected, Chronotome labels clusters using an LLM; otherwise, we use TF-IDF. Clusterings are automatically generated and updated as new data is added.
+
+Interactive modes: Latest is the default mode where the graph is actively being updated using the move function, which shows the latest node positions and clusterings projected across all timesteps. Across compares how nodes have shifted over time, as well as how clusters relate in terms of parent-child relationships. This is the most informationally dense mode as it aims to visualize node movement and cluster evolution within a single view. Playback offers a middle ground between Latest and Across. Users can explore how nodes and clusters changed at each saved timestep via the slider at the top of the interface.
+
+Exploration views: Front View rotates the graph so the user is looking at the X-Y plane (along the Z-axis). This can be useful for visualizing overall trends across the dataset and mirrors a traditional 2D embedding map. Iso View displays depth across all three axes – X, Y, and Z – simultaneously, and Side View rotates the embedding to look at the Z-Y plane (along the X-axis). These views facilitate exploration along the temporal dimension and provide more of a "parallel coordinates" inspired view.
+
+### 3.1.2 Data Gallery
+
+Clicking on a topic label in the cluster legend opens the Data Gallery, which shows all the data objects in the corresponding cluster to help users better understand its semantic content.
+
+### 3.2 Implementation
+
+Chronotome is web app with a Typescript/Svelte frontend and a Python/Flask backend. Node positions are resolved in real time using a Typescript physics engine. Our effective framerate is 30 fps at 200 nodes, 8 fps at 360 nodes, and 1 fps at 900 nodes. Graph force computations and edge creation are offloaded to Web Workers so rendering and interactivity are not impacted by layout updates. We are working to further parallelize graph resolution with PyTorch. We create our 3D embedding visualization with Three.js, and use gpt-4o-mini as our LLM for cluster labeling. Currently, we pre-compute the embedding vectors for each dataset, using all-MiniLM-L6-v2 – a sentence transformers model – for text data, and OpenAI's CLIP model for image data. Our system is highly extensible to different modalities (e.g., text, image) and supports any form of time-stamped data.
+
+Clustering: We use HDBSCAN, a hierarchical method that identifies relatively stable, interpretable clusters of varying densities without requiring the number of clusters to be specified in advance. This flexibility is well-suited to dynamic datasets where cluster structure may change over time. HDBSCAN's robustness to noise also helps isolate outliers, aligning well with our force-directed layout where such nodes drift toward the periphery.
+
+Topic modeling: We implement two topic modeling approaches. The first is using TF-IDF, a popular NLP metric used to evaluate word importance within a corpus. TF-IDF scores help identify the top m most significant terms within each cluster, which are used to represent the topic. The second method involves sampling text data from each cluster and asking an large language model (LLM) summarize the texts with a short, interpretable label. For text datasets, we pass in sentences directly to generate topic labels. For image datasets, we first annotate each image with an LLM-generated description of its content. Then, topic modeling is performed on these natural language descriptions.
+
+## 4 Results
+
+We illustrate Chronotome in action on three datasets. Bill Gates' tweets (text): n=669 tweets from Bill Gates' X profile posted from August 31, 2022 to August 21, 2024 using the Twitter 2.0 API. Only the text and date data was extracted from each tweet. Picasso's paintings (image): n=761, curated from the WikiArt dataset on Kaggle by taking all paintings by Picasso with an annotated year (ranging from 1890 to 1967). Only the date and image data was extracted. The Grand Budapest Hotel frames (image): n=1000 frames and time data from the 2014 film, taken from Kaggle's Movie Identification Dataset. The frames are sampled evenly from the movie, which has a run time of 1 hour 39 minutes (i.e., in ~6.4 second increments).
+
+### 4.1 Bill Gates' Tweets
+
+Carly, a social media analyst, is interested in uncovering temporal trends from Bill Gates' tweets. She loads the full dataset into Chronotome, using Across and Side View to explore. Carly observes that Gates is a fairly consistent tweeter, as each timestep has a similar number of tweets. Switching to Iso View, she notices several recurrent themes like "Empowering educators and celebrating women's leadership," "Global health initiatives and equity in vaccination," and "Preventing future pandemics". Examining clusters with the Data Gallery, Carly discovers an overall positive tone in Gates' tweets, which are focused on empowerment, optimism about the future, and celebrating others. Using Playback, Carly traces how "Preventing future pandemics" evolves over time. The TF-IDF topic labels reveal that this cluster originated from a Covid-specific topic, "pandemic-covid-world," then branched into child clusters like "omicron-world-pandemic" and "covid-19-vaccines," before shifting toward broader themes of future pandemic prevention (e.g., "pandemic-prevent-conversation"). Carly concludes that Gates has a consistent, recognizable online persona, explaining his strong social media impact. She also appreciates how he frequently incorporates his personal interests such as "Favorite books and reading recommendations."
+
+### 4.2 Picasso's Paintings
+
+Sam is an art student who wants to use Chronotome to learn about their favorite artist, Pablo Picasso. Starting in Latest and Front View, Sam adds a few timesteps of data and finds that Picasso painted fairly realistic works in his early career, including a cluster of horse portraits ("horse-sky-calm"). They also see Picasso's famous blue period (1901-1904) emerge (e.g., "woman-blue-expression"), which Sam confirms with the Data Gallery. Sam adds more data and tries labeling clusters with an LLM. Switching to Across and Side View, Sam observes many persistent themes throughout Picasso's works such as "Emotional and abstract artistic representations," which branches into several child clusters, including "Abstract representations of contemplative figures". Similarly, "Artistic representations of women and femininity" splits into new clusters like "Vibrant portraits of women in hats." Around 1907-1908, Sam sees a shift toward cubism, which manifests in clusters such as "Dynamic abstract compositions with geometric shapes." Sam finds Picasso explored more with style in his late career, as several new clusters emerge toward the end of the dataset, including whimsical collages of musical instruments, minimalist minotaur sketches, and colorful still lifes.
+
+### 4.3 The Grand Budapest Hotel Frames
+
+Film aficionado Louis recently watched The Grand Budapest Hotel and is curious about using Chronotome to unpack visual themes across the film. With Playback and Front View, Louis watches his favorite scenes unfold as he adds new data frames to the tool, such as when Gustave and Zero first meet at the hotel and the prison scene, which gets its own cluster ("Prison courtroom address and solemnity"). He finds that many clusters are defined by specific settings like "hotel-elegant-lobby," but others are more general and characterized by subject and color like "man-suit-purple," which makes sense given the film's rich cinematography. Switching to Across and labeling clusters with an LLM, Louis sees that the largest topic throughout the movie is "Diverse social interactions in atmospheric settings," which branches into 11 child clusters including "Dimly lit settings emphasizing human connection" and "Red elevator scenes with distinct characters". Another recurrent theme is "Elegant hotel ambiance and interactions," which includes child topics such as "Luxurious hotel lobby interactions" and "Urgent activity in opulent hotel settings." Later in the film, there are emergent topics such as "Winter landscapes and human interactions," each representing a distinct aesthetic compared to existing clusters.
+
+## 5 Conclusion
+
+We introduce a technique that integrates force-based dimensionality reduction with streaming clustering to produce an interpretable visualization of how data changes over time. With it, we create Chronotome, an interactive tool for exploring evolving topic trajectories and semantic patterns in time-based datasets. Through use cases on text and images, we demonstrate how Chronotome enables users to surface rich, temporally grounded insights that would be difficult to observe in static embeddings – illustrating the co-evolution of semantic meaning and visual structure. We hope our work sparks new ideas for dynamic temporal embedding interfaces.
+
+Acknowledgements: We are grateful for the feedback and support provided by our classmates in SCI 6492 and the members of the Harvard Insight + Interaction Lab. We also thank the anonymous reviewers. This work was supported by CY's National Science Foundation Graduate Research Fellowship under Grant No. DGE 2140743 and Kempner Institute Graduate Research Fellowship. MW and FV received support from Effective Ventures Foundation, Effektiv Spenden Schweiz, an Open AI Superalignment grant, and the Open Philanthropy Project.
+
+## References
+
+[1] Ali et al. Clustering and classification for time series data in visual analytics: A survey. IEEE Access, 7:181314–181338, 2019.
+[2] Artac, Jogan, Leonardis. Incremental pca for on-line visual learning and recognition. ICPR 2002.
+[3] Bamler, Mandt. Dynamic word embeddings. ICML 2017.
+[4] Blei, Ng, Jordan. Latent dirichlet allocation. JMLR 3:993–1022, 2003.
+[5] Boutaleb, Picault, Grosjean. Bertrend: Neural topic modeling for emerging trends detection. FuturED 2024.
+[6] Byron, Wattenberg. Stacked graphs–geometry & aesthetics. IEEE TVCG 14(6):1245–1252, 2008.
+[7] Cui et al. Textflow: Towards better understanding of evolving topics in text. IEEE TVCG 17(12):2412–2421, 2011.
+[8] Espadoto et al. Toward a quantitative survey of dimension reduction techniques. IEEE TVCG 27(3):2153–2173, 2021.
+[9] Ester et al. A density-based algorithm for discovering clusters in large spatial databases with noise. KDD 1996.
+[10] Grootendorst. Bertopic: Neural topic modeling with a class-based tf-idf procedure. arXiv:2203.05794, 2022.
+[11] Havre et al. Themeriver: Visualizing thematic changes in large document collections. IEEE TVCG 8(1):9–20, 2002.
+[12] Hoffman, Bach, Blei. Online learning for latent dirichlet allocation. NeurIPS 23, 2010.
+[13] Jones et al. Influential factors in artist's lives and themes in their artwork. Creativity Research Journal 10(2-3):221–228, 1997.
+[14] Kobourov. Spring embedders and force directed graph drawing algorithms. arXiv:1201.3011, 2012.
+[15] Kruskal. Multidimensional scaling by optimizing goodness of fit to a nonmetric hypothesis. Psychometrika 29(1):1–27, 1964.
+[16] Liu et al. Tiara: Interactive, topic-based visual text summarization and analysis. ACM TIST 3(2):1–28, 2012.
+[17] MacQueen. Some methods for classification and analysis of multivariate observations. Berkeley Symposium 1967.
+[18] Malik et al. Topicflow: visualizing topic alignment of twitter data over time. ASONAM 2013.
+[19] McInnes et al. Hdbscan: Hierarchical density based clustering. JOSS 2(11):205, 2017.
+[20] McInnes, Healy, Melville. Umap: Uniform manifold approximation and projection for dimension reduction. JOSS 3(29):861, 2018.
+[21] Moody, McFarland, Bender-deMoll. Dynamic network visualization. AJS 110(4):1206–1241, 2005.
+[22] Palamarchuk et al. Visualizing temporal topic embeddings with a compass. IEEE TVCG 2024.
+[23] Radford et al. Learning transferable visual models from natural language supervision. ICML 2021.
+[24] Rauber, Falcão, Telea. Visualizing time-dependent data using dynamic t-sne. EuroVis 2016.
+[25] Rodrigues et al. Cluster-flow parallel coordinates: tracing clusters across subspaces. Graphics Interface 2020.
+[26] Rychlewski. On hooke's law. Journal of Applied Mathematics and Mechanics 48(3):303–314, 1984.
+[27] Sainburg, McInnes, Gentner. Parametric umap embeddings for representation and semisupervised learning. Neural Computation 33(11):2881–2907, 2021.
+[28] Schreck, Keim. Visual analysis of social media data. Computer 46(5):68–75, 2012.
+[29] Sparck Jones. A statistical interpretation of term specificity and its application in retrieval. Journal of Documentation 28(1):11–21, 1972.
+[30] van den Elzen et al. Reducing snapshots to points: A visual analytics approach to dynamic network exploration. IEEE TVCG 22(1):1–10, 2015.
+[31] Van der Maaten, Hinton. Visualizing data using t-sne. JMLR 9(11), 2008.
+[32] Vayansky, Kumar. A review of topic modeling methods. Information Systems 94:101582, 2020.

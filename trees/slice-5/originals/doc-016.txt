@@ -1,0 +1,20 @@
+# A Survey on Metamorphic Testing - White Rose Research Online (eprints.whiterose.ac.uk/id/eprint/110335/)
+
+Metadata:
+| Item Type: | Article |
+| Authors/Creators: | Segura, S. Fraser, G. Sanchez, A.B. Ruiz-Cortes, A. |
+| Copyright, Publisher and Additional Information: | (c) 2016 IEEE. This is an author produced version of a paper subsequently published in IEEE Transactions on Software Engineering. Uploaded in accordance with the publisher's self-archiving policy. |
+| Keywords: | Metamorphic testing; oracle problem; survey |
+| Dates: | Accepted: 14 February 2016; Published (online): 29 February 2016; Published: 1 September 2016 |
+| Institution: | The University of Sheffield |
+| Academic Units: | The University of Sheffield > Faculty of Engineering (Sheffield) > Department of Computer Science (Sheffield) |
+| Date Deposited: | 11 Jan 2017 12:19 |
+| Last Modified: | 21 Mar 2018 10:13 |
+| Published Version: | https://doi.org/10.1109/TSE.2016.2532875 |
+| Status: | Published |
+| Publisher: | Institute of Electrical and Electronics Engineers |
+| Refereed: | Yes |
+| Identification Number: | 10.1109/TSE.2016.2532875 |
+| Open Archives Initiative ID (OAI ID): | oai:eprints.whiterose.ac.uk:110335 |
+
+NOTE: The fetched page contains repository metadata only. The survey paper full text is not present on this page, and no download/PDF link appeared in the fetched page text.
