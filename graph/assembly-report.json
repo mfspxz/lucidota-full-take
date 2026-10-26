@@ -1,0 +1,894 @@
+{
+ "docs": [
+  {
+   "slice": 1,
+   "doc_file": "doc-001.txt",
+   "url": "https://dreaming.press/posts/what-graphrag-actually-costs-indexing-bill-query-bill-cap-each.html",
+   "manifest_id": "doc-001",
+   "status": "full",
+   "bytes_verified": 12503,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-002.txt",
+   "url": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/",
+   "manifest_id": "doc-080",
+   "status": "full",
+   "bytes_verified": 19310,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-003.txt",
+   "url": "https://www.mdpi.com/1999-5903/18/6/326",
+   "manifest_id": "doc-013",
+   "status": "full",
+   "bytes_verified": 25063,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-004.txt",
+   "url": "https://arxiv.org/pdf/2604.14489",
+   "manifest_id": "doc-019",
+   "status": "full",
+   "bytes_verified": 58321,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-005.txt",
+   "url": "https://arxiv.org/html/2310.06684v2",
+   "manifest_id": "doc-025",
+   "status": "full",
+   "bytes_verified": 74415,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-006.txt",
+   "url": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/",
+   "manifest_id": "doc-031",
+   "status": "full",
+   "bytes_verified": 16783,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-007.txt",
+   "url": "https://qdrant.tech/documentation/capacity-planning/",
+   "manifest_id": "doc-037",
+   "status": "full",
+   "bytes_verified": 18208,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-008.txt",
+   "url": "https://europe.kioxia.com/en-europe/business/news/2026/20260316-1.html",
+   "manifest_id": "doc-043",
+   "status": "full",
+   "bytes_verified": 11846,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-009.txt",
+   "url": "https://www.microsoft.com/en-us/research/blog/introducing-drift-search-combining-global-and-local-search-methods-to-improve-quality-and-efficiency/?locale=fr-ca",
+   "manifest_id": "doc-049",
+   "status": "full",
+   "bytes_verified": 11274,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-010.txt",
+   "url": "https://resolve.cambridge.org/core/journals/ai-edam/article/knowledge-graphassisted-designbyanalogy-promoting-product-innovation-through-structured-analogical-knowledge-retrieval/9A6F1AFD04B956722EAFB62DEDC9ECFD",
+   "manifest_id": "doc-055",
+   "status": "full",
+   "bytes_verified": 138789,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-011.txt",
+   "url": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e",
+   "manifest_id": "doc-061",
+   "status": "full",
+   "bytes_verified": 56092,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-012.txt",
+   "url": "https://inmotioncloud.com/blog/surging-rag-technical-report",
+   "manifest_id": "doc-086",
+   "status": "full",
+   "bytes_verified": 40773,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-013.txt",
+   "url": "https://news.ycombinator.com/item?id=40801583",
+   "manifest_id": "doc-073",
+   "status": "full",
+   "bytes_verified": 6812,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-014.txt",
+   "url": "https://community.obsidian.md/plugins/mini-rag",
+   "manifest_id": "doc-079",
+   "status": "full",
+   "bytes_verified": 12581,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-015.txt",
+   "url": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030",
+   "manifest_id": "doc-085",
+   "status": "full",
+   "bytes_verified": 42099,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-016.txt",
+   "url": "https://doi.org/10.1016/j.inffus.2026.104250",
+   "manifest_id": "doc-091",
+   "status": "full",
+   "bytes_verified": 109397,
+   "nodes": 0
+  },
+  {
+   "slice": 1,
+   "doc_file": "doc-017.txt",
+   "url": "https://proofs.tlapl.us/",
+   "manifest_id": "doc-097",
+   "status": "full",
+   "bytes_verified": 1455,
+   "nodes": 0
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-001.txt",
+   "url": "https://llmbook.icsgen-ai.org/part-7-retrieval-information-extraction-with-llms/module-35-advanced-rag/section-35.4.html",
+   "manifest_id": "doc-002",
+   "status": "full",
+   "bytes_verified": 60901,
+   "nodes": 10
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-002.txt",
+   "url": "https://microsoft.github.io/graphrag/index/methods/",
+   "manifest_id": "doc-008",
+   "status": "full",
+   "bytes_verified": 40595,
+   "nodes": 6
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-003.txt",
+   "url": "https://dev.to/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o",
+   "manifest_id": "doc-014",
+   "status": "full",
+   "bytes_verified": 118326,
+   "nodes": 10
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-004.txt",
+   "url": "https://arxiv.org/html/2603.03056v1",
+   "manifest_id": "doc-020",
+   "status": "full",
+   "bytes_verified": 275002,
+   "nodes": 8
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-005.txt",
+   "url": "http://arxiv.org/abs/2206.13223",
+   "manifest_id": "doc-026",
+   "status": "full",
+   "bytes_verified": 42320,
+   "nodes": 7
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-006.txt",
+   "url": "https://www.aicassindra.com/blogs/algorithms/algo_diskann.html",
+   "manifest_id": "doc-032",
+   "status": "full",
+   "bytes_verified": 32988,
+   "nodes": 7
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-007.txt",
+   "url": "https://www.lancedb.com/blog/feature-rabitq-quantization",
+   "manifest_id": "doc-038",
+   "status": "full",
+   "bytes_verified": 352595,
+   "nodes": 7
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-008.txt",
+   "url": "http://www.lmdb.tech/media/20151118-BuildStuffLT.pdf",
+   "manifest_id": "doc-044",
+   "status": "partial",
+   "bytes_verified": 1119614,
+   "nodes": 9
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-009.txt",
+   "url": "https://microsoft.github.io/graphrag/query/drift_search/",
+   "manifest_id": "doc-050",
+   "status": "full",
+   "bytes_verified": 41652,
+   "nodes": 4
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-010.txt",
+   "url": "https://llmbook.icsgen-ai.org/part-8-conversational-ai-with-llms/module-37-conversational-ai/section-37.5.html",
+   "manifest_id": "doc-056",
+   "status": "full",
+   "bytes_verified": 70398,
+   "nodes": 8
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-011.txt",
+   "url": "https://www.decodingai.com/p/keep-knowledge-graph-clean",
+   "manifest_id": "doc-062",
+   "status": "full",
+   "bytes_verified": 226645,
+   "nodes": 8
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-012.txt",
+   "url": "https://news.ycombinator.com/item?id=49953780",
+   "manifest_id": "doc-068",
+   "status": "full",
+   "bytes_verified": 24486,
+   "nodes": 7
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-013.txt",
+   "url": "https://arxiv.org/pdf/2506.03989",
+   "manifest_id": "doc-074",
+   "status": "full",
+   "bytes_verified": 355163,
+   "nodes": 9
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-014.txt",
+   "url": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/",
+   "manifest_id": "doc-080",
+   "status": "full",
+   "bytes_verified": 742519,
+   "nodes": 7
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-015.txt",
+   "url": "https://inmotioncloud.com/blog/surging-rag-technical-report",
+   "manifest_id": "doc-086",
+   "status": "full",
+   "bytes_verified": 728081,
+   "nodes": 8
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-016.txt",
+   "url": "https://proceedings.mlr.press/v306/minegishi26a.html",
+   "manifest_id": "doc-092",
+   "status": "full",
+   "bytes_verified": 16699,
+   "nodes": 5
+  },
+  {
+   "slice": 2,
+   "doc_file": "doc-017.txt",
+   "url": "https://doi.org/10.1038/s41467-026-70873-7",
+   "manifest_id": "doc-098",
+   "status": "full",
+   "bytes_verified": 322716,
+   "nodes": 8
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-001.txt",
+   "url": "https://www.hostinger.com/applications/lightrag",
+   "manifest_id": "doc-003",
+   "status": "full",
+   "bytes_verified": 5656,
+   "nodes": 9
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-002.txt",
+   "url": "https://www.thoughtWorks.com/radar/languages-and-frameworks/fastgraphrag",
+   "manifest_id": "doc-081",
+   "status": "full",
+   "bytes_verified": 1133,
+   "nodes": 7
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-003.txt",
+   "url": "https://arxiv.org/pdf/2402.16823",
+   "manifest_id": "doc-083",
+   "status": "full",
+   "bytes_verified": 73463,
+   "nodes": 15
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-004.txt",
+   "url": "https://pure.tudelft.nl/ws/portalfiles/portal/151525408/Streaming_Graph_Embeddings_via_Incremental_Neighborhood_Sketching.pdf",
+   "manifest_id": "doc-021",
+   "status": "full",
+   "bytes_verified": 39202,
+   "nodes": 12
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-005.txt",
+   "url": "https://arxiv.org/pdf/1804.10363",
+   "manifest_id": "doc-027",
+   "status": "full",
+   "bytes_verified": 35903,
+   "nodes": 21
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-006.txt",
+   "url": "https://medium.com/vector-search-from-first-principles/deep-dive-diskann-taking-graph-based-ann-beyond-memory-2f0b641255b2",
+   "manifest_id": "doc-033",
+   "status": "full",
+   "bytes_verified": 27300,
+   "nodes": 23
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-007.txt",
+   "url": "https://www.lancedb.com/blog/rabitq-gets-faster-higher-recall-lower-latency-query-time-control",
+   "manifest_id": "doc-039",
+   "status": "full",
+   "bytes_verified": 10528,
+   "nodes": 17
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-008.txt",
+   "url": "https://dbdb.io/db/lmdb",
+   "manifest_id": "doc-045",
+   "status": "full",
+   "bytes_verified": 6958,
+   "nodes": 18
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-009.txt",
+   "url": "https://www.memoryplugin.com/wiki/hierarchical-memory.html",
+   "manifest_id": "doc-051",
+   "status": "full",
+   "bytes_verified": 10620,
+   "nodes": 20
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-010.txt",
+   "url": "https://arxiv.org/html/2603.06976",
+   "manifest_id": "doc-057",
+   "status": "full",
+   "bytes_verified": 55571,
+   "nodes": 23
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-011.txt",
+   "url": "https://deepwiki.com/0fism/kenny-rag/2.4-knowledge-graph-management",
+   "manifest_id": "doc-063",
+   "status": "full",
+   "bytes_verified": 8280,
+   "nodes": 22
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-012.txt",
+   "url": "https://news.ycombinator.com/item?id=49955377",
+   "manifest_id": "doc-069",
+   "status": "full",
+   "bytes_verified": 3523,
+   "nodes": 15
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-013.txt",
+   "url": "https://hackernoon.com/from-exact-knn-to-diskann-the-evolution-of-high-performance-vector-search",
+   "manifest_id": "doc-075",
+   "status": "full",
+   "bytes_verified": 18008,
+   "nodes": 25
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-014.txt",
+   "url": "https://www.thoughtWorks.com/radar/languages-and-frameworks/fastgraphrag",
+   "manifest_id": "doc-081",
+   "status": "full",
+   "bytes_verified": 1133,
+   "nodes": 7
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-015.txt",
+   "url": "https://doi.org/10.1016/S0364-0213(83)80009-3",
+   "manifest_id": "doc-087",
+   "status": "failed",
+   "bytes_verified": 864,
+   "nodes": 0
+  },
+  {
+   "slice": 3,
+   "doc_file": "doc-016.txt",
+   "url": "https://proceedings.mlr.press/v306/berdoz26b.html",
+   "manifest_id": "doc-093",
+   "status": "full",
+   "bytes_verified": 4238,
+   "nodes": 14
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-001.txt",
+   "url": "https://railway.com/deploy/lightrag-open-source-knowledge-graph-rag-on-railway--light-rag",
+   "manifest_id": "doc-004",
+   "status": "full",
+   "bytes_verified": 10054,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-002.txt",
+   "url": "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-ingestion-scaling-guide/latest/summary.html",
+   "manifest_id": "doc-010",
+   "status": "full",
+   "bytes_verified": 19525,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-003.txt",
+   "url": "https://github.com/topoteretes/cognee",
+   "manifest_id": "doc-016",
+   "status": "full",
+   "bytes_verified": 14846,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-004.txt",
+   "url": "https://arxiv.org/html/2603.20622v1",
+   "manifest_id": "doc-022",
+   "status": "full",
+   "bytes_verified": 74876,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-005.txt",
+   "url": "https://arxiv.org/pdf/2006.09610",
+   "manifest_id": "doc-028",
+   "status": "full",
+   "bytes_verified": 36517,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-006.txt",
+   "url": "https://www.alphaxiv.org/abs/2105.09613v1",
+   "manifest_id": "doc-034",
+   "status": "full",
+   "bytes_verified": 13111,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-007.txt",
+   "url": "https://dev.to/schiffer_kate_18420bf9766/the-practical-tradeoffs-of-extreme-vector-compression-testing-rabitq-at-scale-10h8",
+   "manifest_id": "doc-040",
+   "status": "full",
+   "bytes_verified": 4636,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-008.txt",
+   "url": "https://deepwiki.com/shreychhedareal/MICROGRAVITY/4.1-persistence-layer:-lmdb-graph-and-vector-stores",
+   "manifest_id": "doc-084",
+   "status": "full",
+   "bytes_verified": 5362,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-009.txt",
+   "url": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030",
+   "manifest_id": "doc-085",
+   "status": "full",
+   "bytes_verified": 37740,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-010.txt",
+   "url": "https://arxiv.org/html/2608.31139",
+   "manifest_id": "doc-058",
+   "status": "full",
+   "bytes_verified": 49915,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-011.txt",
+   "url": "https://scrapingant.com/blog/data-deduplication-and-canonicalization-in-scraped",
+   "manifest_id": "doc-064",
+   "status": "full",
+   "bytes_verified": 23407,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-012.txt",
+   "url": "https://venturebeat.com/orchestration/stop-graphing-everything-when-graphrag-actually-beats-vector-rag",
+   "manifest_id": "doc-070",
+   "status": "full",
+   "bytes_verified": 8741,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-013.txt",
+   "url": "https://www.xda-developers.com/self-hosted-llm-with-logseq-personal-knowledge-management-system/",
+   "manifest_id": "doc-076",
+   "status": "full",
+   "bytes_verified": 10842,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-014.txt",
+   "url": "https://docs.nvidia.com/rag/latest/continuous-ingestion-object-storage.html",
+   "manifest_id": "doc-082",
+   "status": "full",
+   "bytes_verified": 5715,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-015.txt",
+   "url": "https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf",
+   "manifest_id": "doc-088",
+   "status": "full",
+   "bytes_verified": 40211,
+   "nodes": 4
+  },
+  {
+   "slice": 4,
+   "doc_file": "doc-016.txt",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12399590/",
+   "manifest_id": "doc-094",
+   "status": "FAILED-verification-mismatch",
+   "bytes_verified": 1947,
+   "nodes": 4
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-001.txt",
+   "url": "https://dreaming.press/posts/2026-06-22-graphrag-vs-lightrag-vs-graphiti.html",
+   "manifest_id": "doc-005",
+   "status": "full",
+   "bytes_verified": 7931,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-002.txt",
+   "url": "https://docs.nvidia.com/rag/latest/continuous-ingestion-object-storage.html",
+   "manifest_id": "doc-082",
+   "status": "full",
+   "bytes_verified": 5606,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-003.txt",
+   "url": "https://datapace.ai/blog/ai-agent-memory-tools-2026",
+   "manifest_id": "doc-017",
+   "status": "full",
+   "bytes_verified": 41185,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-004.txt",
+   "url": "https://arxiv.org/html/2509.01051v1",
+   "manifest_id": "doc-023",
+   "status": "full",
+   "bytes_verified": 24741,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-005.txt",
+   "url": "https://www.thoughtWorks.com/en-us/radar/platforms/graphiti",
+   "manifest_id": "doc-029",
+   "status": "full",
+   "bytes_verified": 2076,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-006.txt",
+   "url": "https://medium.com/@sahu.anjaneya/vector-quantization-in-vector-databases-how-qdrant-fits-1-billion-vectors-in-your-ram-5e8789be97b1",
+   "manifest_id": "doc-035",
+   "status": "full",
+   "bytes_verified": 10509,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-007.txt",
+   "url": "https://milvus.io/docs/ja/v2.4.x/mmap.md",
+   "manifest_id": "doc-041",
+   "status": "full",
+   "bytes_verified": 8326,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-008.txt",
+   "url": "https://arxiv.org/html/2405.14831v1",
+   "manifest_id": "doc-047",
+   "status": "full",
+   "bytes_verified": 18735,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-009.txt",
+   "url": "https://dev.to/rerere_l_f165d08cdc06148/state-of-the-art-graphrag-rust-implementation-with-modular-ai-architecture-16bg",
+   "manifest_id": "doc-053",
+   "status": "full",
+   "bytes_verified": 8208,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-010.txt",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html",
+   "manifest_id": "doc-059",
+   "status": "full",
+   "bytes_verified": 12450,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-011.txt",
+   "url": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa",
+   "manifest_id": "doc-065",
+   "status": "full",
+   "bytes_verified": 6129,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-012.txt",
+   "url": "https://sider.ai/blog/ai-tools/is-graphrag-worth-it-a-hands-on-review-of-the-graph-powered-rag-paradigm",
+   "manifest_id": "doc-071",
+   "status": "full",
+   "bytes_verified": 9318,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-013.txt",
+   "url": "https://www.xda-developers.com/paired-local-llm-with-obsidian-on-phone-productivity-boost-i-didnt-expect/",
+   "manifest_id": "doc-077",
+   "status": "full",
+   "bytes_verified": 5361,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-014.txt",
+   "url": "https://arxiv.org/pdf/2402.16823",
+   "manifest_id": "doc-083",
+   "status": "full",
+   "bytes_verified": 15363,
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-015.txt",
+   "url": "https://doi.org/10.1016/0004-3702(89",
+   "manifest_id": null,
+   "status": "FAILED-original-missing",
+   "nodes": 0
+  },
+  {
+   "slice": 5,
+   "doc_file": "doc-016.txt",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/110335/",
+   "manifest_id": "doc-095",
+   "status": "partial",
+   "bytes_verified": 1381,
+   "nodes": 0
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-001.txt",
+   "url": "https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost?utm_source=synaptiks.ai",
+   "manifest_id": "doc-006",
+   "status": "full",
+   "bytes_verified": 20749,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-002.txt",
+   "url": "https://docs.nvidia.com/vss/latest/content/context_aware_rag.html",
+   "manifest_id": "doc-012",
+   "status": "full",
+   "bytes_verified": 9091,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-003.txt",
+   "url": "https://maartengr.github.io/BERTopic/getting_started/online/online.html",
+   "manifest_id": "doc-018",
+   "status": "full",
+   "bytes_verified": 8079,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-004.txt",
+   "url": "https://hal.science/hal-05245956v1/preview/Entity%20Resolution%20for%20Streaming%20Data%20with%20Embeddings_AAM.pdf",
+   "manifest_id": "doc-024",
+   "status": "full",
+   "bytes_verified": 40960,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-005.txt",
+   "url": "https://arxiv.org/pdf/2111.08566",
+   "manifest_id": "doc-030",
+   "status": "full",
+   "bytes_verified": 44320,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-006.txt",
+   "url": "https://medium.com/@nejc.fosnaric/how-we-cut-vector-search-from-22-seconds-to-under-3-seconds-25m-vectors-on-30gb-ram-ed9cf7738c40",
+   "manifest_id": "doc-036",
+   "status": "full",
+   "bytes_verified": 8684,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-007.txt",
+   "url": "https://www.cuvs.ai/",
+   "manifest_id": "doc-042",
+   "status": "full",
+   "bytes_verified": 8184,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-008.txt",
+   "url": "https://www.memoryplugin.com/wiki/knowledge-graphs.html",
+   "manifest_id": "doc-048",
+   "status": "full",
+   "bytes_verified": 12380,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-009.txt",
+   "url": "https://arxiv.org/html/2306.16296v1",
+   "manifest_id": "doc-054",
+   "status": "full",
+   "bytes_verified": 54769,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-010.txt",
+   "url": "https://theneuralmaze.substack.com/p/building-agent-memory-with-knowledge",
+   "manifest_id": "doc-060",
+   "status": "full",
+   "bytes_verified": 14929,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-011.txt",
+   "url": "https://dev.to/aiwithmohit/graphrag-beats-vector-search-by-86-but-92-of-teams-are-building-it-wrong-mno",
+   "manifest_id": "doc-066",
+   "status": "full",
+   "bytes_verified": 10964,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-012.txt",
+   "url": "https://venturebeat.com/orchestration/architectural-patterns-for-graph-enhanced-rag-moving-beyond-vector-search-in-production",
+   "manifest_id": "doc-072",
+   "status": "full",
+   "bytes_verified": 7158,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-013.txt",
+   "url": "https://voidrane.substack.com/p/the-missing-piece-every-obsidian",
+   "manifest_id": "doc-078",
+   "status": "full",
+   "bytes_verified": 9277,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-014.txt",
+   "url": "https://deepwiki.com/shreychhedareal/MICROGRAVITY/4.1-persistence-layer:-lmdb-graph-and-vector-stores",
+   "manifest_id": "doc-084",
+   "status": "full",
+   "bytes_verified": 5205,
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-015.txt",
+   "url": "https://doi.org/10.1016/j.knosys.2026.115772",
+   "manifest_id": "doc-090",
+   "status": "FAILED-original-missing",
+   "nodes": 4
+  },
+  {
+   "slice": 6,
+   "doc_file": "doc-016.txt",
+   "url": "https://www.docs.tlapl.us/",
+   "manifest_id": "doc-096",
+   "status": "full",
+   "bytes_verified": 1775,
+   "nodes": 4
+  }
+ ],
+ "unknown": [
+  {
+   "manifest_id": "doc-089",
+   "url": "https://doi.org/10.1016/0004-3702(89)90077-5"
+  }
+ ],
+ "mismatches": [
+  "https://pubmed.ncbi.nlm.nih.gov/12399590/"
+ ],
+ "total_nodes": 504
+}
