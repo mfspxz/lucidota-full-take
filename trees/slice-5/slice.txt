@@ -12,5 +12,5 @@ https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a
 https://sider.ai/blog/ai-tools/is-graphrag-worth-it-a-hands-on-review-of-the-graph-powered-rag-paradigm
 https://www.xda-developers.com/paired-local-llm-with-obsidian-on-phone-productivity-boost-i-didnt-expect/
 https://arxiv.org/pdf/2402.16823
-https://doi.org/10.1016/0004-3702(89
+https://doi.org/10.1016/0004-3702(89)90077-5
 https://eprints.whiterose.ac.uk/id/eprint/110335/

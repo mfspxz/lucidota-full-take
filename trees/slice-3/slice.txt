@@ -12,5 +12,5 @@ https://deepwiki.com/0fism/kenny-rag/2.4-knowledge-graph-management
 https://news.ycombinator.com/item?id=49955377
 https://hackernoon.com/from-exact-knn-to-diskann-the-evolution-of-high-performance-vector-search
 https://www.thoughtWorks.com/radar/languages-and-frameworks/fastgraphrag
-https://doi.org/10.1016/S0364-0213(83
+https://doi.org/10.1016/S0364-0213(83)80009-3
 https://proceedings.mlr.press/v306/berdoz26b.html
