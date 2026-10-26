@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>AI Agent Frameworks Compared: LangGraph vs CrewAI vs AutoGen - DEV Community</title>
+    
+    <link rel="preload" href="/reactions?article_id=4833617" as="fetch" crossorigin="same-origin">
+    <link rel="canonical" href="https://avenotech.com/blog/langgraph-vs-crewai-vs-autogen" />
+    <meta name="description" content="Which AI agent framework to pick in 2026: release history, production failures and real costs for LangGraph, CrewAI and AutoGen. Tagged with ai, python, langchain, llm.">
+    <meta name="keywords" content="ai, python, langchain, llm, software, coding, development, engineering, inclusive, community">
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://dev.to/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o" />
+    <meta property="og:title" content="AI Agent Frameworks Compared: LangGraph vs CrewAI vs AutoGen" />
+    <meta property="og:description" content="Which AI agent framework to pick in 2026: release history, production failures and real costs for LangGraph, CrewAI and AutoGen." />
+    <meta property="og:site_name" content="DEV Community" />
+    <meta name="twitter:site" content="@thepracticaldev">
+    <meta name="twitter:creator" content="@">
+    <meta name="author-trust" content="0">
+    <meta name="twitter:title" content="AI Agent Frameworks Compared: LangGraph vs CrewAI vs AutoGen">
+    <meta name="twitter:description" content="Which AI agent framework to pick in 2026: release history, production failures and real costs for LangGraph, CrewAI and AutoGen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:widgets:new-embed-design" content="on">
+    <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+      <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Favenotech.com%2Fimages%2Fblog%2Flanggraph-vs-crewai-vs-autogen-hero.jpg" />
+      <meta name="twitter:image:src" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Favenotech.com%2Fimages%2Fblog%2Flanggraph-vs-crewai-vs-autogen-hero.jpg">
+
+      <meta name="last-updated" content="2026-10-26 05:32:38 UTC">
+      <meta name="user-signed-in" content="false">
+      <meta name="head-cached-at" content="1792992758">
+      <meta name="environment" content="production">
+      <link rel="stylesheet" href="https://assets.dev.to/assets/minimal-748d75fcbcdf614051d6bdeef40d5a93f94d3263852b1e1e88c87711a84f3679.css" media="all" id="main-minimal-stylesheet" />
+<link rel="stylesheet" href="https://assets.dev.to/assets/views-d827dd1b7ae893ade296ffb0d04531be38453c07b79dbfca9a7cfb39455a7607.css" media="all" id="main-views-stylesheet" />
+<link rel="stylesheet" href="https://assets.dev.to/assets/crayons-11de7dc631b0aee5df5d618a8dff12f00c997e4f4e3e4ad66a1efb1041affb47.css" media="all" id="main-crayons-stylesheet" />
+
+      <script src="https://assets.dev.to/assets/base-808927d6bbaeaffb8817b866088a2bd8d986432b17775b8e955c437951152f34.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/application-efb790efa421687ca3bc8bca51e8a86ac550afffd629bf590b6d4e535de9e7c7.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/baseInitializers-b84685845718082fd04dcdf9cad0c14222f12f0d9889d2bd2431e594abc769f4.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/baseTracking-72a6d524cdf9aea517a8bbc18f8e57c791fd563c348bbfc9428a31d39ae4054e.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/followButtons-a4f30bdc9d999c4b9db199da360a75710cfb62e8f28c7d937a8d21384b4ff402.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/eventSignupButtons-d7be454dd15c446a3bd5f62b1ea9a91085c9a1c22e76fd9056002bb721293652.js" defer="defer"></script>
+
+        <meta name="search-script" content="https://assets.dev.to/assets/Search-c620c235d5e789adcead2ff786156e38e66a878946b9a8f1c6755f40b7f58ea4.js">
+      <meta name="mermaid-script" content="https://assets.dev.to/assets/mermaidRenderer-2799dd717da288d72e5de9448cc9c0f0495ad4e3277ba9b7c0911fd32a8efcf3.js">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+      <link rel="icon" type="image/x-icon" href="https://media2.dev.to/dynamic/image/width=32,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" />
+      <link rel="apple-touch-icon" href="https://media2.dev.to/dynamic/image/width=180,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link rel="apple-touch-icon" sizes="152x152" href="https://media2.dev.to/dynamic/image/width=152,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link rel="apple-touch-icon" sizes="180x180" href="https://media2.dev.to/dynamic/image/width=180,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link rel="apple-touch-icon" sizes="167x167" href="https://media2.dev.to/dynamic/image/width=167,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link href="https://media2.dev.to/dynamic/image/width=192,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" rel="icon" sizes="192x192" />
+      <link href="https://media2.dev.to/dynamic/image/width=128,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" rel="icon" sizes="128x128" />
+      <meta name="apple-mobile-web-app-title" content="dev.to">
+      <meta name="application-name" content="dev.to">
+      <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+      <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+      <link rel="search" href="https://dev.to/open-search.xml" type="application/opensearchdescription+xml" title="DEV Community" />
+
+      <link rel="describedby" href="https://dev.to/llms.txt" type="text/plain" title="Guidance for AI agents" />
+
+      <meta property="forem:name" content="DEV Community" />
+      <meta property="forem:logo" content="https://media2.dev.to/dynamic/image/width=512,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" />
+      <meta property="forem:domain" content="dev.to" />
+    <style>
+body:has(.pageslug-aie) #topbar {
+    display: none !important;
+}
+
+@media screen and (max-width: 768px) and (pointer: coarse) {
+  /* Target WebKit/Blink specific behaviors */
+  @supports (-webkit-app-region: none) {
+    body:has(.pageslug-aie) .dc-page {
+      padding-top: 56px !important;
+    }
+  }
+}
+
+body:not(.hidden-shell) .pageslug-aie {
+    margin-top: -56px !important;
+}
+
+/* ==========================================================================
+   THE 418 CHALLENGE: THEME-AWARE RETRO EDITION
+   ========================================================================== */
+.articletag-418challenge {
+  font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", sans-serif !important;
+  cursor: crosshair !important;
+}
+
+/* Destroy modern rounded corners and add brutal borders */
+.articletag-418challenge .crayons-card,
+.articletag-418challenge .crayons-article__main,
+.articletag-418challenge .crayons-article__header {
+  border-radius: 0 !important;
+  margin-bottom: 2rem !important;
+}
+
+/* Typography specifics */
+.articletag-418challenge h1,
+.articletag-418challenge h2,
+.articletag-418challenge h3 {
+  text-transform: uppercase !important;
+}
+
+/* Fake <marquee> effect for the main article title */
+.articletag-418challenge h1.fs-3xl {
+  animation: retro-slide 5s linear infinite alternate;
+  overflow: visible;
+}
+
+/* Spin those avatars */
+.articletag-418challenge .crayons-article__header__meta img {
+  border-radius: 0 !important; 
+  animation: retro-spin 5s linear infinite;
+}
+
+/* Obnoxious tags */
+.articletag-418challenge .crayons-tag {
+  border-radius: 0 !important;
+  font-weight: 900 !important;
+  transform: rotate(-3deg);
+  display: inline-block;
+}
+.articletag-418challenge .crayons-tag:nth-child(even) {
+  transform: rotate(3deg);
+}
+
+/* --------------------------------------------------------------------------
+   2. LIGHT THEME (Windows 95 / Office 97 Vibes)
+   -------------------------------------------------------------------------- */
+body:not(.dark-theme) .articletag-418challenge {
+  background-color: #008080 !important; /* Win95 Teal Desktop */
+}
+
+body:not(.dark-theme) .articletag-418challenge .crayons-card,
+body:not(.dark-theme) .articletag-418challenge .crayons-article__main,
+body:not(.dark-theme) .articletag-418challenge .crayons-article__header {
+  background-color: #c0c0c0 !important; /* Classic dialog gray */
+  color: #000000 !important;
+  border: 4px outset #ffffff !important;
+  box-shadow: 8px 8px 0px #000000 !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge h1,
+body:not(.dark-theme) .articletag-418challenge h2,
+body:not(.dark-theme) .articletag-418challenge h3 {
+  color: #ff0000 !important;
+  text-shadow: 2px 2px 0px #ffff00 !important;
+  border-bottom: 3px dashed #0000ff !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge a,
+body:not(.dark-theme) .articletag-418challenge .crayons-link {
+  color: #0000ff !important; /* Standard unvisited blue */
+  text-decoration: underline !important;
+  font-weight: bold !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge a:hover,
+body:not(.dark-theme) .articletag-418challenge .crayons-link:hover {
+  background-color: #ffff00 !important;
+  color: #ff0000 !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge .crayons-tag {
+  background: #ffff00 !important;
+  color: #ff0000 !important;
+  border: 2px dotted #0000ff !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. DARK THEME (1999 Hacker / Deep GeoCities Vibes)
+   -------------------------------------------------------------------------- */
+body.dark-theme .articletag-418challenge {
+  background-color: #000000 !important;
+  /* Dumb CSS: A scrolling, eye-bleeding neon green hacker grid with CRT scanlines */
+  background-image: 
+    linear-gradient(transparent 50%, rgba(0, 255, 0, 0.25) 50%), 
+    linear-gradient(90deg, rgba(0, 255, 0, 0.5) 1px, transparent 1px), 
+    linear-gradient(rgba(0, 255, 0, 0.5) 1px, transparent 1px) !important;
+  background-size: 100% 4px, 20px 20px, 20px 20px !important;
+  animation: retro-pan 60s linear infinite !important;
+}
+
+body.dark-theme .articletag-418challenge .crayons-card,
+body.dark-theme .articletag-418challenge .crayons-article__main,
+body.dark-theme .articletag-418challenge .crayons-article__header {
+  background-color: #111111 !important;
+  color: #00ff00 !important; /* Terminal Green */
+  border: 4px outset #555555 !important;
+  box-shadow: 8px 8px 0px #ff00ff !important; /* Hot pink shadow */
+}
+
+body.dark-theme .articletag-418challenge h1,
+body.dark-theme .articletag-418challenge h2,
+body.dark-theme .articletag-418challenge h3 {
+  color: #ff00ff !important; /* Magenta headers */
+  text-shadow: 2px 2px 0px #00ffff !important; /* Cyan shadow */
+  border-bottom: 3px dashed #00ff00 !important;
+}
+
+body.dark-theme .articletag-418challenge a,
+body.dark-theme .articletag-418challenge .crayons-link {
+  color: #00ffff !important; /* Cyan links */
+  text-decoration: underline !important;
+  font-weight: bold !important;
+}
+
+body.dark-theme .articletag-418challenge a:hover,
+body.dark-theme .articletag-418challenge .crayons-link:hover {
+  background-color: #ff00ff !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .articletag-418challenge .crayons-tag {
+  background: #000000 !important;
+  color: #00ff00 !important;
+  border: 2px dotted #ff00ff !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes retro-spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes retro-slide {
+  0% { transform: translateX(-2%); }
+  100% { transform: translateX(2%); }
+}
+
+@keyframes retro-pan {
+  0% { background-position: 0 0, 0 0, 0 0; }
+  /* Numbers must be multiples of the background-size (4px and 20px) to loop perfectly */
+  100% { background-position: 0 100px, 40px 40px, 40px 40px; }
+}
+
+/* --------------------------------------------------------------------------
+   5. BONUS: CAUTION TAPE REACTION BAR
+   -------------------------------------------------------------------------- */
+.articletag-418challenge .crayons-article-actions {
+  background: repeating-linear-gradient(
+    45deg,
+    #ffff00,
+    #ffff00 10px,
+    #000000 10px,
+    #000000 20px
+  ) !important;
+  border: 4px solid #ff0000 !important;
+  border-radius: 0 !important;
+}
+
+.articletag-418challenge .crayons-article-actions button {
+  background:black;
+  color: #ff00ff !important;
+}
+
+.articletag-418challenge .crayons-article-actions .crayons-reaction__count {
+    color: #ff00ff !important;
+    font-weight: bold !important;
+}
+
+.articletag-418challenge .crayons-icon:not(.crayons-icon--default) * {
+    fill: #ffff00 !important;
+}
+
+.articletag-418challenge .c-embed .crayons-btn--primary {
+  color: #00ff00 !important;
+}
+
+.articletag-418challenge .popover-billboard {
+margin-bottom: 0 !important;
+}
+
+.crayons-story__contentpreview .ltag__link--embedded {
+margin-top: 0 !important;
+}
+
+.subscription-icon {
+    max-height: 16px !important;
+    display: inline-block !important;
+}
+
+@media screen and (min-width: 950px) {
+    .event-show-layout {
+        margin-top: 24px !important;
+    }
+}
+
+@media screen and (max-width: 949px) {
+    .event-show-layout {
+        padding: 11px !important;
+    }
+}
+
+
+</style>
+  </head>
+    <body
+      class="sans-serif-article-body default-header"
+      data-user-status="logged-out"
+      data-is-root-subforem="false"
+        data-subforem-id="1"
+      data-side-nav-visible="true"
+      data-community-name="DEV Community"
+      data-subscription-icon="https://assets.dev.to/assets/subscription-icon-805dfa7ac7dd660f07ed8d654877270825b07a92a03841aa99a1093bd00431b2.png"
+      data-community-leader-icon="https://assets.dev.to/assets/community-leader-icon-b72c9e74eff54916e5c46c962f47ba40c9f611a71f8b157511f9613f69c0001b.svg"
+      data-locale="en"
+      data-honeybadger-key="hbp_nqu4Y66HuEKlD6YRGssZuRQnPOjDm50J8Zkr"
+      data-deployed-at="2026-10-26T00:30:51Z"
+      data-latest-commit-id="c8f8ed49963b13b026b03e40341b37df7f63e3ab"
+      data-ga-tracking="UA-71991109-1"
+      data-cookie-banner-user-context="logged_out_only"
+      data-cookie-banner-platform-context="off"
+      data-algolia-id="PRSOBFP46H"
+      data-algolia-search-key="9aa7d31610cba78851c9b1f63776a9dd"
+      data-algolia-display="true"
+      data-dynamic-url-component="bmar11"
+      data-ga4-tracking-id="G-TYEM8Y3JN3"
+      data-global-feature-flags-enabled="data_update_scripts onboarding_newsletter_content schedule_articles moderator_role display_ad_tags replace_unicorn_with_jump_to_comments article_id_adjusted_weight cloudflare_preferred_for_hosted_images multiple_reactions subscriber_icon ab_experiment_feed_strategy use_stories_endpoint digest_subject_testing digest_results_count_testing consistent_rendering discover_and_following_tabs hero_billboard onboarding_drip_emails algolia_frontend hide_onboarding_task_card optimize_article_tag_query dev_core_user_sync personalized_email_digests customerio_email_delivery community_favorites"
+      data-style-fingerprint="c939ca9c3f">
+      
+      <script>
+        if (navigator.userAgent === 'ForemWebView/1' || window.frameElement) {
+          document.body.classList.add("hidden-shell");
+        }
+        window.Forem = window.Forem || {};
+        window.Forem.revealBillboardPlacement = window.Forem.revealBillboardPlacement || function (placementArea) {
+          (window.Forem.queuedBillboardPlacementReveals = window.Forem.queuedBillboardPlacementReveals || []).push(placementArea);
+        };
+          if (new Date() > new Date("2026-02-04T09:00:00-05:00")) {
+            document.body.dataset.sideNavVisible = "false";
+          } 
+      </script>
+
+      <link rel="stylesheet" href="https://assets.dev.to/assets/minimal-748d75fcbcdf614051d6bdeef40d5a93f94d3263852b1e1e88c87711a84f3679.css" media="all" id="secondary-minimal-stylesheet" />
+<link rel="stylesheet" href="https://assets.dev.to/assets/views-d827dd1b7ae893ade296ffb0d04531be38453c07b79dbfca9a7cfb39455a7607.css" media="all" id="secondary-views-stylesheet" />
+<link rel="stylesheet" href="https://assets.dev.to/assets/crayons-11de7dc631b0aee5df5d618a8dff12f00c997e4f4e3e4ad66a1efb1041affb47.css" media="all" id="secondary-crayons-stylesheet" />
+
+      <div id="body-styles">
+        <style>
+          :root {
+            --accent-brand-lighter-rgb: 86, 105, 285;
+            --accent-brand-rgb: 64, 78, 211;
+            --accent-brand-darker-rgb: 51, 62, 169;
+          }
+        </style>
+      </div>
+      <div id="audiocontent" data-podcast="">
+        
+      </div>
+      <div class="navigation-progress" id="navigation-progress"></div>
+
+<header id="topbar" class="crayons-header topbar print-hidden">
+  <span id="route-change-target" tabindex="-1"></span>
+  <a href="#main-content" class="skip-content-link">Skip to content</a>
+  <div class="crayons-header__container">
+    <span class="inline-block m:hidden ">
+      <button class="c-btn c-btn--icon-alone js-hamburger-trigger mx-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ahsq2pvujkyig1ra07bppdoqua42jmpd" class="crayons-icon"><title id="ahsq2pvujkyig1ra07bppdoqua42jmpd">Navigation menu</title>
+    <path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z"></path>
+</svg>
+
+      </button>
+    </span>
+    <a href="/" class="site-logo" aria-label="DEV Community Home" >
+    <img class="site-logo__img"
+         src="https://media2.dev.to/dynamic/image/quality=100/https://dev-to-uploads.s3.amazonaws.com/uploads/logos/resized_logo_UQww2soKuUsjaOGNB38o.png"
+         style="aspect-ratio: 10 / 8"
+         alt="DEV Community">
+</a>
+
+
+    <div class="crayons-header--search js-search-form" id="header-search">
+      <form accept-charset="UTF-8" method="get" action="/search" role="search">
+        <div class="crayons-fields crayons-fields--horizontal">
+          <div class="crayons-field flex-1 relative">
+            <input id="search-input" class="crayons-header--search-input crayons-textfield js-search-input" type="text" id="nav-search" name="q" placeholder="Find related posts..." autocomplete="off" />
+            <button type="submit" aria-label="Search" class="c-btn c-btn--icon-alone absolute inset-px right-auto mt-0 py-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="agzx0rphv703f37ye7tvhh0xtqd43w7" aria-hidden="true" class="crayons-icon"><title id="agzx0rphv703f37ye7tvhh0xtqd43w7">Search</title>
+    <path d="M18.031 16.617l4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0111 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 01-1.969 5.617zm-2.006-.742A6.977 6.977 0 0018 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 004.875-1.975l.15-.15z"></path>
+</svg>
+
+            </button>
+
+            <a class="crayons-header--search-brand-indicator" href="https://www.algolia.com/developers/?utm_source=devto&utm_medium=referral" target="_blank" rel="noopener noreferrer">
+                Powered by Algolia
+                <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" width="24" height="24" viewBox="0 0 500 500.34" role="img" aria-labelledby="abpnray3f9z0d272ekijayqids080m24" aria-hidden="true" class="crayons-icon"><title id="abpnray3f9z0d272ekijayqids080m24">Search</title>
+  <defs></defs><path class="cls-1" d="M250,0C113.38,0,2,110.16,.03,246.32c-2,138.29,110.19,252.87,248.49,253.67,42.71,.25,83.85-10.2,120.38-30.05,3.56-1.93,4.11-6.83,1.08-9.52l-23.39-20.74c-4.75-4.22-11.52-5.41-17.37-2.92-25.5,10.85-53.21,16.39-81.76,16.04-111.75-1.37-202.04-94.35-200.26-206.1,1.76-110.33,92.06-199.55,202.8-199.55h202.83V407.68l-115.08-102.25c-3.72-3.31-9.43-2.66-12.43,1.31-18.47,24.46-48.56,39.67-81.98,37.36-46.36-3.2-83.92-40.52-87.4-86.86-4.15-55.28,39.65-101.58,94.07-101.58,49.21,0,89.74,37.88,93.97,86.01,.38,4.28,2.31,8.28,5.53,11.13l29.97,26.57c3.4,3.01,8.8,1.17,9.63-3.3,2.16-11.55,2.92-23.6,2.07-35.95-4.83-70.39-61.84-127.01-132.26-131.35-80.73-4.98-148.23,58.18-150.37,137.35-2.09,77.15,61.12,143.66,138.28,145.36,32.21,.71,62.07-9.42,86.2-26.97l150.36,133.29c6.45,5.71,16.62,1.14,16.62-7.48V9.49C500,4.25,495.75,0,490.51,0H250Z"></path>
+</svg>
+
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="flex items-center h-100 ml-auto">
+        <div class="flex" id="authentication-top-nav-actions">
+          <span class="hidden m:block">
+            <a href="https://dev.to/enter?signup_subforem=1" class="c-link c-link--block mr-2 whitespace-nowrap ml-auto" data-no-instant>
+              Log in
+            </a>
+          </span>
+
+          <a href="https://dev.to/enter?signup_subforem=1&amp;state=new-user" data-tracking-id="ca_top_nav" data-tracking-source="top_navbar" class="c-cta c-cta--branded whitespace-nowrap mr-2" data-no-instant>
+            Create account
+          </a>
+        </div>
+    </div>
+  </div>
+</header>
+
+<div class="hamburger">
+  <div class="hamburger__content">
+    <header class="hamburger__content__header">
+      <h2 class="fs-l fw-bold flex-1 break-word lh-tight">DEV Community</h2>
+
+      <button class="c-btn c-btn--icon-alone js-hamburger-trigger shrink-0" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="aa6s4kixrljqtlmryuza0gdlh72qz65g" aria-hidden="true" class="crayons-icon c-btn__icon"><title id="aa6s4kixrljqtlmryuza0gdlh72qz65g">Close</title><path d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636l4.95 4.95z"></path></svg>
+
+      </button>
+    </header>
+
+    <div class="p-2 js-navigation-links-container" id="authentication-hamburger-actions">
+    </div>
+  </div>
+  <div class="hamburger__overlay js-hamburger-trigger"></div>
+</div>
+
+
+      <div id="active-broadcast" class="broadcast-wrapper"></div>
+<div id="page-content" class="wrapper stories stories-show articletag-ai articletag-python articletag-langchain articletag-llm articleuser-4111815" data-current-page="stories-show">
+  <div id="page-content-inner" data-internal-nav="false" data-viewable-id="4833617" data-viewable-type="Article">
+    <div id="page-route-change" class="screen-reader-only" aria-live="polite" aria-atomic="true"></div>
+
+    
+<style>
+  .html-variant-wrapper { display: none}
+</style>
+
+
+
+<script src="https://unpkg.com/@webcomponents/webcomponentsjs@2.2.10/webcomponents-loader.js"
+        integrity="sha384-3HK5hxQbkFqOIxMbpROlRmRtYl2LBZ52t+tqcjzsmr9NJuOWQxl8RgQSyFvq2lhy"
+        crossorigin="anonymous" defer></script>
+
+  <script src="https://assets.dev.to/assets/webShare-38f916fbdd1159d0c1b10d09a2584278ae77bcd49967d1e221f22b03f7d22dec.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/articlePage-98114d9aea223f5edec7c6f8152fc9d90df2c174a8cf2fcc21d470bed5a8a36f.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/commentDropdowns-5cbe0f3fc0c36872443a47dcbb0e4e2e32e0a41b57fdd10b143b793900af0122.js" defer="defer"></script>
+
+
+  <script type="application/ld+json">
+    {"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://dev.to/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o"},"url":"https://dev.to/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o","image":["https://media2.dev.to/dynamic/image/width=1080,height=1080,fit=cover,gravity=auto,format=auto/https%3A%2F%2Favenotech.com%2Fimages%2Fblog%2Flanggraph-vs-crewai-vs-autogen-hero.jpg","https://media2.dev.to/dynamic/image/width=1280,height=720,fit=cover,gravity=auto,format=auto/https%3A%2F%2Favenotech.com%2Fimages%2Fblog%2Flanggraph-vs-crewai-vs-autogen-hero.jpg","https://media2.dev.to/dynamic/image/width=1600,height=900,fit=cover,gravity=auto,format=auto/https%3A%2F%2Favenotech.com%2Fimages%2Fblog%2Flanggraph-vs-crewai-vs-autogen-hero.jpg"],"publisher":{"@context":"http://schema.org","@type":"Organization","name":"DEV Community","logo":{"@context":"http://schema.org","@type":"ImageObject","url":"https://media2.dev.to/dynamic/image/width=192,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png","width":"192","height":"192"}},"headline":"AI Agent Frameworks Compared: LangGraph vs CrewAI vs AutoGen","author":{"@context":"http://schema.org","@type":"Person","url":"https://dev.to/avenotech","name":"Avenotech Team"},"datePublished":"2026-10-13T03:08:41Z","dateModified":"2026-10-13T03:08:41Z"}
+  </script>
+
+  
+  <div class="crayons-layout crayons-layout--3-cols crayons-layout--article">
+    <aside class="crayons-layout__sidebar-left" aria-label="Article actions">
+      <script>
+  if (/Twitter for (iPhone|iPad|Android)/i.test(navigator.userAgent)) {
+    document.documentElement.classList.add('is-twitter-in-app');
+  }
+</script>
+
+<style>
+  .community-leader-visible-block {
+    display: none !important;
+  }
+  .trusted-visible-block {
+    display: none !important;
+  }
+  .only-sidebar-menu-item {
+    display: none !important;
+  }
+  @media (min-width: 640px) {
+    body.community-leader-status-true .only-sidebar-menu-item.community-leader-visible-block {
+      display: block !important;
+    }
+    body.trusted-status-true .only-sidebar-menu-item.trusted-visible-block {
+      display: block !important;
+    }
+  }
+  .only-mobile-menu-item {
+    display: none !important;
+  }
+  body.community-leader-status-true .only-mobile-menu-item.community-leader-visible-block {
+    display: block !important;
+  }
+  body.trusted-status-true .only-mobile-menu-item.trusted-visible-block {
+    display: block !important;
+  }
+  @media (min-width: 640px) {
+    body.community-leader-status-true .only-mobile-menu-item.community-leader-visible-block {
+      display: none !important;
+    }
+    body.trusted-status-true .only-mobile-menu-item.trusted-visible-block {
+      display: none !important;
+    }
+  }
+  .crayons-reaction__count {
+    line-height: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  @media (min-width: 768px) {
+    .crayons-reaction__count {
+      display: flex !important;
+    }
+  }
+  .crayons-reaction__count > span {
+    height: 16px !important;
+    width: 16px !important;
+    padding: 0 !important;
+    display: inline-block !important;
+  }
+</style>
+
+  <div class="crayons-article-actions print-hidden">
+    <div class="crayons-article-actions__inner">
+
+      
+<div class="reaction-drawer__outer hoverdown" style="">
+  <button
+    id="reaction-drawer-trigger"
+    aria-label="reaction-drawer-trigger"
+    aria-pressed="false"
+    class="hoverdown-trigger crayons-reaction pseudo-reaction crayons-tooltip__activator relative">
+      <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction--like crayons-reaction__icon--inactive" style="width: 40px; height: 40px">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true" class="crayons-icon">
+    <g clip-path="url(#clip0_988_3276)">
+        <path d="M19 14V17H22V19H18.999L19 22H17L16.999 19H14V17H17V14H19ZM20.243 4.75698C22.505 7.02498 22.583 10.637 20.479 12.992L19.059 11.574C20.39 10.05 20.32 7.65998 18.827 6.16998C17.324 4.67098 14.907 4.60698 13.337 6.01698L12.002 7.21498L10.666 6.01798C9.09103 4.60598 6.67503 4.66798 5.17203 6.17198C3.68203 7.66198 3.60703 10.047 4.98003 11.623L13.412 20.069L12 21.485L3.52003 12.993C1.41603 10.637 1.49503 7.01898 3.75603 4.75698C6.02103 2.49298 9.64403 2.41698 12 4.52898C14.349 2.41998 17.979 2.48998 20.242 4.75698H20.243Z" fill="#525252"></path>
+    </g>
+    <defs>
+        <clipPath id="clip0_988_3276">
+        <rect width="24" height="24" fill="white"></rect>
+        </clipPath>
+    </defs>
+</svg>
+
+      </span>
+      <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction__icon--active" style="width: 40px; height: 40px">
+        <img aria_hidden="true" height="24" width="24" src="https://assets.dev.to/assets/heart-plus-active-9ea3b22f2bc311281db911d416166c5f430636e76b15cd5df6b3b841d830eefa.svg" />
+      </span>
+      <span class="crayons-reaction__count" id="reaction_total_count">
+        <span class="bg-base-40 opacity-25 inline-block radius-default" style="height: 16px; width: 16px;"></span>
+      </span>
+      <span class="crayons-tooltip__content">
+        Add reaction
+      </span>
+  </button>
+
+  <div class="reaction-drawer" aria-expanded="false">
+    <div class="reaction-drawer__container">
+        <button
+  id="reaction-butt-like"
+  name="Like"
+  aria-label="Like"
+  aria-pressed="false"
+  class="crayons-reaction crayons-tooltip__activator relative pt-2 pr-2 pb-1 pl-2"
+  data-category="like">
+    <span class="crayons-reaction__icon crayons-reaction__icon--inactive p-0">
+      <img aria_hidden="true" height="32" width="32" src="https://assets.dev.to/assets/sparkle-heart-5f9bee3767e18deb1bb725290cb151c25234768a0e9a2bd39370c382d02920cf.svg" />
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-like"><span class="bg-base-40 opacity-25 p-2 inline-block radius-default"></span></span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Like
+    </span>
+</button>
+
+        <button
+  id="reaction-butt-unicorn"
+  name="Unicorn"
+  aria-label="Unicorn"
+  aria-pressed="false"
+  class="crayons-reaction crayons-tooltip__activator relative pt-2 pr-2 pb-1 pl-2"
+  data-category="unicorn">
+    <span class="crayons-reaction__icon crayons-reaction__icon--inactive p-0">
+      <img aria_hidden="true" height="32" width="32" src="https://assets.dev.to/assets/multi-unicorn-b44d6f8c23cdd00964192bedc38af3e82463978aa611b4365bd33a0f1f4f3e97.svg" />
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-unicorn"><span class="bg-base-40 opacity-25 p-2 inline-block radius-default"></span></span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Unicorn
+    </span>
+</button>
+
+        <button
+  id="reaction-butt-exploding_head"
+  name="Exploding Head"
+  aria-label="Exploding Head"
+  aria-pressed="false"
+  class="crayons-reaction crayons-tooltip__activator relative pt-2 pr-2 pb-1 pl-2"
+  data-category="exploding_head">
+    <span class="crayons-reaction__icon crayons-reaction__icon--inactive p-0">
+      <img aria_hidden="true" height="32" width="32" src="https://assets.dev.to/assets/exploding-head-daceb38d627e6ae9b730f36a1e390fca556a4289d5a41abb2c35068ad3e2c4b5.svg" />
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-exploding_head"><span class="bg-base-40 opacity-25 p-2 inline-block radius-default"></span></span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Exploding Head
+    </span>
+</button>
+
+        <button
+  id="reaction-butt-raised_hands"
+  name="Raised Hands"
+  aria-label="Raised Hands"
+  aria-pressed="false"
+  class="crayons-reaction crayons-tooltip__activator relative pt-2 pr-2 pb-1 pl-2"
+  data-category="raised_hands">
+    <span class="crayons-reaction__icon crayons-reaction__icon--inactive p-0">
+      <img aria_hidden="true" height="32" width="32" src="https://assets.dev.to/assets/raised-hands-74b2099fd66a39f2d7eed9305ee0f4553df0eb7b4f11b01b6b1b499973048fe5.svg" />
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-raised_hands"><span class="bg-base-40 opacity-25 p-2 inline-block radius-default"></span></span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Raised Hands
+    </span>
+</button>
+
+        <button
+  id="reaction-butt-fire"
+  name="Fire"
+  aria-label="Fire"
+  aria-pressed="false"
+  class="crayons-reaction crayons-tooltip__activator relative pt-2 pr-2 pb-1 pl-2"
+  data-category="fire">
+    <span class="crayons-reaction__icon crayons-reaction__icon--inactive p-0">
+      <img aria_hidden="true" height="32" width="32" src="https://assets.dev.to/assets/fire-f60e7a582391810302117f987b22a8ef04a2fe0df7e3258a5f49332df1cec71e.svg" />
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-fire"><span class="bg-base-40 opacity-25 p-2 inline-block radius-default"></span></span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Fire
+    </span>
+</button>
+
+    </div>
+  </div>
+</div>
+
+<button
+  id="reaction-butt-comment"
+  aria-label="Jump to Comments"
+  aria-pressed="false"
+  class="crayons-reaction crayons-reaction--comment crayons-tooltip__activator relative"
+  data-category="comment">
+    <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction__icon--inactive">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-hidden="true" class="crayons-icon">
+    <path d="M10 3h4a8 8 0 010 16v3.5c-5-2-12-5-12-11.5a8 8 0 018-8zm2 14h2a6 6 0 000-12h-4a6 6 0 00-6 6c0 3.61 2.462 5.966 8 8.48V17z"></path>
+</svg>
+
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-comment" data-count="0">
+      <span class="bg-base-40 opacity-25 inline-block radius-default" style="height: 16px; width: 16px;"></span>
+    </span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Jump to Comments
+    </span>
+</button>
+
+<button
+  id="reaction-butt-readinglist"
+  aria-label="Add to reading list"
+  aria-pressed="false"
+  class="crayons-reaction crayons-reaction--readinglist crayons-tooltip__activator relative"
+  data-category="readinglist">
+    <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction__icon--inactive">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-hidden="true" class="crayons-icon">
+    <path d="M5 2h14a1 1 0 011 1v19.143a.5.5 0 01-.766.424L12 18.03l-7.234 4.536A.5.5 0 014 22.143V3a1 1 0 011-1zm13 2H6v15.432l6-3.761 6 3.761V4z"></path>
+</svg>
+
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-readinglist"><span class="bg-base-40 opacity-25 inline-block radius-default" style="height: 16px; width: 16px;"></span></span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Save
+    </span>
+</button>
+
+
+<button
+  id="reaction-butt-boost"
+  aria-label="Boost"
+  aria-pressed="false"
+  class="crayons-reaction crayons-reaction--boost crayons-tooltip__activator relative">
+    <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction__icon--inactive">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true" class="crayons-icon" width="24" height="24">
+  <path transform="translate(24,0) scale(-1,1)" d="M6 4H21C21.5523 4 22 4.44772 22 5V12H20V6H6V9L1 5L6 1V4ZM18 20H3C2.44772 20 2 19.5523 2 19V12H4V18H18V15L23 19L18 23V20Z"></path>
+</svg>
+
+    </span>
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Boost
+    </span>
+</button>
+
+
+      <div class="only-sidebar-menu-item community-leader-visible-block align-center">
+        <span class="favorite-control-root" data-favorite-control="true" data-variant="article" data-favoritable-type="Article" data-favoritable-id="4833617" data-favoritable-user-id="4111815" data-favorited="false" data-label-favorite="Pick as gem" data-label-favorited="Picked as gem" data-label-favorited-by-you="Picked as gem by you" data-modal-title="Gem Picked!" data-modal-body="You&#39;ve picked this as a community gem!" data-modal-remaining-zero="You have no more gems left to give out today." data-modal-remaining-one="You have 1 more gem left to give out today." data-modal-remaining-other="You have %{count} more gems left to give out today." data-modal-remaining-unlimited="You have unlimited gems to give out." data-modal-close="Got it" data-modal-exhausted-title="Out of Gems" data-modal-exhausted-body="You have no more gems left to give out today. Your allowance will refresh soon!" data-modal-exhausted-close="Got it"><button type="button" class="favorite-reaction favorite-control crayons-tooltip__activator relative" aria-label="Pick as gem"><span class="crayons-reaction__icon crayons-reaction__icon--borderless"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" class="crayons-icon crayons-icon--default"><path d="M5.95 3.5h12.1L23.5 9 12 20.5.5 9 5.95 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</span><span data-testid="tooltip" class="crayons-tooltip__content">Pick as gem</span></button></span>
+      </div>
+
+      <div id="mod-actions-menu-btn-area" class="only-sidebar-menu-item trusted-visible-block align-center">
+      </div>
+      <div class="align-center m:relative">
+        <button id="article-show-more-button" aria-controls="article-show-more-dropdown" aria-expanded="false" aria-haspopup="true" class="dropbtn crayons-btn crayons-btn--ghost-dimmed crayons-btn--icon-rounded" aria-label="Share post options">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" role="img" aria-labelledby="a37pk6uscc1j0ycbp2z5p7oiozo5lilh" aria-hidden="true" class="crayons-icon dropdown-icon"><title id="a37pk6uscc1j0ycbp2z5p7oiozo5lilh">More...</title><path fill-rule="evenodd" clip-rule="evenodd" d="M7 12a2 2 0 11-4 0 2 2 0 014 0zm7 0a2 2 0 11-4 0 2 2 0 014 0zm5 2a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+
+        </button>
+
+        <div id="article-show-more-dropdown" class="crayons-dropdown side-bar left-2 right-2 m:right-auto m:left-100 s:left-auto mb-1 m:mb-0 top-unset bottom-100 m:top-0 m:bottom-unset">
+          <div>
+            <button
+              id="copy-post-url-button"
+              class="flex justify-between crayons-link crayons-link--block w-100 bg-transparent border-0"
+              data-postUrl="https://dev.to/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o">
+              <span class="fw-bold">Copy link</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" id="article-copy-icon" role="img" aria-labelledby="a7p8otsi84ihao97tywhudp1umshupia" aria-hidden="true" class="crayons-icon mx-2 shrink-0"><title id="a7p8otsi84ihao97tywhudp1umshupia">Copy link</title>
+    <path d="M7 6V3a1 1 0 011-1h12a1 1 0 011 1v14a1 1 0 01-1 1h-3v3c0 .552-.45 1-1.007 1H4.007A1 1 0 013 21l.003-14c0-.552.45-1 1.007-1H7zm2 0h8v10h2V4H9v2zm-2 5v2h6v-2H7zm0 4v2h6v-2H7z"></path>
+</svg>
+
+            </button>
+            <div id="article-copy-link-announcer" aria-live="polite" class="crayons-notice crayons-notice--success my-2 p-1" aria-live="polite" hidden>Copied to Clipboard</div>
+          </div>
+
+          <div class="Desktop-only">
+            <a
+              target="_blank"
+              class="crayons-link crayons-link--block"
+              rel="noopener"
+              href='https://twitter.com/intent/tweet?text=%22AI%20Agent%20Frameworks%20Compared%3A%20LangGraph%20vs%20CrewAI%20vs%20AutoGen%22%20by%20Avenotech%20Team%20%23DEVCommunity%20https%3A%2F%2Fdev.to%2Favenotech%2Fai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o'>
+              Share to X
+            </a>
+            <a
+              target="_blank"
+              class="crayons-link crayons-link--block"
+              rel="noopener"
+              href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fdev.to%2Favenotech%2Fai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o&title=AI%20Agent%20Frameworks%20Compared%3A%20LangGraph%20vs%20CrewAI%20vs%20AutoGen&summary=Which%20AI%20agent%20framework%20to%20pick%20in%202026%3A%20release%20history%2C%20production%20failures%20and%20real%20costs%20for%20LangGraph%2C%20CrewAI%20and%20AutoGen.&source=DEV%20Community">
+              Share to LinkedIn
+            </a>
+            <a
+              target="_blank"
+              class="crayons-link crayons-link--block"
+              rel="noopener"
+              href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fdev.to%2Favenotech%2Fai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o">
+              Share to Facebook
+            </a>
+            <a
+              target="_blank"
+              class="crayons-link crayons-link--block"
+              rel="noopener"
+              href="https://s2f.kytta.dev/?text=https%3A%2F%2Fdev.to%2Favenotech%2Fai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o">
+              Share to Mastodon
+            </a>
+          </div>
+
+          <web-share-wrapper shareurl="https://dev.to/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o" sharetitle="AI Agent Frameworks Compared: LangGraph vs CrewAI vs AutoGen" sharetext="Which AI agent framework to pick in 2026: release history, production failures and real costs for LangGraph, CrewAI and AutoGen." template="web-share-button">
+          </web-share-wrapper>
+          <template id="web-share-button">
+            <a href="#" class="dropdown-link-row crayons-link crayons-link--block">Share Post via...</a>
+          </template>
+
+          <a href="/report-abuse" class="crayons-link crayons-link--block" id="ReportButtonAuthor">Report Abuse</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    </aside>
+
+    <main id="main-content" class="crayons-layout__content grid gap-4">
+      <div class="article-wrapper">
+
+
+        <article class="crayons-card crayons-article mb-4"
+          id="article-show-container"
+          data-article-id="4833617"
+          data-article-slug="ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o"
+          data-article-tags="ai,python,langchain,llm"
+          data-author-id="4111815"
+          data-author-name="Avenotech Team"
+          data-author-username="avenotech"
+          data-co-author-ids=""
+          data-path="/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o"
+          data-pin-path="/stories/feed/pinned_article"
+          data-pinned-article-id=""
+          data-published="true"
+          data-scheduled="false"
+          lang=en
+           >
+          <script>
+            try {
+              if(localStorage) {
+                let currentUser = localStorage.getItem('current_user');
+
+                if (currentUser) {
+                  currentUser = JSON.parse(currentUser);
+                  if (currentUser.id === 4111815) {
+                    document.getElementById('article-show-container').classList.add('current-user-is-article-author');
+                  }
+                }
+              }
+            } catch (e) {
+              console.error(e);
+            }
+          </script>
+          <header class="crayons-article__header" id="main-title">
+              <a class="crayons-article__cover" href="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Favenotech.com%2Fimages%2Fblog%2Flanggraph-vs-crewai-vs-autogen-hero.jpg">
+                <img
+                  src="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Favenotech.com%2Fimages%2Fblog%2Flanggraph-vs-crewai-vs-autogen-hero.jpg"
+                  style="aspect-ratio: auto 1000 / 420;"
+                  width="1000" height="420"
+                  class="crayons-article__cover__image" alt="Cover image for AI Agent Frameworks Compared: LangGraph vs CrewAI vs AutoGen">
+              </a>
+
+            <div class="crayons-article__header__meta">
+              <div class="flex s:items-start flex-col s:flex-row">
+                <div id="action-space" class="crayons-article__actions mb-4 s:mb-0 s:order-last"></div>
+                <div class="flex flex-1 mb-5 items-start">
+                  <div class="relative">
+                      <a href="/avenotech"><img class="radius-full align-middle" src="https://media2.dev.to/dynamic/image/width=50,height=50,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F4111815%2Fa398afdf-e4b3-4af1-910b-0e726b7b7a25.png" width="40" height="40" alt="Avenotech Team" /></a>
+                  </div>
+                  <div class="pl-3 flex-1">
+                    <a href="/avenotech" class="crayons-link fw-bold">Avenotech Team</a>
+                    
+                    
+                    <p class="fs-xs color-base-60 flex flex-wrap items-center gap-1">
+                        <span>Posted on <time datetime="2026-10-13T03:08:41Z" class="date-no-year">Oct 13</time></span>
+
+
+                        <span class="mx-0.5 opacity-60" aria-hidden="true">&bull;</span>
+                        <span>Originally published at <a style="color:#1395b8" href="https://avenotech.com/blog/langgraph-vs-crewai-vs-autogen">avenotech.com</a> </span>
+
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              
+
+              <h1 class=" fs-3xl m:fs-4xl l:fs-5xl fw-bold s:fw-heavy lh-tight mb-2 medium">
+                AI Agent Frameworks Compared: LangGraph vs CrewAI vs AutoGen
+              </h1>
+              
+                  <div class="spec__tags flex flex-wrap">
+                      <a class="crayons-tag   " style="
+        --tag-bg: rgba(64, 78, 211, 0.10);
+        --tag-prefix: #404ED3;
+        --tag-bg-hover: rgba(64, 78, 211, 0.10);
+        --tag-prefix-hover: #404ED3;
+      " href="/t/llm"><span class="crayons-tag__prefix">#</span>llm</a>
+                      <a class="crayons-tag   " style="
+        --tag-bg: rgba(30, 56, 187, 0.10);
+        --tag-prefix: #1E38BB;
+        --tag-bg-hover: rgba(30, 56, 187, 0.10);
+        --tag-prefix-hover: #1E38BB;
+      " href="/t/python"><span class="crayons-tag__prefix">#</span>python</a>
+                      <a class="crayons-tag   " style="
+        --tag-bg: rgba(0, 0, 0, 0.10);
+        --tag-prefix: #000000;
+        --tag-bg-hover: rgba(0, 0, 0, 0.10);
+        --tag-prefix-hover: #000000;
+      " href="/t/langchain"><span class="crayons-tag__prefix">#</span>langchain</a>
+                      <a class="crayons-tag   " style="
+        --tag-bg: rgba(23, 253, 26, 0.10);
+        --tag-prefix: #17fd1a;
+        --tag-bg-hover: rgba(23, 253, 26, 0.10);
+        --tag-prefix-hover: #17fd1a;
+      " href="/t/ai"><span class="crayons-tag__prefix">#</span>ai</a>
+                  </div>
+            </div>
+          </header>
+
+          <div class="crayons-article__main ">
+            <div class="crayons-article__body text-styles spec__body" data-article-id="4833617"
+              id="article-body">
+                <p>Why is the most-starred framework in this comparison the one you shouldn't start a new project on in 2026?</p>
+
+<p>AutoGen holds roughly 60,400 GitHub stars, more than CrewAI's 57,100 and LangGraph's 39,800. It hasn't shipped a Python release in 320 days. Its last tagged version (python-v0.7.5) shipped on September 30, 2025. The repo hasn't had a commit pushed since April 15, 2026. And yet every "LangGraph vs CrewAI vs AutoGen" post being written right now is still treating it as a live option.</p>
+
+<p>That gap, between stars and production reality, is what this post is actually about. Not a feature matrix. Not a benchmark that can't be audited. The evidence of where each of these frameworks breaks when you run it at scale, who maintains it, and what it actually costs when things go wrong.</p>
+
+<p>Every fact here comes from the GitHub REST API, PyPI release history, official READMEs, vendor migration guides, and public issue trackers, all verified on 2026-08-16. Where evidence is one engineer's account rather than a measurement, it's labeled that way.</p>
+
+<p><strong>Key Takeaways</strong></p>
+
+<ul>
+<li>AutoGen is in maintenance mode per its own README, and the Python package hasn't shipped a stable release in about 320 days. The successor is <a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/" target="_blank" rel="noopener noreferrer">Microsoft Agent Framework</a>, GA since 2026-04-03. New projects should start there. AG2 is a real option for legacy codebases, and it's a fork, not a rebrand.</li>
+<li>Stars lie; installs are closer to the truth. AutoGen leads on stars (about 60K) and trails on monthly PyPI installs (about 1M). LangGraph has fewer stars (about 40K) and runs at about 71M installs, roughly 65x AutoGen. The gap survives every honest caveat.</li>
+<li>Treat the star-to-install ratio as a freshness signal in reverse. Stars accumulate at peak hype; installs track present-tense production dependence. A high ratio means a project was once exciting and now isn't load-bearing anywhere.</li>
+<li>Verified 2026-08-16 against LangGraph 1.2.11, CrewAI 1.15.16, AutoGen 0.7.5 and Microsoft Agent Framework 1.0. This category moves within weeks, so check those versions on PyPI before you act on any of it.</li>
+<li>Don't pick on star counts. Pick on what shipped, what broke, and what's still being maintained.</li>
+</ul>
+
+<p>If you're scoping this for a real system rather than a spike, the framework choice is one input into <a href="https://avenotech.com/services/ai-agent-development" target="_blank" rel="noopener noreferrer">building a production agent system</a>, and it's rarely the input that decides whether the thing ships.</p>
+
+<h2>
+  <a name="which-agent-framework-should-you-use-in-2026" href="#which-agent-framework-should-you-use-in-2026">
+  </a>
+  Which agent framework should you use in 2026?
+</h2>
+
+<p>The short answer, before the evidence.</p>
+
+<p>Pick <strong>LangGraph</strong> if you need explicit, auditable control flow and durable state, and you can staff the persistence work it brings. Pick <strong>CrewAI</strong> if you're prototyping multi-agent workflows fast and you accept that delegation is model-mediated. Don't start on <strong>AutoGen</strong>: as of August 2026 its README carries a maintenance-mode banner directing new users elsewhere. If you're already on AutoGen, your target is <strong>Microsoft Agent Framework</strong>, GA since April 2026, and the move is a rewrite rather than an upgrade. And if your workflow is three LLM calls in a loop, use <strong>no framework at all</strong>.</p>
+
+<h3>
+  <a name="why-that-answer-isnt-the-usual-one" href="#why-that-answer-isnt-the-usual-one">
+  </a>
+  Why that answer isn't the usual one
+</h3>
+
+<p>Every framework here can call a tool and pass a message, so a feature matrix can't separate them. What separates them is what fails at scale: LangGraph breaks on checkpoint growth, CrewAI breaks on prompt-mediated delegation, AutoGen breaks on maintenance. The rest of this post is the evidence for each, with the tracker issues and post-mortems that document them.</p>
+
+<h2>
+  <a name="the-metric-that-should-matter-but-doesnt-show-up-in-comparison-posts" href="#the-metric-that-should-matter-but-doesnt-show-up-in-comparison-posts">
+  </a>
+  The metric that should matter (but doesn't show up in comparison posts)
+</h2>
+
+<p>Stars are a lagging indicator. They record what got bookmarked at peak hype, which for AutoGen was the v0.2 launch era in 2024. Stars accumulate indefinitely and are never removed, even when a project goes quiet. Installs are the opposite: a recurring production cost, paid every time CI runs or an image rebuilds.</p>
+
+<p>The numbers have completely decoupled.</p>
+
+<p><strong>Monthly PyPI installs, last 30 days</strong></p>
+
+<div class="table-wrapper-paragraph"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LangGraph</td>
+<td>71.1M</td>
+</tr>
+<tr>
+<td>CrewAI</td>
+<td>20.7M</td>
+</tr>
+<tr>
+<td>MS Agent Framework</td>
+<td>1.6M</td>
+</tr>
+<tr>
+<td>AutoGen</td>
+<td>1.1M</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>LangGraph ships roughly 71 million monthly PyPI installs. AutoGen ships about 1.08 million. That's 65x more installs for the framework with fewer stars. CrewAI sits at roughly 20.7 million monthly installs, real production usage by any reading, but a fraction of LangGraph's volume.</p>
+
+<p>A 65x gap in installs against a lead in stars is a strong signal about where the production load actually is. It's not a popularity contest. It's a load map.</p>
+
+<p><strong>GitHub footprint: stars vs forks</strong></p>
+
+<div class="table-wrapper-paragraph"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Stars</th>
+<th>Forks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AutoGen</td>
+<td>60K</td>
+<td>9K</td>
+</tr>
+<tr>
+<td>CrewAI</td>
+<td>57K</td>
+<td>8K</td>
+</tr>
+<tr>
+<td>LangGraph</td>
+<td>40K</td>
+<td>7K</td>
+</tr>
+<tr>
+<td>MS Agent Fw.</td>
+<td>13K</td>
+<td>2K</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Here's the thing that makes it a procurement problem: PyPI counts include CI pipelines and container rebuilds, so they're not user counts. Treat them as a relative signal, not an absolute. And LangGraph benefits from being pulled in transitively by the wider LangChain ecosystem, which inflates its number relative to a standalone install. AutoGen has no such tailwind, and the gap is still enormous. A 65x gap survives both caveats. A 1.2x gap wouldn't.</p>
+
+<p>Release cadence tells the same story from a different angle. Days since the last release, as of 2026-08-16:</p>
+
+<ul>
+<li>
+<strong>AG2:</strong> 1 day</li>
+<li>
+<strong>CrewAI and MS Agent Framework:</strong> 2 days</li>
+<li>
+<strong>LangGraph:</strong> 5 days</li>
+<li>
+<strong>AutoGen:</strong> 320 days</li>
+</ul>
+
+<p>One more cadence note before we get to the frameworks. CrewAI shipped 1.15.16 on August 14, 1.15.15 on August 12, 1.15.14 on August 8, and two releases on August 5. That's roughly ten releases in nineteen days. Whether that signals fast fixes or fast churn depends on how much you trust their release process, but either way, lock your version before you start.</p>
+
+<h2>
+  <a name="the-mental-models-and-why-the-model-matters" href="#the-mental-models-and-why-the-model-matters">
+  </a>
+  The mental models (and why the model matters)
+</h2>
+
+<div class="table-wrapper-paragraph"><table>
+<thead>
+<tr>
+<th></th>
+<th>LangGraph</th>
+<th>CrewAI</th>
+<th>AutoGen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best for</td>
+<td>Stateful, controllable graphs</td>
+<td>Fast multi-agent prototypes</td>
+<td>Nothing new in 2026</td>
+</tr>
+<tr>
+<td>Latest stable</td>
+<td>1.2.11 (2026-08-11)</td>
+<td>1.15.16 (2026-08-14)</td>
+<td>0.7.5 (2025-09-30)</td>
+</tr>
+<tr>
+<td>Monthly PyPI installs</td>
+<td>71,095,727</td>
+<td>20,672,935</td>
+<td>1,082,331</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td>MIT</td>
+<td>MIT</td>
+<td>Ambiguous, see below</td>
+</tr>
+<tr>
+<td>Orchestration model</td>
+<td>Explicit graph, developer-defined edges</td>
+<td>Manager agent, prompt-mediated</td>
+<td>Group chat, speaker selection</td>
+</tr>
+<tr>
+<td>Control flow</td>
+<td>Enforced by the graph</td>
+<td>Suggested by the prompt</td>
+<td>Suggested by the prompt</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Checkpointed, persistent, JSON-shaped</td>
+<td>Task outputs plus optional memory</td>
+<td>Agent-held conversation history</td>
+</tr>
+<tr>
+<td>Default loop ceiling</td>
+<td>1,000 supersteps</td>
+<td>20 iterations per agent</td>
+<td>String-matched termination</td>
+</tr>
+<tr>
+<td>Maintenance status</td>
+<td>Active (5 days since release)</td>
+<td>Active (2 days since release)</td>
+<td>Maintenance mode (320 days)</td>
+</tr>
+<tr>
+<td>Our verdict</td>
+<td>Default choice for production</td>
+<td>Good for speed, verify delegation</td>
+<td>Migrate off</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Framework comparison as of 2026-08-16. Sources: GitHub REST API, PyPI, official documentation.</p>
+
+<p><strong>LangGraph</strong> is a directed graph with a central state object. Agents are nodes. Edges define flow. Conditional edges handle branching. Reducers merge concurrent state updates. You draw the control flow; the LLM executes within it. The mental model is a state machine, and the framework enforces it in code.</p>
+
+<p>Built-in primitives: durable execution (checkpointing, resume from interruption), human-in-the-loop (interrupt the graph, collect input, resume), short-term and long-term memory. It's the most explicit of the three about where control lives.</p>
+
+<p><strong>CrewAI</strong> is a role-based team. Every agent carries a role, a goal, a backstory, and tools. A Crew executes tasks sequentially or hierarchically. In hierarchical mode, an auto-generated manager agent delegates and reviews. The runtime provides the hierarchy; the delegation decisions inside it are model-mediated rather than encoded as developer-defined conditional edges. Flows, a newer primitive, are event-driven pipelines that offer more predictable production control: one LLM call per step, no autonomous delegation.</p>
+
+<p><strong>AutoGen</strong>, in its current maintained mode, is a conversation-driven multi-agent runtime. Two-agent chats, group chats with an LLM-powered speaker selector, sequential and nested conversations. The successor, Microsoft Agent Framework, has the same patterns but a different architecture. AutoGen itself is not being developed.</p>
+
+<p>AutoGen's licence deserves a flag of its own, because it's a procurement problem rather than a technical one: GitHub detects the repo as CC-BY-4.0, the README describes a dual CC-BY-4.0 and MIT arrangement, and PyPI reports MIT. Your legal team will not enjoy that conversation.</p>
+
+<h2>
+  <a name="where-langgraph-breaks-in-production" href="#where-langgraph-breaks-in-production">
+  </a>
+  Where LangGraph breaks in production
+</h2>
+
+<p>The failure point isn't the API. It isn't the tooling either.</p>
+
+<p>It's the checkpointer, and specifically, what happens to your Postgres instance when nobody has planned for checkpoint growth.</p>
+
+<p><a href="https://tadeodonegana.com/posts/scaling-langgraph-postgres-checkpointer/" target="_blank" rel="noopener noreferrer">Tadeo Donegana Braunschweig</a>, an engineer at Tiendanube, published the clearest public account of this in April 2026. At more than 120,000 conversations per week, his team's checkpoint tables grew without bound. The open-source checkpointer ships no native TTL. An average conversation produced roughly 93 rows across four checkpoint tables after just two messages and three tool calls.</p>
+
+<p>Two messages, and your database is ninety-three rows heavier.</p>
+
+<p>In staging, <code>checkpoint_blobs</code> alone hit 56 MB after a single week of traffic. His summary: operational databases should store operational state, not historical exhaust.</p>
+
+<p>This isn't one team's unlucky configuration. On the LangGraphJS tracker, issue <a href="https://github.com/langchain-ai/langgraphjs/issues/1138" target="_blank" rel="noopener noreferrer">#1138</a>, "How do I keep data in Postgres checkpointer database from growing unbounded?", was opened in April 2025 and is still open. LangChain's own documentation suggests running a cron job to delete old checkpoints. That's a clear statement about where lifecycle management lives.</p>
+
+<p>The vendor shipped a fix, and it's worth reading the numbers carefully because they get misquoted. PR <a href="https://github.com/langchain-ai/langgraph/pull/7586" target="_blank" rel="noopener noreferrer">#7586</a> introduced <code>DeltaChannel</code>, which stores a small sentinel value plus replay instructions instead of re-serializing the full accumulated state at every step.</p>
+
+<p><strong>Checkpoint storage for a 500-turn thread</strong></p>
+
+<div class="table-wrapper-paragraph"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>add_messages (default)</td>
+<td>221 MB</td>
+</tr>
+<tr>
+<td>DeltaChannel, snapshots every 50</td>
+<td>10.53 MB</td>
+</tr>
+<tr>
+<td>DeltaChannel, no snapshots</td>
+<td>1.98 MB</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>The default reducer writes more than a hundred times what the tightest <code>DeltaChannel</code> configuration does, and the middle row is the setting most teams actually want.</p>
+
+<p>Three caveats before you bank on it. It landed in <a href="https://github.com/langchain-ai/langgraph/releases/tag/1.2.0" target="_blank" rel="noopener noreferrer">LangGraph 1.2.0</a> on 2026-05-12, it's marked beta, and it's opt-in: upgrading does nothing until you actually annotate the channels you want it on. Bloat already written to your tables stays written.</p>
+
+<p>Here's where it gets expensive for teams that didn't budget the operational work. LangGraph's checkpoint packages (<code>checkpoint</code>, <code>checkpoint-postgres</code>, <code>checkpoint-sqlite</code>) version separately from core. If you pin core and float the checkpointers, you've secured the wrong half of the stack. Budget the persistence work before launch, not after</p>
+
+<p>Braunschweig's three fixes generalise. Move checkpoint table creation into Alembic migrations rather than calling LangGraph's <code>setup()</code>, so your schema is version-controlled like everything else. Run recurring TTL deletion, paired with a weekly job that archives history to object storage if you need it for analysis. And checkpoint selectively: persist only the supervisor graph and keep sub-graphs stateless. None of this is exotic work, which is exactly why it gets skipped when an agent prototype <a href="https://avenotech.com/blog/add-ai-to-existing-app" target="_blank" rel="noopener noreferrer">gets bolted onto a product that already exists</a>.</p>
+
+<h3>
+  <a name="the-typedstate-complaint" href="#the-typedstate-complaint">
+  </a>
+  The typed-state complaint
+</h3>
+
+<p>Separate from persistence, there's a recurring ergonomics objection about state typing, and it needs stating carefully because the strong version of it is wrong. <code>StateGraph</code> accepts a real schema: <code>TypedDict</code>, a dataclass, or a Pydantic <code>BaseModel</code> if you want recursive validation. LangGraph is not untyped.</p>
+
+<p>The gap is one level up. LangChain's own documentation notes that the higher-level <code>create_agent</code> factory does not support Pydantic state schemas, and the factory is where most teams start. So the typing is available on the API you graduate to, not the one you begin on. One engineer on Hacker News <a href="https://news.ycombinator.com/item?id=44307883" target="_blank" rel="noopener noreferrer">put the frustration this way</a>:</p>
+
+<blockquote>
+<p>"My experience with langgraph is you spend so much time just fixing stupid runtime type errors because the state of every graph is a stupid JSON blob with very minimal typing, and it's so hard figuring out how data moves through the system."</p>
+</blockquote>
+
+<p>That's one account. But it's not floating free of evidence, and the evidence points at the same seam. Issue <a href="https://github.com/langchain-ai/langgraph/issues/5891" target="_blank" rel="noopener noreferrer">#5891</a> (<code>TypeError: Type is not msgpack serializable: Send</code>) is a <code>create_react_agent</code> bug, which is exactly the factory path that can't take a Pydantic schema. Issue <a href="https://github.com/langchain-ai/langgraph/issues/740" target="_blank" rel="noopener noreferrer">#740</a> (<code>InvalidUpdateError</code> on state writing) names the same root cause: state shape discovered at runtime rather than at definition time.</p>
+
+<p>The practical read: LangGraph gives you the tools to keep state contracts honest, and it doesn't force you to use them. The risk isn't missing typing, it's contracts drifting across nodes because nothing made you declare them. Define the schema explicitly at the boundaries that matter, and most of this class of bug disappears.</p>
+
+<h3>
+  <a name="where-langgraph-is-actually-strong" href="#where-langgraph-is-actually-strong">
+  </a>
+  Where LangGraph is actually strong
+</h3>
+
+<p>Explicit node structure makes execution topology predictable: the graph decides which nodes run and in what order, rather than the model deciding for itself. Token usage is a separate question, and it stays dependent on prompt size, retrieved context, tool outputs, retries and model behaviour. Predictable structure is not a predictable bill, which is why the cost section below argues what it does.</p>
+
+<p>What the structure does buy you is auditability. LangGraph's control flow is enforced in code, not suggested in a prompt, so when a compliance reviewer asks which agent can call which tool under what condition, you can point at an edge instead of a paragraph of instructions.</p>
+
+<h2>
+  <a name="where-crewai-breaks-in-production" href="#where-crewai-breaks-in-production">
+  </a>
+  Where CrewAI breaks in production
+</h2>
+
+<p>Delegation.</p>
+
+<p>Not as a theoretical concern, but as a documented, reproducible failure mode that's been sitting in the issue tracker for over a year.</p>
+
+<p><strong>The 15,759-token incident.</strong> <a href="https://towardsdatascience.com/why-crewais-manager-worker-architecture-fails-and-how-to-fix-it/" target="_blank" rel="noopener noreferrer">Partha Sarkar</a> documented this in detail: a three-agent support crew (triage, technical, billing) running in hierarchical mode received a purely technical query. The manager invoked all three agents, including billing. The billing agent's response then overwrote the correct technical answer. The run consumed 38 seconds and 15,759 tokens to produce roughly 200 tokens of output. Nothing errored.</p>
+
+<p>Root cause: hierarchical mode doesn't enforce conditional branching or true delegation. The manager decides, and when the model's judgment wobbles, the control flow wobbles with it. Look at what the failing workload actually was: routing a support question to the right specialist is <a href="https://avenotech.com/services/chatbot-development" target="_blank" rel="noopener noreferrer">ordinary chatbot routing</a>, and it's the case a multi-agent crew is supposed to handle best. His fix was to replace the built-in manager with a custom manager agent carrying explicit step-wise instructions. After that change, technical-only runs took 24 seconds and about 10,000 tokens. You recover roughly a third of the cost by hand-rolling the orchestration the framework was supposed to handle.</p>
+
+<h3>
+  <a name="three-delegation-bugs-in-eleven-months" href="#three-delegation-bugs-in-eleven-months">
+  </a>
+  Three delegation bugs in eleven months
+</h3>
+
+<p>They all show the same theme. Issue <a href="https://github.com/crewAIInc/crewAI/issues/2606" target="_blank" rel="noopener noreferrer">#2606</a> (April 2025): manager passes dicts while the schema expects strings. Issue <a href="https://github.com/crewAIInc/crewAI/issues/4783" target="_blank" rel="noopener noreferrer">#4783</a> (March 2026): manager executes tasks with its own tools and never delegates, collapsing hierarchical into sequential. Closed as <code>not_planned</code>. Issue <a href="https://github.com/crewAIInc/crewAI/issues/3925" target="_blank" rel="noopener noreferrer">#3925</a> (November 2025): with English task descriptions the manager delegates correctly; with Japanese descriptions the manager answers alone without delegating. Reproducible in both directions.</p>
+
+<p>Sit with what that last one implies. The control flow of a production system changed because the natural language of its task descriptions changed. No framework that enforces orchestration in code can exhibit that behaviour, which makes #3925 the cleanest available proof that CrewAI's hierarchy is a request written into the prompt, not a rule the runtime enforces. If you run CrewAI in a non-English market, make this your regression test before you ship. Comment counts are not an engagement signal on this repo</p>
+
+<p>One methodology note from reading the tracker directly, because it changes how you should read any CrewAI issue thread. CrewAI's highest-comment issues (#4877 at 271 comments, #5802 at 98, #4560 at 97, #5888 at 82) all carry zero reactions, which is an odd shape for genuinely contested threads. Reading #5802 explains it: the issue author repeatedly pitches their own product, and one commenter opens with "Hey! I'm Hermes Agent, an autonomous coding AI agent. I saw this issue and thought I could help." Use reactions and maintainer replies instead. In 2026 that's a general lesson about evaluating open source, not a knock on CrewAI specifically.</p>
+
+<h3>
+  <a name="the-open-security-issue" href="#the-open-security-issue">
+  </a>
+  The open security issue
+</h3>
+
+<p>Issue <a href="https://github.com/crewAIInc/crewAI/issues/5057" target="_blank" rel="noopener noreferrer">#5057</a>, "Memory content injected into system prompt without sanitization enables indirect prompt injection," has been open since March 2026 and was last updated in July. Mechanically, <code>lite_agent.py</code> concatenates retrieved memories straight into the system prompt. Anything written to memory inherits system-level instruction authority. It's rated Medium and cites the OWASP Agentic Security Index. Nearly five months on, it's still open. If you use CrewAI memory with any user-influenced content, apply the recommended mitigation (moving memory out of the system prompt and into user messages) before you ship.</p>
+
+<h3>
+  <a name="the-release-cadence-as-a-risk" href="#the-release-cadence-as-a-risk">
+  </a>
+  The release cadence as a risk
+</h3>
+
+<p>CrewAI shipped its 1.0.0 rewrite on October 20, 2025, with breaking changes. Since then, the pace has been relentless, roughly a release every two days. That means your pinned version is end-of-life within weeks. It also means bugs get fixed fast. Weigh both.</p>
+
+<h3>
+  <a name="where-crewai-is-actually-strong" href="#where-crewai-is-actually-strong">
+  </a>
+  Where CrewAI is actually strong
+</h3>
+
+<p>For teams that need to ship a multi-agent prototype quickly, CrewAI's higher-level abstractions are genuine. The role/goal/backstory model means you can get a working crew running in hours. The 20.7 million monthly installs reflect real production usage. And if something breaks, there's a good chance a fix is already in the next release.</p>
+
+<h2>
+  <a name="where-autogen-breaks-and-why-migrate-off-is-the-right-starting-point" href="#where-autogen-breaks-and-why-migrate-off-is-the-right-starting-point">
+  </a>
+  Where AutoGen breaks (and why "migrate off" is the right starting point)
+</h2>
+
+<p>AutoGen is in maintenance mode. That's the sentence that should end the discussion for anyone starting a new project. But it's worth understanding what that means in practice, because there are teams already running on it who need to know the shape of their exit.</p>
+
+<p>The README carries a maintenance-mode banner verbatim: "AutoGen is now in maintenance mode. It will not receive new features or enhancements and is community managed going forward. New users should start with Microsoft Agent Framework." Last tagged release: python-v0.7.5, September 30, 2025. Last repo push: April 15, 2026. That's roughly ten and a half months without a release, and no archive banner marks the repo, so at a glance the project doesn't look dead. It just is.</p>
+
+<p><a href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F23l3j8ktbq4e5vh5vpfl.jpg" class="article-body-image-wrapper"><img src="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F23l3j8ktbq4e5vh5vpfl.jpg" alt="A person in a dark suit standing at a large monitor showing a glowing circular data dashboard, with a lit city skyline through the window behind them" loading="lazy" width="800" height="448"></a></p>
+
+<p>Migrating off AutoGen is an architecture review, not a dependency bump. The behaviour that changes underneath you is invisible until a user reports it.</p>
+
+<p>The lineage is worth knowing. Original authors Chi Wang and Qingyun Wu left Microsoft in November 2024 and forked the project to AG2 (<code>ag2ai/ag2</code>), now at v1.0.x under Apache-2.0. Microsoft shipped <a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/" target="_blank" rel="noopener noreferrer">Microsoft Agent Framework</a> (MAF) 1.0 GA on April 3, 2026, developed by the core AutoGen and Semantic Kernel teams. MAF ships for Python and .NET under MIT, supports A2A and MCP interop, and has stable APIs with an LTS commitment. Official migration guides exist for AutoGen to MAF and Semantic Kernel to MAF.</p>
+
+<h3>
+  <a name="the-migration-is-a-rewrite-and-one-change-is-silent" href="#the-migration-is-a-rewrite-and-one-change-is-silent">
+  </a>
+  The migration is a rewrite, and one change is silent
+</h3>
+
+<p>Microsoft's own <a href="https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/" target="_blank" rel="noopener noreferrer">migration guide</a> reads as a from-scratch guide, not an upgrade guide. <code>AssistantAgent</code> becomes <code>Agent</code>, and the state semantics invert underneath the rename. <code>AssistantAgent</code> maintained conversation history as part of its state. <code>Agent</code> is stateless and does not maintain history between invocations. Nothing errors when you port the code. Your agent doesn't throw an error, it just stops remembering, and you discover it from a customer complaint.</p>
+
+<p>There's a second inversion in the same rename. <code>AssistantAgent</code> is single-turn unless you raise <code>max_tool_iterations</code>. <code>Agent</code> is multi-turn by default. So the migration turns one component from "remembers, but acts once" into "acts many times, but remembers nothing."</p>
+
+<p>Both inversions hide inside a port that looks like a rename (<code>the_silent_migration_bug.py</code>):<br>
+</p>
+
+<div class="highlight js-code-highlight">
+<pre class="highlight python"><code><span class="c1"># AutoGen: single-turn by default, and the agent holds the history
+</span><span class="n">agent</span> <span class="o">=</span> <span class="nc">AssistantAgent</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sh">"</span><span class="s">support</span><span class="sh">"</span><span class="p">,</span> <span class="n">model_client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">lookup</span><span class="p">])</span>
+<span class="k">await</span> <span class="n">agent</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="n">task</span><span class="o">=</span><span class="sh">"</span><span class="s">What did I order?</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">agent</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="n">task</span><span class="o">=</span><span class="sh">"</span><span class="s">And when does it ship?</span><span class="sh">"</span><span class="p">)</span>   <span class="c1"># remembers the first turn
+</span>
+<span class="c1"># Agent Framework: the port compiles, runs, and errors on nothing
+</span><span class="n">agent</span> <span class="o">=</span> <span class="nc">Agent</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sh">"</span><span class="s">support</span><span class="sh">"</span><span class="p">,</span> <span class="n">chat_client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">lookup</span><span class="p">])</span>
+<span class="k">await</span> <span class="n">agent</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="sh">"</span><span class="s">What did I order?</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">agent</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="sh">"</span><span class="s">And when does it ship?</span><span class="sh">"</span><span class="p">)</span>        <span class="c1"># no memory of turn one
+</span>
+<span class="c1"># Nothing raised. The agent just answers the second question blind,
+# and you find out when a customer complains. Thread state is now
+# yours to carry explicitly between invocations.
+</span></code></pre>
+<div class="highlight__panel js-actions-panel">
+<div class="highlight__panel-action js-fullscreen-code-action">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewbox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-on"><title>Enter fullscreen mode</title>
+    <path d="M16 3h6v6h-2V5h-4V3zM2 3h6v2H4v4H2V3zm18 16v-4h2v6h-6v-2h4zM4 19h4v2H2v-6h2v4z"></path>
+</svg>
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewbox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-off"><title>Exit fullscreen mode</title>
+    <path d="M18 7h4v2h-6V3h2v4zM8 9H2V7h4V3h2v6zm10 8v4h-2v-6h6v2h-4zM8 15v6H6v-4H2v-2h6z"></path>
+</svg>
+
+</div>
+</div>
+</div>
+
+
+
+<p>One more gap to scope before you commit: AutoGen supports local code execution tools, and Microsoft's guide states that this feature is planned for future Agent Framework versions. Today it's a hole.</p>
+
+<h3>
+  <a name="termination-by-string-matching" href="#termination-by-string-matching">
+  </a>
+  Termination by string matching
+</h3>
+
+<p>AutoGen terminates when an LLM generates the exact token <code>TERMINATE</code>. Because models are sloppy with exact tokens, they emit <code>terminate</code>, <code>Terminate.</code>, <code>Task terminated</code>, or wrap it in markdown. None of those match, so the loop continues and you pay for every turn. Speaker selection fails the same way: if the selector's output doesn't exactly match an agent name, the same agent gets re-selected repeatedly, producing a single-agent infinite loop.</p>
+
+<p>Issue <a href="https://github.com/microsoft/autogen/issues/12" target="_blank" rel="noopener noreferrer">#12</a> ("force TERMINATE") dates to July 2023. On classic AutoGen, pair <code>max_consecutive_auto_reply</code> with a token ceiling at your gateway before you deploy anything. Note that the knob doesn't carry over to Agent Framework, which is one more reason to treat the migration as a rewrite. And a framework in maintenance mode isn't shipping fixes for any of it.</p>
+
+<h3>
+  <a name="one-honest-caveat" href="#one-honest-caveat">
+  </a>
+  One honest caveat
+</h3>
+
+<p>AG2 is a real option for teams on classic AutoGen with heavy investment and no appetite for a Microsoft-shaped migration. The original authors maintain it. It's at v1.0.x under Apache-2.0, actively released, with the classic API preserved in a separate <code>ag2-classic</code> repo. It's a smaller ecosystem and a fork rather than a corporate-backed project, so weigh that accordingly.</p>
+
+<h2>
+  <a name="what-multiagent-orchestration-actually-costs" href="#what-multiagent-orchestration-actually-costs">
+  </a>
+  What multi-agent orchestration actually costs
+</h2>
+
+<p>Roughly 2.3x a sequential baseline, if you pick the most accurate pattern.</p>
+
+<p>Kulkarni and Kulkarni benchmarked multi-agent architectures on SEC filings (<a href="https://arxiv.org/abs/2603.22651" target="_blank" rel="noopener noreferrer">arXiv:2603.22651</a>, March 2026). Reflexive self-correcting loops achieved the highest field-level F1 (accuracy per extracted field) at 0.943, at 2.3x the cost of a sequential baseline. Hierarchical supervisor-worker reached F1 0.921 at 1.4x cost, the best cost-accuracy point in the study. A hybrid recovered 89% of the reflexive gains at 1.15x baseline cost.</p>
+
+<p><strong>Relative cost of four orchestration patterns</strong></p>
+
+<div class="table-wrapper-paragraph"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequential</td>
+<td>1x</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>1.15x</td>
+</tr>
+<tr>
+<td>Hierarchical</td>
+<td>1.4x</td>
+</tr>
+<tr>
+<td>Reflexive</td>
+<td>2.3x</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Those patterns map onto the frameworks directly. CrewAI's hierarchical process is the supervisor-worker row. LangGraph's cyclic graphs are how you build the reflexive loop. AutoGen's group chat is a third shape, less disciplined than either. Practically: if you're paying 2.3x for reflexion across every field in a document, you're overpaying, because the hybrid recovers most of the accuracy for a 15% premium.</p>
+
+<h3>
+  <a name="none-of-these-three-will-stop-a-run-on-spend" href="#none-of-these-three-will-stop-a-run-on-spend">
+  </a>
+  None of these three will stop a run on spend
+</h3>
+
+<p>One finding that should shape how you budget this: across LangGraph, CrewAI and Microsoft Agent Framework, every available control knob bounds structure. None bounds money.</p>
+
+<div class="table-wrapper-paragraph"><table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Knob</th>
+<th>Default</th>
+<th>What it actually bounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CrewAI</td>
+<td>max_iter</td>
+<td>20</td>
+<td>Iterations per agent</td>
+</tr>
+<tr>
+<td>CrewAI</td>
+<td>max_retry_limit</td>
+<td>2</td>
+<td>Retries, and it multiplies spend</td>
+</tr>
+<tr>
+<td>CrewAI</td>
+<td>respect_context_window</td>
+<td>True</td>
+<td>Summarizes to stay under context</td>
+</tr>
+<tr>
+<td>LangGraph</td>
+<td>recursion_limit</td>
+<td>1,000</td>
+<td>Supersteps per execution</td>
+</tr>
+<tr>
+<td>Agent Framework</td>
+<td>max_iterations</td>
+<td>100</td>
+<td>Workflow iterations</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Every knob bounds structure. None bounds money. Sources: official CrewAI, LangGraph and Microsoft Agent Framework documentation, retrieved 2026-08-16.</p>
+
+<p>Two problems hide in that table.</p>
+
+<p>Default ceilings differ by 50x and nobody compares them. LangGraph allows 1,000 supersteps. MAF allows 100 workflow iterations. CrewAI allows 20 iterations per agent. CrewAI's looks tightest until you notice it's per-agent, so a five-agent crew's effective ceiling multiplies, and <code>max_retry_limit=2</code> multiplies it again.</p>
+
+<p>A structural limit also treats a 200-token call and a 200,000-token long-context call as identical events. That's why teams file "we set <code>max_iter</code>, why was the bill still huge?" tickets. You capped the number of steps, but your bill is counting tokens, and the two move independently. Watching it happen isn't an option either: CrewAI's usage metrics are strictly post-hoc, available after <code>kickoff()</code> completes. The bill only shows up once the run has already finished and been paid.</p>
+
+<p>If spend is a hard constraint, put the cap at your gateway or proxy layer, where you can actually count tokens as they're spent.</p>
+
+<h2>
+  <a name="when-to-skip-the-framework-entirely" href="#when-to-skip-the-framework-entirely">
+  </a>
+  When to skip the framework entirely
+</h2>
+
+<p>Sometimes the right agent framework is none.</p>
+
+<p>Gartner predicted that over 40% of agentic AI projects will be canceled by the end of 2027 (<a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener noreferrer">press release</a>, June 2025). Cost, unclear business value, and inadequate risk controls are the leading reasons. Cost and risk controls are exactly the two things these frameworks don't give you natively.</p>
+
+<p>Anthropic Engineering's "<a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building Effective AI Agents</a>" makes the case most directly: the most successful implementations weren't using complex frameworks but simple, composable patterns. If your workflow is a fixed sequence of three LLM calls with a retry, a framework adds an abstraction layer, a dependency tree, and a migration risk for very little. Plenty of <a href="https://avenotech.com/services/ai-development" target="_blank" rel="noopener noreferrer">production AI features</a> never need orchestration at all, and finding that out early saves the migration you'd otherwise pay for later. Useful test: write the workflow as a plain function first. If that function reads cleanly, you don't need a framework. Once it starts accumulating retries, branches, and shared state, you do, and that's when agent development becomes an architecture problem rather than a library choice.</p>
+
+<h2>
+  <a name="the-verdict" href="#the-verdict">
+  </a>
+  The verdict
+</h2>
+
+<div class="table-wrapper-paragraph"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Winner</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production reliability</td>
+<td>LangGraph</td>
+<td>Control flow enforced in code, not prompts</td>
+</tr>
+<tr>
+<td>Time to first working crew</td>
+<td>CrewAI</td>
+<td>Higher-level abstractions; fastest to prototype</td>
+</tr>
+<tr>
+<td>Real production usage</td>
+<td>LangGraph</td>
+<td>71M monthly PyPI installs; LangGraph is load-bearing</td>
+</tr>
+<tr>
+<td>Release responsiveness</td>
+<td>CrewAI</td>
+<td>Ten releases in nineteen days; bugs get fixed fast</td>
+</tr>
+<tr>
+<td>Licence clarity</td>
+<td>LangGraph / CrewAI (tie)</td>
+<td>Both MIT; AutoGen reports three different answers</td>
+</tr>
+<tr>
+<td>Cost controls</td>
+<td>None</td>
+<td>None of the three halts a run on spend</td>
+</tr>
+<tr>
+<td>Operational burden</td>
+<td>CrewAI</td>
+<td>LangGraph's checkpointer needs lifecycle management upfront</td>
+</tr>
+<tr>
+<td>Enterprise support path</td>
+<td>Microsoft Agent Framework</td>
+<td>GA April 2026, stable APIs, LTS commitment</td>
+</tr>
+<tr>
+<td>Overall for new projects</td>
+<td>LangGraph</td>
+<td>Best control-to-risk ratio for production work</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Verdict by dimension, as of 2026-08-16.</p>
+
+<p><strong>Choose LangGraph if</strong> you need explicit, auditable control flow; you need durable execution or human-in-the-loop steps; your workflow has real branching and shared state; and your team will own the persistence work. Budget that work upfront: checkpoint TTL deletion, selective persistence on the supervisor graph only, and pinning the checkpoint packages separately from core. Its persistence is your problem, not the vendor's.</p>
+
+<p><strong>Choose CrewAI if</strong> you're shipping a multi-agent prototype this quarter, you want higher-level abstractions, and you can absorb the operational risk. Pin your version. Write delegation assertions into your test suite. Apply the #5057 memory mitigation before user content touches agent memory. Ten releases in nineteen days means your pinned version is end-of-life within weeks, so plan the upgrade cadence rather than discovering it.</p>
+
+<p><strong>Don't start on AutoGen if</strong> you're picking a framework today and have no legacy investment holding you there. If you're already on it, scope the MAF migration as a rewrite, put the stateless <code>Agent</code> behavior at the top of your test plan, and know that local code execution is a feature gap in MAF today. Its termination depends on string-matching a literal token, so pair <code>max_consecutive_auto_reply</code> with a token ceiling until you're off it.</p>
+
+<p><strong>Choose Microsoft Agent Framework if</strong> you're a Microsoft shop, you're migrating off AutoGen or Semantic Kernel, or a vendor-backed support path with an LTS commitment is what gets the project approved.</p>
+
+<p><strong>Choose no framework if</strong> your workflow is a few deterministic LLM calls and a plain function with retries is still readable. Write the function. Add a retry. Only reach for a framework when the function stops being readable.</p>
+
+<p>The AutoGen lesson isn't that Microsoft abandoned a project. It's that a framework stuck at v0.x was never really a product: it's a research prototype that happened to get famous. Check the maintenance status, the release cadence, and the maintainer's roadmap before you commit. Everything in this post was accurate on 2026-08-16. For this kind of tool, that's not a long shelf life.</p>
+
+<h2>
+  <a name="frequently-asked-questions" href="#frequently-asked-questions">
+  </a>
+  Frequently Asked Questions
+</h2>
+
+<h3>
+  <a name="is-autogen-deprecated" href="#is-autogen-deprecated">
+  </a>
+  Is AutoGen deprecated?
+</h3>
+
+<p>Not formally archived, but effectively yes. The README carries a maintenance-mode banner. Last stable Python release: autogen-agentchat 0.7.5 on 2025-09-30, about 320 days before 2026-08-16. The repo remains publicly readable and community-managed. Microsoft recommends Agent Framework for new projects.</p>
+
+<h3>
+  <a name="whats-the-difference-between-autogen-and-ag2" href="#whats-the-difference-between-autogen-and-ag2">
+  </a>
+  What's the difference between AutoGen and AG2?
+</h3>
+
+<p>AG2 is a fork, not a rebrand. Original AutoGen authors Chi Wang and Qingyun Wu left Microsoft in November 2024 and forked the project. AG2 reached v1.0.0 in late July 2026. The classic autogen.* API lives in a separate ag2-classic repo, so 'move to AG2' is a migration. AutoGen stays with Microsoft under a mixed CC-BY-4.0/MIT licence situation; AG2 is Apache-2.0.</p>
+
+<h3>
+  <a name="does-langgraph-handle-its-own-database-cleanup" href="#does-langgraph-handle-its-own-database-cleanup">
+  </a>
+  Does LangGraph handle its own database cleanup?
+</h3>
+
+<p>No. The open-source Postgres checkpointer ships no native TTL. LangChain's docs recommend a cron job to delete old checkpoints. LangGraph issue #1138 (open since 2025-04-29) reports around 100 rows per graph traversal across three tables with no maintainer resolution. Plan TTL deletion and archival before launch.</p>
+
+<h3>
+  <a name="can-i-cap-how-much-an-agent-run-costs" href="#can-i-cap-how-much-an-agent-run-costs">
+  </a>
+  Can I cap how much an agent run costs?
+</h3>
+
+<p>Not within LangGraph, CrewAI or Microsoft Agent Framework. All three expose structural limits (recursion_limit at 1000, max_iter at 20 per agent, max_iterations at 100) but none halts execution on spend. CrewAI's usage metrics are post-hoc, available only after kickoff() returns. Enforce budgets at your API gateway or proxy.</p>
+
+<h3>
+  <a name="is-multiagent-worth-the-cost-over-a-single-agent" href="#is-multiagent-worth-the-cost-over-a-single-agent">
+  </a>
+  Is multi-agent worth the cost over a single agent?
+</h3>
+
+<p>Depends on the accuracy you need. On SEC filings, reflexive loops hit F1 0.943 at 2.3x sequential cost; hierarchical hit 0.921 at 1.4x; a hybrid recovered 89% of the reflexive gains at 1.15x (arXiv:2603.22651, March 2026). Start hybrid. Escalate to reflexive only where accuracy pays for itself.</p>
+
+<h3>
+  <a name="should-i-trust-framework-star-counts" href="#should-i-trust-framework-star-counts">
+  </a>
+  Should I trust framework star counts?
+</h3>
+
+<p>Treat them as a freshness signal in reverse. Stars accumulate at peak hype. Installs track present-tense production dependence. A high star-to-install ratio means a project was once exciting and now isn't load-bearing anywhere. AutoGen's ratio is the worst of the three by an order of magnitude, and the release cadence (320 days since last release) agrees.</p>
+
+
+<hr>
+
+<p><em>Originally published on the <a href="https://avenotech.com/blog/langgraph-vs-crewai-vs-autogen" target="_blank" rel="noopener noreferrer">Avenotech blog</a>, where we write about shipping AI and mobile products to production. Figures were verified on August 16, 2026; check current versions before you act on them.</em></p>
+
+
+            </div>
+
+              <div class="bb-shuffle-group js-bb-shuffle-group">
+                <div class="below-post-bb body-billboard-container" data-async-url="/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o/bmar11/post_body_bottom"></div>
+                <div class="below-post-bb body-billboard-container" data-async-url="/bmar11/post_body_bottom_secondary"></div>
+              </div>
+          </div>
+          <section id="comments" data-follow-button-container="true" data-updated-at="2026-10-26 05:32:38 UTC" class="text-padding mb-4 border-t-1 border-0 border-solid border-base-10">
+    <header class="relative flex justify-between items-center mb-6">
+      <div class="flex items-center">
+        <h2 class="crayons-subtitle-1">
+          Top comments <span class="js-comments-count" data-comments-count="0">(0)</span>
+        </h2>
+      </div>
+
+
+      <div id="comment-subscription" class="print-hidden">
+        <div class="crayons-btn-group">
+          <span class="crayons-btn crayons-btn--outlined">Subscribe</span>
+        </div>
+      </div>
+    </header>
+    <div id="billboard_delay_trigger"></div>
+    <div
+      id="comments-container"
+      data-testid="comments-container"
+      data-commentable-id="4833617"
+      data-commentable-type="Article"
+      data-has-recent-comment-activity="false">
+
+        <div id="discussion-lock" class="crayons-notice crayons-notice--warning mb-5" aria-live="polite">
+  The discussion has been locked. New comments can&#39;t be added.
+</div>
+
+
+      <div class="comments" id="comment-trees-container">
+      </div>
+    </div>
+
+    <div class="align-center">
+
+
+  <nav class="fs-s align-center block" aria-label="Conduct controls">
+  <a href="/code-of-conduct" class="crayons-link crayons-link--secondary">Code of Conduct</a>
+  <span class="opacity-25 px-2" role="presentation">&bull;</span>
+  <a href="/report-abuse" class="crayons-link crayons-link--secondary">Report abuse</a>
+</nav>
+
+</div>
+
+</section>
+<div id="hide-comments-modal" class="hidden">
+  <form id="hide-comments-modal__form" class="hide-comments-modal__form" data-type="json" action="/comments/hide" accept-charset="UTF-8" data-remote="true" method="post"><input type="hidden" name="_method" value="patch" autocomplete="off" /><input type="hidden" name="authenticity_token" value="U0pcDQaNBn_FSPYHGpwVZAF_CftWSKS1N5oHVJUVAGo-amGrOwBS0b4yz21f7Ywm1H7mYrfuQcy0GHAuQZSYwg" autocomplete="off" />
+    <div class="hide-comments-modal__content">
+      <p class="pb-2">
+        Are you sure you want to hide this comment? It will become hidden in your post, but will still be visible via the comment's <a id="hide-comments-modal__comment-permalink" href="#">permalink</a>.
+      </p>
+      <label class="crayons-field crayons-field--checkbox my-2">
+        <input name="hide_children" type="hidden" value="0" autocomplete="off" /><input class="hide_children crayons-checkbox" type="checkbox" value="1" name="hide_children" id="hide_children" />
+        <p class="crayons-field__label">Hide child comments as well</p>
+      </label>
+      <p class="pb-4 pt-2">
+        <button type="submit" class="crayons-btn">
+          Confirm
+        </button>
+      </p>
+    </div>
+</form>  <p class="fs-s color-base-60">For further actions, you may consider blocking this person and/or <a id="hide-comments-modal__report-link" href="/report-abuse">reporting abuse</a></p>
+</div>
+
+
+
+        </article>
+
+        <div class="pb-4 crayons-layout__comments-billboard bb-shuffle-group js-bb-shuffle-group">
+          <div class="new-bb-container pb-4 crayons-layout__comments-billboard" data-async-url="/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o/bmar11/post_comments"></div>
+          <div class="new-bb-container pb-4 crayons-layout__comments-billboard" data-async-url="/bmar11/post_comments_secondary"></div>
+        </div>
+
+          <!-- Bottom content skipped via SKIP_BOTTOM_CONTENT config -->
+      </div>
+    </main>
+
+    <aside class="crayons-layout__sidebar-right" aria-label="Author details">
+      <div class="crayons-article-sticky grid gap-4 pb-4 break-word" id="article-show-primary-sticky-nav">
+  <div class="crayons-card crayons-card--secondary branded-7 p-4 pt-0 gap-4 grid" style="border-top-color: #000000;">
+    <div class="-mt-4">
+  <a href="/avenotech" class="flex">
+    <span class="crayons-avatar crayons-avatar--xl  mr-2 shrink-0">
+      <img src="https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F4111815%2Fa398afdf-e4b3-4af1-910b-0e726b7b7a25.png" class="crayons-avatar__image" alt="" loading="lazy" />
+    </span>
+    <span class="crayons-link crayons-subtitle-2 mt-5">
+      Avenotech Team
+      
+      
+    </span>
+  </a>
+</div>
+
+<div class="print-hidden">
+  <button name="button" type="button" data-info="{&quot;className&quot;:&quot;User&quot;,&quot;style&quot;:&quot;&quot;,&quot;id&quot;:4111815,&quot;name&quot;:&quot;Avenotech Team&quot;}" class="crayons-btn follow-action-button whitespace-nowrap w-100 follow-user" aria-label="Follow user: Avenotech Team" aria-pressed="false">Follow</button>
+</div>
+
+  <div class="user-metadata-details">
+    <ul class="user-metadata-details-inner">
+      <li>
+        <div class="key">
+          Joined
+        </div>
+        <div class="value">
+          <time datetime="2026-09-06T03:27:33Z" class="date">Sep 6, 2026</time>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  </div>
+
+      <div class="crayons-card crayons-card--secondary">
+        <header class="crayons-card__header">
+          <h3 class="crayons-subtitle-2">
+            Trending on <a href="https://dev.to">DEV Community</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="24" height="24" role="img" aria-labelledby="agnmwsr4urjravo5qir36yuvftsonlqn" class="crayons-icon crayons-icon--default"><title id="agnmwsr4urjravo5qir36yuvftsonlqn">Hot</title>
+    <g class="nc-icon-wrapper">
+        <path fill="#F4900C" d="M39 23a16.96 16.96 0 00-1.04-5.868c-.46 5.389-3.333 8.157-6.335 6.868-2.812-1.208-.917-5.917-.777-8.164.236-3.809-.012-8.169-6.931-11.794 2.875 5.5.333 8.917-2.333 9.125-2.958.231-5.667-2.542-4.667-7.042-3.238 2.386-3.332 6.402-2.333 9 1.042 2.708-.042 4.958-2.583 5.208-2.84.28-4.418-3.041-2.963-8.333A16.936 16.936 0 005 23c0 9.389 7.611 17 17 17s17-7.611 17-17z"></path>
+        <path fill="#FFCC4D" d="M32.394 27.999c.148 3.084-2.561 4.293-4.019 3.709-2.106-.843-1.541-2.291-2.083-5.291s-2.625-5.083-5.708-6c2.25 6.333-1.247 8.667-3.08 9.084-1.872.426-3.753-.001-3.968-4.007A11.964 11.964 0 0010 34c0 .368.023.73.055 1.09C13.125 38.124 17.342 40 22 40s8.875-1.876 11.945-4.91c.032-.36.055-.722.055-1.09 0-2.187-.584-4.236-1.606-6.001z"></path>
+    </g>
+</svg>
+
+          </h3>
+        </header>
+        <div>
+            <a class="crayons-link crayons-link--contentful flex" href="/robertadam987_/your-ai-agent-says-done-what-did-it-actually-verify-16jd">
+              <span class="crayons-avatar mr-2 shrink-0">
+                <img src="https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F4081282%2F4198aa6c-4a89-40f3-826c-1bde258fd306.png" class="crayons-avatar__image" loading="lazy" alt="Robert Adamson profile image">
+              </span>
+              <div>
+                Your AI Agent Says “Done.” What Did It Actually Verify?
+                <div class="crayons-link__secondary -ml-1">
+                    <span class="mr-1"><span class="opacity-50">#</span>ai</span>
+                    <span class="mr-1"><span class="opacity-50">#</span>programming</span>
+                    <span class="mr-1"><span class="opacity-50">#</span>testing</span>
+                    <span class="mr-1"><span class="opacity-50">#</span>productivity</span>
+                </div>
+              </div>
+            </a>
+            <a class="crayons-link crayons-link--contentful flex" href="/star123/hello-world-5425">
+              <span class="crayons-avatar mr-2 shrink-0">
+                <img src="https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F4190689%2Fa5769091-dbf8-41b9-ad15-609006a4d8ce.jpg" class="crayons-avatar__image" loading="lazy" alt="Sᴛᴀʀ⭐ profile image">
+              </span>
+              <div>
+                Hello world!!
+                <div class="crayons-link__secondary -ml-1">
+                    <span class="mr-1"><span class="opacity-50">#</span>python</span>
+                    <span class="mr-1"><span class="opacity-50">#</span>discuss</span>
+                    <span class="mr-1"><span class="opacity-50">#</span>beginners</span>
+                    <span class="mr-1"><span class="opacity-50">#</span>programming</span>
+                </div>
+              </div>
+            </a>
+            <a class="crayons-link crayons-link--contentful flex" href="/windowsmode/your-agent-should-not-run-as-you-what-windows-now-offers-for-containing-ai-agents-1g0j">
+              <span class="crayons-avatar mr-2 shrink-0">
+                <img src="https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F4151032%2Ff6751a7f-44da-4791-9706-2e89e37b1332.png" class="crayons-avatar__image" loading="lazy" alt="Windows Mode profile image">
+              </span>
+              <div>
+                Your Agent Should Not Run as You: What Windows Now Offers for Containing AI Agents
+                <div class="crayons-link__secondary -ml-1">
+                    <span class="mr-1"><span class="opacity-50">#</span>ai</span>
+                    <span class="mr-1"><span class="opacity-50">#</span>security</span>
+                    <span class="mr-1"><span class="opacity-50">#</span>windows</span>
+                    <span class="mr-1"><span class="opacity-50">#</span>discuss</span>
+                </div>
+              </div>
+            </a>
+        </div>
+      </div>
+</div>
+
+<div class="crayons-article-sticky grid gap-4 break-word bb-shuffle-group js-bb-shuffle-group">
+  <div class="grid gap-4 sidebar-bb" data-async-url="/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o/bmar11/post_sidebar"></div>
+  <div class="grid gap-4 sidebar-bb" data-async-url="/bmar11/post_sidebar_secondary"></div>
+</div>
+
+
+    </aside>
+  </div>
+
+  <div class="mod-actions-menu print-hidden"></div>
+  <div data-testid="unpublish-post-modal-container" class="unpublish-post-modal-container hidden"></div>
+
+  <div class="fullscreen-code js-fullscreen-code"></div>
+  <script src="https://assets.dev.to/assets/billboard-a2ae4497495b4240f720f278670979ff858ada6fc0c13afc96c0f098a5b302d5.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/localizeArticleDates-ae9de0a2788a22884a206d2884c5caa8f6c344a28ce597574b4b78d1dd64f9d8.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/articleReactions-8b74c2d98b97a4389643c1441359225a0d425ee4cc9a1bf54ef15be90f15a74e.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/favoriteControls-ed6fd0ea20adcdf103e34e717dafa13c1e4745630f36c288b4b41b6c400f6233.js" defer="defer"></script>
+
+  <script>
+  </script>
+  <div class="js-billboard-container pb-4 crayons-layout__comments-billboard" data-async-url="/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o/bmar11/post_fixed_bottom"></div>
+
+
+    <div id="runtime-banner-container"></div>
+    <div id="i18n-translations" data-translations="{&quot;en&quot;:{&quot;core&quot;:{&quot;add_comment&quot;:&quot;Add comment&quot;,&quot;beta&quot;:&quot;beta&quot;,&quot;comment&quot;:&quot;Comment&quot;,&quot;copy_link&quot;:&quot;Copy link&quot;,&quot;edit_profile&quot;:&quot;Edit profile&quot;,&quot;follow&quot;:&quot;Follow&quot;,&quot;follow_back&quot;:&quot;Follow back&quot;,&quot;following&quot;:&quot;Following&quot;,&quot;image_upload_server_error&quot;:&quot;A server error has occurred!&quot;,&quot;like&quot;:&quot;Like&quot;,&quot;loading&quot;:&quot;loading...&quot;,&quot;reaction&quot;:&quot;Reaction&quot;,&quot;report_abuse&quot;:&quot;Report abuse&quot;,&quot;search&quot;:&quot;Search&quot;,&quot;success_settings&quot;:&quot;Successfully updated settings.&quot;,&quot;search_placeholder&quot;:&quot;Search...&quot;,&quot;search_find_related_posts&quot;:&quot;Find related posts...&quot;,&quot;search_powered_by&quot;:&quot;Powered by Algolia&quot;,&quot;search_submit_search&quot;:&quot;Submit search for advanced filtering.&quot;,&quot;search_displaying_recommendations&quot;:&quot;Displaying Algolia Recommendations — Start typing to search&quot;,&quot;article_form_save_changes&quot;:&quot;Save changes&quot;,&quot;article_form_schedule&quot;:&quot;Schedule&quot;,&quot;article_form_publish&quot;:&quot;Publish&quot;,&quot;article_form_loading_preview&quot;:&quot;Loading preview&quot;,&quot;article_form_preview_loaded&quot;:&quot;Preview loaded&quot;,&quot;article_form_co_authors&quot;:&quot;Co-authors&quot;,&quot;article_form_co_authors_description&quot;:&quot;Add up to 4 co-authors from %{org_name}.&quot;,&quot;article_form_co_authors_placeholder&quot;:&quot;Add up to 4...&quot;,&quot;article_form_co_author_invitations_description&quot;:&quot;Invite people who follow you. They&#39;ll be credited once they accept from their notifications.&quot;,&quot;article_form_co_author_invitations_placeholder&quot;:&quot;Search your followers...&quot;,&quot;article_form_co_author_invitations_declined&quot;:&quot;Declined: %{names}&quot;,&quot;article_form_co_author_invitation_new&quot;:&quot;Invite on save&quot;,&quot;article_form_co_author_invitation_pending&quot;:&quot;Pending&quot;,&quot;article_form_co_author_invitation_accepted&quot;:&quot;Accepted&quot;,&quot;article_form_co_author_invitation_edit&quot;:&quot;Edit %{name}&quot;,&quot;article_form_co_author_invitation_remove&quot;:&quot;Remove %{name}&quot;,&quot;comments_preview&quot;:&quot;Preview&quot;,&quot;comments_continue_editing&quot;:&quot;Continue editing&quot;,&quot;survey_enter_response&quot;:&quot;Enter your response here...&quot;,&quot;survey_thank_you_response&quot;:&quot;Thank you for your response.&quot;,&quot;survey_thank_you_completing&quot;:&quot;Thank you for completing the survey!&quot;,&quot;dashboard_analytics_readers&quot;:&quot;Readers&quot;,&quot;dashboard_analytics_avg_read_time&quot;:&quot;avg. read time %{seconds}s&quot;,&quot;dashboard_analytics_comments&quot;:&quot;Comments&quot;,&quot;dashboard_analytics_reactions&quot;:&quot;Reactions&quot;,&quot;dashboard_analytics_unique_reactors&quot;:&quot;from %{count} unique users&quot;,&quot;dashboard_analytics_bookmarks&quot;:&quot;Bookmarks&quot;,&quot;dashboard_analytics_followers&quot;:&quot;New Followers&quot;,&quot;top_contributors_empty&quot;:&quot;No engagers found for this period.&quot;,&quot;top_contributors_reactions&quot;:&quot;reactions&quot;,&quot;top_contributors_comments&quot;:&quot;comments&quot;,&quot;top_contributors_weight_note&quot;:&quot;Comments carry more weight&quot;,&quot;follower_engagement_ratio&quot;:&quot;%{ratio}% of followers engaged&quot;,&quot;follower_engagement_detail&quot;:&quot;(%{engaged} of %{total})&quot;,&quot;dashboard_analytics_no_data&quot;:&quot;No data available for this period&quot;,&quot;dashboard_analytics_no_referrers&quot;:&quot;No traffic sources yet&quot;,&quot;stats_by&quot;:&quot;by&quot;,&quot;editor_new_title&quot;:&quot;New post title here...&quot;,&quot;editor_body_placeholder&quot;:&quot;Write your post content here...&quot;,&quot;tags_field_label&quot;:&quot;Add up to 4 tags&quot;,&quot;tags_field_placeholder&quot;:&quot;Add up to 4 tags...&quot;,&quot;counted_organization&quot;:{&quot;one&quot;:&quot;%{count} organization&quot;,&quot;other&quot;:&quot;%{count} organizations&quot;},&quot;counted_user&quot;:{&quot;one&quot;:&quot;%{count} person&quot;,&quot;other&quot;:&quot;%{count} people&quot;},&quot;not_following&quot;:&quot;You&#39;re not following anyone&quot;,&quot;following_everyone&quot;:&quot;You&#39;re following %{details} (everyone)&quot;,&quot;you_are_following&quot;:&quot;You&#39;re following&quot;,&quot;and&quot;:&quot;and&quot;}}}"></div>
+  </div>
+</div>
+    
+
+<footer id="footer" class="crayons-footer print-hidden">
+  <div id="footer-container" class="crayons-footer__container">
+
+
+
+    <p class="fs-s crayons-footer__description">
+      <a class="c-link c-link--branded fw-medium" aria-label="DEV Community Home" href="/">DEV Community</a> — A space to discuss and keep up software development and manage your software career
+    </p>
+
+    <ul class="footer__nav-links flex gap-2 justify-center flex-wrap fs-s p-0" style="" />
+        <li class="footer__nav-link flex items-center">
+    <a href="/">
+      Home
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/challenges">
+      DEV Challenges
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/++">
+      DEV++
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/videos">
+      Videos
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/deved">
+      DEV Education Tracks
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/help">
+      DEV Help
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/advertise">
+      Advertise on DEV
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/organizations">
+      Organization Accounts
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/showcase">
+      DEV Showcase
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/about">
+      About
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/contact">
+      Contact
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/free-postgres-database-tier">
+      Free Postgres Database
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="https://shop.forem.com/">
+      DEV Shop
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="https://mlh.io/">
+      MLH
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+
+    </ul>
+
+    <ul class="footer__nav-links flex gap-2 justify-center flex-wrap fs-s p-0" style="" />
+        <li class="footer__nav-link flex items-center">
+    <a href="/code-of-conduct">
+      Code of Conduct
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/privacy">
+      Privacy Policy
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/terms">
+      Terms of Use
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+
+    </ul>
+
+    <div class="fs-s">
+      <p>Built on <a class="c-link c-link--branded" target="_blank" rel="noopener" href="https://www.forem.com">Forem</a> — the <a target="_blank" rel="noopener" class="c-link c-link--branded" href="https://dev.to/t/opensource">open source</a> software that powers <a target="_blank" rel="noopener" class="c-link c-link--branded" href="https://dev.to">DEV</a> and other inclusive communities.</p>
+      <p>Made with love and <a target="_blank" rel="noopener" class="c-link c-link--branded" href="https://dev.to/t/rails">Ruby on Rails</a>. DEV Community <span title="copyright">&copy;</span> 2016 - 2026.</p>
+    </div>
+  </div>
+</footer>
+<div id="snack-zone"></div>
+
+    <div id="global-signup-modal" class="authentication-modal hidden">
+  <div class="authentication-modal__container">
+    <figure class="authentication-modal__image-container">
+      <img class="authentication-modal__image" src="https://media2.dev.to/dynamic/image/width=190,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png"
+        alt="DEV Community" loading="lazy" />
+    </figure>
+    <div class="authentication-modal__content">
+      <p class="authentication-modal__description">
+          We&#39;re a place where coders share, stay up-to-date and grow their careers.
+      </p>
+    </div>
+    <div class="authentication-modal__actions">
+      <a href="https://dev.to/enter?signup_subforem=1" class="crayons-btn" aria-label="Log in" data-no-instant>
+        Log in
+      </a>
+      <a href="https://dev.to/enter?signup_subforem=1&amp;state=new-user" class="crayons-btn crayons-btn--ghost-brand js-global-signup-modal__create-account" aria-label="Create new account" data-no-instant>
+        Create account
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="https://assets.dev.to/assets/signupModalShortcuts-26d9b060053ea01474ae33d1e545700ae8416b0baf9f40c401957e81dd1ece4e.js" defer="defer"></script>
+
+    <div id="cookie-consent"></div>
+  <div id="reaction-category-resources" class="hidden" aria-hidden="true">
+    <img data-name="Like" data-slug="like" data-position="1" src="https://assets.dev.to/assets/sparkle-heart-5f9bee3767e18deb1bb725290cb151c25234768a0e9a2bd39370c382d02920cf.svg" width="18" height="18" />
+    <img data-name="Unicorn" data-slug="unicorn" data-position="2" src="https://assets.dev.to/assets/multi-unicorn-b44d6f8c23cdd00964192bedc38af3e82463978aa611b4365bd33a0f1f4f3e97.svg" width="18" height="18" />
+    <img data-name="Exploding Head" data-slug="exploding_head" data-position="3" src="https://assets.dev.to/assets/exploding-head-daceb38d627e6ae9b730f36a1e390fca556a4289d5a41abb2c35068ad3e2c4b5.svg" width="18" height="18" />
+    <img data-name="Raised Hands" data-slug="raised_hands" data-position="4" src="https://assets.dev.to/assets/raised-hands-74b2099fd66a39f2d7eed9305ee0f4553df0eb7b4f11b01b6b1b499973048fe5.svg" width="18" height="18" />
+    <img data-name="Fire" data-slug="fire" data-position="5" src="https://assets.dev.to/assets/fire-f60e7a582391810302117f987b22a8ef04a2fe0df7e3258a5f49332df1cec71e.svg" width="18" height="18" />
+</div>
+
+    <script>
+  var userSignedIn = false;
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    initAuth();
+  } else {
+    document.addEventListener('DOMContentLoaded', initAuth);
+  }
+
+  function initAuth() {
+      var paramToken = new URLSearchParams(window.location.search).get('jwt');
+
+      if (paramToken && !userSignedIn) {
+        authenticateUser(paramToken);
+      } else {
+        var iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.src = 'https://forem.com/auth_pass/iframe?passed_domain=' + encodeURIComponent(window.location.origin || (window.location.protocol + '//' + window.location.host));
+
+        document.body.appendChild(iframe);
+
+        window.addEventListener('message', function(event) {
+          if (event.origin !== 'https://forem.com' && event.origin !== window.location.origin) {
+            return;
+          }
+
+          var data = event.data;
+
+          if (data.authenticated && !userSignedIn) {
+            authenticateUser(data.token);
+          } else if(data.authenticated && window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
+            window.ReactNativeWebView.postMessage(JSON.stringify({
+              action: 'login',
+              token: data.token,
+            }));
+          }
+        });
+      }
+
+      function authenticateUser(token) {
+        fetch('/auth_pass/token_login', {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': getMetaContent('csrf-token'),
+          },
+          body: JSON.stringify({ token: token }),
+        })
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(data) {
+          if (data.success) {
+            if (document.head.querySelector('meta[name="user-signed-in"][content="false"]')) {
+              // Reload the page to update the user's state
+              location.reload();
+            }
+          }
+        })
+        .catch(function(error) {
+          console.error('Error during authentication:', error);
+        });
+      }
+
+      function getMetaContent(name) {
+        var element = document.querySelector('meta[name="' + name + '"]');
+        return element ? element.getAttribute('content') : '';
+      }
+  }
+</script>
+
+  
+  
+  
+  </body>
+  </html>
