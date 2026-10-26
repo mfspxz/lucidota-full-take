@@ -1,0 +1,414 @@
+SOURCE: https://arxiv.org/pdf/2006.09610
+FETCHED VIA: browser.open page text (extracted text, not raw HTTP bytes; line-wrapping joined)
+TITLE: Canonicalizing Open Knowledge Bases with Multi-Layered Meta-Graph Neural Network
+
+Canonicalizing Open Knowledge Bases with Multi-Layered Meta-Graph Neural Network
+
+Tianwen Jiang (Harbin Institute of Technology; University of Notre Dame), Tong Zhao (Notre Dame), Bing Qin (Harbin), Ting Liu (Harbin), Nitesh V. Chawla (Notre Dame), Meng Jiang (Notre Dame)
+arXiv:2006.09610v1 [cs.CL] 17 Jun 2020
+
+Abstract
+
+Noun phrases and relational phrases in Open Knowledge Bases are often not canonical, leading to redundant and ambiguous facts. In this work, we integrate
+structural information (from which tuple, which sentence) and semantic information (semantic similarity) to do the canonicalization. We represent the two types
+of information as a multi-layered graph: the structural information forms the links across the sentence, relational phrase, and noun phrase layers; the semantic
+information forms weighted intra-layer links for each layer. We propose a graph neural network model to aggregate the representations of noun phrases and
+relational phrases through the multi-layered meta-graph structure. Experiments show that our model outperforms existing approaches on a public datasets in
+general domain.
+
+Figure 1: An Open KB can be represented as a three-layered graph. We propose to address the NP and RP canonicalization problem by learning node representations
+via graph neural network based on meta-graph structures.
+
+1 Introduction
+
+Open Knowledge Bases (Open KBs) do not require specification of ontology or relational schema, and thus can easily adapt to new domains or new data. They were
+named for being constructed by open information extraction (Open IE) systems such as ReVerb [Fader et al., 2011], OLLIE [Saha, 2017], and many others. However, Galárraga et al. [2014] argue that the noun phrases (NPs) and relational phrases (RPs) in Open KBs are often not
+canonical as they may have various forms and can hardly be linked to standard KBs (e.g., Freebase, Wikipedia). For example, "CIFS (Common Internet File System)"
+is a general-purpose information-sharing protocol formerly known as "SMB (Server Message Block)", however, Open KBs may often treat them as totally different
+NPs directly. The problem of canonicalization is to group NPs (those referring to the same entity) and RPs (those having the same semantic meaning) in the given
+Open KBs.
+
+Existing methods use text embedding algorithms assuming that the NPs (RPs) with similar contexts or similar
+surface forms, e.g., "city_of_chicago" and "chicago_area", "be_bear_in" and "be_bear_at", can be grouped together. The semantic embeddings perform better than
+feature engineering methods [Vashishth et al., 2018]. However, as the examples in Fig. 1, (a) the NPs or RPs may look different but actually they refer to the same thing in the two
+tuples: ("CIFS", be_formally_known_as, Server Message Block) and ("SMB", stand_for, Server Message Block); (b) the same surface may refer to different
+things: ("Clinton", be_bear_in, Arkansas) and ("Clinton", be_bear_in, Illinois). We argue that a better sense of the NP/RP ambiguity needs integration of (1)
+sentence-to-tuple-to-phrase structural information and (2) semantic information of contexts.
+
+We conduct the Open KB as a three-layered graph (see Fig. 1). The layers from bottom to top are of NP nodes, RP nodes, and sentence nodes. The structural
+information forms inter-layer links connecting NPs to the RP (with attributes "subject" and "object" as a tuple) and RPs to the sentences. The semantic
+information forms intra-layer links for each layer, weighted by the semantic similarity between the nodes. The semantic embedding can be obtained from GloVe,
+language models, or some open IE methods. In such three-layered knowledge graph, distinguishing (dis-)similar nodes for a given node is essential for
+canonicalization problem. Therefore we propose a novel structure, called multi-layered meta-graph, to collectively sample (dis-)similar nodes for Open KB
+canonicalization.
+
+Figure 2: The framework of multi-layered meta-graph neural network.
+
+A multi-layered meta-graph is an induced sub-graph of inter-layer and intra-layer links. Various meta-graph can be defined, while a basic meta-graph is composed
+of all the nodes and links from two Open KB relation tuples. The (dis-)similar nodes can be selected and sampled via multi-layered meta-graph structures. For
+example (see Fig. 1), the meta-graph connecting "CIFS" and "SMB" has high positive weights on intra-layer links between sentences, RPs, and NPs – it indicates
+similarity; the meta graph connecting the two "Clinton" nodes has high positive weights on sentence and RP links but negative weights on the NP-NP link – it
+indicates dissimilarity. Note that most of the meta graphs are not strong indicators.
+
+We propose a new graph neural network model, multi-layered meta-graph neural network (MGNN), to learn canonical embedding based on semantic information
+(induced into semantic embedding) and structural information (induced into meta-graph). Two phrases (i.e., NPs or RPs) of the similar canonical embeddings
+should be grouped together. Given one NP or RP, MGNN first concatenates the embeddings of its similar NPs or RPs sampled based on semantic embedding similarity
+and meta-graph structures. MGNN then aggregate these sampled nodes with a non-linear weighted transform of the concatenated embedding to update the canonical
+embedding of the target NP or RP node. The learning process is unsupervised, and we introduce a hybrid loss function to guide MGNN for effective canonical
+embedding learning.
+
+We conduct experiments on a public Open KB (from Re-Verb) [Fader et al., 2011]. Results show that our model outperforms existing approaches on OpenKB
+canonicalization.
+
+## 2 Problem Definition
+
+Open IE systems extract (subject, relation, object)-tuples from sentences to build Open KBs. Here we put the sentence into the tuple, as the task of
+canonicalization needs the full context. We define a new tuple representation:
+
+Definition 1 (Open KB Relation Tuple): A (sentence, relation, subject, object)-tuple is used to describe the relation tuple extraction, denoted by (s, r,
+e^subj, e^obj), where s in S, r in R, e^subj, e^obj in E. Here S, R, E denote the set of
+sentences, relational phrases, and noun phrases in Open KB. The subscript "subj" is for the subject role and "obj" is for object. The traditional tuple is
+(e^subj, r, e^obj).
+
+Definition 2 (Canonical Embedding): For a phrase, either an NP or RP, x in E union R, the canonical embedding is denoted by z^x in R^d, where d is the number of latent features. Ideally, two phrases of similar canonical embeddings should be grouped together and
+those of dissimilar embeddings should be separated. These embeddings will be used in a standard way [Galárraga et al., 2014; Vashishth et al., 2018], say, fed
+into clustering algorithms for Open KB canonicalization.
+
+Problem (Open KB Canonicalization): Given (a) the structural information denoted by a set of open KB relation tuples D = {(s, r, e^subj,
+e^obj)} and (b) the semantic information denoted by v^x in R^d0 (for all x in E union R union S), find the
+canonical embedding z^x for x in E union R, and then apply clustering algorithm to group NPs (those refer to the same entity)
+and RPs (those have the same semantic) for the Open KB. Here v^x is the phrase or sentence's semantic feature vector given by GloVe, language modes,
+or the open IE systems; d0 is the number of dimensions, usually d0 >= d.
+
+## 3 The Proposed Model
+
+The model design of our proposed multi-layered meta-graph neural network (MGNN) is shown in Fig. 2. Open KBs are represented as multi-layered graphs. The
+structural information forms inter-layer links and the semantic information forms intra-layer links. MGNN learns the node's canonical embeddings through the
+graph neural architecture, guided by semantic information (induced into semantic embedding) and structural information (induced into meta-graph). After that, we
+apply Hierarchical Agglomerative Clustering (HAC) [Tan et al., 2006] on the learned canonical embeddings of NPs and RPs to obtain the canonicalization for Open
+KBs.
+
+### 3.1 Multi-Layered Graph for Open KBs
+
+We use multi-layered graph instead of the traditional relational graphs (flatten network of entities) to represent Open KBs: G = {L1, L2, L3,
+E_{1,2}^subj, E_{1,2}^obj, E_{2,3}}. Li denotes the i-th layer (from bottom to top). All the three layers have
+fully linked intra-layer links, inducing the semantic information from pre-learned semantic embeddings (e.g., word2vec, GloVe). E_{i,j} denotes the
+inter-layer links. We use v^x represents the corresponding node of relation tuple unit x (x in {s, r, e^subj, e^obj}), and v^x is to
+denote the semantic embedding of v^x. V_X is to denote the nodes sets for X, where X is a set of NPs, RPs or sentences
+from S, R or E.
+
+The first layer L1 = {V_E, E_{E,E}} for NP nodes. An intra-layer link (v^{e_i}, v^{e_j}) exists between any two NP
+nodes v^{e_i} and v^{e_j}. And the weight of the intra-layer link is defined as Phi(v^{e_i}, v^{e_j}) = v^{e_i} . v^{e_j}.
+
+The second layer L2 = {V_R, E_{R,R}} for RP nodes. An intra-layer link (v^{r_i}, v^{r_j}) exists between any two RP
+nodes v^{r_i} and v^{r_j}, and the link weight is Phi(v^{r_i}, v^{r_j}) = v^{r_i} . v^{r_j}.
+
+The third layer L3 = {V_S, E_{S,S}} for sentence nodes. An intra-layer link (v^{s_i}, v^{s_j}) exists between any two
+sentence nodes v^{s_i}, v^{s_j}. The link weight is Phi(v^{s_i}, v^{s_j}) = v^{s_i} . v^{s_j}.
+
+Between layers, we have sets of inter-layer links, where E_{1,2}^subj = {(v^{e^subj}, v^r) | (s, r, e^subj, e^obj) in D},
+E_{1,2}^obj = {(v^{e^obj}, v^r) | (s, r, e^subj, e^obj) in D}, E_{2,3} = {(v^r, v^s) | (s, r, e^subj, e^obj) in
+D}.
+
+Note that two NPs of the same surface form (e.g., "Clinton") are considered as two different nodes. So, one NP node connects to only one RP node in
+G. For semantic embeddings, we use bag-of-words followed by SVD for sentences, GloVe for NPs (average vector for phrase), and BERT [Devlin et al.,
+2019] for RPs (average vector for phrase), and then do the normalization for all vectors.
+
+## 3.2 Multi-Layered Meta Graph
+
+We define a new graph structure, called multi-layered meta graph (simply named as meta-graph), which is used to sample (dis-)similar nodes for a given NP/RP
+node. These (dis-)similar nodes will be utilized to aggregate their features for canonical embedding learning and canonicalization. For convenience, we first
+define that E_G = E_{1,2}^subj union E_{1,2}^obj union E_{2,3} union E_{E,E} union E_{R,R} union
+E_{S,S}, Delta(V) = {(v_i, v_j) | v_i, v_j in V, (v_i, v_j) in E_G}, S_i^e = {s | (s, r_i, e_i^subj, e_i^obj)
+in D} and S_i^r = {s | (s, r_i, e^subj, e^obj) in D}.
+
+Basic meta-graph. As shown in Fig. 3, a basic meta-graph is composed of all the nodes and links from two Open KB relation tuples. Therefore a basic
+meta-graph is defined as G = (V, Delta(V)) where V = {v^{s1}, v^{s2}, v^{r1}, v^{r2}, v^{e1^subj}, v^{e2^subj}, v^{e1^obj}, v^{e2^obj}}.
+
+NP meta-graph. For a pair of NP nodes (green), an NP meta-graph is an extension of basic meta-graph for multiple relevant sentences. Formally, given a pair
+of NP as subjects in certain tuples e1^subj, e2^subj, suppose the corresponding RP are r1, r2. The NP meta-graph is defined as G_{e1^subj,
+e2^subj} = (V^NP, Delta(V^NP)), where V^NP = V_{S1^e} union V_{S2^e} union {v^{r1}, v^{r2}, v^{e1^obj}, v^{e2^obj}}. For a pair of object
+nodes, V^NP = V_{S1^e} union V_{S2^e} union {v^{r1}, v^{r2}, v^{e1^subj}, v^{e2^subj}}, and so G_{e1^obj, e2^obj} = (V^NP,
+Delta(V^NP)). We simply write the NP meta-graph as G_{e1, e2} = (V^NP-hat, Delta(V^NP-hat)) where V^NP-hat = V_{S1^e} union V_{S2^e} union
+{v^{r1}, v^{r2}, v^{e1-hat}, v^{e2-hat}} for later use.
+
+Figure 3: The meta-graphs connect two NP nodes or RP nodes through the inter-layer and intra-layer links.
+
+RP meta-graph. For a pair of RP nodes (orange), the RP meta-graph includes all the relevant NP nodes and sentence nodes. Formally, suppose the RP pair are
+r1 and r2. The RP meta-graph is defined as G_{r1, r2} = (V^RP, Delta(V^RP)), where V^RP = V_{S1^r} union V_{S2^r} union
+V_{E1^subj} union V_{E2^subj} union V_{E1^obj} union V_{E2^obj}, E_i^subj = {e^subj | (s,
+r_i, e^subj, e^obj) in D} and E_i^obj = {e^obj | (s, r_i, e^subj, e^obj) in D} (i = 1, 2).
+
+## 3.3 Phrase (Node) Pair Sampling via Meta-Graph
+
+In this section, we define the canonical weight Psi(e1, e2) between a pair of phrases (NP/RP nodes in graph) using their meta-graphs. Higher canonical
+weight means higher probability to group the phrase (node) pair together. Given a pair of NP nodes v^{e1} and v^{e2} with the NP meta-graph G_{e1,
+e2}. We define the canonical weight as the mean of the link weight between the sentence node sets (V_{S1^e} and V_{S2^e}), RP nodes (v^{r1} and
+v^{r2}), and NP nodes (v^{e1-hat} and v^{e2-hat}, v^{e1} and v^{e2}):
+
+Psi(v^{e1}, v^{e2}) = 1/4 (Phi-hat(V_{S1^e}, V_{S2^e}) + Phi(v^{r1}, v^{r2}) + Phi(v^{e1-hat}, v^{e2-hat}) + Phi(v^{e1}, v^{e2}))  (1)
+
+where Psi(.) is the canonical weight function and the link weight between two sentence sets is defined as follows,
+
+Phi-hat(V_{S1^e}, V_{S2^e}) = sum_{s1 in S1^e} sum_{s2 in S2^e} Phi(v^{s1}, v^{s2}) / (|S1^e| . |S2^e|) = sum_{s1 in S1} sum_{s2 in S2} v^{s1} . v^{s2} / (|S1^e| . |S2^e|)  (2)
+
+On the other hand, given a pair of RP nodes v^{r1} and v^{r2}, with the RP meta-graph G_{r1, r2}. The canonical weight between the RP nodes is
+
+Psi(v^{r1}, v^{r2}) = 1/4 (Phi-hat(V_{S1^r}, V_{S2^r}) + Phi(v^{r1}, v^{r2}) + Phi-hat(V_{E1^subj}, V_{E2^subj})
++ Phi-hat(V_{E1^obj}, V_{E2^obj}))  (3)
+
+where Phi-hat(V_{S1^r}, V_{S2^r}) is defined same as Phi-hat(V_{S1^e}, V_{S2^e}) by replacing S_i^e with S_i^r (i = 1, 2). The link weight
+between two NP sets is defined as
+
+Phi-hat(V_{E1}, V_{E2}) = sum_{e1 in E1} sum_{e2 in E2} Phi(v^{e1}, v^{e2}) / (|E1| . |E2|) = sum_{e1 in E1} sum_{e2 in E2} v^{e1} . v^{e2} / (|E1| . |E2|)  (4)
+
+Next we discuss about finding negative phrase pairs for negative sampling in modeling training process. For example, the two NPs "Clinton" actually refer to
+different persons. In their NP meta-graph, we find that the intra-layer links on sentences, RPs, and subject NPs are positively high but the link between the
+object NPs ("Arkansas" and "Illinois") is negative. So we define the negative canonical probability for a pair of NP nodes v^{e1} and v^{e2}, where higher
+one means higher probability of NPs referring to different things:
+
+Psi^-(v^{e1}, v^{e2}) = sigma( -2 . Phi(v^{e1-hat}, v^{e2-hat}) / (Phi-hat(V_{S1^{e1-hat}}, V_{S2^{e2-hat}}) + Phi(v^{r1},
+v^{r2})) )  (5)
+
+where we use Psi^-(.) as a function to negative canonical probability and sigma is a sigmoid function. Given a meta-graph of a NP pair (e.g., both
+as subjects), when we found extremely high similarity in sentence pair and RP pair while extreme low similarity in the other NP pair (both as objects), it
+indicates high probability of the NP pair referring to different things (i.e., negative NP pair).
+
+Similarly, given the RP meta-graph of v^{r1} and v^{r2}, the function to negative canonical probability is
+
+Psi^-(v^{r1}, v^{r2}) = sigma( -2 . min(Phi-hat(V_{eps1^subj}, V_{eps2^subj}),
+Phi-hat(V_{eps1^obj}, V_{eps2^obj})) / (Phi-hat(V_{S1^subj}, V_{S2^subj}) +
+max(Phi-hat(V_{eps1^subj}, V_{eps2^subj}), Phi-hat(V_{eps1^obj},
+V_{eps2^obj}))) )  (6)
+
+Complexity analysis. It takes O(N^2) time to compute canonical weights of all NP pairs and RP pairs. In practice, we first sort the similarity between
+sentences, RPs and NPs. Then we adopt early-stop strategy to refuse to calculate the canonical weight of the rest pairs. It cost a reasonable time in fact even
+has a O(N^2) time complexity.
+
+## 3.4 Canonical Embedding Aggregation in Multi-Layered GNN
+
+We extend GraphSAGE [Hamilton et al., 2017], a sampling and aggregation-based GNN model to the multi-layered graph settings. Given a phrase x in E
+union R along with its node v^x in V_E union V_R, we initialize the canonical embedding with the semantic embedding:
+
+h_x^0 <- v^x.  (7)
+
+The next step is to weighted sample a set of v^x's "neighboring nodes" N(v^x) = N^Psi(v^x) union N^Phi(v^x), where
+N(v^x) includes the node samples from both the meta-graph based canonical weight distribution (obtained by Psi(v^x, .)) and intra-layer
+weight distribution (obtained by Phi(v^x, .)).
+
+Suppose h_x^{k-1} is the canonical embedding of node v^x at the (k-1)-th GNN layer. We define
+
+M_x^{k-1} = [h_y^{k-1}, for all y in N(v^x)] in R^{|N(v^x)| x d},  (8)
+
+whose rows are the embeddings of neighbor node samples. Then, we apply mean pooling aggregators to transform it into a d-dimensional vector for the aggregated
+v^x's neighboring information at the k-th GNN layer:
+
+h_{N(v^x)}^k = AGGREGATE_k(M_x^{k-1}).  (9)
+
+Different GNN layers may choose different aggregators. The next step is to concatenate the node's feature vector at the
+(k-1)-th layer and the neighboring feature vector at the k-th layer, and to multiply with a weighted matrix W^k (W^k in
+R^{2d0 x d} if k=1; otherwise, W^k in R^{2d x d}), do a non-linear transform with sigma and normalization.
+
+h_x^k = sigma(W^k . CONCAT(h_x^{k-1}, h_{N(v^x)}^k)), h_x^k = h_x^k / ||h_x^k||_2.  (10)
+
+After K iterations, the final canonical embedding is denoted by z^x = h_x^K. Finally, we apply the Hierarchical Agglomerative
+Clustering (HAC) on z^x, x in E union R for open KB canonicalization.
+
+## 3.5 Hybrid Loss in Multi-Layered GNN
+
+We introduce the loss function to supervise the multi-layered GNN for effective canonical embedding learning. To design the loss, we have the following
+assumptions: (1) As defined before, a pair of phrases, either NPs or RPs, would have similar canonical embeddings if they have high canonical weight
+Psi(v^{e1}, v^{e2}), Psi(v^{r1}, v^{r2}), because the meta-graph structure supports their grouping. (2) A pair of phrases should have dissimilar canonical
+embeddings if they have high negative canonical probability Psi^-(v^{e1}, v^{e2}), Psi^-(v^{r1}, v^{r2}), because the meta-graph structure supports
+the separation. (3) Besides the meta-graph structures, intra-layer link weights on L1 or L2 (semantic similarity) indicate the grouping/separation:
+positive, high link weight indicates grouping and thus similar canonical embeddings, and negative, low link weight indicates separation and dissimilar canonical
+embeddings. (4) Due to the phrase ambiguity, the pure semantic similarity is not as trustworthy as the meta-graph structure, and thus generates high recall but
+low precision. So, if we find four sets of phrase pairs:
+
+- D_{meta,+}: its phrase pairs (x, y) have high canonical weight Psi(v^x, v^y);
+- D_{meta,-}: its phrase pairs (x, y) have high negative canonical probability Psi^-(v^x, v^y);
+- D_{intra,+}: its phrase pairs (x, y) have positive, high semantic similarity Phi(v^x, v^y);
+- D_{intra,-}: its phrase pairs (x, y) have negative, low semantic similarity Phi(v^x, v^y).
+
+We define a hybrid loss function as follows, which will be minimized to train the parameters (i.e., aggregation and matrix W^k) of MGNN model:
+
+L = alpha L1 + beta L2 + (1 - alpha - beta) L3  (11)
+
+where alpha and beta are hyper-parameters and
+
+L1 = sum_{(x1,y1) in D_{meta,+}, (x2,y2) in D_{intra,+}} max(0, z^{x2} . z^{y2} - z^{x1} . z^{y1} + gamma1),
+L2 = sum_{(x1,y1) in D_{intra,+}, (x2,y2) in D_{intra,-}} max(0, z^{x2} . z^{y2} - z^{x1} . z^{y1} + gamma2),
+L3 = sum_{(x1,y1) in D_{intra,-}, (x2,y2) in D_{meta,-}} max(0, z^{x2} . z^{y2} - z^{x1} . z^{y1} + gamma3),
+
+where gamma_i (i = 1, 2, 3) are hyper-parameters.
+
+# 4 Experiments
+
+## 4.1 Experimental Setup
+
+### Datasets
+
+ReVerb45K [Vashishth et al., 2018] has 45K relation tuples, 89K NPs, 21.6K RPs, and 106.4K sentences. The gold entities were obtained by linking NPs in the
+tuples to Freebase, resulting 7.5K gold entities. However, the dataset has no gold relation for canonical RPs. So we do quantitative analysis for NP
+canonicalization and qualitative analysis for RP canonicalization. We randomly sampled 20% entities and used the associated tuples as the validation set. And
+the rest of the data was used for both unsupervised learning and test (i.e., test set).
+
+### Evaluation Metrics
+
+Following [Galárraga et al., 2014; Vashishth et al., 2018], we use macro-, micro- and pairwise metrics for evaluating Open KB canonicalization methods. In all
+cases, F1 measure is given as the harmonic mean of precision and recall.
+
+### Baseline Methods
+
+For NP canonicalization, we compare MGNN with the following competitive methods:
+
+- Morphological Normalization [Fader et al., 2011] applies normalization operations; Paraphrase Database (PPDB) grouped two NPs together if they share a
+common paraphrase in PPDB 2.0 [Pavlick et al., 2015];
+- Galárraga [Galárraga et al., 2014] used IDF token similarity, Jaro-Winkler similarity metric and Attribute Overlap respectively, along with hierarchy
+clustering method to canonicalize OpenKB.
+- GloVe [Pennington et al., 2014] method represented NPs with pre-trained embeddings;
+- HolE [Nickel et al., 2016] has been successfully applied for link prediction in KBs;
+- CESI [Vashishth et al., 2018] is a novel side information based embedding learning method for canonicalizing Open KBs. CESI solves a joint objective to
+learn noun and relation phrase embeddings, while utilizing relevant side information in a principled manner. CESI is now the state-of-the-art method on Open KB
+canonicalization. HolE is the main architecture of CESI, so we denote CESI as HolE + Side Info.
+
+## 4.2 Results on ReVerb45K
+
+### Overall Performance
+
+Table 1 shows that the proposed MGNN outperforms all the competitive methods on the average result of the three evaluation metrics (i.e., macro-, micro- and
+pairwise-F1 score). Compared to GloVe, MGNN improves average F1 score relatively by 2.4% (by 1.4% on macro, by 0.6% on micro, and by 5.2% on pairwise,
+respectively). Investigating actual number of gold entities and precision/recall, MGNN successfully finds 225 more gold entities than GloVe and assigns 584 more
+NPs to the correct clusters. It significantly improves the precision of pairwise prediction (by 11.7%). HolE only uses structure information to update
+embeddings, weakening the use of semantic information in Open KBs. Semantic embeddings (GloVe) are more effective to do NP canonicalization
+than HolE. MGNN aggregates both semantic and structural information, resulting the best performance.
+
+| Methods | Macro | Micro | Pair | Aver. |
+| --- | --- | --- | --- | --- |
+| Galárraga-Attr | 75.1 | 20.1 | 0.2 | 31.8 |
+| Galárraga-StrSim | 69.9 | 51.7 | 0.5 | 40.7 |
+| Galárraga-IDF | 71.6 | 50.8 | 0.5 | 41.0 |
+| Morph Norm | 1.4 | 77.7 | 75.1 | 51.4 |
+| PPDB | 46.0 | 45.4 | 64.2 | 51.9 |
+| HolE (Random) | 5.4 | 74.6 | 50.9 | 43.6 |
+| HolE (GloVe) | 33.5 | 75.8 | 51.0 | 53.4 |
+| GloVe | 56.3 | 81.8 | 77.0 | 71.7 |
+| MGNN (Ours) | 57.1 | 82.3 | 81.0 | 73.5 |
+| HolE (GloVe) + Side Info | 62.7 | 84.4 | 81.9 | 76.3 |
+| MGNN + Side Info (Ours) | 66.7 | 86.3 | 81.2 | 78.3 |
+
+Table 1: The MGNN model performs the best on NP canonicalization in ReVerb45k.
+
+The feature-based methods by Galárraga et al. [2014] have competitive macro-F1 score but extremely low pairwise-F1. This is because most of the gold entities
+have very few NPs in the ReVerb45K, so they can be captured by the feature-based methods. These methods missed the gold entities that were frequently mentioned
+in the corpus like person names. Another reason is that ReVerb45K has a considerably large number of entities and a comparatively smaller number of relation
+tuples (89K vs 45K). These methods are more likely to put two NPs together if they share an uncommon token. So, the accuracy relies heavily on the quality of
+document frequency estimation though we may have a small number of tuples.
+
+Side information could be useful as shown in previous work [Vashishth et al., 2018], including WordNet, PPDB, and information obtained from entity linking and
+morph normalization. We implement a MGNN model equipped with the side information. It improves average F1 score relatively by 2.6% over CESI (which is HolE
+being equipped with the side information). The MGNN model achieves a significantly bigger macro-F1 score (by +6.4% over the best baseline). The MGNN achieves
+new state-of-the-art on ReVerb45k Open KB canonicalization.
+
+### Ablation Study
+
+Table 2 compares the variants of the proposed model to evaluate the effectiveness of the following components: (1) meta-graph based hybrid loss, by discarding
+one of the three loss terms Li (i = 1, 2, 3); (2) meta-graph based canonical embedding aggregation, by removing the meta-graph based neighbor set
+N^Psi in MGNN; (3) graph neural network architecture, by discarding GNN and only using the proposed loss function to update semantic
+embeddings.
+
+Meta-graph based hybrid loss: We observe that MGNN with all the three loss terms consistently performs better than the models that discard any of them. When
+L2 is missing, the performance is very poor and worse than the baselines. The reason is that the semantic similarity plays the most significant
+role in NP canonicalization though not perfect.
+
+|  | Macro | Micro | Pair | Average |
+| --- | --- | --- | --- | --- |
+| MGNN | 57.1 | 82.3 | 81.0 | 73.5 |
+| w/o loss L1 | 56.1 | 81.0 | 79.5 | 72.2 |
+| w/o loss L2 | 41.3 | 74.6 | 68.4 | 61.4 |
+| w/o loss L3 | 55.8 | 80.9 | 79.3 | 72.0 |
+| w/o loss L1, L3 | 54.9 | 80.3 | 77.6 | 70.9 |
+| w/o N-Psi | 53.1 | 80.2 | 77.0 | 70.1 |
+| w/o GNN | 58.3 | 79.1 | 69.5 | 69.0 |
+
+Table 2: Ablation study on the MGNN model.
+
+Two pure RP clusters: {announce acquisition of, acquire the asset of, announce purchase of, become sole owner of, buy control interest in, announce takeover of};
+{be the national language of, be the language of, be the primary language use in, be speak in, be the main language of, be an official ...}.
+Two impure RP clusters: {be a citizen of, may have be bear in, have grow up in, have be bear in};
+{be president of, be crown king of, become leader of, become prime minister of}.
+Table 3: RP canonicalization cases on ReVerb45K.
+
+Additional loss term of L1 or L3 makes a relative F1 improvement by 1.5-1.8%. Adding both L1 and L3 improves F1
+relatively by 3.6%. It demonstrates the importance of the hybrid loss design, and indicates that the complementary of loss terms for learning canonical
+embeddings.
+
+Meta-graph based canonical embedding aggregation: Given the first row (MGNN) and the 5th row (MGNN w/o N^Psi) in Table 2, one can easily tell
+the improvement brought by the embedding aggregation from meta-graph based neighbors: relatively by 4.9% on average F1.
+
+Graph neural network architecture: Without using the GNN model, the average F1 score would drop relatively by 6.5%. Moreover, the pairwise-F1 would drop
+relatively by 16.5%. So the GNN model, which aggregates the context for each node into its canonical embedding, plays an important role in NP canonicalization.
+Without GNN, the macro-F1 is high but the micro- and pairwise-F1 are very low because ReVerb45K is sparse with a large number of entities and a comparatively
+small number of relation tuples.
+
+Qualitative Analysis on RP Canonicalization
+
+We find a few interesting clusters in RP canonicalization. Table 3 presents examples. We have two types of clusters: (1) pure clusters where the RPs are well
+clustered and refer to one relation and (2) impure clusters where the RPs are not correctly clustered. In the pure clusters, we can see that MGNN can group RPs
+even though they have different surface forms, e.g., "announce_acquisition_of" and "buy_control_interest_in", both referring to the acquisition relation.
+Another example is "be the language of" and "be speak in", both referring to the native language relation. In
+impure RP clusters, MGNN may be confused by relevancy: "be_a_citizen_of" and "have_grow_up_in" refer to relevant but not the same relation. Grouping
+"be_president_of" and "become_prime_minister_of" is wrong though makes some sense. This needs to be addressed in future work.
+
+5 Related Work
+
+Open IE: OpenIE systems extend information extraction to open domains without requiring any relation-specific schema in advance [Fader et al., 2011; Angeli
+et al., 2015; Stanovsky et al., 2018; Jiang et al., 2019]. ReVerb [Fader et al., 2011] restricted the relation to verbal phrases. Early systems prefer to apply
+rule-based techniques to extract fact tuples [Angeli et al., 2015]. Stanovsky et al. [2018] obtained labeled OpenIE data from semantic role labeling.
+
+KB Canonicalization and Entity Linking: Ontological KB canonicalization has been studied for long [Krishnamurthy and Mitchell, 2011; Pujara et al., 2013].
+Concept Resolver took use of the "one sense per category" assumption which states that an entity mention refers to at most one concept in ontology
+[Krishnamurthy and Mitchell, 2011]. Knowledge Graph Identification is to produce a consistent Knowledge Graph by performing entity resolution, entity
+classification, and link prediction jointly [Pujara et al., 2013]. Pujara et al. [2013] incorporated multiple extraction sources and ontological information to
+infer the most probable knowledge graph. These approaches require additional information in the form of an ontology of relations, which is not available for
+Open KB. For Open KB canonicalization, Galárraga et al. [2014] performed entity mention canonicalization over manually-defined feature spaces. Wu et al. [2018]
+speeded up the canonicalization methods in practice. Entity linking and named entity disambiguation aim at mapping entity mention to an existing KB such as
+Wikipedia or Freebase. Most approaches [Sil et al., 2018; Raiman and Raiman, 2018; Murty et al., 2018; Ng, 2017] generated a list of candidate entities for each
+entity mention and re-rank them.
+
+Meta-Graph Analysis: Zhao et al. [2017] first introduced the concept of meta-graph to heterogeneous information network to build recommender systems. They
+used meta-graph as features to measure the node similarity. Yang et al. [2018] used meta-graph to learn the embedding of nodes in heterogeneous information
+networks. Most previous studies used meta-graph as a feature. We use meta-graph as an important structure indicating canonical properties in a multi-layered
+graph representation of Open KB.
+
+6 Conclusions
+
+We proposed a multi-layered meta-graph based graph neural network model (MGNN) for Open KB canonicalization. MGNN integrates semantic information (intra-layer
+links) and structural information (inter-layer links) through canonical embedding aggregation. It adapted a meta-graph based neighbor acquisition and learned
+node canonical embedding with meta-graph based hybrid loss. Our model outperforms baselines on a general Open KB dataset.
+
+References
+
+[Angeli et al., 2015] Gabor Angeli, Melvin Jose Johnson Premkumar, and Christopher D Manning. Leveraging linguistic structure for open domain information extraction. In ACL, pages 344-354, 2015.
+[Devlin et al., 2019] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. Bert: Pre-training of deep bidirectional transformers for language understanding. In NAACL, 2019.
+[Fader et al., 2011] Anthony Fader, Stephen Soderland, and Oren Etzioni. Identifying relations for open information extraction. In Proceedings of the conference on empirical methods in natural language processing, pages 1535-1545. Association for Computational Linguistics, 2011.
+[Galárraga et al., 2014] Luis Galárraga, Geremy Heitz, Kevin Murphy, and Fabian M Suchanek. Canonicalizing open knowledge bases. In Proceedings of the 23rd acm international conference on conference on information and knowledge management, pages 1679-1688. ACM, 2014.
+[Hamilton et al., 2017] Will Hamilton, Zhitao Ying, and Jure Leskovec. Inductive representation learning on large graphs. In Advances in Neural Information Processing Systems, pages 1024-1034, 2017.
+[Jiang et al., 2019] Tianwen Jiang, Tong Zhao, Bing Qin, Ting Liu, Nitesh V Chawla, and Meng Jiang. The role of "condition": a novel scientific knowledge graph representation and construction model. In Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining. ACM, 2019.
+[Krishnamurthy and Mitchell, 2011] Jayant Krishnamurthy and Tom M Mitchell. Which noun phrases denote which concepts? In Proceedings of the 49th Annual Meeting of the Association for Computational Linguistics: Human Language Technologies-Volume 1, pages 570-580. Association for Computational Linguistics, 2011.
+[Mikolov et al., 2013] Tomas Mikolov, Ilya Sutskever, Kai Chen, Greg S Corrado, and Jeff Dean. Distributed representations of words and phrases and their compositionality. In Advances in neural information processing systems, pages 3111-3119, 2013.
+[Murty et al., 2018] Shikhar Murty, Patrick Verga, Luke Villnis, Irena Radovanovic, and Andrew McCallum. Hierarchical losses and new resources for fine-grained entity typing and linking. In Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 97-109, 2018.
+[Ng, 2017] Vincent Ng. Machine learning for entity coreference resolution: a retrospective look at two decades of research. In Proceedings of the Thirty-First AAAI Conference on Artificial Intelligence, pages 4877-4884. AAAI Press, 2017.
+[Nickel et al., 2016] Maximilian Nickel, Lorenzo Rosasco, and Tomaso Poggio. Holographic embeddings of knowledge graphs. In Thirtieth Aaai conference on artificial intelligence, 2016.
+[Pavlick et al., 2015] Ellie Pavlick, Pushpendre Rastogi, Juri Ganitkevitch, Benjamin Van Durme, and Chris Callison-Burch. Ppdb 2.0: Better paraphrase ranking, fine-grained entailment relations, word embeddings, and style classification. In Proceedings of the 53rd Annual Meeting of the Association for Computational Linguistics and the 7th International Joint Conference on Natural Language Processing (Volume 2: Short Papers), volume 2, pages 425-430, 2015.
+[Pennington et al., 2014] Jeffrey Pennington, Richard Socher, and Christopher Manning. Glove: Global vectors for word representation. In Proceedings of the 2014 conference on empirical methods in natural language processing (EMNLP), pages 1532-1543, 2014.
+[Pujara et al., 2013] Jay Pujara, Hui Miao, Lise Getoor, and William Cohen. Knowledge graph identification. In International Semantic Web Conference, pages 542-557. Springer, 2013.
+[Raiman and Raiman, 2018] Jonathan Raphael Raiman and Olivier Michel Raiman. Deeptye: multilingual entity linking by neural type system evolution. In Thirty-Second AAAI Conference on Artificial Intelligence, 2018.
+[Saha, 2017] IE Swarnadeep Saha. Bootstrapping for numerical open. 2017.
+[Sil et al., 2018] Avirup Sil, Gourab Kundu, Radu Florian, and Wael Hamza. Neural cross-lingual entity linking. In Thirty-Second AAAI Conference on Artificial Intelligence, 2018.
+[Stanovsky et al., 2018] Gabriel Stanovsky, Julian Michael, Luke Zettlemoyer, and Ido Dagan. Supervised open information extraction. In NAACL, volume 1, pages 885-895, 2018.
+[Tan et al., 2006] Pang-Ning Tan, Michael Steinbach, and Vipin Kumar. Introduction to data mining. 2006.
+[Vashishth et al., 2018] Shikhar Vashishth, Prince Jain, and Partha Talukdar. Cesi: Canonicalizing open knowledge bases using embeddings and side information. In Proceedings of the 2018 World Wide Web Conference on World Wide Web, pages 1317-1327. International World Wide Web Conferences Steering Committee, 2018.
+[Wu et al., 2018] Tien-Hsuan Wu, Zhiyong Wu, Ben Kao, and Pengcheng Yin. Towards practical open knowledge base canonicalization. In Proceedings of the 27th ACM International Conference on Information and Knowledge Management, pages 883-892. ACM, 2018.
+[Yang et al., 2018] Carl Yang, Yichen Feng, Pan Li, Yu Shi, and Jiawei Han. Meta-graph based hin spectral embedding: Methods, analyses, and insights. In 2018 IEEE International Conference on Data Mining (ICDM), pages 657-666. IEEE, 2018.
+[Zhao et al., 2017] Huan Zhao, Quanming Yao, Jianda Li, Yangqiu Song, and Dik Lun Lee. Meta-graph based recommendation fusion over heterogeneous information networks. In Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pages 635-644. ACM, 2017.

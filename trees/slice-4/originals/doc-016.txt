@@ -1,0 +1,19 @@
+SOURCE: https://pubmed.ncbi.nlm.nih.gov/12399590/
+FETCHED VIA: browser.open page text (extracted text, not raw HTTP bytes)
+TITLE: Network motifs: simple building blocks of complex networks
+SCOPE NOTE: This is the PubMed abstract/metadata page only, not the full paper text. The abstract below is the complete scientific content available at this URL.
+
+Citation: Science. 2002 Oct 25;298(5594):824-7.
+DOI: 10.1126/science.298.5594.824
+PMID: 12399590
+Authors: R Milo, S Shen-Orr, S Itzkovitz, N Kashtan, D Chklovskii, U Alon
+Affiliation: Departments of Physics of Complex Systems and Molecular Cell Biology, Weizmann Institute of Science, Rehovot, Israel 76100.
+Publication types: Research Support, Non-U.S. Gov't
+
+## Abstract
+
+Complex networks are studied across many fields of science. To uncover their structural design principles, we defined "network motifs," patterns of interconnections occurring in complex networks at numbers that are significantly higher than those in randomized networks. We found such motifs in networks from biochemistry, neurobiology, ecology, and engineering. The motifs shared by ecological food webs were distinct from the motifs shared by the genetic networks of Escherichia coli and Saccharomyces cerevisiae or from those found in the World Wide Web. Similar motifs were found in networks that perform information processing, even though they describe elements as different as biomolecules within a cell and synaptic connections between neurons in Caenorhabditis elegans. Motifs may thus define universal classes of networks. This approach may uncover the basic building blocks of most networks.
+
+## MeSH terms
+
+Algorithms; Animals; Caenorhabditis elegans / anatomy & histology; Caenorhabditis elegans / physiology; Electronics; Escherichia coli / genetics; Food Chain; Gene Expression Regulation; Internet; Nerve Net / physiology; Neurons / physiology; Saccharomyces cerevisiae / genetics; Synapses / physiology.

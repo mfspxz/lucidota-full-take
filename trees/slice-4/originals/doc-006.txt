@@ -1,0 +1,192 @@
+SOURCE: https://www.alphaxiv.org/abs/2105.09613v1
+FETCHED VIA: browser.open page text (extracted text, not raw HTTP bytes; alphaXiv overview/summary of the paper, not the paper PDF itself)
+TITLE: FreshDiskANN: A Fast and Accurate Graph-Based ANN Index for Streaming Similarity Search | alphaXiv
+
+Submitted 20 May 2021
+
+## Abstract
+
+Approximate nearest neighbor search (ANNS) is a fundamental building block in
+information retrieval with graph-based indices being the current
+state-of-the-art and widely used in the industry. Recent advances in
+graph-based indices have made it possible to index and search billion-point
+datasets with high recall and millisecond-level latency on a single commodity
+machine with an SSD.
+
+However, existing graph algorithms for ANNS support only static indices that
+cannot reflect real-time changes to the corpus required by many key real-world
+scenarios (e.g. index of sentences in documents, email, or a news index). To
+overcome this drawback, the current industry practice for manifesting updates
+into such indices is to periodically re-build these indices, which can be
+prohibitively expensive.
+
+In this paper, we present the first graph-based ANNS index that reflects
+corpus updates into the index in real-time without compromising on search
+performance. Using update rules for this index, we design FreshDiskANN, a
+system that can index over a billion points on a workstation with an SSD and
+limited memory, and support thousands of concurrent real-time inserts, deletes
+and searches per second each, while retaining >95% 5-recall@5. This
+represents a 5-10x reduction in the cost of maintaining freshness in indices
+when compared to existing methods.
+
+Our new overview generator adds more detail and page citations
+
+## Introduction
+
+Approximate Nearest Neighbor Search (ANNS) is a fundamental task in information retrieval, machine learning, and data mining. It enables efficient similarity
+search in high-dimensional spaces by finding data points that are "close" to a given query point. While graph-based ANNS indices have emerged as the
+state-of-the-art approach for static datasets, they perform poorly when data is frequently updated—a common scenario in real-world applications like enterprise
+search and email indexing.
+
+Figure 1: Performance degradation of static graph indices (HNSW, Vamana, NSG) with different deletion policies over time. The recall significantly drops as more batches are processed.
+
+FreshDiskANN addresses this critical limitation by introducing a novel graph-based ANNS index that efficiently supports real-time updates while maintaining high
+search quality. Developed by researchers from Microsoft Research India and Carnegie Mellon University, this system can handle a billion-point index on a single
+commodity machine with limited memory (128GB RAM, 2TB SSD) while supporting thousands of concurrent operations per second.
+
+## The Challenge of Dynamic ANNS
+
+Existing graph-based indices like HNSW, NSG, and Vamana are primarily designed for static datasets. Their performance significantly degrades when faced with
+dynamic updates, as shown in Figure 1. The core challenge lies in maintaining the navigability of the graph structure when points are added or removed.
+
+A naive approach to handling updates is to rebuild the index periodically. However, this is prohibitively expensive for large datasets, requiring substantial
+computational resources and causing service disruptions. Alternative methods like Locality Sensitive Hashing (LSH) support updates but are memory-intensive or
+suffer from high query latencies.
+
+The "fresh-ANNS" problem requires an index that can:
+
+1. Support efficient inserts and deletes in real-time
+2. Maintain high search quality (recall) over time
+3. Operate with low latency and high throughput
+4. Scale to billions of points on commodity hardware
+
+## FreshVamana Algorithm
+
+FreshDiskANN's core innovation is the FreshVamana algorithm, which extends the static Vamana graph construction algorithm to support efficient updates. The key
+insight is to use a relaxed pruning strategy based on the α-RNG (Relative Neighborhood Graph) property to maintain graph navigability.
+
+The α-RNG property determines which edges to keep in the graph based on a distance threshold parameter (α). A higher α value results in a denser graph with more
+connections, which improves navigability but increases memory usage and potentially slows down searches.
+
+Figure 2: Effect of α parameter on recall stability for SIFT1M and Deep1M datasets. Higher α values (1.1-1.3) maintain stable recall over time compared to α=1 (traditional Vamana).
+
+As shown in Figure 2, using α values between 1.1 and 1.3 results in stable recall performance over time, even as the index undergoes numerous insertion and
+deletion cycles. In contrast, the standard Vamana approach (α=1) shows a significant degradation in recall as more updates are processed.
+
+The insertion algorithm in FreshVamana works as follows:
+
+1. Query the index to find the nearest neighbors of the new point
+2. Generate candidate out-neighbors based on these nearest neighbors
+3. Prune the candidate list using the α-RNG property
+4. Add bidirectional edges between the new point and its pruned neighbors
+
+For deletions, FreshVamana employs a lazy approach:
+
+1. Add deleted points to a DeleteList
+2. During search, skip points in the DeleteList
+3. Periodically process the DeleteList to physically remove deleted points and update affected edges
+
+## FreshDiskANN System Architecture
+
+The FreshDiskANN system scales FreshVamana to billion-point indices by leveraging both memory and SSD storage. It consists of three primary components:
+
+1. **Long-Term Index (LTI)**: An SSD-resident index storing the bulk of the data and graph structure.
+2. **Temporary Index (TempIndex)**: An in-memory FreshVamana index storing recent updates.
+3. **DeleteList**: A list of points that have been deleted but are still present in the graph.
+
+Search queries are executed by first searching the in-memory TempIndex and then the SSD-resident LTI, merging the results to find the true nearest neighbors.
+This hybrid approach balances memory usage and search performance, enabling the system to scale to billion-point datasets on commodity hardware.
+
+## Streaming Merge Procedure
+
+A key challenge in maintaining an SSD-resident index is efficiently updating it without incurring excessive random writes, which are particularly expensive on
+SSDs. FreshDiskANN introduces the StreamingMerge procedure, a novel two-pass algorithm for merging the in-memory TempIndex with the SSD-resident LTI.
+
+The StreamingMerge procedure operates as follows:
+
+1. **First Pass**: Read all vectors and graph edges from the LTI and TempIndex sequentially
+2. **Compute Updated Graph**: Apply insertions and deletions to the graph
+3. **Second Pass**: Write the updated vectors and graph back to the SSD
+
+This approach is highly efficient because it minimizes random I/O operations, reducing the merge time by up to 10x compared to naive approaches. Figure 3 shows
+the scalability of the merge operation with increasing numbers of threads.
+
+## Performance Evaluation
+
+The researchers conducted extensive experiments on several datasets, including SIFT1M, Deep1M, GIST1M, and SIFT100M, to evaluate FreshDiskANN's performance
+across various dimensions.
+
+### Recall Stability
+
+Figure 4 demonstrates the superior recall stability of FreshDiskANN compared to traditional methods when processing long streams of insertions and deletions.
+
+### Search Latency Comparison
+
+The researchers compared FreshVamana with the standard Vamana algorithm across different recall targets and datasets. As shown in Figure 5, FreshVamana achieves
+similar latency-recall trade-offs despite the additional overhead of supporting dynamic updates.
+
+### Update Performance
+
+The system can handle thousands of concurrent operations per second with minimal impact on search performance. Figure 6 shows the search latency during
+different phases of operation (delete, insert, and merge).
+
+### Scalability
+
+FreshDiskANN demonstrates excellent scalability in both search throughput and merge performance. As shown in Figure 3, search throughput scales almost linearly
+with the number of threads when no updates are being processed. Additionally, the StreamingMerge procedure can efficiently handle larger index sizes with only
+moderate increases in merge time (Figure 7).
+
+Figure 7: Relative merge time for different index sizes across datasets. Even with 50% index size, merge time increases sublinearly.
+
+## Real-World Applications
+
+FreshDiskANN is particularly well-suited for real-world applications where data is frequently updated and search queries need to reflect the most up-to-date
+information:
+
+1. **Enterprise Search**: Documents are constantly added, updated, and deleted in enterprise environments. FreshDiskANN enables users to search across the
+latest versions of documents without waiting for periodic index rebuilds.
+2. **Email Search**: Email systems receive a continuous stream of new messages while old ones may be deleted. FreshDiskANN allows users to search their latest
+emails with high accuracy and low latency.
+3. **E-commerce Product Search**: In e-commerce platforms, product catalogs change frequently as new products are added and old ones are removed. FreshDiskANN
+enables customers to search across the most current product inventory.
+4. **Media Recommendation**: Content libraries are regularly updated with new items. FreshDiskANN enables recommendation systems to incorporate the latest
+content into their suggestions without delay.
+
+## Comparison with Existing Methods
+
+FreshDiskANN offers several advantages over existing approaches to dynamic ANNS:
+
+1. **Memory Efficiency**: Unlike LSH-based methods that require significant RAM, FreshDiskANN uses a hybrid memory-SSD approach to scale to billions of points
+on a single machine.
+2. **Search Quality**: FreshDiskANN maintains high recall (95%+) even after processing thousands of updates, outperforming naive dynamic adaptations of static
+indices.
+3. **Latency**: The system achieves millisecond-scale query latencies, comparable to state-of-the-art static indices.
+4. **Throughput**: FreshDiskANN supports thousands of concurrent operations per second, making it suitable for high-traffic applications.
+5. **Cost-Effectiveness**: By reducing hardware requirements (a single machine per billion points), FreshDiskANN achieves a 5-10x reduction in the cost of
+maintaining fresh ANNS indices compared to existing methods.
+
+## Conclusion
+
+FreshDiskANN represents a significant advancement in the field of approximate nearest neighbor search. By addressing the critical challenge of supporting
+dynamic updates in graph-based indices, it enables a wide range of applications that require real-time updates to their search functionality.
+
+The system combines algorithmic innovations (FreshVamana, StreamingMerge) with efficient system design to achieve high performance, scalability, and memory
+efficiency on commodity hardware. With its ability to maintain a billion-point index on a single machine while supporting thousands of concurrent operations per
+second, FreshDiskANN offers a practical and cost-effective solution to the "fresh-ANNS" problem.
+
+As data volumes continue to grow and real-time search becomes increasingly important, systems like FreshDiskANN will play a crucial role in enabling efficient
+and accurate similarity search across dynamically changing datasets.
+
+## Relevant Citations
+
+Malkov, Y. A., & Yashunin, D. A. (2016). Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs. arXiv
+preprint arXiv:1603.09320. This citation introduces the HNSW graph-based ANNS algorithm, which FreshDiskANN builds upon and modifies to create a dynamic index that supports real-time updates.
+
+Subramanya, S. J., Devvrit, F., Kadekodi, R., Krishnawamy, R., & Simhadri, H. V. (2019). DiskANN: Fast accurate billion-point nearest neighbor search on a
+single node. In Advances in Neural Information Processing Systems (pp. 13748-13758). This work presents DiskANN, which uses the α-RNG graph property to achieve efficiency in SSD-based ANNS. FreshDiskANN leverages α-RNG graphs and extends them to the dynamic setting.
+
+Fu, C., Xiang, C., Wang, C., & Cai, D. (2019). Fast approximate nearest neighbor search with the navigating spreading-out graphs. Proceedings of the VLDB
+Endowment, 12(5), 461-474. This citation describes the NSG algorithm. FreshDiskANN references NSG and compares its performance when subjected to simple graph update rules for insertions and deletions.
+
+Sundaram, N., Turmukhametova, A., Satish, N., Mostak, T., Indyk, P., Madden, S., & Dubey, P. (2013). Streaming similarity search over one billion tweets using
+parallel locality-sensitive hashing. Proceedings of the VLDB Endowment, 6(14), 1930-1941. This work details PLSH, a state-of-the-art system for streaming similarity search based on LSH. FreshDiskANN aims to provide streaming updates at a reduced cost relative to PLSH.

@@ -1,0 +1,495 @@
+SOURCE: https://arxiv.org/html/2603.20622v1
+FETCHED VIA: browser.open page text (extracted text, not raw HTTP bytes; line-wrapping joined, math notation as extracted)
+TITLE: Incremental GNN Embedding Computation on Streaming Graphs
+
+# Incremental GNN Embedding Computation on Streaming Graphs
+
+Qiange Wang1, Haoran Lv2, Yanfeng Zhang2, Weng-Fai Wong1, Bingsheng He1
+Affiliation: 1National University of Singapore, Singapore; 2School of Computer Science and Engineering, Northeastern University, Shenyang, China
+wangqiange94@gmail.com; {2401878@stu, zhangyf@mail}.neu.edu.cn; {dscwwf, dcsheb}@nus.edu.sg
+
+## Abstract
+
+Graph Neural Network (GNN) on streaming graphs has gained increasing popularity. However, its practical deployment remains challenging, as the inference process
+relies on Runtime Embedding Computation (RTEC) to capture recent graph changes. This process incurs heavyweight multi-hop graph traversal overhead,
+which significantly undermines computation efficiency. We observe that the intermediate results for large portions of the graph remain unchanged during graph
+evolution, and thus redundant computations can be effectively eliminated through carefully designed incremental methods. In this work, we propose an efficient
+framework for incrementalizing RTEC on streaming graphs. The key idea is to decouple GNN computation into a set of generalized, fine-grained
+operators and safely reorder them, transforming the expensive full-neighbor GNN computation into a more efficient form over the affected subgraph. With this
+design, our framework preserves the semantics and accuracy of the original full-neighbor computation while supporting a wide range of GNN models with complex
+message-passing patterns. To further scale to graphs with massive historical results, we develop a GPU-CPU co-processing system that offloads embeddings to CPU
+memory with communication-optimized scheduling. Experiments across diverse graph sizes and GNN models show that our method reduces computation by 64%-99% and
+achieves 1.7x-145.8x speedups over existing solutions.
+
+## I Introduction
+
+Graph neural networks (GNNs) have gained significant popularity for their effectiveness in modeling graph-structured data [21, 52, 46, 49]. However, many
+real-world applications involve evolving graphs, which require GNN systems to promptly update embeddings and prediction results according to graph changes [58].
+For example, short-video platforms [57, 6] aim to incorporate real-time user-video interactions into user embeddings for recommendation and content moderation,
+while online financial services [55, 21, 25] analyze the latest transactions to detect money laundering and malicious accounts.
+
+Recently, Runtime Embedding Computation (RTEC) [9, 58, 36, 48, 29] has emerged as a promising solution for efficiently serving GNNs on streaming
+graphs. By updating embeddings with pre-trained models only for affected vertices, RTEC can rapidly incorporate structural and feature changes from
+the most recent graph snapshots into prediction results. Compared with widely adopted periodical retraining-and-recomputation approaches [52, 25, 21, 55], it
+delivers high-quality inference results.
+
+However, high-performance deployment of RTEC remains challenging, as it relies on a heavyweight inference-time L-layer GNN computation. The core
+inefficiency arises from the neighbor explosion problem [13], where updating a single vertex can trigger computation across its entire L-hop neighborhood.
+Consequently, RTEC still incurs substantial overhead on real-world graphs: even with as little as 0.1% of edge updates,
+the cost can reach up to 80% of full-graph recomputation. We observe that RTEC performs substantial redundant computation on subgraphs whose results
+remain valid. In an L-layer GNN, graph updates typically propagate up to L hops, forming an affected subgraph that consists of both the update propagation
+paths and the final-layer affected vertices. Naive RTEC recomputes not only the update propagation paths (in red) but also the
+unaffected subgraph, whose intermediate results remain valid within the L-hop neighborhood (in blue). As shown in Figure 1.c, updating just two edges
+(<4,2> and <4,4>) triggers recomputation of v2 using all nine edges, even though the contributions of seven edges have
+already been incorporated into the embeddings of v2 (hop 2) and v4 (hop 1). This inefficiency is further amplified on real-world graphs, where the
+redundant computation can account for up to 95% of the total overhead (Section III-A).
+
+Fig. 1: RTEC on a toy graph with edge updates <4,2> and <4,4> using a 2-layer model. Blue items in (c) indicate
+redundant computations on the unaffected subgraph.
+
+To address this inefficiency, an intuitive approach is to leverage incremental processing, which eliminates redundant computation by transforming full
+recomputation into an equivalent yet more efficient procedure that reuses previously computed results. While such techniques have demonstrated substantial
+performance gains in graph processing and database analytics [4, 40, 30, 31, 12], extending them to GNN embedding computation remains challenging.
+because GNNs exhibit diverse and sophisticated computation patterns involving complex message-passing mechanisms and non-linear neural network operations.
+Traditional incremental methods are typically designed for analytical tasks with simple arithmetic operations, whose correctness assumptions do not naturally
+hold for GNN models, thereby rendering existing approaches unsuitable for GNN embedding computation (Section III-C).
+
+In this work, we propose an efficient and generalized GNN RTEC framework that enables incremental processing of RTEC across diverse GNN
+models with theoretical accuracy guarantees. The framework finely decouples GNN computation into three components: neighbor-wise computation, aggregation of
+neighbor embeddings, and edge-level message computation, and executes them in a unified and safely reordered workflow. Under this workflow, each component's
+output on affected subgraph is updated incrementally by reusing results from its unaffected subgraph. We further derive sufficient conditions under which the
+reordering is sound, ensuring that the final result is equivalent to that of full-neighborhood recomputation even in the presence of complex edge-level message
+dependencies. This design broadens applicability to GNN families previously considered incompatible, making real-time inference on streaming graphs practical
+and efficient, and delivering superior performance over state-of-the-art non-incremental methods [36, 9].
+
+Incremental RTEC requires maintaining historical results across layers [38, 23]. To efficiently support GNN RTEC on large-scale graphs, we
+develop NeutronRT, a CPU-GPU co-processing system that offloads intermediate embeddings to CPU memory, performs computation on GPUs, and employs a
+communication-efficient scheduling mechanism to minimize transfer overhead. Experimental results show that NeutronRT can efficiently process
+billion-scale streaming graphs on a single NVIDIA A5000 GPU, reducing redundant computation by 64%-99% and achieving speedups ranging from 1.7x-145.8x over
+naive full-neighbor RTEC and other non-incremental solutions, including neighbor sampling [36], and directed embedding reuse [9].
+
+In summary, we make the following contributions.
+
+- We propose an general and efficient incremental RTEC framework that transforms heavyweight full-neighbor computation into an equivalent yet
+more efficient form with fine-grained operator decoupling and reordering.
+- We formally establish the equivalence between incremental RTEC and full-neighborhood computation under sufficient conditions, and demonstrate
+the theoretical correctness of our framework through illustrative examples.
+- We develop a GPU-CPU co-processing system that enables GPU-accelerated RTEC on large-scale streaming graphs, achieving
+1.7x-145.8x speedup over state-of-the-art baselines across diverse GNN models and datasets.
+
+## II Background
+
+### II-A GNN Basics
+
+GNNs take a graph with features associated to each vertex as input, producing a representation vector for each vertex by stacking multiple
+message-aggregate-update layers:
+
+h_v^l = UPD(AGG({h^{l-1}_u * MSG(h^{l-1}_u, h^{l-1}_v) | u in N(v)}), h^{l-1}_v)  (1)
+
+h_v^l represents the embedding/feature of v in the l-th layer. The MSG function computes the message for each edge. The AGG function gathers
+message-applied layer embeddings to produce a neighborhood representation, which is fed into the UPD function to calculate the embedding in the l-th layer.
+
+Examples. In GCN model [14], the MSG function is the normalized degree of <u,v>. The AGG function is a sum(). The UPD function involves a linear
+transformation and a non-linear activation.
+
+h_v^l = sigma(W^l (sum_{u in N(v)} 1/sqrt(d_u d_v) h^{l-1}_u))  (2)
+
+Other GNN models with similar computation patterns include GraphSAGE [7], GIN [51], and CommNet [35].
+
+In contrast, some other models [39, 1, 20, 2] use sophisticated message functions that involves neural network and neighborhood data synchronizations. For
+example, the GAT model [39] introduces self-attention mechanisms (softmax()) to distinguish important neighborhood. The message function is as follows:
+
+att_{u,v}^l = exp(LeakyReLU(a^l([W^l h^{l-1}_v || W^l h^{l-1}_u])) / sum_{u in N(v)} exp(LeakyReLU(a^l[W^l h^{l-1}_v || W^l h^{l-1}_u]))  (3)
+
+The aggregate and update functions in GAT involve simple sum aggregation and non-linear activations.
+
+h_v^l = sigma(sum_{u in N(v)} att_{u,v}^l W^l h_u^{l-1})  (4)
+
+Similar models include A-GNN [1], GGCN [20], and RGAT[2].
+
+### II-B GNN Training and Inference for Streaming Graphs
+
+On static graphs, GNNs are trained over multiple epochs, followed by a forward embedding computation pass that computes final-layer embeddings for downstream
+inference.
+
+Streaming graphs evolve continuously through edge and vertex updates and support high-value applications such as real-time recommendation and fraud detection.
+These applications require timely and accurate node embeddings that reflect recent structural and feature changes [36]. However, retraining models and
+recomputing embeddings over the entire graph for each update batch is computationally prohibitive. As a result, industrial systems often rely on periodic
+recomputation on snapshot graphs [25, 6, 21], which reduces overhead but fails to capture time-sensitive interactions, potentially leading to incorrect
+recommendations or classifications for hundreds of thousands of users.
+
+## III RTEC for Streaming Graphs
+
+Recent work has proposed RunTime Embedding Computation (RTEC) [9, 58, 48, 36, 29], which continuously identifies and recomputes affected vertex
+embeddings using pre-trained models and evolving graph structures, achieving higher accuracy than periodic recomputation without model retraining (Section
+VI-A).
+
+Fig. 2: Processed edge volume is normalized to the Affected Subgraph (AS). FN, NS#, and UER denote RTEC with full-neighbor computation, neighbor
+sampling, and unaffected embedding reuse, respectively. The percentage of redundant computation on unaffected subgraphs is labeled above each bar, except for NS
+approaches, which compute on both sampled affected and unaffected subgraphs.
+
+### III-A The Redundant Computation of RTEC
+
+Although RTEC achieves high accuracy, its deployment on streaming graphs is hindered by redundant computation, i.e., repeatedly processing valid
+results from unaffected subgraphs (blue region in Figure 1.c). To quantify this overhead, we compare the number of edges processed by the RTEC
+computation graph with those in the affected subgraph (AS, red region in Figure 1.b-c). We split the most recent 10% of edges into 100 batches and process each
+batch independently. Figure 2 reports the average processed-edge volume per batch, normalized to AS. Even when only 0.1% of edges are updated, AS typically
+contains just 2.5%-15% of the original graph, while naive full-neighbor RTEC (FN) processes 2.9x-22.2x more edges than AS, approaching
+full-graph recomputation on large graphs. Notably, 65%-95% of this computation is spent on unaffected subgraphs.
+
+Fig. 3: An illustration of RTEC-NS and RTEC-UER and RTEC-Inc for the affected vertex v2. RTEC-NS and
+RTEC-UER cannot eliminate redundant computation on unaffected subgraphs.
+
+### III-B Limitation of Non-incremental Solutions
+
+RTEC with Neighborhood Sampling (NS). Neighborhood sampling-based RTEC [36, 43, 7] reduces computation by randomly dropping a subset of
+the L-hop neighborhoods of affected vertices (Fig. 3.a). However, its effectiveness is highly data-dependent. As shown in Fig. 2, varying the sampling fanout
+from 5 to 20 leads to diverse outcomes. On high-degree graphs (e.g., Reddit), sampling can reduce computation below the size of the affected subgraph (AS),
+while on low- and medium-degree graphs, the processed edge volume remains high even with small fanouts. Moreover, random neighbor dropping may cause significant
+accuracy degradation, since only a subset of the affected subgraph is evaluated. As shown in Section VI-A, small fanouts can yield lower accuracy than periodic
+recomputation, as the information loss from sampling may outweigh the benefit of fresher graph snapshots.
+
+RTEC with unaffected embedding reuse (UER). Another approach is to cache and reuse embeddings of unaffected vertices [9, 44]. However, this
+vertex-centric approach still performs full-neighbor aggregation for affected vertices, even when only a single incoming edge changes. As illustrated in Figure
+3.b, updating the embedding of vertex 2 requires processing seven edges, four of which are unaffected. As shown in Figure 2, RTEC-UER processes
+2.5x-12.3x more edges than the affected subgraph, with redundant computation on unaffected edges still accounting for 61%-91% of the total. As
+summarized in Table I, RTEC-NS and RTEC-UER either sacrifice inference accuracy or incur significant redundant computation, making them
+unsuitable for RTEC applications.
+
+TABLE I: Summary of existing RTEC solutions.
+- Approach / Baseline / Redundant Computation / Accuracy Guarantee / Complex Model Support
+- Non-incremental / SMP [36] / Unstable / x / check
+- Incremental / UER [9] / High / check / check
+- Incremental / Naive [48, 29] / Low / check (simple GNN) / x
+- Our work / Low / check / check
+
+Fig. 4: Full-neighbor RTEC and incremental RTEC for the GIN model. Message: f(x)=x; Aggregate: sum(); update: MLP().
+
+### III-C Incremental RTEC: Opportunity and Challenges
+
+Opportunity. Incremental processing reduces redundant computation by reusing historical results from unaffected regions and updating only newly affected parts. Figure 4 illustrates this intuition using the GIN model [14] with sum aggregation and constant edge messages. When vertex v4 is updated, only the message on edge <v4,v2> needs to be recomputed as 1·h-hat^1_4. The valid contributions from unaffected edges <v1,v2> and <v3,v2> are reused by subtracting the outdated message h^1_4 from the previous aggregation a^2_2 and adding the updated one. The new embedding h^2_2 is then obtained by applying the MLP to the updated aggregation. This process recomputes only the affected edge while producing results equivalent to full recomputation, enabled by 1) the associativity of the sum operator ensures sum(h^1_1, h^1_3, h-hat^1_4) = sum(sum(h^1_1, h^1_3, h^1_4) − h^1_4, h-hat^1_4), and 2) the validity of unaffected edge contributions (e.g., 1·h^1_1, 1·h^1_3).
+
+Overhead Comparison. Incremental RTEC (RTEC-Inc) restricts propagation to the affected subgraph and can be viewed as performing an L-hop broadcast from the updated vertices, with an edge computation volume of O(d·|V_upd|·α^(L+1)), where d is the average degree and α denotes the average number of affected neighborhood per layer; α varies with graph size, degree distribution, skewness, and the distribution of updates. In contrast, RTEC-Full reprocesses the L-hop neighborhoods of the final-layer affected vertices, performing an additional L-hop broadcast over RTEC-Inc and incurring a computation volume of O(d·|V_upd|·α^(2L+1)). RTEC-UER avoids recomputing unaffected vertices but still incurs an (L+1)-hop broadcast with cost O(d·|V_upd|·α^(L+2)). In general, when update batches are small (|V_upd|) and α is large, RTEC-Inc achieves orders-of-magnitude lower computation than RTEC-Full and RTEC-UER. When updates span the entire graph, all three methods degenerate to full-graph computation. Sampling-based methods (RTEC-NS) follow a similar 2L-hop propagation pattern but operate on a sampled subgraph of size O(d, |V_upd|·α-hat^(2L+1)), where α-hat is bounded by the sampling fanout; consequently, on high-degree graphs (e.g., Reddit), RTEC-NS can even incur lower computation overhead than RTEC-Inc, as shown in Figure 8.
+
+Related Work. Despite the advantages, general incremental GNN embedding computation remains highly challenging.
+
+Recent efforts [48, 29] study incremental GNN embedding computation for models with constant edge message functions and simple aggregation operators (min, max, sum), such as GraphConv, GraphSAGE-sum, and GIN, where recomputation over unaffected regions (e.g., the blue area in Fig. 1) can be avoided. However, their applicability becomes limited when edge message computation depends on neighborhood information. A representative example is GCN: although degree normalization appears constant, it changes dynamically as the graph evolves, causing updates to propagate to all incident edges of a neighbor. Correctly identifying and handling such dependencies across different GNN architectures is non-trivial and cannot be directly supported by existing execution models. As a result, prior systems fall back to full-neighbor recomputation for more complex models (e.g., GCN and GAT) to ensure correctness [48, 29].
+
+Challenges. The core challenge arises from the mismatch between the diverse GNN computation patterns and the strict applicability conditions.
+
+Specifically, two requirements are hard to satisfy simultaneously.
+
+First, the neighborhood aggregation operation must be associative, i.e., f(x,y,z) = f(f(x,y),z), to allow new messages to be combined incrementally with historical results. Second, the intermediate embeddings to be reused must remain valid, meaning that messages from unaffected neighborhoods do not need to be recomputed.
+
+These conditions are violated in many common GNN models.
+
+For example, GraphSAGE-mean employs non-associative mean aggregation, where mean(h_x, h_y, h_z) ≠ mean(mean(h_x, h_y), h_z). In GCN and GAT, neighbor-dependent contexts such as degree normalization and attention weights are coupled with message computation; updates to these contexts can invalidate all neighbor messages and prevent reuse.
+
+## IV Incremental RTEC Framework
+
+In this work, we propose a unified and fine-grained GNN abstraction that decouples neighborhood-wise context computation from message and aggregation operations, enabling unified and correct incremental processing across both simple and complex GNN architectures with theoretical guarantee.
+
+### IV-A Fine-grained Operator Decoupling for Incremental RTEC
+
+We formally describe the abstraction as follows.
+
+(5) mlc_uv = ms_local(h^(l-1)_u, h^(l-1)_v) for u in N(v)
+(6) nct_v = nbr_ctx({mlc_uv | u in N(v)})
+(7) msg_uv = ms_cbn(nct_v, mlc_uv) for u in N(v)
+(8) a^l_v = aggregate({msg_uv · f_nn(h^(l-1)_u) | u in N(v)})
+(9) h^l_v = update(a^l_v)
+
+This abstraction extends the standard message-aggregate-update model by explicitly decoupling the neighbor-wise context computation. Specifically, ms_local() denotes an edge-wise message function that can be computed independently. nbr_ctx() represents the neighbor-wise context computation. It takes as input either edge-wise messages or constant values from all neighborhoods and produces a single value representing a neighborhood property. For example, in GCN, the destination vertex degree can be computed by summing a constant value of 1 from each neighboring vertex using nbr_ctx(). The msg_cbn() function operates on each edge, combining the edge message with the neighbor-wise context to reproduce the original message semantics. The aggregate and update operation retain the same semantic as in the original form, where the f_nn(h^(l-1)_u) is a linear transformation function applying the message to the vertex feature, which can be constants or matrix computations. We provide a graphical example in Figure 5.a, where f_nn() is implicitly included in the aggregation operation.
+
+The key insight of this abstraction is that, by decoupling the neighbor-wise context, the ms_local() retains only components that can be evaluated independently on each edge, and the aggregation operation can be transformed into an associative form, e.g., replacing mean with sum by separating the in-degree computation. The neighbor-wise context can also be incrementally updated if the nbr_ctx() operation is associative. Furthermore, if its effect is independent of the local messages and separable from the aggregation operation, changes in the neighbor-wise context can be directly applied to the aggregated result, rather than recomputing all edge messages, via efficient vertex-wise msg_cbn(). This decoupling enables these components to be reordered to support incremental processing on only affected neighborhoods.
+
+Fig. 5: A graphical illustration of full-neighbor RTEC and the reordered incremental RTEC. Colored boxes represent result tensors and their compositions from upstream operations; solid arrows indicate data flow, while dashed arrows denote the reuse paths.
+
+Algorithm 1: Reordered incremental RTEC for a single layer.
+Input: Destination vertex v; Affected neighborhood ΔN(v), previous neighbor embedding a^l_v; previous neighbor context nct_v.
+Output: New result h^l_v
+for each u in ΔN(v): mlc_uv = ms_local(h^(l-1)_u, h^(l-1)_v); nct-hat_v = nbr_ctx(nct_v, {msg_lc_uv | u in ΔN(v)}); a-hat^l_v = ms_cbn^-1(nct_v, a^l_v); a-hat^l_v = aggregate(a-hat^l_v, {mlc_uv · f_nn(h^(l-1)_u) | u in ΔN(v)}); a^l_v = ms_cbn(nct-hat_v, a-hat^l_v); h^l_v = update(a^l_v)
+
+### IV-B Reordered Incremental RTEC Workflow
+
+Algorithm 1 shows the general form of incremental RTEC for a single layer. The input includes a target vertex v, the affected neighbors ΔN(v), previous aggregated neighbor embedding a^l_v, and the previous neighborhood context nct_v.
+
+In the first step, msg_local recomputes local messages mlc_uv for affected edges and then nbr_ctx partially computes the neighbor-wise context using the old nct_v and new local edge messages. In the second step, local messages and new neighbor-wise context are separately applied to the neighbor aggregation embedding a^l_v. It first uses ms_cbn()'s inverse operation ms_cbn()^-1 to remove the effect of old nct_v from a^l (Line 4), then partially aggregates the update of local messages from affected neighborhoods to a-hat^l (Line 5), reusing the valid aggregation result of unaffected subgraphs, and finally recalls ms_cbn() to restore a^l using the new neighbor-wise context nct-hat (Line 6). In the third step, the update operation recomputes the new layer-output embedding using the new a^l (Line 7). Note that Algorithm 1 presents a generalized formulation for different type of affected vertices. For each inserted element in ΔN(v), ms_local() adds a positive message; for each deleted element, it produces a negative message to cancel the outdated contribution. Element updates are accomplished through a combination of both operations.
+
+### IV-C Equivalence Analysis
+
+Algorithm 1 is equivalent to the original full-neighbor formulation (Equation 5-9). Figure 5 illustrates the key insight behind the equivalence between full-neighbor RTEC (a) and its incremental counterpart (b). In addition to the associative property that enables the nbr_ctx() and aggregate() operations to be computed incrementally. The key property enabling the algorithm is that the effects of neighborhood context and local messages are independent and separable from the aggregation result, i.e., ms_cbn() is distributive over the aggregate operation (Condition 3 in theorem 1). This allows us to use vertex-centric msg_cbn^-1() and msg_cbn() operations to remove outdated and apply updated neighborhood context to the aggregation result, and to independently accumulate local messages from affected edges (e.g., <4,2>) into the intermediate aggregation state. We formalize the correctness condition in the following theorem.
+
+Theorem 1: Equivalence of full-neighbor RTEC and incremental RTEC. Given a vertex v, its original neighborhood N, an update set ΔN, and the corresponding vertex embeddings {h^l_u | u in N ∪ ΔN}, the output embedding computed by Algorithm 1, using the incremental update over N and ΔN, is equivalent to the embedding obtained by recomputing from scratch using Equations (9)–(13) on the combined neighborhood N ∪ ΔN, provided the following conditions hold. M and X represent a set of edge messages and vertex embeddings from the domain of nbr_ctx and aggregate, respectively.
+(1) nbr_ctx(M_l ∪ M_r) = nbr_ctx(nbr_ctx(M_l), M_r)
+(2) aggregate(X_l ∪ X_r) = aggregate(aggregate(X_l), X_r)
+(3) aggregate({msg_cbn(z,m) | m in M}) = msg_cbn(z, aggregate({m | m in M}))
+(4) For all z1, z2 in M, z1 ≤ z2 implies msg_cbn(z1,m) ≤ msg_cbn(z2,m)
+
+Proof: In the proof, we use the superscript notation [] to distinguish the input data of neighborhood context and aggregate result. For brevity, we denote N ∪ ΔN as N+. Since msg_local() is edge-wise, full-neighbor RTEC and incremental RTEC produce the same output messages. Then, the full neighbor-wise computation (Equation 10) can be converted into the partial computation form using condition (1): nct^[N+]_v = nbr_ctx({mlc_uv | u in N+}) = nbr_ctx(nbr_ctx({mlc_uv | u in N}) ∪ {mlc_uv | u in ΔN}) = nbr_ctx(nct^[N]_v, {mlc_uv | u in ΔN}) (10). Condition 2, similar to Condition 1, ensures that partial aggregation yields the same outcome as full aggregation over complete data. Condition 3 indicates that the msg_cbn() function is distributive over the aggregate() operation, so that Equations 11-12 can be rewritten: a^[N+]_v = aggregate({ms_cbn(nct^[N+]_v, mlc_uv · f_nn(h^(l-1)_u)) | u in N+}) = ms_cbn(nct^[N+]_v, aggregate({mlc_uv · f_nn(h^(l-1)_u) | u in N+})) = ms_cbn(nct^[N+]_v, aggregate(aggregate({mlc_uv · f_nn(h^(l-1)_u) | u in N}) ∪ {mlc_uv · f_nn(h^(l-1)_u) | u in ΔN})) (11). Condition 4 is a sufficient condition for the existence of the inverse function msg_cbn^-1(), with which we can decouple the effect of neighborhood-wise computation from the aggregation result, so that the last aggregate(...) in Equation 15 can be rewritten: aggregate({mlc_uv · f_nn(h^(l-1)_u) | u in N}) = msg_cbn^-1(nct^[N]_v, msg_cbn(nct^[N]_v, aggregate({mlc_uv · f_nn(h^(l-1)_u) | u in N}))) = msg_cbn^-1(nct^[N]_v, a^[N]_v) (12). Finally, Equation 15 can be rewritten with Equation 16: a^[N+]_v = ms_cbn(nct^[N+]_v, aggregate(ms_cbn^-1(nct^[N]_v, a^[N]_v) ∪ {mlc_uv · f_nn(h^(l-1)_u) | u in ΔN})) (13). This formulation aligns to Lines 4-6 of Algorithm 1, with which update() computation produces the correct result. Proved.
+
+GNN models with constrained incremental processing. Theorem 1 establishes the theoretical foundation for the correctness of incremental processing based on the properties of computational operators. It implicitly assumes that the destination embedding h^(l-1)_v does not participate in the ms_local() function in Equation (5), which ensures that results from unaffected regions remain correct for safe reuse. However, in GNN models where the message computation also involves destination embedding (e.g., h^(l-1)_v in GAT), any destination embedding updates can affect the local messages of all its neighbors, leading to incorrect result reuse even when the conditions are satisfied. To guarantee correctness, our method recomputes embeddings for such destination-affected vertices using their full neighborhoods. Importantly, this constraint does not compromise the overall efficiency of incremental processing, as the number of such vertices is significantly smaller than that of vertices requiring incremental updates (Section VI-B).
+
+TABLE II: Representative GNN models adaptable to incremental computation. The layer superscript is omitted for brevity. MoNet and CommNet are inherently incremental models, while the remaining ones can be incrementalized with our design. Columns: Model | msg_local(h_u, h_v) | nbr_ctx({mlc_uv}) | msg_cbn(mlc_uv, nct_v) | msg_cbn^-1(msg_uv, nct_v) | aggregate(·) | f_nn(h_u) | update(h_v, a_v).
+- MoNet [1]: exp(1/2 (h_u − w_u)^t W_j (h_u − w_u)) | 1 | 1·mlc_uv | 1·msg_uv | sum(·) | 1 | ReLU(W a_v)
+- CommNet [35]: 1 | 1 | 1·mlc_uv | 1·msg_uv | sum(·) | h_u | W1 h_v + W2 a_v
+- GCN [51]: 1/sqrt(d_u) | count(·) | mlc_uv · 1/sqrt(nct_v) | msg_uv · sqrt(nct_v) | sum(·) | h_u | ReLU(W a_v)
+- GraphSAGE [52]: 1 | count(·) | mlc_uv / nct_v | msg_uv · nct_v | sum(·) | h_u | ReLU(W a_v)
+- PinSAGE [52]: α_uv σ(Q h_u + q) | count(·) | mlc / nct_v | msg_uv · nct_v | sum(·) | 1 | σ(W (h_v || a_v))
+- RGCN [34]: W_r | count(·) | mlc / nct_v | msg_uv · nct_v | sum(·) | h_u | σ(W_o h_v + a_v)
+- GAT [39]: exp(σ(a([W h_v || W h_u]))) | sum(·) | mlc_uv / nct_v | msg_uv · nct_v | sum(·) | W h_u | elu(a_v)
+- G-GCN [20]: σ(W1 h_u + W2 h_v) | 1 | 1·mlc_uv | 1·msg_uv | sum(·) | h_u | σ(W a_v)
+- A-GNN [10]: w (h_v^T · h_u) / (||h_v|| ||h_u||) | 1 | 1·mlc_uv | 1·msg_uv | sum(·) | h_u | σ(W a_v)
+- RGAT [2]: exp(σ(a_r([W_r h_v || W_r h_u]))) | sum over r in R (·) | mlc_uv / nct_{v[R(u,v)]} | msg_uv · nct_{v[R(u,v)]} | sum(·) | W_r h_u | σ(a_v)
+
+### IV-D Application to Various GNN Models
+
+We summarize ten representative incrementalizable GNN models in Table II and demonstrate its practical application using GAT [39] as a representative example.
+
+Algorithm 2: Full-neighbor RTEC for GAT. Input: vertex v; Affected neighborhood ΔN(v); new embedding of ΔN(v). Output: new aggregation embedding a^l_v and vertex embedding h^l_v. For each u in N(v) ∪ ΔN(v): at_uv = exp(LeakyReLU(a^l([W^l h^(l-1)_v || W^l h^(l-1)_u]))) (msg_local); at_sum_v = sum({at_uv}) (nbr_ctx); for each u: a_score_uv = at_uv / at_sum_v (msg_cbn); a^l_v = sum({a_score_uv W^l h^(l-1)_u}) (aggregate); h^l_v = elu(a^l_v) (update).
+
+Algorithm 3: Incremental RTEC for GAT. Input: vertex v; Affected neighborhood ΔN(v); new embedding of ΔN(v); old embedding of ΔN(v); old neighbor aggregation embedding a^l_v; old neighbor-wise context: attention sum at_sum_v. Output: new a^l_v and h^l_v. at_sum_old_v = at_sum_v; for each u in ΔN(v): at_old_uv = at_uv; at_uv = exp(LeakyReLU(a^l([W^l h^(l-1)_v || W^l h^(l-1)_u]))) (msg_local); at_sum_v = sum(at_sum_v, {at_uv − at_old_uv}) (nbr_ctx); a-hat^l_v = a^l_v · at_sum_old_v (msg_cbn^-1); a-hat^l_v = sum(a-hat^l_v, {at_uv W^l h^(l-1)_u − at_old_uv W^l h_old^(l-1)_u}) (agg); a^l_v = a-hat^l_v / at_sum_v (msg_cbn); h^l_v = elu(a^l_v) (update).
+
+Graph Attention Network (GAT). The GAT model, as defined in Equations 3 and 4, computes the parameterized attention value for each edge and applies the softmax() operation across all neighbors to obtain normalized importance scores to distinguish important neighborhoods. Under our fine-grained abstraction, the softmax()-based message computation (Equation 3) can be naturally decomposed into three components, as illustrated in Algorithm 2.
+
+First, msg_local() computes the raw attention logits for each edge (Lines 1–2). Then, nbr_ctx() performs attention summation by aggregating logits across all neighbors (Line 3). Finally, msg_cbn() normalizes the attention values by dividing each raw score by the summed value (Line 5).
+
+The aggregation and update steps remain consistent with Equation 4, where f_nn(h^l_v) = W^l h^l_v. Therefore, the full-neighbor RTEC execution using Algorithm 2 yields results equivalent to the original formulation in Equations 3 and 4.
+
+Algorithm 3 outlines the workflow for incremental computation using the decoupled operators in Algorithm 2. In addition to the basic inputs, it leverages historical neighbor context and aggregated result, i.e., the attention sum at_sum_v and the neighborhood aggregation embedding a^l_v.
+
+First, the algorithm computes the raw attention value for each edge in the affected neighborhood (Lines 2–4) while preserving the outdated attention values for later correction (Line 3). Then, nbr_ctx() updates the old attention sum at_sum_v to the new one by applying the delta value of affected neighborhoods (Line 5).
+
+Next, the outdated attention sum at_sum_old_v is removed from the existing aggregation embedding a^l_v through the multiplication (Line 6), i.e., the inverse operation of division. This is possible because the attention normalization of msg_cbn() is distributive over summation, i.e., sum(m1/at_sum_v, m2/at_sum_v) = sum(m1, m2)/at_sum_v. The algorithm then performs a partial update to the intermediate embedding a-hat^l_v using the new local attention values and the input embeddings of affected neighbors (Line 7). Finally, the updated aggregation embedding is recomputed using the new attention sum and passed to the update operation (Lines 8–9). The incremental computation yields outputs equivalent to the original GAT formulation.
+
+More examples. Many commonly used GNN models that are treated as non-incremental or lack accuracy guarantees in existing frameworks [29, 48] can benefit from incremental RTEC [1]. Table II presents the decomposed formulations of ten representative models. Among them, CommNet and MoNet are naturally compatible with incremental processing due to their use of edge-wise message functions and sum aggregation, whereas the remaining models can be incrementalized with our design. The GCN model can be incrementalized by decomposing the degree normalization into: 1/sqrt(d_u), d_v, and sqrt(·), which correspond to msg_local(), nbr_ctx(), and msg_cbn(), respectively. GraphSAGE and PinSAGE employ the non-associative mean() aggregation, but mean() can be decomposed into a sum() followed by division by the destination vertex's degree, enabling full incremental processing. In contrast, models such as GAT, G-GCN, and A-GNN incorporate destination vertex embeddings into edge-wise message computation and therefore employ conditional incremental processing. Beyond homogeneous GNNs, heterogeneous models designed to handle graphs with multiple edge types (e.g., GCN and GAT) can also be incrementalized by processing each edge type independently and merging results in the final step. It is worth noting that NeutronRT can also support multi-hop aggregation variants of these models [41], since the indirect-aggregation across multi-hop neighborhoods can be viewed as adding temporal edges, which violates the condition.
+
+## V NeutronRT System
+
+Incremental RTEC requires caching intermediate embeddings across layers, making full in-GPU processing impractical for large graphs. We introduce NeutronRT, a CPU–GPU co-processing system that computes embeddings on GPUs while storing intermediate results and graph data in the larger CPU memory. Figure 6 shows an overview.
+
+### V-A Incremental Computation Engine
+
+Backend and operator implementation. NeutronRT implements the incremental RTEC engine on top of DGL [43], a widely adopted graph learning library. It leverages DGL's underlying subgraph representation to maintain the computation graph and its highly optimized GNN operator implementations for efficient GPU execution. NeutronRT extends DGL's programming interface to support incremental computation operators. For the aggregate and update operations, it directly reuses DGL's native implementations. For message computation, NeutronRT introduces four new user-defined functions to support the msg_local(), nbr_ctx(), msg_cbn(), and msg_cbn^-1() operations as defined in Algorithm 1. We now demonstrate an example using the GAT model:
+
+def msg_local(G, mlc_old: Tensor, h_src: Tensor, h_dst: Tensor):
+    m = torch.concat(W(h_src), W(h_dst))
+    return mlc_old, torch.exp(LeakyReLU(a(m), 0.2))
+def nbr_ctx(nct_old: Tensor, mlc: list[Tensor]):
+    return nct_old, torch.sum(mlc)
+def msg_cbn(nct: Tensor, mlc: Tensor):
+    return nct / mlc
+def msg_cbn_r(a_dst: Tensor, nct: Tensor):
+    return a_dst * nct
+
+Listing 1: GAT Implementation
+
+Fig. 6: NeutronRT system overview.
+
+NeutronRT introduces minimal programming overhead, as most GNN models follow a small set of common patterns (Table II). To apply NeutronRT to a custom GNN model, users first check whether the aggregation function satisfies associativity for incremental accumulation, or can be transformed to do so by removing constant factors. They then examine the edge-level computation. Models with linear and constant edge computations can be handled similarly to the GCN decomposition shown in the third row. More complex models (e.g., GAT, shown in the 7th row) are supported when both aggregation and non-aggregation components can be decomposed into linearly accumulable forms that preserve distributivity with respect to the aggregation. We demonstrate this process using GAT as an example in Listing 1.
+
+LLM-assisted programming. NeutronRT provides automated operator decomposition and applicability-condition verification tools powered by LLMs and Satisfiability Modulo Theories (SMT) solvers [54], thus reducing engineering efforts. Specifically, we construct an external knowledge base that maps GNNs' original formulations to their implementations in NeutronRT's API, along with applicability conditions. This enables users to automatically verify the required conditions and generate incremental programs for any potential GNN model directly from its original formulation via LLMs. To ensure the reliability of LLM-generated programs, NeutronRT leverages the SMT solvers [47] to detect inconsistencies between incremental and original results of the generated programs, thereby guaranteeing correctness.
+
+Computation Graph Construction. The computation graph is constructed via parallel GPU BFS starting from updated vertices and edges, as shown in Algorithm 4. At each layer, the affected edge set E_curr consists of the updated edges and the outgoing edges of affected vertices in the previous layer (Line 3). The destination vertices of E_curr then form the affected vertex set for the next layer (Line 4). For constrained models (Section IV-C), incoming edges of affected destination vertices are additionally included to ensure correctness (Line 5-7). Finally, the resulting per-hop subgraph is appended to the DGL computation graph for execution (Line 8).
+
+Packed-memory-array-based CSR structure. To continuously and efficiently support large-scale dynamic graphs, NeutronRT adopts a CPU-resident packed memory array (PMA)-based dynamic CSR representation [11] for graph storage. The PMA-CSR stores all vertex neighborhoods in a single packed array, enabling compact storage and efficient neighborhood access to each vertex. Neighborhoods of different vertices are separated by adaptively balanced gaps to accommodate dynamic edge insertions. We refer interested readers to [11, 45] for more details.
+
+### V-B Out-of-Memory Embedding Management
+
+When input features and intermediate embeddings fit in GPU memory, they are fully cached for fast access; otherwise, they remain in CPU memory and are accessed on demand.
+
+Embedding-centric data migration. Incremental computation involves sparse vertex embedding accesses, resulting in complex and inefficient CPU–GPU communication. To mitigate this, NeutronRT adopts the GPU-directed zero-copy memory access to directly read sparsely distributed vertex embeddings from CPU memory with optimized PCIe bandwidth utilization [28, 27]. After computation, NeutronRT group all update embeddings and write them back in parallel. NeutronRT omits GPU-side intermediate caching, as it offers limited benefit under tight memory constraints.
+
+Recomputation-based embedding storage optimization. Maintaining both the aggregate output neighbor embedding a^l and the update output layer embedding h^l results in doubled CPU memory overhead. We observe that the update computation, transforming a^l into h^l, typically incurs very little overhead, as it involves only vertex-wise neural network computation. Therefore, to reduce the CPU memory consumption of embedding storage for large graphs, we choose to cache and access only the neighbor embedding a^l, and recompute h^l on the GPU at runtime.
+
+Out-of-CPU embedding management. NeutronRT core design assumes that the intermediate embeddings can be fully cached in CPU memory for efficient incremental processing. When the graph exceeds the memory capacity of a single machine, NeutronRT can fall back to selectively caching embeddings of high-degree vertices and recomputing the rest on demand. Although this heuristic retains embeddings with higher reuse potential [26], even removing a small fraction (e.g., 10%) of cached embeddings can lead to over an order-of-magnitude slowdown. This behavior stems from the inherent space-time trade-off of incremental processing.
+
+Algorithm 4: Computation graph construction. Input: computation graph {CG_1...CG_L}. V_curr ← V_upd; for hop l in {1,...,L} do in parallel: E_curr ← E_upd ∪ {<u,v> | u in V_curr}; {V_dst, V_src} ← E_curr; E_recomp ← ∅; V_curr ← ∅; for each v in V_dst do in parallel: if constraint_model and v in V_src then E_recomp ← E_recomp ∪ inEdges(v); CG ← construct_graph(V_dst, {E_curr ∪ E_recomp}, l).
+
+### V-C Chunked Task Scheduling with Shard Embedding Reuse
+
+Considering the memory requirements of large computation graphs may exceed the capacity of a single GPU, NeutronRT adopts a chunked task scheduling approach that partitions each layer's computation graph into smaller chunks that fit within GPU memory. During partitioned processing, a vertex may appear in the neighborhoods of multiple chunks, causing its embedding to be transferred multiple times within the same layer. To reduce such redundant transfers, NeutronRT incorporates an inter-chunk embedding reuse mechanism [44].
+
+Specifically, NeutronRT precomputes neighborhood intersections across adjacency chunks and caches the shared embeddings in an intermediate GPU buffer, enabling reuse across chunks within the same layer. In practice, the chunk size is chosen to be as large as possible within the GPU memory budget, as larger chunks reduce data movement and increase cross-chunk overlap, facilitating embedding reuse.
+
+### V-D On-Demand Embedding Computation
+
+In some online applications, only a small set of query vertices is requested at a time, requiring their embeddings to be computed on demand. This mode, termed On-Demand Embedding Computation (ODEC), can be viewed as a special case of RTEC that processes only the K-hop subgraph induced by the queried vertices for serving online queries in real time [32, 25]. From an execution perspective, ODEC similarly incurs redundant computation over unaffected edges within the K-hop subgraph. As the computation logic is unchanged, it can benefit from incremental execution and is efficiently supported by NeutronRT. Specifically, NeutronRT constructs the ODEC computation graph by intersecting the affected subgraph with the query-induced K-hop subgraph and executes it using the same task scheduling engine.
+
+## VI Experimental Evaluation
+
+Environments. The experiments are conducted on a GPU server with 2 Intel(R) Xeon(R) Silver 4316 CPUs, 512GB DRAM, and one NVIDIA A6000 (48GB) GPU connected to the CPU via the PCIe 4.0@32GB/s. The server runs Ubuntu 20.04 OS with GCC-9.4.0, CUDA 11.3 and PyTorch 1.13.0.
+
+TABLE III: Dataset description. #F, #H, and #L indicate the number of features, hidden dimension, and labels, respectively.
+- small: ogbn-arxiv [10] (AX): 0.17M vertices, 1.2M edges, 128 features, 256 hidden, 40 labels, citation
+- small: reddit [8] (RD): 0.23M vertices, 114M edges, 602 features, 256 hidden, 41 labels, post-to-post
+- small: ogbn-products [10] (PT): 2.4M vertices, 62M edges, 100 features, 256 hidden, 47 labels, co-purchasing
+- large: Twitter [16] (TW): 41M vertices, 1.5B edges, 128 features, 128 hidden, 64 labels, social media
+- large: ogbn-paper [10] (PR): 111M vertices, 1.6B edges, 128 features, 128 hidden, 172 labels, citation network
+- large: friendster [17] (FS): 65.6M vertices, 2.5B edges, 128 features, 128 hidden, 64 labels, social media
+
+Fig. 7: Average Response time and throughput comparison across fix models with GPU in-memory processing. Fig. 8: Data access volume on small graphs. Fig. 9: Memory consumption. Fig. 10: Runtime and the breakdown for large graphs.
+
+Datasets and workloads. Table III shows the major parameters of the used real-world graphs. Four of them use their attached properties and default training/validation/test splits. We generate random features, labels, and edge time stamps following [5] for the Twitter and Friendster graph and randomly allocate 25%, 25%, and 50% of the vertices for training, validation, and testing, respectively. In the experiments, we use edge insertion/deletion hybrid workload [3, 8, 10]. The number of graph updates is controlled using the number of edges, as the power-law property leads to significant variations in edge counts across different vertices. By default, the update batch size is set to 0.01% of |E| for small graphs and 0.001% of |E| for large graphs.
+
+GNN models. We evaluate six models with diverse computation patterns. GCN, GraphSAGE, MoNet, and GIN can be fully incrementalized. AGNN and GAT are constrained incremental models.
+
+Baselines. We compare NeutronRT employing incremental RTEC processing (denoted by NrtInc) against RTEC-Full, RTEC-NS [36], and RTEC-UER [9]. λGrapher [9] optimizes RTEC on serverless platforms by reusing intermediate results with RTEC-UER, while Helios [36] accelerates dynamic graph sampling for RTEC-NS on memory–computation decoupled architectures. As both use different deployment settings from ours, we reimplemented their core approaches in NeutronRT using DGL's built-in sampling engine and NeutronRT's task scheduling mechanism to ensure a fair comparison. For RTEC-NS we adopt sampling sizes of 5 and 10 [43, 36].
+
+The comparison against existing Incremental framework is given in Section VI-D. The chunk size for memory-efficient task scheduling is set to 8192 to ensure each chunk fits into GPU memory. In our evaluation, we report only the result of embedding computation and exclude training time, which is performed offline. All reported results are averaged over 20 batches for consistency. We exclude recent model- or channel-pruning-based approximation methods [58] from the evaluation, as they are orthogonal to our structure-centric approach. Applying such techniques to both NeutronRT and RTEC-Full would yield similar computation reductions and accuracy trade-offs.
+
+### VI-A Accuracy Analysis of Incremental RTEC
+
+In this section, we show that incremental RTEC (NrtInc) matches the accuracy of full RTEC, outperforms RTEC-NS [50] and MTEC-Period [25, 55], and incurs only minor accuracy loss compared with the theoretically optimal but impractical MTEC-Optimal (real-time model retraining and embedding recomputation).
+
+The experiments are conducted on three real-world graphs using node classification tasks. Reddit and ogbn-arxiv include native timestamps, while ogbn-products adopts synthesized timestamps following [5]. All experiments employ the GraphSAGE model and DGL's default training configuration (200 epochs, 2 layers, a batch size of 2048, and a sampling fanout of 10).
+
+For the MTEC-Period method, both training and inference are conducted on 90% of the old graph. The MTEC-Optimal trains and infers on the updated graph. In contrast, RTEC trains on 90% of the old graph and performs inference on the updated graph.
+
+TABLE IV: Accuracy comparison of different GNN Inference approaches with a 2-layer GraphSage on three real graphs.
+- MTEC-Optimal: ogbn-arxiv 68.57%±0.05%, ogbn-product 72.84%±0.06%, reddit 96.68%±0.03%, ogbn-paper 65.03%±0.06%
+- MTEC-Period: 67.10%±0.15%, 72.28%±0.07%, 94.73%±0.04%, 63.37%±0.01%
+- RTEC-NS5: 66.70%±0.11%, 71.23%±0.07%, 95.47%±0.16%, 63.12%±0.10%
+- RTEC-NS10: 67.74%±0.09%, 72.30%±0.09%, 95.92%±0.20%, 63.67%±0.14%
+- RTEC-NS20: 67.91%±0.11%, 72.72%±0.08%, 96.21%±0.11%, 64.43%±0.08%
+- RTEC (NrtInc): 68.20%±0.11%, 72.86%±0.08%, 96.58%±0.03%, 64.88%±0.04%
+Footnote: RTEC and NrtInc achieve nearly identical results across GNN models. The mean squared error (MSE) between the final-layer embeddings produced by RTEC-Inc and RTEC-Full is below 10^-4. We therefore report only the GraphSAGE results as a representative case, using a single row.
+
+Accuracy Results. As shown in Table IV, MTEC-Period can lag behind the MTEC-Optimal solution by up to 2%, which may affect hundreds of thousands of users in large-scale applications. In contrast, NrtInc improves accuracy over MTEC-Period by 1.18% on average, while keeping the gap to the optimal solution within 0.15%. These results indicate that embedding quality is more sensitive to graph structure changes than to model freshness.
+
+Sampling-based methods perform even worse than MTEC-Period with a fanout of 5, as the discarded subgraph is much larger than the actual update region. Although increasing the fanout improves accuracy, performance remains inferior to incremental RTEC even at a fanout of 20, while also incurring significantly lower computation efficiency (Section VI-B).
+
+### VI-B Performance of In-Memory Processing
+
+In this section, we compare NeutronRT (NrtInc) against all baselines with three small graphs and six GNN models. The intermediate embedding is maintained in the GPU.
+
+Runtime and throughput results. Figure 7 reports the response time per update batch under different configurations. On arXiv and Products graphs, NrtInc achieves speedups ranging from 2.6x to 3.3x (10.0x to 19.8x), 1.9x to 3.1x (3.8x to 6.9x), 1.7x to 3.4x (4.2x to 5.8x), and 2.2x to 4.1x (4.8x to 9.2x) over RTEC-Full, RTEC-NS10, RTEC-NS5, and RTEC-UER, respectively. On the Reddit graph, NrtInc outperforms RTEC-Full by 1.9x-3.3x, RTEC-UER by 2.0x-2.6x, but is 0.3x to 0.7x slower than RTEC-NS. The throughput, shown above each bar, is computed as |updated_edges| / response_time, which is inversely proportional to response time. Under the default setting (0.01% edges per batch), NeutronRT achieves 76.7K–154.3K, 918.1K–1768.1K, and 178.6K–378.2K edge updates per second on the three graphs, respectively.
+
+Access volume reduction. Figure 10 compares vertex and edge access volumes across different approaches. All models exhibit similar access patterns, except constrained models (e.g., GAT and AGNN), which incur slightly higher accesses, denoted by NrtInc(c). Overall, NrtInc consistently reduces access volumes compared to RTEC-Full. Compared to RTEC-NS, NrtInc incurs higher edge accesses but significantly reduces vertex accesses. On Reddit, the high average degree and small vertex set cause sampled subgraphs to cover most vertices, diminishing the effectiveness of sampling. Importantly, reductions in edge and vertex accesses are not always aligned, and vertex access volume has a non-negligible impact on compute efficiency. As a result, although RTEC-NS reduces edge accesses by up to 97% relative to NrtInc, its speedup is limited to at most 3×. In contrast, NrtInc reduces both vertex and edge accesses, leading to consistent and substantial performance improvements without compromising accuracy.
+
+Performance of constrained incremental models. For constrained incremental models (AGNN and GAT), the overhead is generally less than twice that of pure incremental processing, as the recomputed subgraph shares the same structure with the incremental computation graph and contains duplicated vertices and edges. As shown by the NrtInc(c) bar in Figure 10, the recomputation introduces 31%–94% more vertex accesses and 33%–94% more edge accesses, resulting in a 1.2x–1.7x slowdown compared to NrtInc. Nevertheless, the average speedup of NrtInc(c) over RTEC-Full remains substantial, ranging from 2.1x to 10.9x across three graphs.
+
+Memory consumption. NeutronRT caches all intermediate embeddings during computation, but this will not increase the memory consumption. Figure 10 shows the total memory usage under in-memory processing (collected via Nsight) along with the breakdown across different components. The CompData component includes the affected subgraph, its associated features, embeddings, intermediate tensors, and GPU memory retained by the Python runtime. We observe that the intermediate result cache of NrtInc (Intermediate) accounts for 3% (RD) to 28% (PT) of the total runtime memory. This is much smaller than the memory saved by reducing the computation graph. Across the three graphs, total memory usage is reduced by 23% to 69% (avg. 42%).
+
+### VI-C Performance of Out-of-Memory Processing
+
+In this section, we evaluate GCN and GAT model on three large graphs, as other models exhibit similar behaviors.
+
+Runtime and throughput comparison. The runtime results are presented in Figure 10. We observe that the processing time of RTEC-Full and RTEC-UER ranges from 107.8s to 324.3s and from 46.4s to 127.2s, respectively. Although RTEC-NS effectively reduces computation, its runtime still exceeds 20 seconds. In contrast, NeutronRT reduces the per-batch processing time to just a few seconds (2.2s–2.9s). This enables NeutronRT to effectively handle scenarios with frequent updates on large-scale graphs, while incurring no correctness issues like those found in sampling-based methods (Section 3). Specifically, for the GCN (and GAT) models, NrtInc achieves speedups ranging from 37.8x to 145.8x (22.7x to 76.8x), 8.6x to 26.1x (4.2x to 8.6x), 7.3x to 17.1x (3.6x to 6.6x), and 16.3x to 57.1x (10.0x to 30.4x) over RTEC-Full, RTEC-NS10, RTEC-NS5, and RTEC-UER, respectively. GAT incurs higher computation overhead than GCN, primarily due to increased computation and data transfer for the recomputation part. In out-of-memory setting, NeutronRT achieves throughput ranging from 681.8K–872.5K edge upd/s among the three large graphs.
+
+Performance Breakdown. Figure 10 presents the performance breakdown for the three large graphs. In the out-of-memory configuration, computation becomes the dominant bottleneck, accounting for 82% to 89% of the total runtime in the RTEC-Full setup. This overhead stems not only from the increased volume of graph accesses but also from additional scheduling and engine launch costs introduced by chunked graph processing. Computation graph construction contributes a further 11% to 18% of the total runtime, while the overhead of graph updates and affected region detection is negligible. The RTEC-NS method effectively reduces computation through neighborhood dropping. However, its benefit in reducing communication is limited, and its overall computation cost remains higher than that of the incremental approach. In contrast, NrtInc significantly reduces both computation graph construction and overall computation costs, by 90%–98% and 95%–99%, respectively. With the NrtInc configuration, Upd+ASD, CGC, and Comp account for 4%–18% (average 10%), 16%–58% (average 36%), and 37%–68% (average 53%) of the total execution time, respectively.
+
+Fig. 11: Access volume on large graphs.
+
+TABLE V: Edge-access reduction over high-, mid-, and low-degree vertices.
+- TW: Top20% 85.0%, Mid30% 9.3%, Bot50% 5.7%
+- FS: Top20% 79.2%, Mid30% 17.2%, Bot50% 3.6%
+- PR: Top20% 71.9%, Mid30% 18.5%, Bot50% 9.6%
+
+Access volume reduction. As shown in Figure 11, we extend the redundancy analysis to large-scale graphs and observe that NrtInc consistently achieves substantial reductions in both vertex and edge access volumes compared to existing methods. On billion-scale datasets, NrtInc reduces vertex accesses by 3.6×–10.8× and edge accesses by 4.9×–168.5×. On the Twitter (TW) dataset, sampling-based methods achieve edge access volumes comparable to NrtInc. This behavior is mainly attributed to the stronger power-law property of TW, where a small fraction of hub vertices with extremely high degrees dominate neighborhood expansion, causing the incremental computation subgraph to grow rapidly even for small updates. Table V further shows a finer-grained access volume breakdown by vertex degree percentiles. Across all datasets, high-degree vertices account for 72%–85% of the total access reduction, while the bottom 50% contribute less than 10% despite comprising half of the vertices. This result indicates that the effectiveness of NrtInc primarily arises from eliminating redundant edge accesses around high-degree vertices.
+
+TABLE VI: CPU memory consumption for large graphs (GB).
+- twitter: Full 20.99, Inc-Naive 83.97, Inc 62.98
+- friendster: Full 56.83, Inc-Naive 227.32, Inc 170.4
+- ogbn-paper: Full 33.58, Inc-Naive 134.35, Inc 100.76
+
+CPU memory consumption for large graphs. As shown in Table VI. RTEC-Full and RTEC-NS only store the original features, resulting in the lowest memory usage. However, for large-scale graphs, even this can exceed the capacity of a single GPU. The naive NrtInc stores both the intermediate neighborhood aggregation and vertex embeddings alongside the original feature, leading to a 2.3x–8.2x increase in memory usage. In contrast, the recomputation-based optimization reduces the CPU memory consumption by 19%–30% with negligible recomputation cost (smaller than 1%).
+
+Fig. 12: Performance incremental RTEC and ODEC with varying factors.
+
+### VI-D Sensitivity Analysis
+
+Performance of RTEC with varying batch sizes (|ΔE|). Figure 12.a–b show the response time and throughput on the ogbn-Paper graph as the number of edge updates |ΔE| increases from 1 to 100M. When |ΔE| < 10, NrtInc exhibits slightly lower performance than other solutions due to the overhead of constructing the affected subgraph. As |ΔE| increases, the runtime and throughput of NrtInc gradually approach those of RTEC-Full. Notably, NrtInc's runtime increases slowly, while its throughput grows rapidly. The performance advantage of NrtInc becomes significant with moderate update sizes, peaking at a 285.0x speedup over RTEC-Full when |ΔE| = 1K. Beyond this point, the advantage gradually declines, dropping to 3.8x at |ΔE| = 100M, where the updates account for approximately 16% of the original edge set. At this scale, RTEC-Full almost needs to recompute the entire graph, and RTEC-NS5 achieves similar performance to NrtInc. However, RTEC-NS5 suffers from information loss and accuracy degradation, as many affected graph components are omitted during recomputation. NrtInc maintains stable improvement across varying batch sizes.
+
+Throughput with various latency requirements. Real-world applications require high throughput (updates/sec) while satisfying latency constraints, such that the updated embeddings are visible to downstream applications within a bounded time. However, practical GNN embedding computation latency may vary significantly under the same batch size due to irregular update propagation and varying neighborhood sizes. We therefore estimate a stable and achievable throughput empirically. For each latency requirement (1 s, 5 s, 25 s, 50 s, and 100 s), we gradually increase the batch size from 1 to 10M and evaluate each batch configuration using 20 randomly sampled edge update sets. We select the largest batch size for which all runs satisfy the latency bound and report the corresponding minimal achievable throughput. As shown in Figure 12.c, NrtInc consistently achieves orders-of-magnitude higher throughput than competing methods, ranging from 3K edge/s under a 1 s latency bound to 229K edges/s under a 100 s latency bound.
+
+Performance of ODEC with varying query vertices. In real-world ODEC applications, the number of query vertices (|V_Q|) varies dynamically. To evaluate incremental ODEC under different query sizes, we vary |V_Q| from 1 to the full set of affected vertices (Figure 12.d), considering an extreme case where all queries are drawn from the affected set. Since NrtInc incurs no overhead on unaffected vertices, we exclude other baselines in this setting. When |V_Q| < 100, all methods show similar performance due to the small computation graphs. As |V_Q| increases, the advantage of NrtInc becomes more pronounced. When all affected vertices are queried (ALL), ODEC reduces to RTEC and achieves the same performance gains. Although the runtime of NrtInc does not increase monotonically with |V_Q| due to varying overlap with affected subgraphs, it consistently delivers competitive performance when |V_Q| ≥ 1K.
+
+TABLE VII: Performance of NrtInc with various layers. Normalized speedup (2-layer, 3-layer) vs Full, NS5, NS10, UER:
+- Reddit: Full 3.3x/1.8x, NS5 0.5x/0.3x, NS10 0.5x/0.3x, UER 2.6x/1.5x
+- Product: Full 8.4x/3.5x, NS5 4.5x/2.2x, NS10 4.2x/2.0x, UER 4.6x/2.4x
+- Paper: Full 122.6x/20.4x, NS5 26.2x/5.3x, NS10 17.1x/3.4x, UER 35.9x/6.6x
+
+Performance with varying layers. Table VII reports the performance improvement of NrtInc over other baselines. As the number of GNN layers increases from 2 to 3, the speedup generally decreases, since the size of the affected subgraph expands rapidly with depth. This trend is consistently observed across graphs with diverse structural properties, including ogbn-products (power-law), Reddit (high average degree), and ogbn-papers (large-scale, power-law). On dense graphs such as Reddit, sampling-based methods become more competitive at larger depths by uniformly reducing computation at each layer. In practice, GNN models are typically configured with 2 or 3 layers, as deeper models not only incur higher training costs [56, 36], but also suffer from accuracy degradation due to over-smoothing [33]. Despite the reduced speedup at greater depths, the performance gains accumulated in earlier layers remain substantial, allowing NrtInc to consistently outperform RTEC-Full and RTEC-UER.
+
+Comparison with InkStream and Ripple. We compare NeutronRT with InkStream [48], a CPU–GPU hybrid incremental RTEC system, and Ripple [29], a CPU-based RTEC system. Due to the lack of a public implementation, we implement Ripple's execution logic using DGL's CPU backend in NeutronRT. To ensure a fair comparison, we focus on the GraphSAGE model, which is supported by all three systems. More complex models, such as GCN and GAT are excluded because they are not supported by the computation model of either Ripple or InkStream. Accuracy evaluation are omitted due to space constraints, as all three systems produce similar results. As shown in Figure 12.e, NeutronRT and InkStream achieve similar performance on small graphs where all data fits in memory, with speedups ranging from 7.8× to 12.3× over Ripple. On large graphs, NeutronRT outperforms InkStream by 5.3×–7.7×, because InkStream executes graph propagation on the CPU, whereas NeutronRT performs the entire computation on the GPU.
+
+## VII Related Work
+
+GNNs for dynamic Graphs. Temporal Graph Learning focuses on capturing temporal dependencies and structural evolution in dynamic graphs, typically modeled as either discrete-time snapshots or continuous event streams [22, 37, 42, 59, 19].
+
+They generally employ encoder-decoder framework [18] and recursive neural networks with various temporal-spatial encoding approaches [53, 59].
+
+Incremental graph processing. Recent work on incremental graph processing explores fixed-point semantics and monotonicity in iterative graph analytics to avoid computation on converged vertices [40, 24, 4, 15].
+
+However, these techniques do not naturally extend to GNNs, as the redundancy in GNNs primarily stems from accessing unaffected edges, rather than recomputing already converged vertices. Furthermore, GNN computations generally lack monotonicity due to the non-linear nature of neural networks.
+
+## VIII Conclusion
+
+We present NeutronRT, an efficient and general framework for incrementalizing GNN RTEC on streaming graphs. By fully reusing historical computation results, NeutronRT transforms expensive full-neighbor propagation into an equivalent yet far more efficient incremental form through fine-grained operator decoupling and reorganization. This design enables broad generalization across diverse GNN models while rigorously preserving correctness. A lightweight CPU–GPU co-processing framework further enhances computation efficiency on billion-scale graphs. Extensive evaluations demonstrate that NeutronRT delivers substantial speedups over existing RTEC solutions without compromising model accuracy, making real-time GNN inference both practical and reliable.
+
+## Acknowledgements
+
+We thank the anonymous reviewers for their constructive comments and suggestions. This work is supported in part by the Ministry of Education AcRF Tier 2 grant, Singapore (T2EP20224-0038), National Natural Science Foundation of China (U2241212, 62461146205), Distinguished Youth Foundation of Liaoning Province (2024021148-JH3/501).
+
+## References
+
+[1] M. Besta and T. Hoefler (2024) Parallel and distributed graph neural networks: an in-depth concurrency analysis. IEEE Trans. Pattern Anal. Mach. Intell. 46 (5), pp. 2584–2606.
+[2] D. Busbridge, D. Sherburn, P. Cavallo, and N. Y. Hammerla (2019) Relational graph attention networks. CoRR abs/1904.05811.
+[3] G. Feng, Z. Ma, D. Li, S. Chen, X. Zhu, W. Han, and W. Chen (2021) RisGraph: A real-time streaming system for evolving graphs to support sub-millisecond per-update analysis at millions ops/s. SIGMOD '21, pp. 513–527.
+[4] S. Gong, C. Tian, Q. Yin, W. Yu, Y. Zhang, L. Geng, S. Yu, G. Yu, and J. Zhou (2021) Automating incremental graph processing with flexible memoization. Proc. VLDB Endow. 14 (9), pp. 1613–1625.
+[5] M. Guan, A. P. Iyer, and T. Kim (2022) DynaGraph: dynamic graph neural networks at scale. GRADES-NDA '22, pp. 6:1–6:10.
+[6] J. Halcrow, A. Mosoi, S. Ruth, and B. Perozzi (2020) Grale: designing networks for graph learning. KDD '20, pp. 2523–2532.
+[7] W. L. Hamilton, Z. Ying, and J. Leskovec (2017) Inductive representation learning on large graphs. NeurIPS 30, pp. 1024–1034.
+[8] W. L. Hamilton, Z. Ying, and J. Leskovec (2017) Inductive representation learning on large graphs. NeurIPS 30, pp. 1024–1034.
+[9] H. Hu, F. Liu, Q. Pei, Y. Yuan, Z. Xu, and L. Wang (2024) λgrapher: A resource-efficient serverless system for GNN serving through graph sharing. WWW 2024, pp. 2826–2835.
+[10] W. Hu, M. Fey, M. Zitnik, Y. Dong, H. Ren, B. Liu, M. Catasta, and J. Leskovec (2020) Open graph benchmark: datasets for machine learning on graphs. arXiv.
+[11] A. A. R. Islam, D. Dai, and D. Cheng (2022) VCSR: mutable CSR graph format using vertex-centric packed memory array. CCGrid 2022, pp. 71–80.
+[12] IVM Development Group (2023) Pg_ivm: incremental view maintenance extension for postgresql. https://github.com/sraoss/pg_ivm, version 1.7; accessed 2025-06-14.
+[13] Z. Jia, S. Lin, M. Gao, M. Zaharia, and A. Aiken (2020) Improving the accuracy, scalability, and performance of graph neural networks with roc. MLSys 2020.
+[14] T. N. Kipf and M. Welling (2017) Semi-supervised classification with graph convolutional networks. ICLR 2017.
+[15] S. Ko, T. Lee, K. Hong, W. Lee, I. Seo, J. Seo, and W. Han (2021) ITurboGraph: scaling and automating incremental graph analytics. SIGMOD '21, pp. 977–990.
+[16] H. Kwak, C. Lee, H. Park, and S. B. Moon (2010) What is twitter, a social network or a news media? WWW 2010, pp. 591–600.
+[17] J. Leskovec and R. Sosič (2016) SNAP: a general-purpose network analysis and graph-mining library. ACM TIST 8 (1), pp. 1.
+[18] Y. Li, R. Yu, C. Shahabi, and Y. Liu (2018) Diffusion convolutional recurrent neural network: data-driven traffic forecasting. ICLR 2018.
+[19] Y. Li, Y. Shen, L. Chen, and M. Yuan (2023) Zebra: when temporal graph neural networks meet temporal personalized pagerank. Proc. VLDB Endow. 16 (6), pp. 1332–1345.
+[20] Y. Li, D. Tarlow, M. Brockschmidt, and R. S. Zemel (2016) Gated graph sequence neural networks. ICLR 2016.
+[21] Z. Liu, C. Chen, X. Yang, J. Zhou, X. Li, and L. Song (2018) Heterogeneous graph neural networks for malicious account detection. CIKM 2018, pp. 2077–2085.
+[22] Y. Ma, Z. Guo, Z. Ren, J. Tang, and D. Yin (2020) Streaming graph neural networks. SIGIR 2020, pp. 719–728.
+[23] M. Mariappan and K. Vora (2019) GraphBolt: dependency-driven synchronous processing of streaming graphs. EuroSys 2019, pp. 25:1–25:16.
+[24] M. Mariappan and K. Vora (2019) GraphBolt: dependency-driven synchronous processing of streaming graphs. EuroSys 2019, pp. 25:1–25:16.
+[25] MEITUAN technical report (2020). https://tech.meituan.com/2024/03/29/large-scale-graph-application.html
+[26] N. Merkel, P. Toussing, R. Mayer, and H. Jacobsen (2024) Can graph reordering speed up graph neural network training? an experimental study. Proc. VLDB Endow. 18 (2), pp. 293–307.
+[27] S. Min, V. S. Mailthody, Z. Qureshi, J. Xiong, E. Ebrahimi, and W. Hwu (2020) EMOGI: efficient memory-access for out-of-memory graph-traversal in gpus. Proc. VLDB Endow. 14 (2), pp. 114–127.
+[28] S. Min, K. Wu, S. Huang, M. Hidayetoglu, J. Xiong, E. Ebrahimi, D. Chen, and W. W. Hwu (2021) Large graph convolutional network training with gpu-oriented data communication architecture. Proc. VLDB Endow. 14 (11), pp. 2087–2100.
+[29] P. Naman and Y. Simmhan (2025) Ripple: scalable incremental GNN inferencing on large streaming graphs. CoRR abs/2505.12112.
+[30] M. Nikolic, M. Elseidy, and C. Koch (2014) LINVIEW: incremental view maintenance for complex analytical queries. SIGMOD 2014, pp. 253–264.
+[31] M. Nikolic and D. Olteanu (2018) Incremental view maintenance with triple lock factorization benefits. SIGMOD '18, pp. 365–380.
+[32] A. Pansari, R. Sumbaly, T. Liu, J. Johnson, S. Gollapudi, S. Roy, A. Agarwal, J. Ko, E. Chamberlin, S. Sharma, and A. Soni (2025) System architectures for personalization and recommendation. Netflix Tech Blog.
+[33] T. K. Rusch, M. M. Bronstein, and S. Mishra (2023) A survey on oversmoothing in graph neural networks. CoRR abs/2303.10993.
+[34] M. S. Schlichtkrull, T. N. Kipf, P. Bloem, R. van den Berg, I. Titov, and M. Welling (2018) Modeling relational data with graph convolutional networks. ESWC 2018, pp. 593–607.
+[35] S. Sukhbaatar, A. Szlam, and R. Fergus (2016) Learning multiagent communication with backpropagation. NeurIPS 29, pp. 2244–2252.
+[36] J. Sun, Z. Shi, L. Su, W. Shen, Z. Wang, Y. Li, W. Yu, W. Lin, F. Wu, B. He, and J. Zhou (2025) Helios: efficient distributed dynamic graph sampling for online gnn inference. PPoPP '25, pp. 2–15.
+[37] R. S. Trivedi, M. Farajtabar, P. Biswal, and H. Zha (2019) DyRep: learning representations over dynamic graphs. ICLR 2019.
+[38] P. Vaziri and K. Vora (2021) Controlling memory footprint of stateful streaming graph processing. USENIX ATC 2021, pp. 269–283.
+[39] P. Velickovic, G. Cucurull, A. Casanova, A. Romero, P. Liò, and Y. Bengio (2018) Graph attention networks. ICLR 2018.
+[40] K. Vora, R. Gupta, and G. Xu (2017) KickStarter: fast and accurate computations on streaming graphs via trimmed approximations. ASPLOS 2017, pp. 237–251.
+[41] L. Wang, Q. Yin, C. Tian, J. Yang, R. Chen, W. Yu, Z. Yao, and J. Zhou (2021) FlexGraph: a flexible and efficient distributed framework for GNN training. EuroSys '21, pp. 67–82.
+[42] L. Wang, Y. Shen, and L. Chen (2023) TE-dyge: temporal evolution-enhanced dynamic graph embedding network. DASFAA 2023, pp. 183–198.
+[43] M. Wang, L. Yu, D. Zheng, Q. Gan, Y. Gai, Z. Ye, M. Li, J. Zhou, Q. Huang, C. Ma, Z. Huang, Q. Guo, H. Zhang, H. Lin, J. Zhao, J. Li, A. J. Smola, and Z. Zhang (2019) Deep graph library: towards efficient and scalable deep learning on graphs. CoRR abs/1909.01315.
+[44] Q. Wang, Y. Chen, W. Wong, and B. He (2023) HongTu: scalable full-graph GNN training on multiple gpus. Proc. ACM Manag. Data 1 (4), pp. 246:1–246:27.
+[45] Q. Wang, Y. Yan, H. Tan, C. Chen, C. Zhao, J. Tian, J. Jiang, X. Cong, Y. Zhang, G. Yu, W. Wong, and B. He (2025) Efficient graph data access for out-of-memory GPU streaming graph processing. Proc. VLDB Endow. 18 (11), pp. 3854–3867.
+[46] Q. Wang, Y. Zhang, H. Wang, C. Chen, X. Zhang, and G. Yu (2022) NeutronStar: distributed GNN training with hybrid dependency management. SIGMOD '22, pp. 1301–1315.
+[47] Q. Wang, Y. Zhang, H. Wang, L. Geng, R. Lee, X. Zhang, and G. Yu (2020) Automating incremental and asynchronous evaluation for recursive aggregate data processing. SIGMOD 2020, pp. 2439–2454.
+[48] D. Wu, Z. Li, and T. Mitra (2023) InkStream: real-time GNN inference on streaming graphs via incremental update. CoRR abs/2309.11071.
+[49] Z. Wu, S. Pan, F. Chen, G. Long, C. Zhang, and P. S. Yu (2019) A comprehensive survey on graph neural networks. CoRR abs/1901.00596.
+[50] D. Xin, S. Macke, L. Ma, J. Liu, S. Song, and A. G. Parameswaran (2018) Helix: holistic optimization for accelerating iterative machine learning. Proc. VLDB Endow. 12 (4), pp. 446–460.
+[51] K. Xu, W. Hu, J. Leskovec, and S. Jegelka (2019) How powerful are graph neural networks? ICLR 2019.
+[52] R. Ying, R. He, K. Chen, P. Eksombatchai, W. L. Hamilton, and J. Leskovec (2018) Graph convolutional neural networks for web-scale recommender systems. KDD 2018, pp. 974–983.
+[53] J. You, T. Du, and J. Leskovec (2022) ROLAND: graph learning framework for dynamic graphs. KDD '22, pp. 2358–2366.
+[54] SMT solver (2020). GitHub.
+[55] D. Zhang, X. Song, Z. Hu, Y. Li, M. Tao, B. Hu, L. Wang, Z. Zhang, and J. Zhou (2023) InferTurbo: A scalable system for boosting full-graph inference of graph neural network over huge graphs. ICDE 2023, pp. 3235–3247.
+[56] W. Zhang, C. Chen, Q. Wang, W. Wang, S. Yang, B. Zhou, H. Zhu, C. Chen, Y. Zhao, Y. Hu, M. Cheng, M. Li, H. Tan, M. Liu, H. Lin, S. Zhang, and L. Zhang (2024) BG3: A cost effective and I/O efficient graph database in bytedance. SIGMOD/PODS 2024 Companion, pp. 360–372.
+[57] C. Zheng, H. Chen, Y. Cheng, Z. Song, Y. Wu, C. Li, J. Cheng, H. Yang, and S. Zhang (2022) ByteGNN: efficient graph neural network training at large scale. Proc. VLDB Endow. 15 (6), pp. 1228–1242.
+[58] H. Zhou, A. Srivastava, H. Zeng, R. Kannan, and V. K. Prasanna (2021) Accelerating large scale real-time GNN inference using channel pruning. Proc. VLDB Endow. 14 (9), pp. 1597–1605.
+[59] H. Zhou, D. Zheng, I. Nisa, V. N. Ioannidis, X. Song, and G. Karypis (2022) TGL: A general framework for temporal GNN training on billion-scale graphs. Proc. VLDB Endow. 15 (8), pp. 1572–1580.
