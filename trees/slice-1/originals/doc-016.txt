@@ -1,0 +1,938 @@
+                                                                           Information Fusion 133 (2026) 104250
+
+
+                                                                          Contents lists available at ScienceDirect
+
+
+                                                                             Information Fusion
+                                                               journal homepage: www.elsevier.com/locate/inffus
+
+
+
+
+Enhancing multimodal analogical reasoning with logic augmented
+generation
+Anna Soﬁa Lippolis                          a,b,∗, Andrea Giovanni Nuzzolese                    b , Aldo Gangemi            a
+
+a
+    University of Bologna, Bologna, Italy
+b CNR Institute for Cognitive Sciences and Technologies, Bologna, Italy
+
+
+
+
+a r t i c l e               i n f o                           a b s t r a c t
+
+Keywords:                                                     Recent advances in Large Language Models (LLMs) have demonstrated their capabilities across a variety of tasks.
+Logic augmented generation                                    However, automatically extracting implicit knowledge from natural language remains a signiﬁcant challenge,
+Analogical reasoning                                          as machines lack direct experience with the physical world. Given this scenario, semantic knowledge graphs
+Large language models
+                                                              can guide LLMs to achieve more eﬃcient and explainable results. In this paper, we apply a Logic Augmented
+Conceptual blending theory
+                                                              Generation framework that leverages the explicit representation of a text through a semantic knowledge graph
+                                                              and applies it in combination with prompt heuristics to elicit implicit analogical connections. This method gener-
+                                                              ates extended knowledge graph triples representing implicit meaning, enabling systems to reason on unlabeled
+                                                              multimodal data regardless of the domain. We validate our work through three metaphor detection and un-
+                                                              derstanding tasks across ﬁve datasets, text-based, domain-speciﬁc, and visual, as they require deep analogical
+                                                              reasoning capabilities. The results show that the proposed integrated approach surpasses current baselines and
+                                                              performs better than humans in understanding visual metaphors. It also provides justiﬁcations for the reasoning
+                                                              processes, yet remains susceptible to shortcut cues and cross-modal interference. The error analysis discusses
+                                                              issues with existing metaphor datasets and current evaluation and annotation methods.
+
+
+
+1. Introduction                                                                                 the system must (i) identify a target-source pairing, (ii) align rela-
+                                                                                                tional structure, and (iii) abstract a shared schema. It must then (iv)
+    From musical improvisation to solving complex scientiﬁc problems,                           use that schema to generate inferences or explanations. These require-
+much of what we know and do relies on implicit knowledge. It is                                 ments become even more stringent when the domains are expressed
+the vast, unconscious reservoir of information we acquire through ex-                           across modalities and when the mapping must be justiﬁed, not merely
+perience rather than formal instruction.1 As philosopher Polanyi [1]                            guessed. In this paper, we focus on metaphor understanding as a par-
+claimed, “we know more than we can tell”. Analogical reasoning op-                              ticularly demanding and well-studied instance of this broader family.
+erates on this implicit knowledge base by identifying experientially ac-                        Metaphor requires structural mapping, abstraction, and inferential pro-
+quired similarities between diﬀerent domains. It shapes how we inter-                           jection in a single, naturally occurring phenomenon.
+pret the world, draw inferences, identify conceptual links, and even sup-                           Metaphor is therefore the most demanding form of analogical reason-
+ports ﬁgurative language understanding. Unlike humans, however, ma-                             ing and a useful capability test for it: it requires not only structural map-
+chines struggle with these tasks. They lack direct experience of the phys-                      ping but also the creative blending of distinct conceptual domains, of-
+ical world, making the computational modeling of analogical reasoning                           ten beyond what is explicitly stated [2]. Large Language Models (LLMs)
+a signiﬁcant challenge.2 Analogical reasoning tasks span a spectrum of                          struggle with this task: current prompting methods capture surface-level
+diﬃculty and supervision. At the shallow end are proportional/verbal                            word statistics but miss the compositional and experiential grounding
+analogies and similarity judgments, where cues can often be solved via                          needed for genuine analogy [3,4]. LLMs are trained on vast corpora that
+associative statistics; at the deep end are cross-domain transfer tasks:                        contain fragments of implicit meaning. However, analogical knowledge
+
+
+    ∗ Corresponding author.
+
+    E-mail address: annasoﬁa.lippolis@istc.cnr.it (A.S. Lippolis).
+    1
+    Implicit and tacit knowledge are usually treated as synonyms; here, we adopt
+this stance.
+  2 As shown by the emergence of dedicated conference workshops on the mat-
+
+ter, such as the Workshop on Analogical Abstraction in Cognition, Perception,
+and Language (Analogy-Angle): https://analogy-angle.github.io/
+
+https://doi.org/10.1016/j.inﬀus.2026.104250
+Received 4 August 2025; Received in revised form 18 January 2026; Accepted 18 February 2026
+Available online 3 March 2026
+1566-2535/© 2026 The Author(s). Published by Elsevier B.V. This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-
+nc-nd/4.0/).
+A.S. Lippolis et al.                                                                                                              Information Fusion 133 (2026) 104250
+
+
+                                                                                        cus on metaphor-related tasks, the goal is to develop a general mecha-
+                                                                                        nism for eliciting and externalizing implicit cross-domain connections,
+                                                                                        i.e., the core operations needed for analogical reasoning more broadly.
+                                                                                        Progress is further hampered by the absence of a shared problem deﬁni-
+                                                                                        tion for metaphor and by the scarcity of diverse, well-curated datasets
+                                                                                        and evaluation protocols.
+                                                                                             Yet these challenges may be addressable through neurosymbolic ap-
+                                                                                        proaches. LLMs’ performance tends to improve signiﬁcantly with appro-
+                                                                                        priate structured background material. This motivates neurosymbolic
+                                                                                        pipelines that combine reliable but labor-intensive semantic technolo-
+                                                                                        gies with fast, context-dependent (but error-prone) LLMs. Logic Aug-
+                                                                                        mented Generation (LAG) is one such approach [6], and it oﬀers a new
+                                                                                        avenue for metaphor understanding and analogical reasoning.
+                                                                                             To make this neurosymbolic direction concrete, we ground the sym-
+                                                                                        bolic component in a cognitively motivated theory of cross-domain
+                                                                                        meaning construction. Here, we instantiate the symbolic side of this neu-
+                                                                                        rosymbolic approach using Conceptual Blending Theory (CBT), which
+                                                                                        oﬀers a precise model of how cross-domain structure yields emergent
+                                                                                        meaning [7].
+                                                                                             Concretely, we formalize CBT as a Blending ontology and inject
+                                                                                        it into a LAG pipeline (Section 4). It lets us capture implicit seman-
+                                                                                        tic relations that underlie metaphors in unlabeled multimodal data.
+                                                                                        Integrating machine-interpretable KGs with dynamic LLMs supports
+                                                                                        ﬂexible, real-time metaphor interpretation. We evaluate across vari-
+                                                                                        ous domains and modalities such as news, visual advertisements, and
+                                                                                        medical sciences. Our pipeline can be read through the lens of clas-
+                                                                                        sic multisensor-fusion theory: linguistic tokens and visual pixels are
+                                                                                        ﬁrst projected into an amodal natural-language space; they are then
+                                                                                        merged into a Semantic Knowledge Graph (JDL Level 1 / feature-level
+                                                                                        fusion), before LAG injects latent, LLM-derived triples to create an Ex-
+                                                                                        tended KG (XKG), a form of decision-level fusion of symbolic and neural
+                                                                                        inferences.
+                                                                                             The contributions of this work are: (i) the adaptation of the LAG
+                                                                                        framework to enhance multimodal analogical reasoning via metaphor
+                                                                                        as a benchmark task; (ii) its multi-dimensional evaluation, as shown in
+                                                                                        Fig. 1, that operationalizes analogical reasoning through metaphor de-
+Fig. 1. Four-layer evaluation framework for metaphor processing. Layer 1                tection, understanding, and reasoning, across text and vision, to which
+(Section 5.6.1) tests detection, a binary decision of whether an expression is          we include a novel dataset to test scientiﬁc metaphors; and (iii) a discus-
+metaphorical, using three text-based benchmark datasets in diﬀerent domains             sion on its computational implementation and applications.4 Our results
+and reporting accuracy and F1. Layer 2 (§§ 5.6.2, 5.6.3) probes understand-             show strong performance in metaphor detection and consistent improve-
+ing: the system must identify source and target domains; results are scored on          ments over baselines. However, performance drops at higher reasoning
+two datasets of diﬀerent domains according to BLEURT similarity and manual              levels, especially for domain-speciﬁc and visual metaphors.
+expert judgements. Layer 3 (Section 5.6.3) addresses reasoning, which requires               The paper is organized as follows. Section 2 reviews related work
+the model to recover the blending property that justiﬁes the mapping, in par-           and theoretical foundations. Section 4 describes the LAG-based method-
+ticular, this is done on an annotated visual metaphors dataset; evaluation relies
+                                                                                        ology, and Section 5 presents experiments on metaphor tasks. Section 6
+on expert analysis. Layer 4 aggregates the preceding scores to assess general-
+                                                                                        discusses results, and Section 7 draws the conclusions.
+ization: how consistently the same architecture performs when those tasks are
+posed in diﬀerent linguistic domains and across text-versus-image modalities.
+Experts complement this layer with an error analysis and an evaluation of the           2. Related works
+generated graphs’ quality (Section 5.6.6).
+                                                                                           This section reviews prior work on conceptual blending, metaphor
+                                                                                        knowledge representation and automated metaphor processing, focus-
+                                                                                        ing on detection and interpretation rather than generation of novel
+is not explicitly encoded during training. It remains mostly as probabilis-             metaphors.
+tic associations in the embedding space, which constrains reasoning.
+    LLMs’ limited grasp of relational links is a known reasoning deﬁcit
+                                                                                        2.1. Foundational approaches to computational blending theory
+that standard benchmarks rarely expose [5]. In fact, recent narrative-
+consistency work shows that, despite stellar token-level scores, frontier
+                                                                                           Early computational approaches to CBT established theoretical foun-
+LLMs collapse under long-range coherence checks. Metaphor requires
+                                                                                        dations that inform current work. Goguen [8]’s algebraic semiotics pro-
+the same variety of global relational reasoning.3 Despite repeated calls
+                                                                                        vided one of the ﬁrst rigorous mathematical models of conceptual blend-
+to enrich AI systems with deeper semantic and cognitive representa-
+                                                                                        ing, representing metaphors as combinations of structured sign systems
+tions, current models still rely heavily on word-level correlations. As a
+                                                                                        and formally specifying how conceptual domains can be merged. Build-
+result, analogical reasoning-especially metaphor-remains a major open
+challenge for Natural Language Processing. While our experiments fo-
+                                                                                         4
+                                                                                            Code and data are available on GitHub at https://github.com/
+                                                                                        dersuchendee/metaphorical-logic-augmented-generation. Data is also archived
+  3 https://github.com/kabirahuja2431/FlawedFictions                                    on Zenodo with the following DOI: 10.5281/zenodo.15355852
+
+                                                                                    2
+A.S. Lippolis et al.                                                                                                         Information Fusion 133 (2026) 104250
+
+
+ing on this foundation, Kutz and colleagues extended CBT into ontolog-            contexts, reduce hallucinations, adapt them for other automated reason-
+ical frameworks, developing methods for algorithmically merging dis-              ing tasks, and enhance system justiﬁability.6
+tinct domain ontologies to create novel hybrid concepts through shared
+structural constraints [9]. Veale [10]’s work focused on practical imple-
+                                                                                  2.4. Hybrid approaches for computational metaphor processing
+mentations of CBT, extending metaphor interpretation systems to imple-
+ment conceptual integration with a focus on generative creativity. While
+                                                                                      In recent years, researchers have inserted structured semantic knowl-
+these approaches established crucial theoretical groundwork, they pri-
+                                                                                  edge onto Transformer backbones to improve metaphor detection and
+marily focus on creative concept invention and generation rather than
+                                                                                  interpretation. Lieto et al. [23] introduce METCL , a TCL -based system
+metaphor detection and understanding, with the latter being our pri-
+                                                                                  that builds a single, emergent prototype for each metaphor by com-
+mary concern.
+                                                                                  posing head and modifier concepts. The approach is anchored in the
+                                                                                  FrameNet-style frames embedded in MetaNet and therefore inherits the
+2.2. Knowledge representation of metaphor                                         blind spots of that inventory: if no source/target frame exists, METCL
+                                                                                  must ﬁrst extend MetaNet with heuristic candidates before it can even
+    Early knowledge representation eﬀorts handled metaphors in isola-             run its logic. METCL ’s prototypes are assembled from ConceptNet triples,
+tion, using SWRL rules to derive new facts from ﬁxed triples [11]. Newer          and also risk importing properties that are irrelevant to the discourse at
+lines of work align metaphors with frame resources: Panayiotou [12]               hand.
+links cross-domain ﬁgures through bibliographic ontologies; MetaNet5                  More broadly, METCL and related metaphor-speciﬁc hybrids sit
+anchors conceptual metaphors to FrameNet frames; and Amnestic                     within a rapidly growing family of neuro-symbolic architectures that
+Forgery embeds MetaNet in the Framester knowledge base, yielding 642              couple LLMs with explicit symbolic substrates to improve reasoning re-
+mapped metaphors across 270 source and 221 target frames [13]. How-               liability and make intermediate structures inspectable. Recent surveys
+ever, static taxonomies are inherently incomplete and need the inter-             emphasize that these hybrids vary primarily in (i) what is made sym-
+vention of systems that can process metaphors dynamically.                        bolic (graphs vs. rules), (ii) whether the symbolic layer is updated at
+                                                                                  inference time or baked into model parameters, and (iii) what kinds of
+2.3. Theory-integrated metaphor detection and understanding                       validation can be performed on the produced artifacts [24]. Some ap-
+                                                                                  proaches adapt LLMs to graph-structured problems via instruction tun-
+    Recent advancements in metaphor detection have increasingly incor-            ing over graph structure, improving graph-task generalization by align-
+porated theoretical frameworks into computational approaches. Studies             ing textual and structural signals (e.g. GraphGPT) [25]. Other work
+leveraging Conceptual Metaphor Theory (CMT; see Section 3.2) have                 casts neuro-symbolic reasoning as logic-guided multi-decision fusion,
+shown improved baseline results in metaphor identiﬁcation [14,15].                where multiple LLM outputs are combined under explicit logical con-
+Concurrently, He et al. [16] introduce iAMeta, a metaphor-detection               straints (e.g. LogiMDF) [26], or as explicit ﬁrst-order-logic aggregated
+pipeline that fuses MLLM reasoning and causal image debiasing; our                reasoning integrated with neural components (e.g., FOLAR) [27]. While
+work instead grounds both modalities in an explicit XKG and performs              these systems target tasks such as stance detection, they are method-
+logic-augmented inference. For metaphor interpretation, various meth-             ologically relevant because they exemplify parameter-level graph align-
+ods have been developed to discern the source domain implied by the               ment (GraphGPT) versus inference-time symbolic constraint and fusion
+metaphor, given a target domain. These include unsupervised tech-                 (LogiMDF/FOLAR). Compared to these hybrids, in our LAG-based ap-
+niques [17], deep learning-based approaches [18], and methods using               proach the model does not only produce a label or a textual ratio-
+LLMs [19]. However, these methods generally depend on annotations of              nale, but is based on an ontology to output an extended, machine-
+a single domain rather than exploiting unlabeled data. When unlabeled             interpretable graph that externalizes cross-domain relations and that can
+data is exploited, the Metaphor Identiﬁcation Procedure (MIP) tends to            be inspected and reused. In this way, our contribution is complemen-
+be preferred as a theoretical framework, thus the metaphors are anno-             tary to parameter-updating graph-LLMs and to logic-constrained fusion
+tated by category but not by source and target domain. However, this is           pipelines.
+a limitation: the MIP forces the models to annotate word-by-word, mak-
+ing it challenging to identify metaphors comprising multi-word units.
+                                                                                  3. Theoretical foundations
+Other research focuses on extracting properties linking the source and
+target domains to interpret metaphors [20]. While these approaches
+                                                                                     In this section, we explore the background of our model and discuss
+yield promising results, they often do not adequately capture the under-
+                                                                                  the challenges related to existing automated processes for analogical
+lying theoretical reasoning processes that are based on the deﬁnition of
+                                                                                  abstraction in the context of metaphor.
+their structural similarity in terms of abstraction and relational depen-
+dency on the two metaphorical domains. Additionally, for these systems
+to work, they tend to require a speciﬁed target word. In the context of vi-       3.1. Implicit knowledge and analogical abstraction
+sual metaphor understanding, while the work by He et al. [21] focuses
+on detection, it does not adequately address metaphor understanding                   Implicit knowledge is a type of knowledge acquired independently of
+according to existing theoretical frameworks, which claim that a com-             conscious attempts to do so and that goes beyond the ability to explain
+prehensive approach should at least involve identifying both source and           it [1].
+target domains. To foster richer research in visual metaphors, the Meta-              Analogical abstraction is a kind of implicitly learned knowledge
+CLUE task set was introduced [22], though its code and dataset are not            where patterns or analogies are detected across experiences or concepts.
+publicly available. Metaphoric compositions linked by an annotated at-            This recognition of structural similarities in the process of analogical
+tribute are available in the ELCo Dataset proposed by Yang et al. [3],            reasoning can be used to solve problems and make accurate decisions
+where metaphorical composition in emojis is evaluated via a textual               about novel circumstances, and is particularly evident when the connec-
+entailment task. Integrating heuristics based on existing ontologies on           tions between concepts are not obvious and need abstraction capabili-
+metaphor and knowledge graphs into the metaphor detection and un-                 ties.
+derstanding pipeline remains largely unexplored, despite its potential to
+render theories standardized and machine-readable across multimodal
+                                                                                    6
+                                                                                      Consistent with recent scholarship, we label these outputs justiﬁcations
+                                                                                  rather than explanations, because LLM rationales are usually post-hoc narra-
+  5 https://metaphor.icsi.berkeley.edu                                            tives that do not expose the model’s underlying internal representations.
+
+                                                                              3
+A.S. Lippolis et al.                                                                                                            Information Fusion 133 (2026) 104250
+
+
+    LLM-based analogical reasoning has been recently investigated.                 structured data and provide contextual insights on implicit knowledge
+Webb et al. [28] show that LLMs excel at identifying simple propor-                on demand.
+tional word analogies. However, other studies show LLMs’ performance                   In summary, our LAG approach represents a Type 2-3 neurosym-
+diminishes when faced with more complex rhetorical ﬁgures [2], such                bolic system [34] that dynamically generates domain-speciﬁc knowl-
+as metaphors, or when the task requires distinguishing between asso-               edge graphs and ontology-based heuristics to guide LLM reasoning,
+ciative and relational responses [29]. These ﬁndings suggest that while            rather than relying on static knowledge bases or simple knowledge re-
+LLMs can identify associations learned from data, they do not neces-               trieval like other hybrid approaches. Unlike purely symbolic approaches
+sarily grasp the underlying relationships that deﬁne how concepts are              that lack ﬂexibility in handling novel metaphors, or purely neural ap-
+connected in more abstract ways. As a result, there is a need for a struc-         proaches that lack explainability in their reasoning processes, LAG
+tured framework that directs these systems to undertake speciﬁc analyt-            bridges this gap by using structured knowledge representations to guide
+ical steps during tasks that require analogical abstraction while making           neural generation while maintaining justiﬁability. The integration of
+space for justiﬁability.                                                           CBT with SKGs enables our framework to handle metaphor processing
+                                                                                   task across both textual and visual modalities, addressing the limitations
+                                                                                   of existing approaches that typically focus on single tasks or modalities.
+3.2. Conceptual blending theory, metaphor, and frame semantics
+                                                                                   Furthermore, by generating explicit knowledge graphs that represent
+                                                                                   the blending process, our approach provides explanatory capabilities
+    According to Conceptual Metaphor Theory [30], metaphors create
+                                                                                   that current LLM-based methods lack, making the analogical reasoning
+parallels between domains, highlighting experiential correlations. This
+                                                                                   process transparent and veriﬁable.
+claim is expanded by CBT, which describes one of the basic cognitive
+operations of human beings: conceptual combination. According to CBT,              4. Methodology
+in metaphor, a generic space makes abstract and links the two source
+and target input spaces and generates a new blended space according to                 The proposed method is based on the general approach described
+a metaphorical criterion or “property” [7]. Indeed, recent scholarship             in Section 3.3 and aims to enhance the detection and understanding of
+claims that by explaining one object in terms of another, the ’target’             metaphor by establishing a standardized and explainable model for the
+domain receives a property from the other object, the ’source’, or in              semantic representation of implicit natural language. In this way, the
+general that the source and target are associated in thought and lan-              tacit know-how knowledge, following Polanyi’s deﬁnitions, can partly
+guage because they share a property of some kind. For example, in the              become know-that [1]. Our approach has two main components: i) the
+metaphor ideas are food, ideas and food are connected through the                  representation of inputs, regardless of their modality, into natural lan-
+criterion of internalization (food is inserted and processed in our bod-           guage, ii) their conversion into a SKG with the Text2AMR2FRED knowl-
+ies like ideas), and the two spaces are abstracted with respect to the             edge extractor [35] and iii) the SKG enhancement driven by CBT (See
+agent, the input, the process, the output, selectively basing on the con-          Section 3.2) applied to metaphor.
+text. In this way, internalization is a higher-level concept that transcends
+the inherent characteristics of each input space and motivates the com-            4.1. Automated multimodal representation with Text2AMR2FRED
+parison. However, the existence of a shared property is by no means
+a suﬃcient condition for two concepts to participate in a metaphori-                   Text2AMR2FRED has been ﬁrst introduced as a revised architecture
+cal mapping [31]: for metaphorical meaning to bridge between indi-                 of FRED’s text-to-KG pipeline [35], using state-of-the-art Abstract Mean-
+viduals and within a community, those individuals must already share               ing Representation (AMR) parser with multilingual capabilities. In this
+some understanding of the components involved in the metaphor due                  way, relevant commonsense knowledge from knowledge bases linked
+to commonsense knowledge and/or speciﬁc cultural or social context in              by the Framester knowledge base [36] is retrieved and represented in a
+which a metaphor is used [32]. In this regard, the CBT framework can be            graph.
+explicitly connected to Fillmore’s frame semantics [33], where certain                 For example, as shown in Fig. 2, the sentence “Crime has infected
+terms automatically invoke particular roles, values, and perspectives of           communities everywhere” is ﬁrst parsed into an AMR graph, using
+discourse participants. Here, diﬀerent communicative contexts activate             SPRING. The AMR graph is then converted into an RDF/OWL knowl-
+frames that constrains interpretation. This frame-shifting mechanism is            edge graph that follows FRED’s knowledge representation patterns using
+central to metaphorical interpretation. Basing on the notion of blending           AMR2FRED.
+and a dynamic version of frame semantics, we can account for these                     AMR identiﬁes the cause of the infection in the sentence, which
+metaphorical phenomena.                                                            is, however, not a germ, but crime and the thing that gets infected
+                                                                                   (community) everywhere. In the FRED-like KG, this graph is enriched
+3.3. Logic augmented generation                                                    with knowledge from Framester such as frames, WordNet synsets and
+                                                                                   PropBank roles, along with alignment to the DOLCE foundational ontol-
+    The so far described limitations of theory-integrated metaphor de-             ogy [37]. However, there is no representation of metaphorical knowl-
+tection and understanding studies can be addressed with the integra-               edge yet at this stage. While a conceptual metaphor KG sourced from
+tion of ontologies and commonsense KGs in an LLM-based metaphor                    Metanet is contained in Framester, it is still necessary to be able to de-
+detection pipeline. The LAG approach, as shown in Gangemi and Nuz-                 tect ﬁgurative language in any type of data. An image can also be used
+zolese [6], conceptualises LLMs as potential Reactive Continuous Knowl-            by being automatically described in natural language. In this case, lan-
+edge Graphs (RCKGs), which can dynamically adapt to diverse inputs                 guage is considered an amodal way to bridge modalities in the resulting
+by extending and contextualising Semantic Knowledge Graphs (SKGs)                  SKG [6]. The SKG can then be extended with implicit contextual knowl-
+that work as base models. LAG exploits the duality between implicit                edge with the support of an LLM [38]. In this work, it is carried out
+knowledge generated during training and explicit knowledge, exter-                 through its API.7
+nalised in the form of structured knowledge graphs through generation
+                                                                                   4.2. Logic augmented generation with CBT-inspired heuristics
+and prompting. RCKG extraction involves a three-step process, i.e. (i)
+mapping multimodal signal to natural language, (ii) converting natural
+                                                                                       As shown in Fig. 2, the result of the framework that generates XKG
+language into an SKG, and (iii) extending the SKG with tacit knowledge
+                                                                                   triples is the extension of the SKG with new classes and properties ac-
+based on heuristics (the extended knowledge graph as XKG).
+    In this frame of reference, SKGs ensure logical consistency, enforce
+factual boundaries, and foster interoperability, while LLMs process un-             7 http://framester.istc.cnr.it/txt-amr-fred/api/docs.
+
+
+
+                                                                               4
+A.S. Lippolis et al.                                                                                                      Information Fusion 133 (2026) 104250
+
+
+
+
+                            Fig. 2. Proposed LAG-based pipeline for the sentence “Crime has infected communities everywhere”.
+
+
+cording to a speciﬁc ontology in the prompt functioning as heuristics.         ogy,8 is based upon mDnS (mereological Descriptions and Situations)9
+In this work, we adopt the Blending Ontology for this purpose.                 the Cognitive Perspectivisation ontology as deﬁned in Gangemi and Pre-
+                                                                               sutti [39],10 and the MetaNet schema from the Amnestic Forgery ontol-
+                                                                               ogy by Gangemi et al. [13]. By introducing the concepts of descriptions
+Implementation of LAG. In our implementation, LAG is performed by
+                                                                               and situations, the Description and Situations ontology design pattern
+prompting an LLM to generate additional RDF/OWL assertions that ex-
+                                                                               (D&S) provides a formalization of frame semantics where a situation
+tend the input SKG. All generated triples are serialized in RDF Turtle
+                                                                               is a set of facts as described by an observer, where a description is a
+format and are intended to be directly mergeable with the SKG. In this
+                                                                               frame that deﬁnes the roles played by the entities in that situation. For
+study, to make the augmentation veriﬁable, we assess the graphs’ quality
+                                                                               instance, consider the sentence “Migrants are ﬂooding the country”. At
+via an expert survey (see Section 5.3.2 and Appendix B.2). Concretely,
+                                                                               the level of D&S, the sentence instantiates two descriptions: one corre-
+the Blending Ontology functions as the heuristic scaﬀold: it provides
+                                                                               sponding to the domain of migration (with roles such as migrant, move-
+the vocabulary and constraints that the LLM must reuse when propos-
+                                                                               ment path, and destination), and another to the domain of liquid ﬂow
+ing new triples. This choice follows the general LAG principle that SKGs
+                                                                               (with roles such as liquid, source, and container). The sentence repre-
+provide a discrete semantic boundary, while the LLM supplies contex-
+                                                                               sents a situation that is classiﬁed by both descriptions, the migration
+tual/tacit extensions within that boundary [38].
+                                                                               domain (e.g., migrants) and the liquid domain (e.g., water). Situations
+    Reasoning is operationalized as procedural prompting templates that
+                                                                               can be reported from diﬀerent perspectives: the Cognitive Perspectivi-
+decompose the task into explicit steps. This approach mirrors prior LAG
+                                                                               sation Ontology proposed by Gangemi and Presutti [39] represents the
+work where heuristics are implemented as dedicated prompt templates
+                                                                               Perspectivisation frame, a type of situations where a fact is reported
+with a shared structure (role speciﬁcation, input-format guidance, task
+                                                                               within a certain narrative, or Lens, which creates a viewpoint, cutting
+speciﬁcation with examples, and strict output-format constraints). The
+                                                                               the reality which a Conceptualiser holds an attitude towards. Perspec-
+LLM outputs are constrained to produce valid RDF Turtle syntax using
+                                                                               tivisation itself is therefore not merely rhetorical, as it blends entities
+ontology-deﬁned classes and properties from the Blending Ontology.
+                                                                               playing two roles: the cut and the lens. If we resume the previous ex-
+                                                                               ample, we see the metaphor conveys a negative stance: the country is
+4.2.1. The Blending ontology
+    Throughout the rest of the paper, we refer to the Blending Ontology
+as the overall conceptual structure that drives our reasoning. It can be        8 Available at https://github.com/dersuchendee/BlendingOntology
+
+treated as a ﬁrst-order theory that can be rendered in ﬁrst-order logic         9
+                                                                                    http://www.ontologydesignpatterns.org/ont/mdns/mdns.owl
+or formalized in OWL2, depending on the task. The Blending Ontol-               10 http://www.ontologydesignpatterns.org/ont/persp/perspectivisation.owl
+
+
+
+                                                                           5
+A.S. Lippolis et al.                                                                                                      Information Fusion 133 (2026) 104250
+
+
+                                                                                     For instance, in the core Blending Ontology, the sentence “Mi-
+                                                                                 grants are ﬂooding the country” involves two Blendable descriptions
+                                                                                 (migration and liquid flow) that share a generic Blending frame
+                                                                                 (flow of entities). This shared space enables the projection of compo-
+                                                                                 nents from both domains into the Blended: the migrants in the source
+                                                                                 domain of migration align with the liquid in the source domain of
+                                                                                 liquid flow; the movement path of migrants maps onto the stream
+                                                                                 or direction of flow; and the country, as the destination of migra-
+                                                                                 tion, corresponds to the container or basin receiving the liquid. Such
+                                                                                 ﬁne-grained element mappings are required to understand the consis-
+                                                                                 tency of the blend, something that has been mentioned in research but
+                                                                                 so far has yet to be implemented [19]. The Blending frame motivating
+                                                                                 the metaphorical blend also makes a system’s analogical reasoning capa-
+                                                                                 bilities more justiﬁable, as discussed in Section 6. With this framework
+                                                                                 in mind, it is possible to create a prompt for an LLM that, given a text
+                       Fig. 3. The core of the Blending ontology.
+                                                                                 and the resulting KG representation from Text2AMR2FRED, it extends
+                                                                                 it to create an augmented RDF graph in Turtle format.
+
+framed as being at risk, overwhelmed like a basin in a ﬂood. This per-           5. Application and evaluation
+spective is captured through a speciﬁc Lens (a threat-based narrative:
+the negative ﬂow of entities) and a Cut, which isolates the relevant as-             In this section, we evaluate the LAG-based framework’s ability to ex-
+pects of the situation (e.g., mass movement) from the point of view of           tract implicit meaning by applying it to metaphor detection and under-
+a conceptualiser (e.g., a newspaper or public discourse actor). Finally,         standing tasks. We ﬁrst use three metaphor detection datasets to deter-
+the Amnestic Forgery ontology [13] (See Section 2.2) is a model for              mine the best-performing conﬁguration among several baselines. This
+metaphor semantics based on MetaNet and compatible with Conceptual               optimal conﬁguration is then applied to three metaphor understanding
+Metaphor Theory [30], allowing to deal with both semiotic and refer-             datasets.
+ential aspects of frames.
+    The Blending Ontology deﬁnes key classes and properties that oper-           5.1. Tasks
+ationalize the blending of concepts:
+                                                                                     This section describes the application of the framework in three
+ • Classes such as Blend, Blendable, Blended, and Blending represent
+                                                                                 metaphor-related tasks: i) metaphor detection, where a SKG derived from
+   diﬀerent stages and elements of the conceptual blending process.
+                                                                                 a sentence in natural language is enhanced to determine if a sentence
+ • Object Properties such as blendableComponent,
+                                                                                 is metaphorical, sometimes with a target word as a reference; ii) con-
+       blendedComponent, and blendingComponent are used to link
+                                                                                 ceptual metaphor understanding, which additionally aims to identify the
+   these classes in meaningful ways that reﬂect the underlying cogni-
+                                                                                 correct source and target domains that make up the metaphor, and iii)
+   tive processes. These properties help in mapping the components
+                                                                                 visual metaphor understanding, where the aim is to identify the property
+   of one conceptual domain to another, leading to the emergence of
+                                                                                 linking the two domains in the visual metaphor.
+   new, blended concepts. Other properties like enablesBlending and
+   inheritsRoleFrom deﬁne the interaction between diﬀerent concep-
+                                                                                 5.1.1. Metaphor detection and understanding
+   tual elements within the ontology.
+                                                                                     In this task, the LLM is given a sentence, a SKG representing the
+   More speciﬁcally, as shown in Fig. 3,11 the basic Descriptions in-            sentence derived from Text2AMR2FRED, and a series of instructions.
+clude:                                                                           The prompt ﬁrst requires identifying the possible source and target of
+                                                                                 the sentence; then, it is asked to deﬁne these two as conceptual frames
+1. Blending, a generic description enabling Blendable frames to be               containing roles and following a blending function that orchestrates the
+   mapped by subsuming some of their components;                                 creation of a blended space. Following the Blending Ontology’s align-
+2. Blendable, two descriptions with components that are subsumed by              ment to the Cognitive Perspectivization one (See Section 4), a Lens and
+   components in the Blending frame;                                             an Attitude further reﬁne the deﬁnition of the metaphor. An example
+3. Blended, the description that inherits components from the                    of the output graph for a speciﬁc sentence is also provided.
+   Blendable frames, ﬁrstly through the Blending sharable space, and                 Given the Text2AMR2FRED graph, and the presumed source and
+   eventually inheriting other components from the Blendable frames,             target of the sentence given a target word when available, along with
+   giving rise to a novel set of blended situations. As a consequence,           blending-derived instructions, the LLM is prompted to analyze the sen-
+   the Blended is considered as a novel entity, separately from the              tence and to use at least these speciﬁc ontology elements according
+   Blendable;                                                                    to the given deﬁnitions, to determine the possible metaphoricity of
+4. Blend, the meta-description that has as components Blending,                  a sentence: bl:Blending, bl:Blendable, bl:Blended, cp:Attitude,
+   Blendable, and Blended.                                                       cp:Lens, and the datatype property metanet:isMetaphorical which
+                                                                                 the classiﬁcation is based on. In the prompt, we also ask to determine
+0
+                                                                                 blendable roles and their mapping to create a blended metaphorical
+    When a conceptual metaphor is formulated from two input
+                                                                                 space according to the Blending Ontology.
+frames, their roles are generalized and inherited (a Blendable
+inheritsRole) from a more generic Blending, which enables the blend-
+                                                                                 5.1.2. Visual metaphor understanding
+ing (EnablesBlending). The Blended in turn inherits components from
+                                                                                     Following the original study performed on human participants out-
+the Blendable frames through the Blending generic space. The Blended
+                                                                                 lined in Petridis and Chilton [32], the methodology for visual metaphor
+is therefore a new, independent space where the metaphor takes place.
+                                                                                 understanding involves the presentation of three examples and correct
+                                                                                 annotations of visual metaphor elements within an in-context learning
+11 The full diagram can be seen on Github https://github.com/dersuchendee/       technique, along with a new image to analyze. In this case, each image
+metaphorical-logic-augmented-generation                                          to analyze is ﬁrst described in natural language through the LLM, and
+
+                                                                             6
+A.S. Lippolis et al.                                                                                                             Information Fusion 133 (2026) 104250
+
+
+
+
+                 Fig. 4. Example prompts and extracts of correct and wrong outputs according to manual evaluation for visual metaphor understanding.
+
+
+the text is passed to Text2AMR2FRED to generate a SKG. The SKG, im-                               Table 1
+age, accompanying sentence, and Blending Ontology heuristics are all                              Summary of datasets statistics, including instances,
+included in the prompt with the three examples to generate the XKG, as                            percentage of metaphorical sentences, and samples.
+shown in Fig. 4.                                                                                    Dataset   # Instances       % Met.    # Samples
+
+                                                                                                    MOH-X     647               48.7      300
+5.2. Datasets
+                                                                                                    TroFi     3737              43.5      300
+                                                                                                    WG        447               100       447
+    For the purpose of this study, and for comparison across the out-                                         49 (conceptual)
+lined tasks, for textual metaphor detection we conducted experiments                                BCMTD     49 (scientiﬁc)    66.6      147
+on two publicly available metaphor datasets: (1) MOH-X [40], which                                            49 (VUA)
+                                                                                                    Visual    51                100       48
+comprises 647 sentences annotated as either metaphorical or literal;
+and (2) TroFi [41], another metaphor detection dataset collected from
+the 1987–1989 Wall Street Journal Corpus. We sampled 300 instances
+each for testing following Tian et al. [15] to match prior LLM-based                 using Wilson score intervals. F1 CIs used stratiﬁed bootstrap resampling
+evaluation and control API costs. For conceptual metaphors, we em-                   to account for class imbalance. For conceptual metaphor understanding,
+ploy (3) the dataset reﬁned by Wachowiak and Gromann [19] of 447                     evaluated via the correct identiﬁcation of both source and target map-
+sentences including conceptual metaphors annotated with source and                   pings according to a gold standard, the BLEURT score is used in order
+target domain (for ease of reference, we will name it WG). We also in-               to evaluate the semantic distance between the candidate and reference
+troduced a fourth dataset to verify the capability to identify and ex-               source and target and considered to be successful if both achieve a pos-
+plain domain-speciﬁc conceptual metaphors: (4) the Balanced Concep-                  itive score.
+tual Metaphor Testing Dataset (BCMTD). This dataset consists of 147
+sentences, equally distributed among general conceptual metaphors (de-               5.3.2. Manual evaluation
+rived from annotated Metanet-derived data from Framester [36] and                        To correctly determine metaphorical source and target mappings for
+that weren’t present in WG), scientiﬁc conceptual metaphors (extracted               domain identiﬁcation, and to correctly compare gold standard and pre-
+from scientiﬁc literature from the Appendix in Van Rijn-Van Tongeren                 dicted blending properties for visual metaphor interpretation, it is also
+and Van Tongeren [42] and examples from Semino et al. [43], allowing                 necessary to conduct a manual evaluation. The best performing solution
+a domain-speciﬁc dataset on medical metaphors), and literal sentences                for conceptual and visual metaphor understanding is therefore evalu-
+from the VUA corpus reﬁned by Wachowiak and Gromann [19] as many                     ated for source and target mappings by three annotators. The annotators
+of the sentences were wrongly labeled or deemed unﬁt for the task).                  were graduated in linguistics, had proven expertise on metaphors, and
+The visual metaphors dataset is derived from Petridis and Chilton [32].              had English Native or near-native language proﬁciency. They exhibited
+It contains 48 images, 27 ads and 21 non-ads, and three examples, that               a Fair inter-annotator agreement (Fleiss’ Kappa) in all cases, with an av-
+have been given to human participants to test their ability to identify vi-          erage on all tasks of 0.35, which is understandable for a task so subjec-
+sual metaphors according to a conceptual blending framework. Table 1                 tive as metaphor understanding. To calculate the Accuracy, we compute
+shows statistics for all the datasets.                                               an average of each Accuracy score. In the visual metaphor understand-
+                                                                                     ing task, the manual evaluation compares the gold standard property
+5.3. Evaluation methodology                                                          with the predicted one connecting source and target. The evaluation
+                                                                                     directly follows the one in Petridis and Chilton [32], which considered
+5.3.1. Automated evaluation metrics                                                  as correct responses directly related to the property in the image. We
+   We use Accuracy and F1 score to evaluate the model’s performance in               also repeated the study on a sample of 24 images on 20 participants
+metaphor detection. Accuracy conﬁdence intervals (CIs) were computed                 of the University of Bologna, manually evaluating their responses as
+
+                                                                                 7
+A.S. Lippolis et al.                                                                                                        Information Fusion 133 (2026) 104250
+
+
+well. Participants ranged from student to researcher level, with native           metaphors where source and target were correctly identiﬁed at the same
+or near-native English ﬂuency. This setup slightly diﬀers from the orig-          time is 25.6%. BLEURT scores showed a moderate correlation between
+inal study, where participants were employed without specifying their             the human annotations and the predicted domains. For the target do-
+study level. Participants’ submissions were anonymous and informed                main, a point-biserial correlation of 0.702 (p < 0.001) and a Spearman
+consent was provided. Furthermore, we provide a sample of 16 gener-               correlation of 0.698 indicate that BLEURT is reasonably sensitive to the
+ated graphs, 8 derived from correctly identiﬁed metaphorical sentences,           human judgments. For the source domain, a point-biserial correlation of
+8 derived from visual metaphors, to two knowledge engineers experts               0.707 (p < 0.001) and a Spearman correlation of 0.680 were observed.
+in conceptual blending and conceptual metaphor theories for an eval-                  BCMTD. Manual evaluation on the best performing method in
+uation of the quality of the graphs. We evaluate the representation’s             metaphor understanding reveals that out of 96 sentences containing con-
+adequacy, correctness, and completeness on a Likert scale from 1 to 7             ceptual metaphors, the percentage of correctly identiﬁed source and tar-
+concerning detected property, source, target and element mappings. Fi-            get at the same time is 34.3%. Furthermore, the distribution of correctly
+nally, one knowledge engineer manually evaluated errors (derived from             identiﬁed metaphors is 51.6% for generic conceptual metaphors, while
+negative majority voting) for conceptual metaphor understanding of the            for scientiﬁc conceptual metaphors the score lowers to 8%. BLEURT
+best performing LAG conﬁguration. The errors follow the categorization            scores showed a 36.9% positive correlation between reference and pre-
+proposed in Wachowiak and Gromann [19] with the addition of a new                 dicted source and target domains. A point-biserial correlation of 0.3525
+category found, the incorrect switching of source and target (for a compre-       (p < 0.001) and Spearman correlation of 0.2917 (p < 0.001) both indi-
+hensive account of these categories, see the Appendix).                           cate moderate positive correlations for BLEURT.
+
+5.4. Baseline methods                                                             5.6.3. Visual metaphor understanding
+                                                                                       For visual metaphor understanding, the identiﬁcation of the blend-
+    In Tian et al. [15], the best-performing method for metaphor de-              ing property corresponds to the correct interpretation of the source and
+tection is a Theory Guided Scaﬀolding Instruction Framework based                 target employed in the metaphor (as shown by 32). We experiment with
+on Conceptual Metaphor Theory (TSI CMT). MetaPRO is a baseline                    ﬁve input “features”: (i) the Few-Shot examples, (ii) the sentence (sent),
+among non-LLM methods for detecting source and target domains, serv-              (iii) the image (img), (iv) the base graph (kg), and (v) blending heuris-
+ing as the state-of-the-art approach for identifying mappings without             tics (blend). In the table legends we indicate, in parentheses, how many
+specifying a target word [14]. For conceptual metaphor understanding,             of these features are included: LAG (5f) uses all ﬁve and outperforms a
+no current baselines simultaneously detect source and target but only             simpler prompt of Few-Shot (1f).
+one of the two. We thus employ LLMs in diﬀerent conﬁgurations, in-
+cluding zero-shot and few-shot, shown to be eﬀective in previous re-              5.6.4. Metaphor detection and understanding: Comparison with
+search [19]. No established baselines for visual metaphor understand-             open-source LLM
+ing specify source, target, and blending properties. Therefore, we ex-                In Table 6, we compare the Claude-based best performing results of
+plore diﬀerent conﬁgurations of the LAG framework using the same                  metaphor detection with the ones from Llama 3.1 70B-Instruct, showing
+three few-shot examples used to test human participants in Petridis and           Claude outperforms the open-source alternative.
+Chilton [32], and evaluate against the few-shot baseline without LAG.                 For what concerns conceptual metaphor understanding, according
+                                                                                  to the evaluators, the average percentage of Accuracy is 37.5% against
+5.5. Parameters setup                                                             the method with Claude, which yields an Accuracy of 34.3%. The results
+                                                                                  show a drop in performance when using Llama with metaphor detection,
+    In our experiments, Claude 3.5 Sonnet12 serves as the primary LLM.            but metaphor understanding of both source and target mappings seems
+We compare the best-performing results with Llama 3.1 70B-Instruct13              to perform slightly better with respect to Claude.
+in all cases except for visual metaphor interpretation, where no current
+open models support few-shot image examples. Only the APIs are used               5.6.5. Ablation studies
+for testing, with default parameters and temperature as 0 for greedy                   We conduct the ablation study to evaluate the impact of the com-
+decoding so outputs can be eﬀectively deterministic. Because API-served           ponents in our method for metaphor detection by four conﬁgurations:
+models may change over time, we report on Github the model identiﬁer              (i) removing the blending instructions, and ii) removing the knowledge
+and evaluation date, and we release prompts to enable reproduction of             graph injection in the prompts. For visual metaphor understanding, we
+our runs.                                                                         also ablate the insertion of a sentence describing the image to analyze
+                                                                                  (iii) and the image itself (iv). Table 7 shows the results of the ablation
+5.6. Main results                                                                 studies for metaphor detection for all the textual datasets, while Table 5
+                                                                                  for visual metaphor understanding, removing one feature at a time.
+   In this section, we outline the main results of the LAG framework                   For visual metaphor understanding, Table 4 shows LAG outper-
+applied to the selected tasks.                                                    forms a Few-Shot baseline, though ablation studies /Table 5) show
+                                                                                  an even higher performance in a 3-feature setting without the blend-
+                                                                                  ing heuristics. Concerning human evaluation described in Petridis and
+5.6.1. Metaphor detection: Comparison with baselines
+                                                                                  Chilton [32], which correctly interpreted the meaning of the image
+    Table 2 shows comparative results of LAG compared with baselines
+                                                                                  41.32% of the time, the LLM correctly interpreted the meaning up to an
+for the sampled TroFi and MOH datasets. Table 3 shows comparative
+                                                                                  average of 68.6% of the time. We then sampled the dataset, randomly
+results of LAG with respect to the BCMTD.
+                                                                                  taking 24 visual metaphors out of the 48 in the dataset, and repeated
+                                                                                  the original study [32] with 20 human participants. They have correctly
+5.6.2. Conceptual metaphor understanding
+                                                                                  interpreted the metaphorical property 59.25% of the time, with respect
+    Conceptual metaphor understanding involves the correct identiﬁca-
+                                                                                  to the average LLM score of 73.5% for the same images.
+tion of both source and target domains for a metaphor, which shows
+whether the system has understood it or not.
+                                                                                  5.6.6. Quality of the augmented graphs and error analysis
+WG dataset. Manual evaluation reveals that the percentage of
+                                                                                     The results of the survey provided to two knowledge engineers on
+                                                                                  the quality of the augmented graphs highlight a consistent pattern
+ 12
+      https://www.anthropic.com/news/claude-3-5-sonnet                            where textual components generally outperform their visual counter-
+ 13 https://ai.meta.com/blog/meta-llama-3-1/                                      parts across all evaluated metrics. Speciﬁcally, on a Likert scale from 1
+
+                                                                              8
+A.S. Lippolis et al.                                                                                                                           Information Fusion 133 (2026) 104250
+
+
+                                     Table 2
+                                     Results for metaphor detection on MOH-X and TroFi; accuracy and F1 are at 95% CI. TSI CMT are
+                                     results reported in the original paper. Best performing results are in bold.
+                                       Method           MOH-X                                         TroFi
+
+                                                        F1 (%)                 Acc. (%)               F1 (%)                 Acc.(%)
+
+                                       MetaPRO          81.30 [76.47, 85.80]   79.92 [75.33, 84.54]   79.71 [75.35, 83.73]   70.89 [65.56, 75.83]
+                                       TSI CMT*         82.5                   82.9                   66                     66.8
+                                       LAG              89.7 [83.5, 90]        87.3 [83.7, 91]        89.7 [74.9, 90]        84.6 [73.5, 85]
+
+
+
+
+                Table 3                                                                          of cases, even when the LLM identiﬁes source, target and connecting
+                Performance metrics for the BCMTD for metaphor de-                               property, the role mapping explanation can show a misunderstanding
+                tection; accuracy and F1 are at 95% CI. Best perform-                            of the metaphor (incorrect target symbol). For a more detailed analysis
+                ing results are in bold.
+                                                                                                 along with example errors, see the Appendix.
+                   Method            Accuracy (%)           F1 Score (%)
+
+                   LAG              80.1 [67, 81]          84.1 [66.8, 87.2]                     6. Discussion
+                   MetaPRO          69.1 [64, 80]          69.8 [64.2, 74.9]
+                   Few-Shot 12      59 [50.2, 67.8]        48.9 [40, 58]                            In this section, we discuss the results, outline applications and fur-
+                   Few-Shot 6       52.4 [43.5, 61.3]      45.2 [36.3, 54.1]
+                                                                                                 ther research directions for the proposed framework, and investigate
+                   Few-Shot 3       47.5 [38.6, 56.4]      42.8 [33.9, 51.7]
+                   Zero-shot        22.9 [15.4, 30.4]      33.8 [25.4, 42.2]                     limitations.
+
+                                                                                                 6.1. LAG for multimodal metaphor detection and interpretation
+                             Table 4
+                             Comparison of LAG (5 features:
+                             graph, blending heuristics, sen-                                        The results outlined in Section 5 show that for the task of metaphor
+                             tence, image, few-shot examples)                                    detection, the proposed LAG-based framework outperforms the current
+                             for visual metaphor understanding                                   metaphor detection and understanding baselines. This approach can
+                             against a Few-Shot baseline (no                                     be used to extract knowledge graphs from unstructured multimodal
+                             features).                                                          metaphorical data. As such, it could have eﬀects in diﬀerent applica-
+                              Method                Accuracy (%)                                 tions, for example, improving hate speech, which often has metaphor-
+                                                                                                 ical features, and analyzing debates in the press and online media. For
+                              LAG (5f)              65
+                                                                                                 what concerns visual metaphors, since humans tend to struggle to iden-
+                              Few-Shot (3) (1f)     54.7
+                                                                                                 tify them [32], the automated understanding of visual blends can bridge
+                                                                                                 this gap. Additionally, using an open-source LLM like Llama reduces de-
+                       Table 5                                                                   tection performance but not the understanding one.
+                       Ablation study on the visual metaphor dataset.                                Ablation studies show that while removing the graph reduces the
+                       In parenthesis, the number of features em-
+                                                                                                 performance in all cases, removing the blending heuristics in the prompt
+                       ployed. Best result in bold.
+                                                                                                 reduces it in all cases besides visual metaphor understanding and the
+                        Ablation                                 Acc.(%)                         detection of metaphors in the BCMTD. While this is a slight diﬀerence,
+                        LAG: few-shot+kg+blend+img (4f)          67                              it can be explained in two ways. First, visual metaphors and scientiﬁc
+                        LAG few-shot+kg+blend+sent (4f)          65.2                            metaphors might need a more speciﬁc ontological model. Furthermore,
+                        LAG few-shot+kg+img (3f)                 68.6                            in visual metaphors, cross-modal interference can occur: textual descrip-
+                        LAG few-shot+blend+img (3f)              56.2                            tions produced by an LLM may foreground objects or relations that are
+                                                                                                 only weakly expressed in the image, nudging the model toward a lit-
+                                                                                                 eral reading and masking the metaphorical cue, or vice-versa. A sec-
+to 7, correctness and adequacy in text scored at 5.1 and 6.3, suggesting                         ond explanation is shortcutting: stock visuals-e.g. the classic handgun
+a positive assessment, whereas the visual aspects scored slightly lower                          silhouette-map so reliably to danger or creativity that the model picks
+at 4.9 and 5 respectively, indicating room for improvement. The com-                             the label without doing any cross-modal alignment. When we drop the
+pleteness of the text was rated at 5.2, while the visual completeness was                        description or the image, that one-channel cue remains and accuracy
+lower at 4.4, showing a need for better representation of visual elements                        can even rise. Curbing this requires adversarial images that break the
+to match the textual analysis.                                                                   template and prompts that hide tell-tale keywords, forcing true visual-
+    For what concerns the error analysis, misalignment in conceptual                             text fusion. A cue for this slight performance drop emerges from the
+metaphor mapping is predominantly due to wrong subelement mapping,                               error analysis (see Section 5.6.6), where incorrect property was the most
+which accounts for approximately 56.5% in the WG dataset and 57.1%                               frequent issue both for humans [32] and LLMs: the objects are detected
+in the BCMTD. Annotations that are too speciﬁc contribute signiﬁcantly                           in the images, but there is still a struggle with extracting the correct
+as well, with 23.6% and 28.6% of errors in WG and BCTMD respectively,                            properties. Because half of the images are advertisements, which typ-
+while overly general descriptions appear in 9.3% of WG and 14.3% of                              ically present clearer context, the intended properties of the objects
+BCTMD cases. Less frequent errors concern switching the source and                               are usually clearly deﬁned. By not specifying the purpose of the im-
+target (3.24% in WG) and identifying as literal something that was                               age and its context, we make it challenging for both humans and ma-
+a metaphor (6.94% in WG). For visual metaphor understanding, the                                 chines to accurately determine the metaphorical property via a blending
+error analysis still follows the one done with human participants in                             mechanism that tends to be more open-ended without contextual spec-
+Petridis and Chilton [32], with errors mostly involving incorrect objects                        iﬁcations. Additionally, the low accuracy score observed in detecting
+(21% of the errors) and incorrect property (57% of the errors). In 21%                           scientiﬁc metaphors appears to reﬂect inherent limitations in current
+
+
+
+
+                                                                                             9
+A.S. Lippolis et al.                                                                                                                            Information Fusion 133 (2026) 104250
+
+
+                       Table 6
+                       Comparison of LAG for metaphor detection in each dataset with Claude and with Llama; accuracy and F1 are at 95% CI. Best
+                       results in bold.
+                         LLM       MOH-X                                        TroFi                                      BCMTD
+
+                                   Acc.%                 F1%                    Acc.%                  F1%                 Acc.%                F1%
+
+                         Claude    87.3                  89.7                   84.6                   89.7                80.1                 84.1
+                         Llama     55.9 [50.33, 61.51]   69.0 [64.1, 74.1]      60.8 [55.70, 66.44]    75.0 [70.0, 79.0]   66.6 [58.6, 73.7]    66.6 [58.4, 74.0]
+
+
+                       Table 7
+                       Ablation study results for MOH-X, TroFi, and BCMTD datasets; accuracy and F1 are at 95% CI. Best results in bold.
+                        Method          MOH-X                                     TroFi                                    BCMTD
+
+                                        Acc.%                  F1%                Acc.%                 F1%                Acc.%                F1%
+
+                        LAG             87.3                   89.7               84.6                  89.7               80.1                 84.1
+                        No Blending     81.6[76.57, 85.48]     87[80, 88.1]       81.9[80.60, 88.63]    86[84.5, 91.3]     78.9[71.62, 84.73]   85.2[50.8, 68.5]
+                        No Graph        78.6[75.50, 84.44]     82[78.7, 87.2]     83.9[78.60, 86.96]    87[83, 90]         70[70.8, 85]         73[65.5, 82.5]
+
+
+
+LLMs rather than a speciﬁc weakness of the LAG approach. Scientiﬁc                              putational pattern recognition and the cognitive processes underlying
+metaphors often require domain-speciﬁc context and specialized knowl-                           human metaphor comprehension.
+edge that may not be well-represented in LLM training data. Also to be
+taken into account is the fact that scientiﬁc metaphors show multiple                           6.3. Interpretability of metaphorical datasets
+levels of conventionality, tending to result more literal as they come to
+be widespread in language.                                                                          The proposed framework outlines some aspects that so far have not
+                                                                                                fully emerged in computational approaches to metaphor.
+
+6.2. Quality of the augmented graphs and error analysis                                         6.3.1. Context and culture
+                                                                                                    Our research demonstrates that annotating the source and target ele-
+    The results from the questionnaire to analyze the quality of the aug-                       ments in computational metaphor analysis is insuﬃcient for fully grasp-
+mented graphs suggest a positive performance with a disparity between                           ing metaphorical meaning. For instance, as illustrated in Fig. B.1.1.2,
+text and visual outputs, probably because the chosen examples were the                          the LLM accurately identiﬁes all objects within the image that form
+ones taken by Petridis and Chilton [32] and they were not further an-                           the metaphor. However, although the blending property is annotated
+notated with an RDF syntax in order to be consistent with the human                             as dangerous, the LLM interprets it as powerful. In the absence of
+evaluation.                                                                                     external context that can further frame the reference elements needed
+    For what concerns error analysis, overly general descriptions show                          for comprehension, both interpretations are arguably valid.
+diﬃculty in identifying the correct taxonomical level of the metaphor.                              This and other examples from our experiments reveal two main in-
+Additionally, less frequent errors, such as switching the source and tar-                       sights. First of all, the perspective adopted by a LLM in interpreting
+get and identifying as literal something that was a metaphor, show fur-                         a metaphor reﬂects its underlying cultural background. Furthermore,
+ther layers of complexity in the metaphor mapping process, such as mis-                         for systems (and users) to reliably converge on metaphorical annotated
+understanding the role of source and target domains and determining                             properties, providing additional context is essential. This requirement
+the metaphoricity level (a sentence might seem literal when the per-                            for context may also help explain the relatively poor performance ob-
+ceived conventionality of the metaphor is high).                                                served in human responses, such as distinguishing whether an advertise-
+    These results underscore the need to train and test automatic meth-                         ment is a public campaign, a comic strip, or a standard advertisement.
+ods on domain-speciﬁc ﬁgurative datasets, but also that analogical rea-
+soning is generally not properly performed in these tasks. On the other                         6.3.2. The dynamics of metaphor annotation
+hand, visual metaphor understanding shows diﬀerent kinds of errors. Er-                             Beyond culture and context-dependence, the human annotation
+rors involving incorrect objects indicate poor image understanding skills,                      showed that some sentences’ gold standard metaphors in the WG,
+for example, a LLM will identify the shape of a gun as a whistle, or                            BCMTD and the Visual Metaphors dataset had multiple possible correct
+pink Nike shoes as ﬁshes, usually skewing the interpretation. The most                          answers or even multiple answers in the same sentence. For example, for
+common error, however, is incorrect property: if the LLM correctly iden-                        the sentence “This mini-controversy erupted when Republicans intro-
+tiﬁes the objects, source and target, but still misinterprets the property.                     duced a string of amendments in a ﬁnal eﬀort to obstruct passage of the
+For example, in the case of the blending of the car keys and the gun                            reconciliation bill” the gold-standard metaphor is inhibiting enact-
+(displayed in Fig. B.1.1.2), with the annotated property being danger-                          ment of legislation is impeding motion, while the predicted one
+ous, the predicted property is powerful. This error is also observed                            is controversy is volcano eruption, which has been noted as cor-
+in human participants and tied to their values and beliefs over the ob-                         rect by the evaluators but would be deemed as incorrect with automatic
+jects displayed in the blend, a further area of investigation. Furthermore,                     assessment. This phenomenon shows the need to keep both the human
+the presence of the incorrect target symbol error shows that the evalua-                        and the metaphor interpretation process ﬂexible. However, current an-
+tion of the property alone as proposed in previous studies [32] is not                          notated metaphorical datasets only contain one possible gold standard
+suﬃcient to verify if the system has understood a metaphor. The error                           answer. Future work should address the possibility to incorporate mul-
+analysis shows the need to incorporate contextual meaning into the un-                          tiple correct answers for a reference text.
+derstanding of the metaphor, but also indicates that complete metaphor
+understanding requires a deeper level of semantic and cultural aware-                           6.4. Future application of LAG to metaphor generation
+ness that despite guidance towards relational analogical thinking, cur-
+rent systems struggle to achieve, also due to the absence of standardized                           In addition to detecting existing metaphors, our framework oﬀers a
+gold-standard annotations that would establish clear metaphorical hier-                         structured approach to generating new eﬀective metaphors. By formal-
+archies. This multifaceted challenge highlights the gap between com-                            izing the process of blending conceptual frames, the system can suggest
+
+                                                                                           10
+A.S. Lippolis et al.                                                                                                              Information Fusion 133 (2026) 104250
+
+
+novel metaphors by creatively reconﬁguring known concepts into new,               Data availability
+plausible conﬁgurations according to a speciﬁed ontology. In future re-
+search, we aim to develop a method for generation that addresses lim-                 I have shared the link to my data in the paper; it’s on Github.
+itations found in other studies. Speciﬁcally, Lieto et al. [23] note that
+top-down frame taxonomies must be complemented by more ﬂexible
+                                                                                  Funding sources
+generators. Chakrabarty et al. [44] prompt models to generate visual
+metaphors through generic, implicit elements, but do not specify how
+                                                                                      This work was supported by the PhD scholarship “Discovery, Formal-
+these should be eﬀectively combined to produce meaningful metaphors.
+                                                                                  isation and Re-use of Knowledge Patterns and Graphs for the Science of
+Indeed, one reported error in the study was the omission of the target do-
+                                                                                  Science”, funded by CNR-ISTC through the WHOW project (EU CEF pro-
+main or essential elements that were not explicitly requested in the out-
+                                                                                  gramme - grant agreement no. INEA/CEF/ICT/ A2019/2063229).
+put image. Finding the LLM’s pitfalls in understanding visual metaphors
+can thus improve its ability to generate metaphors in a closer way to
+our thought processes.                                                            Declaration of competing interest
+
+6.5. Limitations                                                                      The authors declare that they have no known competing ﬁnancial
+                                                                                  interests or personal relationships that could have appeared to inﬂuence
+    Despite its strengths, the current framework has possible improve-            the work reported in this paper.
+ments. Experiments are limited to English; more multimodal data is
+needed for a more comprehensive assessment. While the work on con-
+ceptual metaphors shows some correlation with automated measures,                 Appendix A. Method and implementation details
+manual evaluation remains essential. Indeed, another survey on the
+quality of the augmented graphs with a higher quantity of graphs and              A.1. Prompt designs and information extraction
+expert participants is needed. Additionally, the model’s computational
+complexity and resource demands may cause time constraints with                      All prompt designs and information extraction from the LLM’s out-
+large datasets or real-time applications. Ongoing reﬁnement is thus nec-          put are available on GitHub, both in the code and in a dedicated docu-
+essary to improve scalability and eﬃciency. For what concerns data                ment.14
+leakage, while textual benchmarks may already reside in the analyzed
+LLMs’ web-scale pre-training corpus, the BTCMD corpus and the visual              Appendix B. Evaluation details
+metaphor dataset were newly curated or remained unpublished online
+before evaluation, ensuring no train-test leakage for these two resources.        B.1. Inter annotator agreement
+
+7. Conclusion                                                                        Table B.1 shows the inter-annotator agreement for each of the main
+                                                                                  tasks.
+    In this paper, we introduced a Logic-Augmented Generation pipeline
+that turns multimodal data into extended knowledge graphs by in-                  B.2. Quality of the enhanced graphs
+jecting a Blending Ontology at prompt time. Tested on ﬁve metaphor
+datasets, the system outperformed baselines by up to +23.7 𝐹1 on tex-                 We publish on GitHub the evaluation questions for enhanced-graph
+tual metaphor detection and +12.3 accuracy on visual metaphor un-                 quality and the full results. We sample 16 correctly identiﬁed metaphors
+derstanding, and even surpassed the human gold standard on the visual             across datasets and assess graph blends on: (i) Adequacy (includes all
+metaphors dataset. Performance on scientiﬁc metaphor understanding,               necessary/relevant elements from the sentence or image), (ii) Correct-
+however, trailed generic tasks by 26.3 percentage points, showing that            ness (elements and relations match the ontology, including metaphori-
+domain-speciﬁc metaphors need to be treated diﬀerently from generic               cal mappings), and (iii) Completeness (captures all essential explicit and
+ones. The error analysis supports recent ﬁndings that today’s LLMs excel          implicit components/relations for full metaphor understanding).
+at surface associations but falter on relational reasoning; many failures
+stem from sparse or mismatched contextual cues in existing corpora.               B.3. Error analysis for metaphor understanding
+Despite this shortcoming, which calls for more diverse and ﬁne-grained
+metaphorical data, leveraging the Blending Ontology to generate aug-                  We employ error categories outlined in [19] and [32]:
+mented knowledge graphs enhances output justiﬁability compared to
+                                                                                   1. Wrong with trigger: domain confusion from keyword overlap;
+current methods, which often fail to clarify why, even when the objects            2. Wrong without trigger: incorrect prediction of the domain without possible
+of a metaphor are detected, the metaphorical property connecting the                  triggers;
+two is not correctly identiﬁed. The proposed approach advances com-                3. Too literal: prediction is considered metaphoric but is actually literal;
+putational models for multimodal ﬁgurative language understanding in               4. Should be non-metaphoric: metaphoric prediction instead of literal;
+unstructured data, with signiﬁcant implications for AI in natural lan-             5. Should be metaphoric: literal prediction instead of metaphoric:
+guage processing.                                                                  6. Too speciﬁc: one or both domains are too speciﬁc;
+                                                                                   7. Too general: one or both domains are too general;
+CRediT authorship contribution statement                                           8. Wrong subelement mapping: prediction of an aspect of the correct domain;
+                                                                                   9. (V) incorrect objects: incorrect prediction of one or both the objects in the
+                                                                                      image;
+   Anna Soﬁa Lippolis: Writing – review & editing, Writing – origi-
+                                                                                  10. (V) incorrect direction of property transfer: incorrect prediction of source and
+nal draft, Resources, Methodology, Investigation, Formal analysis, Data               target objects;
+curation, Conceptualization; Andrea Giovanni Nuzzolese: Writing –                 11. (V) incorrect property: source and target are identiﬁed, but not the property;
+review & editing, Supervision, Methodology, Conceptualization; Aldo               12. (V) incorrect target symbol: all objects are identiﬁed but misinterpretation
+Gangemi: Writing – review & editing, Supervision, Methodology, Con-                   remains.
+ceptualization.
+
+                                                                                   14 https://github.com/dersuchendee/metaphorical-logic-augmented-generation/
+
+                                                                                  blob/main/code/prompts_info.md
+
+                                                                             11
+A.S. Lippolis et al.                                                                                                          Information Fusion 133 (2026) 104250
+
+
+
+
+Fig. B.1. Distribution of error types in the manual error analysis (Section 5.6.6), grouped by dataset class and modality. Percentages are computed within each
+dataset class.
+
+
+
+
+                            Table B.1
+                            Inter-annotator agreement.
+                            Task                                         Accuracy            Fleiss Kappa           Agreement in %
+
+                            BCMTD LAG                                    34.3%               0.35 (Fair)            30%
+                            WG LAG                                       25.6%               0.41 (Fair)            70.3%
+                            Visual metaphor dataset LAG no img           65.06%              0.29 (Fair)            54%
+                            Visual metaphor dataset LAG no sent          67.06%              0.306 (Fair)           65.28%
+                            Visual metaphor dataset LAG                  65.2%               0.274 (Fair)           63.68%
+                            Visual metaphor dataset Few-Shot             54.7%               0.33 (Fair)            60.42%
+
+
+
+
+                                                                              12
+A.S. Lippolis et al.                                                                                                                                  Information Fusion 133 (2026) 104250
+
+
+References                                                                                         [21] X. He, L. Yu, S. Tian, Q. Yang, J. Long, B. Wang, VIEMF: Multimodal metaphor
+                                                                                                        detection via visual information enhancement with multimodal fusion, Inf. Process.
+ [1] M. Polanyi, The tacit dimension, in: Knowledge in Organisations, Routledge, 2009,                  Manage. 61 (3) (2024) 103652.
+     pp. 135–146.                                                                                  [22] A.R. Akula, B. Driscoll, P. Narayana, S. Changpinyo, Z. Jia, S. Damle, G. Pruthi,
+ [2] T. Wijesiriwardene, R. Wickramarachchi, B. Gajera, S. Gowaikar, C. Gupta, A.                       S. Basu, L. Guibas, W.T. Freeman, et al., MetaClue: towards comprehensive visual
+     Chadha, A.N. Reganti, A. Sheth, A. Das, ANALOGICAL-A novel benchmark for long                      metaphors research, in: Proceedings of the IEEE/CVF Conference on Computer Vi-
+     text analogy evaluation in large language models, in: Findings of the Association for              sion and Pattern Recognition, 2023, pp. 23201–23211.
+     Computational Linguistics: ACL 2023, 2023, pp. 3534–3549.                                     [23] A. Lieto, G.L. Pozzato, S. Zoia, The delta of thought: channeling rivers of common-
+ [3] Z.Y. Yang, Z. Zhang, Y. Miao, The ELCo dataset: bridging emoji and lexical composi-                sense knowledge in the sea of metaphorical interpretations, 2025, https://github.
+     tion, in: Proceedings of the 2024 Joint International Conference on Computational                  com/StefanoZoia/METCL/blob/main/IJCAI__25_Lieto_Pozzato_Zoia.pdf.
+     Linguistics, Language Resources and Evaluation (LREC-COLING 2024), 2024, pp.                  [24] B.C. Colelough, W. Regli, Neuro-symbolic AI in 2024: a systematic review, arXiv
+     15899–15909.                                                                                       preprint arXiv:2501.05435 (2025).
+ [4] D. Furrer, M. van Zee, N. Scales, N. Schärli, Compositional generalization in semantic        [25] J. Tang, Y. Yang, W. Wei, L. Shi, L. Su, S. Cheng, D. Yin, C. Huang, GraphGPT: graph
+     parsing: Pre-training vs. specialized architectures, arXiv preprint arXiv:2007.08970               instruction tuning for large language models, arXiv preprint arXiv:2310.13023
+     (2020).                                                                                            (2023).
+ [5] M. Nezhurina, L. Cipolina-Kun, M. Cherti, J. Jitsev, Alice in Wonderland: Simple              [26] B. Zhang, J. Ma, X. Fu, G. Dai, Logic augmented multi-decision fusion framework
+     Tasks Showing Complete Reasoning Breakdown in State-Of-the-Art Large Language                      for stance detection on social media, Inf. Fusion (2025).
+     Models, arXiv preprint arXiv:2406.02061 (2024).                                               [27] G. Dai, et al., Large language model-enhanced logic tensor networks for stance de-
+ [6] A. Gangemi, A.G. Nuzzolese, Logic augmented generation, J. Web Semant. 85 (2025)                   tection, Neural Networks 183 (2025) 106956.
+     100859. https://doi.org/https://doi.org/10.1016/j.websem.2024.100859                          [28] T. Webb, K.J. Holyoak, H. Lu, Emergent analogical reasoning in large language mod-
+ [7] G. Fauconnier, M. Turner, Conceptual blending, form and meaning, Recherches en                     els, Nat. Hum. Behav. 7 (9) (2023) 1526–1541.
+     commun. 19 (2003) 57–86.                                                                      [29] C.E. Stevenson, M. ter Veen, R. Choenni, H.L.J. van der Maas, E. Shutova, Do
+ [8] J. Goguen, An introduction to algebraic semiotics, with application to user interface              large language models solve verbal analogies like children do?, arXiv preprint
+     design, in: International Workshop on Computation for Metaphors, Analogy, and                      arXiv:2310.20384 (2023).
+     Agents, Springer, 1998, pp. 242–291.                                                          [30] G. Lakoﬀ, M. Johnson, Metaphors We Live By, University of Chicago Press, 1981.
+ [9] R. Confalonieri, O. Kutz, Blending under deconstruction: the roles of logic, ontology,        [31] B. Dancygier, Figurativeness, conceptual metaphor, and blending, in: The Routledge
+     and cognition in computational concept invention, Ann. Math. Artif. Intell. 88 (5)                 Handbook of Metaphor and Language, Routledge, 2016, pp. 46–59.
+     (2020) 479–516.                                                                               [32] S. Petridis, L.B. Chilton, Human errors in interpreting visual metaphor, in:
+[10] T. Veale, From conceptual mash-UPS to badass blends: a robust computational model                  Proceedings of the 2019 Conference on Creativity and Cognition, 2019,
+     of conceptual blending, Comput. Creativity Philos. Eng. Autonomously Creative                      pp. 187–197.
+     Syst. (2019) 71–89.                                                                           [33] C.J. Fillmore, Frame semantics, in: Cognitive Linguistics: Basic Readings, De Gruyter
+[11] J. Mitrović, C. O’Reilly, M. Mladenović, S. Handschuh, Ontological representations               Mouton, Berlin, New York, 2006, pp. 373–400.
+     of rhetorical ﬁgures for argument mining, Argument Comput. 8 (3) (2017) 267–287.              [34] H. Kautz, The third ai summer: aaai robert s. engelmore memorial lecture, AI Mag-
+     https://doi.org/10.3233/aac-170027                                                                 azine 43 (1) (2022) 105–125.
+[12] C. Panayiotou, Ontological foundation for representing metaphors as part of LOD,              [35] A. Gangemi, A. Graciotti, A. Meloni, A.G. Nuzzolese, V. Presutti, D.R. Recupero, A.
+     IEEE Access PP (2024) 1–1. https://doi.org/10.1109/ACCESS.2024.3396871                             Russo, R. Tripodi, Text2AMR2FRED, a tool for transforming text into RDF/OWL
+[13] A. Gangemi, M. Alam, V. Presutti, Amnestic forgery: an ontology of conceptual                      knowledge graphs via abstract meaning representation, in: ISWC (Posters/De-
+     metaphors, in: S. Borgo, P. Hitzler, O. Kutz (Eds.), Formal Ontology in Informa-                   mos/Industry), 2023.
+     tion Systems - Proceedings of the 10th International Conference, FOIS 2018, Cape              [36] A. Gangemi, M. Alam, L. Asprino, V. Presutti, D.R. Recupero, Framester: a wide cov-
+     Town, South Africa, 19–21 September 2018, 306 of Frontiers in Artiﬁcial Intel-                     erage linguistic linked data hub, in: Knowledge Engineering and Knowledge Manage-
+     ligence and Applications, IOS Press, 2018, pp. 159–172. https://doi.org/10.3233/                   ment: 20th International Conference, EKAW 2016, Bologna, Italy, November 19–23,
+     978-1-61499-910-2-159                                                                              2016, Proceedings 20, Springer, 2016, pp. 239–254.
+[14] R. Mao, X. Li, H. Kai, M. Ge, E. Cambria, MetaPro online:: a computational metaphor           [37] A. Gangemi, N. Guarino, C. Masolo, A. Oltramari, L. Schneider, Sweetening on-
+     processing online system, in: Proceedings of the 61st Annual Meeting of the Associa-               tologies with DOLCE, in: International Conference on Knowledge Engineering and
+     tion for Computational Linguistics, Association for Computational Linguistics (ACL),               Knowledge Management, Springer, 2002, pp. 166–181.
+     2023.                                                                                         [38] S. De Giorgis, A. Gangemi, A. Russo, Neurosymbolic graph enrich-
+[15] Y. Tian, N. Xu, W. Mao, A theory guided scaﬀolding instruction framework for LLM-                  ment for grounded world models, Inf. Process. Manage. 62 (4) (2025)
+     enabled metaphor reasoning, in: Proceedings of the 2024 Conference of the North                    104127.
+     American Chapter of the Association for Computational Linguistics: Human Lan-                 [39] A. Gangemi, V. Presutti, Formal Representation and Extraction of Perspec-
+     guage Technologies (Volume 1: Long Papers), 2024, pp. 7731–7748.                                   tives, Studies in Natural Language Processing, Cambridge University Press, 2022,
+[16] X. He, L. Yu, S. Tian, IAMeta: advancing multimodal metaphor detection using                       p. 208–228.
+     MLLMs and information debiasing, Inf. Fusion (2025) 103348.                                   [40] S. Mohammad, E. Shutova, P. Turney, Metaphor as a medium for emotion: an em-
+[17] E. Shutova, Annotation of linguistic and conceptual metaphor, Handb. Ling. Anno-                   pirical study, in: Proceedings of the Fifth Joint Conference on Lexical and Compu-
+     tation (2017) 1073–1100.                                                                           tational Semantics, 2016, pp. 23–33.
+[18] Z. Rosen, Computationally constructed concepts: a machine learning approach to                [41] J. Birke, A. Sarkar, A clustering approach for nearly unsupervised recognition of
+     metaphor interpretation using usage-based construction grammatical cues, in: Pro-                  nonliteral language, in: 11th Conference of the European Chapter of the Association
+     ceedings of the Workshop on Figurative Language Processing, 2018, pp. 102–109.                     for Computational Linguistics, 2006, pp. 329–336.
+[19] L. Wachowiak, D. Gromann, Does GPT-3 grasp metaphors? Identifying metaphor                    [42] G. Van Rijn-Van Tongeren, G.W. Van Tongeren, Metaphors In Medical Texts, Brill
+     mappings with generative language models, in: Proceedings of the 61st Annual Meet-                 Rodopi, Amsterdam, Amsterdam, 1997.
+     ing of the Association for Computational Linguistics (Volume 1: Long Papers), 2023,           [43] E. Semino, Z. Demjén, A. Hardie, S. Payne, P. Rayson, Metaphor, Cancer and the
+     pp. 1018–1032.                                                                                     End of Life: A Corpus-Based Study, Routledge, London,2018.
+[20] C. Su, F. Fukumoto, X. Huang, J. Li, R. Wang, Z. Chen, DeepMet: a reading compre-             [44] T. Chakrabarty, A. Saakyan, O. Winn, A. Panagopoulou, Y. Yang, M. Apidianaki, S.
+     hension paradigm for token-level metaphor detection, in: Proceedings of the Second                 Muresan, I SPY a metaphor: large language models and diﬀusion models co-create
+     Workshop on Figurative Language Processing, 2020, pp. 30–39.                                       visual metaphors, arXiv preprint arXiv:2305.14724 (2023).
+
+
+
+
+                                                                                              13
+

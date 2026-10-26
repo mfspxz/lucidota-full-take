@@ -1,0 +1,448 @@
+# AI Agent Memory in 2026: How Mem0, Letta, and Zep Cut Tokens 90% (and Rakuten Cut Errors 97%) | by Abdullah Grewal | Medium
+
+29 min read Jun 2, 2026
+
+--
+
+*Most AI agents are professional amnesiacs. Open a new session and they have no idea who you are, what you're working on, or that they helped debug the same bug yesterday. The fix everyone shipped, paste the chat log back into the next prompt, was always a tax: more tokens, more latency, less accuracy. In 2026 that tax finally got too expensive to keep paying. Mem0 v3 now lands* ***94.4 on LongMemEval at ~7,000 tokens per query against 25,000+ for full-context, with p95 latency falling 91% (17.12s → 1.44s)****[1]**[3]**. Zep's temporal knowledge graph beats MemGPT on Deep Memory Retrieval* ***94.8% to 93.4%****, while cutting response time 90%**[6]**. Anthropic shipped persistent memory for Claude Managed Agents on April 23, 2026, and early-adopter Rakuten reports* ***97% fewer first-pass errors, 27% lower cost, and 34% lower latency*** *on long-running task agents**[34]**. AWS Bedrock AgentCore Memory and Microsoft Foundry productized the layer for their clouds. And in May 2026, OWASP launched a dedicated Agent Memory Guard project, because memory had quietly become a real attack surface**[14]**. This post is the 2026 field guide.*
+
+Press enter or click to view image in full size
+
+*The 2026 problem in one figure: an agent without memory re-derives everything from scratch on every session; an agent with a proper memory layer remembers, reasons, and acts on accumulated context. The entire ecosystem below, Mem0, Letta, Zep, the hyperscaler offerings, OWASP Agent Memory Guard, exists to make the right-hand side reliable in production. Source:* *Chhikara et al., 2025 (Mem0)**.*
+
+## 1. Introduction: The Amnesia Problem
+
+If you've built an agent in the last two years, you've hit the same wall. The model is brilliant inside a session and a goldfish across them. Every login starts from zero. Every preference gets re-asked. Every fact about the user, the project, or the workflow has to be re-derived from a fresh transcript, or stuffed into the system prompt until the context bill becomes the dominant cost line on the deployment.
+
+Consumer apps tried to paper over it. OpenAI shipped ChatGPT Memory across Free, Plus, Pro, Team, and Enterprise tiers by September 2024, expanded to "reference all past conversations" in April 2025, and rolled it down to free users in June 2025[18]. Anthropic followed with automatic Claude Memory in October 2025, made it free for everyone in March 2026, and shipped a programmatic **memory tool** for Claude Managed Agents in public beta that exposes a persistent `/memory` file directory across sessions[19]. Useful, but neither one is an SDK you can drop into your own agent.
+
+For developers, the brute-force fix, "just dump the whole conversation history into the next call", looks fine on a demo and falls apart at scale. **LongMemEval**, the NeurIPS 2024 benchmark for chat-assistant memory, measured this directly: on long histories scaled to ~115K tokens, even frontier long-context LLMs lose **30 to 60 absolute accuracy points** relative to an oracle reading the relevant evidence directly. GPT-4o full-context reading lands at 60.6–64% versus an 87–92% oracle ceiling[8]. A 1M-token window does not save you; it just gives the model more haystack to lose the needle in.
+
+By 2026 the field has converged on a cleaner answer: **memory is its own component**. Not a context-window trick, not a RAG index over chat logs, not a system-prompt template. A first-class store, with its own write path, eviction policies, retrieval API, security model, and benchmarks. The 2026 landscape has three layers of activity:
+
+- **Open-source SDKs**: Mem0, Letta, Zep/Graphiti, Cognee, LangMem, Memori.
+- **Hyperscaler products**: AWS Bedrock AgentCore Memory, Microsoft Foundry user-scoped memory, Anthropic Claude Managed Agents memory.
+- **A research vanguard**: A-MEM, HippoRAG 2, MemoryOS, M3-Agent for multimodal, MemRL for self-evolving agents, AgeMem, Meta's Sparse Memory Finetuning, all reshaping what the next generation will look like.
+- **Memory moves into the model itself**: DeepSeek V4 (March 2026) shipped **Engram**, an O(1) hashing-based memory architecture that processes a 1M-token context for roughly the cost of 128K and hits **97% Needle-in-a-Haystack at million-token scale**[45]. The model-internal and external-store lines are blurring fast.
+
+The cumulative effect is what Mem0's State-of-AI-Agent-Memory 2026 report calls the rise of **memory engineering**, a production discipline with its own benchmarks, trade-offs, and operational patterns, parallel to how prompt engineering matured into context engineering[16]. By mid-2026 the field has measurable benchmarks, distinct memory scopes with different retention rules and risk profiles, and a vocabulary the rest of this post will use.
+
+This post is a deep dive on what's actually inside those systems, with verified numbers from the Mem0 ECAI 2025 paper and April 2026 algorithm update[1][3], the Zep paper (arXiv:2501.13956)[6], the LongMemEval and LoCoMo benchmarks[8][9], the CoALA framework[10], the MemGPT/Letta lineage including Sleep-Time Compute and Agent File[4][5], HippoRAG 2 (ICML 2025)[13], MemoryOS (EMNLP 2025 Oral)[35], M3-Agent (ByteDance Seed)[36], the Anthropic Managed Agents memory rollout[34], AWS Bedrock AgentCore Memory[37], and the OWASP Agent Memory Guard project[14].
+
+## 2. Background: Why Context Windows Aren't Memory (and Why RAG Isn't Either)
+
+Three confusions still dominate every "we'll just add memory" conversation. They are worth clearing up before the architectures make sense.
+
+**Context window ≠ memory.** A context window is short-term, volatile, and re-paid for at every turn. Memory is persistent across sessions, with its own storage tier, evolution rules, and forgetting policy. The two are complements, not substitutes. LongMemEval showed even leading 1M-token models drop 30%+ accuracy when forced to recall facts from prior sessions without a memory layer[8].
+
+**RAG ≠ memory.** Classical RAG is retrieval over a *static corpus*: documents that exist before the agent talks to anyone. Memory is retrieval over the *agent's own history*: messages, tool calls, user-stated facts, derived summaries. The defining 2026 distinction is the **write path**: RAG is stateless, sessions reset, indexes are mostly append-only. Memory is stateful, accumulates across sessions, has conflicting versions over time, must be forgotten when wrong, and is written by the agent itself[14][17].
+
+**Chat history ≠ memory.** A raw transcript log preserves everything, including the noise. Memory should preserve *extracted facts* ("user prefers metric units", "Q3 deadline moved to Nov 14", "Stripe API key rotated 2026–04–12") with provenance and validity, not 80,000 tokens of small talk. The whole point of a memory layer is to do that compression with high recall, and to expose the result through an API the agent (and your security team) can audit.
+
+The 2026 systems below all attack the same target: *get the agent to behave as if it has been working with you for months, without paying the full-context bill, without hallucinating who you are, and without letting an attacker poison its store.*
+
+## 3. The Memory-Type Vocabulary: What CoALA Got Right
+
+Almost every modern agent-memory framework, Mem0, Letta, LangMem, Cognee, Memori, AgentCore, leans on the same taxonomy. It comes from **CoALA** (Cognitive Architectures for Language Agents, Princeton/CMU, 2023)[10], which mapped four cognitive-science memory types onto LLM agents:
+
+- **Working memory**: the active context window. Symbolic variables for the current decision cycle. Volatile.
+- **Episodic memory**: specific past experiences with full temporal and narrative context. "User asked about Stripe webhooks on March 4 and got error X."
+- **Semantic memory**: abstracted, generalized facts. "User prefers terse responses." "ACME's fiscal year ends Sept 30."
+- **Procedural memory**: skills, routines, code. Usually baked into model weights, system prompts, and tool registries, but increasingly written at runtime (LangMem updates a prompt-rule store; A-MEM updates an evolving note network).
+
+Press enter or click to view image in full size
+
+*The CoALA taxonomy underpins virtually every 2026 agent-memory framework, open-source and hyperscaler alike. Source:* *Sumers et al., 2023**.*
+
+This four-type split matters because every vendor specializes differently. Mem0 is fundamentally *semantic*. Zep is *episodic + temporal-semantic* over a knowledge graph. Letta gives you a virtual-memory machine across all four. LangMem ships explicit semantic, episodic, and procedural stores. A-MEM blurs episodic and semantic with Zettelkasten-style linking. Memori serializes the whole thing into SQL. Knowing which type each system optimizes for is half the architectural decision.
+
+## 4. Mem0 v3: The Extract-and-Update Memory Layer
+
+**Mem0** (YC W24, $24M raised from Basis Set, Peak XV, GitHub Fund, and Kindred Ventures in October 2025[2]) became the default open-source memory layer in 2026 the same way pgvector became the default vector index two years earlier: it solved the boring 80% case in three lines of Python and scaled to production. By mid-2026 the project is at **41,000+ GitHub stars, 14M+ downloads, 80,000+ developer signups, and API calls grew from 35M in Q1 2025 to 186M in Q3**[2].
+
+The architecture is deliberately simple. Mem0 sits between the LLM and a vector store and runs a two-phase pipeline on every conversation turn[3]:
+
+1. **Extraction phase.** The new (user, assistant) exchange plus prior context is sent to an LLM extractor that emits a list of candidate facts. This is where the compression happens.
+2. **Update phase.** For each candidate fact, Mem0 retrieves the top-K most semantically similar existing memories and calls the LLM with a tool-use prompt that must select `ADD` (new), `UPDATE` (augment), `DELETE` (contradicts), or `NOOP`.
+
+Press enter or click to view image in full size
+
+*Mem0's two-phase pipeline: an LLM extractor turns each turn into atomic facts; a second LLM call, conditioned on top-K similar memories, decides ADD / UPDATE / DELETE / NOOP. Source:* *Chhikara et al., 2025**.*
+
+## 4.1 What Changed in v3 (April 2026)
+
+The v3 algorithm, merged April 14, 2026[1][22], is what made Mem0 the default. Three redesigns matter:
+
+- **Single-pass ADD-only extraction.** Instead of asking the LLM to decide ADD/UPDATE/DELETE/NOOP on every turn (two LLM calls, lots of tokens), v3 runs *one* extraction pass that only emits new facts, treating agent-generated facts as first-class. Deduplication and entity linking happen downstream, off the hot path.
+- **Multi-signal retrieval.** Three scoring passes run in parallel and are fused into one combined score: *semantic similarity* (dense vectors), *BM25 keyword matching*, and *entity matching*. The fusion adapts to which signals are available at runtime.
+- **Goodbye graph memory, hello entity linking.** v3 removed the Neo4j-based graph variant entirely. Entities are now extracted with spaCy (not an LLM) and stored in a parallel `{collection}_entities` vector collection where each entity row holds a `linked_memory_ids` list, a hub-and-spoke structure that captures most of the graph's value at a fraction of the operational cost.
+
+The result on LoCoMo[9] and LongMemEval[8]:
+
+- **LoCoMo:** 92.5 overall, with **+29.6 on temporal**, **+23.1 on multi-hop** versus full-context.
+- **LongMemEval:** 94.4 overall, with **+53.6 on single-session assistant**, **+42.1 on temporal reasoning**, **+16.7 on knowledge updates**.
+- **BEAM (1M / 10M token):** 64.1 / 48.6.
+- **Token cost:** ~7,000 per retrieval call versus 25,000+ for full-context. ~90% reduction.
+- **p95 latency:** 1.44s versus 17.12s. ~91% reduction.
+- **vs OpenAI Memory:** overall LLM-as-Judge 66.88% vs 52.90%, a 26% relative improvement[3].
+
+Press enter or click to view image in full size
+
+*End-to-end latency on LoCoMo: Mem0's two-phase architecture pulls p95 latency from 17.12s (full-context) down to 1.44s, a 91% reduction, while raising accuracy. Source:* *Chhikara et al., 2025**.*
+
+## 4.2 Production Footprint: Voice, MCP, and Real Customers
+
+Mem0's official integration documentation now covers **21 frameworks and platforms** across Python and TypeScript (LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, Vercel AI SDK, AgentOps, Raycast, and more), **20 vector store backends** (Qdrant, Chroma, Weaviate, Pinecone, pgvector, …), and exposes itself as an MCP server so Claude Code, Cursor, and any other MCP-aware client can call it directly[14][46]. Voice is a particularly strong fit: dedicated integrations with **ElevenLabs Conversational AI** (async `addMemories` / `retrieveMemories` tools via function calling), **LiveKit**, and **Pipecat**[23].
+
+The most-cited public customer case is **RevisionDojo**, an EdTech platform that replaced its full-context personalization stack with Mem0 and reported a **40% token-cost reduction** alongside measurably better personalized-learning quality[38]. The internal Mem0 deck reports thousands of teams from startups to Fortune 500s in production, though specific Fortune 500 customer logos are still mostly under NDA in 2026.
+
+## 5. Letta (MemGPT): Memory as a Virtual-Memory OS
+
+If Mem0 is the "drop-in API" of agent memory, **Letta** is the operating system. Spun out of Berkeley's Sky Computing Lab in 2024 as the production heir to the **MemGPT** paper (Packer et al., arXiv:2310.08560)[4], Letta treats the LLM's context window like RAM and pages memory in and out deliberately.
+
+The three explicit tiers[5]:
+
+- **Core memory** (RAM): a small, always-in-context block holding identity, persona, and active task state.
+- **Recall memory** (disk cache): searchable conversation history kept outside the context window.
+- **Archival memory** (cold storage): long-term semantic facts written by the agent itself.
+
+Press enter or click to view image in full size
+
+*Letta/MemGPT's OS-inspired hierarchy: the LLM "main context" is RAM; recall storage is a disk cache; archival storage is cold storage. The agent itself decides what gets paged where. Source:* *Packer et al., 2023**.*
+
+Three design decisions distinguish Letta from everything else on the market:
+
+- **Self-editing memory.** The agent writes its own memory, mid-loop, using tools like `core_memory_append`, `archival_memory_insert`, and `memory_replace`. No background extractor process. The model decides, at reasoning time, what's worth remembering.
+- **Sleep-time compute.** Letta lets you attach a separate "sleep-time agent" that runs asynchronously while the primary agent is idle, reflecting on conversation history, derived files, and tool traces to produce a distilled *learned context* that the primary agent pulls in on its next turn[20]. The sleep-time agent can run a different (typically larger) model than the primary, you reason cheap and consolidate expensive, the inverse of how AR inference usually scales. Mirrors how the brain consolidates episodic into semantic memory during sleep.
+- **Agent File (.af), the portability standard.** Letta open-sourced an explicit serialization format that packages system prompt, editable memory blocks, tool code and schemas, and LLM settings into one file[21]. `.af` files can be checkpointed, version-controlled, and moved across compatible runtimes, the closest thing the field has to a "Docker image for stateful agents." Secrets are scrubbed on export.
+
+Press enter or click to view image in full size
+
+*Letta sleep-time compute: while the primary agent serves the user in real time on a fast model, a separate "sleep-time" agent, often a larger model, runs asynchronously in idle gaps, reflecting on conversation history and tool traces to update the learned-context block the primary will pull in on its next turn. The LLM analog of REM sleep. Source:* *Letta blog**.*
+
+## 5.1 Letta Code and the Terminal-Bench Result
+
+In late 2025 Letta shipped **Letta Code**, an open-source CLI coding agent built on the stateful-agent SDK. The pitch: a session-based coding tool (Cursor, Aider, Cline) starts fresh each time; a stateful agent *accumulates* knowledge about a project's structure, your preferences, prior bug hunts, the team's conventions. One agent per project, infinitely lived[24].
+
+The benchmark is concrete: Letta Code is the **#1 model-agnostic open-source agent on Terminal-Bench**, scoring **42.5% overall**, ranked 4th overall and 2nd among agents using Claude 4 Sonnet, in under 200 lines of code on top of the SDK[25]. It cycles cleanly across Claude, GPT, Gemini, GLM, and Kimi without losing memory state, exactly what Agent File was designed for.
+
+## 6. Zep + Graphiti: Memory as a Temporal Knowledge Graph
+
+Mem0 and Letta both bet on vector stores as the primary substrate. **Zep** (paper: arXiv:2501.13956[6]) bet the other way: memory is a *temporal knowledge graph*. Its open-core engine, **Graphiti**, is built around three subgraph layers and a bi-temporal model that explicitly tracks *when something happened* versus *when the system learned about it*.
+
+The three Graphiti layers[6][7]:
+
+- **Episode subgraph**: raw, high-fidelity inputs, conversation messages, JSON documents, transactional snapshots, each timestamped with the original event time. Never rewritten.
+- **Semantic entity subgraph**: extracted entities and facts embedded into 1024-d vectors and connected by typed relations. Entities have validity intervals.
+- **Community subgraph**: higher-order clusters via label-propagation community detection (incremental, unlike Leiden) over the entity subgraph.
+
+Press enter or click to view image in full size
+
+*Graphiti building a temporal knowledge graph in real time: episodes stream in, entities and relations get extracted, validity intervals are written, and the community subgraph reorganizes incrementally. Every edge carries four timestamps for full bi-temporal reasoning. Source:* *getzep/graphiti**.*
+
+The bi-temporal model is the part that's hardest to replicate with a vector store. Every edge in Graphiti carries:
+
+```
+t_valid    : when this fact started being true in the world
+t_invalid  : when it stopped being true (open if still true)
+t'_created : when the system first learned the fact
+t'_expired : when the system superseded or removed it
+```
+
+This means Zep can answer *"what did the agent believe last Tuesday?"* as cleanly as "what is currently true?". Critical for compliance, auditing, and any agent whose past decisions need to be defensible. When a user changes jobs, you don't lose the prior employer; you mark the old fact `t_invalid` and add the new one. Both versions stay queryable.
+
+Benchmark numbers[6]:
+
+- **Deep Memory Retrieval (DMR):** 94.8% accuracy, beating MemGPT's 93.4%.
+- **LongMemEval:** up to **+18.5% accuracy** over baselines, with **~90% latency reduction** vs full-context.
+- Independent comparisons measure GraphRAG-style retrieval (Graphiti included) at **+35% precision over vector-only** on multi-hop relational queries[26].
+
+## 7. The Rest of the Open-Source Field
+
+The three headline systems above are not alone. Six more architectures matter in 2026.
+
+## 7.1 Cognee, the open memory control plane
+
+**Cognee** (~12,000 GitHub stars by mid-2026)[11] unifies three stores, graph, vector, and relational, behind a single API, with a six-stage *cognify* ingestion pipeline plus a self-refining *memify* post-processor that prunes stale nodes, reweights edges by usage, and adds derived facts. 14 retrieval modes from naive vector similarity to chain-of-thought graph traversal. MCP server included.
+
+## 7.2 LangMem, LangChain's native SDK
+
+**LangMem**[12] exposes memory at two integration points: *hot path* (synchronous tools the agent calls mid-turn) and *background* (async manager that extracts, consolidates, dedupes). Three first-class CoALA stores, semantic, episodic, and *procedural*. LangMem is the only major SDK that treats procedural memory ("when user says 'asap', escalate priority") as first-class.
+
+## 7.3 Memori, the SQL-native challenger
+
+**Memori** (Memori Cloud launched March 2, 2026)[27] writes memory data to SQLite or Postgres instead of a vector DB. Full ownership, zero new infra, claims of **80–98% lower inference cost** by injecting only the relevant SQL-extracted context. One line of Python and persistent memory works against any OpenAI / Anthropic / LangChain agent.
+
+## 7.4 A-MEM, Zettelkasten for agents
+
+**A-MEM** (NeurIPS 2025, arXiv:2502.12110)[28] turns each memory into a Zettelkasten-style atomic note with structured attributes. New notes link to historical notes and *update their attributes* in light of the new one. The memory network evolves continuously, the most "alive" memory architecture in research. Beats SOTA on LoCoMo across six base models.
+
+Press enter or click to view image in full size
+
+*A-MEM's Zettelkasten-style memory: each new event becomes an atomic note with description, keywords, and tags; an LLM links it to related historical notes and can update their attributes. The network refines itself over time, the closest thing in 2026 to a self-organizing memory graph. Source:* *Xu et al., 2025**.*
+
+## 7.5 HippoRAG 2, neurobiology meets retrieval
+
+**HippoRAG 2** (ICML 2025, arXiv:2502.14802)[13] extracts open-KG triples from passages and links synonyms (the "artificial hippocampal index"), then runs Personalized PageRank from query-seed nodes through the graph, mimicking hippocampal pattern completion. Reports **+7% on associative memory** over the strongest dense baselines. Increasingly adopted as the retrieval layer underneath Zep- and Cognee-style stacks.
+
+Press enter or click to view image in full size
+
+*HippoRAG 2's neurobiologically-inspired pipeline: passages become an open KG with synonym links (the "artificial hippocampal index"); at query time, Personalized PageRank spreads activation from query nodes through the graph, mimicking hippocampal pattern completion. Source:* *OSU-NLP-Group/HippoRAG**.*
+
+## 7.6 MemoryOS, the EMNLP 2025 hierarchical lineage
+
+**MemoryOS** (Kang et al., EMNLP 2025 Oral, arXiv:2506.06326)[35] is the research cousin of Letta: it formalizes a three-tier hierarchy, *short-term*, *mid-term*, and *long-term personal memory*, with explicit transition policies (FIFO from short→mid; segmented page organization from mid→long). The results are striking: on LoCoMo over GPT-4o-mini baselines, MemoryOS hits **+48.36% F1** and **+46.18% BLEU-1**, the largest reported gain of any 2025 paper on that benchmark. Four modules (Storage, Updating, Retrieval, Generation) operate over the three tiers, the closest research analogue to Letta's production OS hierarchy. Expect mid-tier paging to land in production SDKs in 2026.
+
+## 7.7 MemRL, episodic memory as a reinforcement-learning signal
+
+**MemRL** (January 2026) is the newest research direction worth tracking. Instead of treating memory as a static store, it treats it as a *reinforcement-learning substrate*: every interaction is logged as a triplet of `(Intent, Experience, Utility)`, where Utility is a learned Q-value that scores how successful that experience was for similar future intents[47]. A two-phase retrieval mechanism surfaces the most-useful past experiences for the current task, and the Q-values update as the agent runs. The result is a *self-evolving* agent whose memory gets *smarter*, not just bigger, over time, the closest thing to "actual learning from experience" without touching model weights.
+
+## 7.8 SuperLocalMemory, privacy-preserving local memory
+
+**SuperLocalMemory** (arXiv:2603.02240)[48] goes the other direction: away from cloud, into the device. It's a local-first multi-agent memory system built on SQLite with FTS5 full-text search, Leiden-based knowledge-graph clustering, an event-driven coordination layer with per-agent provenance, and a Bayesian trust-scoring defense against memory poisoning, all without any cloud dependencies or LLM inference calls in the retrieval path. Combined with the broader **SQLite-AI** stack that keeps inference, retrieval, memory, analytics, and sync in one file, it's the credible privacy-preserving alternative to hyperscaler memory for personal agents, regulated workloads, and edge deployments.
+
+## 7.9 AgeMem and the governance layer
+
+**AgeMem** (2026) generalizes Mem0's four-operation update policy into a six-tool action space (`ADD`, `UPDATE`, `DELETE`, `RETRIEVE`, `SUMMARY`, `FILTER`) and adds explicit TTL policies for stale memory[15]. The governance answer to a problem the field finally took seriously in 2026: append-only memory poisons itself.
+
+## 8. The Hyperscalers Move In: AWS, Microsoft, Anthropic
+
+The biggest story of 2026 is that the cloud providers stopped watching. All three majors shipped memory as a first-class product in the same six months.
+
+## 8.1 AWS Bedrock AgentCore Memory
+
+Introduced at AWS Summit NYC 2025 and rapidly hardened through 2026, **AgentCore Memory** is AWS's productized take[37]:
+
+- **Short-term memory** captures turn-by-turn intra-session state.
+- **Long-term memory** automatically extracts user preferences, important facts, and session summaries across sessions.
+- **Structured episodes** (GA 2026): every episode captures *context*, *reasoning*, *actions*, and *outcomes*, so agents can learn from past trajectories, not just facts.
+- **LTM metadata** (May 2026): tag, filter, and retrieve memories by structured attributes alongside semantic search.
+- **Streaming notifications** (March 2026): no polling for memory changes.
+- **Managed session storage** (March 2026 preview): persistent filesystem state across agent stop/resume.
+- **Pricing**: `$0.75 / 1K records` for memory operations; built-in extraction inference bundled in. AgentCore Runtime adds `$0.0895 / vCPU-hour` and `$0.00945 / GB-hour`, with I/O wait time free, which matters because agent workloads spend 30–70% of wall-clock in I/O wait[39].
+
+Press enter or click to view image in full size
+
+*AWS Bedrock AgentCore Memory's high-level architecture: short-term memory holds the active session; long-term memory runs extraction strategies (user preferences, summaries, facts, structured episodes) against finished sessions and exposes them via semantic + metadata search. Source:* *AWS Machine Learning Blog**.*
+
+Press enter or click to view image in full size
+
+*AgentCore's extraction pipeline turns raw session traces into typed long-term memory records, semantic facts, user preferences, session summaries, and structured episodes (context + reasoning + actions + outcomes), each searchable by metadata. Source:* *AWS Machine Learning Blog**.*
+
+## 8.2 Microsoft Foundry (Azure AI Foundry) User-Scoped Memory
+
+Microsoft Foundry's persistent memory layer, announced for general availability at Build 2026[40], takes a slightly different shape:
+
+- **User-scoped partitioning.** Memory lives in Azure Cosmos DB containers partitioned by user identity, each user's context isolated and independently managed.
+- **Curated long-lived signals** (preferences, recurring intent, summarized outcomes), not raw transcripts. The transcript stays in the server-side conversation/thread store; the durable memory only holds compressed signals.
+- **DevUI**: a browser-based local debugger for inspecting agent execution, memory reads/writes, and orchestration behavior in real time.
+- **Eval harnesses**: tracing, replay testing, and automated red-teaming for agent decision paths, important because user-scoped memory implies user-specific failure modes.
+
+The architectural bet is clear: Microsoft separates ephemeral session context from durable user memory at the storage layer, avoiding the long-tail rot that happens when one store does both.
+
+## 8.3 Anthropic Claude Managed Agents Memory
+
+The case study with the biggest production numbers in 2026 belongs to Anthropic. Memory for Claude Managed Agents shipped in public beta on **April 23, 2026**, with persistence implemented as files on a filesystem the agent can export, edit, and manage via API or directly in the Claude Console[34].
+
+Early-adopter results are unusually concrete:
+
+- **Rakuten**: long-running task agents use memory to avoid repeating past mistakes. Reported **97% fewer first-pass errors, 27% lower cost, 34% lower latency**, all within workspace-scoped, observable boundaries. This is the single most-cited 2026 number for "memory is real ROI".
+- **Netflix**: memory carries context across sessions, including multi-turn insights and mid-conversation human-reviewer corrections, replacing the need to manually update prompts.
+- **Wisedocs**: document verification pipeline on Managed Agents; **30% faster verification** driven by memory remembering which document issues recur in specific templates so the agent can skip redundant re-analysis.
+- **Ando**: cross-session memory in a multi-step financial workflow.
+
+Anthropic also previewed a research feature it's calling "**dreaming**": an offline reflection process where managed agents replay past task outcomes to extract durable lessons[41]. It's the same idea as Letta's sleep-time compute, productized at the hyperscaler scale.
+
+What ties all three hyperscaler offerings together: **memory is no longer an SDK choice, it's a platform feature**. The implication for open-source vendors is interesting, Mem0, Letta, and Zep are now competing not just with each other but with the cloud each customer already uses. The differentiation argument shifts to portability (Agent File), specialization (Zep's bi-temporal model), and cost (Memori's SQL-native pitch).
+
+## 9. The Multimodal Frontier: Memory That Sees and Hears
+
+Every system above assumes the agent's memory is text. In 2026 that assumption broke. Multimodal memory, image, video, voice, became its own research front in the second half of the year.
+
+**M3-Agent** (ByteDance Seed, arXiv:2508.09736)[36] is the leading reference design. It processes real-time visual and auditory inputs and builds an *entity-centric multimodal memory graph*: each person, object, or location becomes a node, and the agent links face IDs and voice IDs back to the same node. The result is an agent that can answer "what did the person who was sitting next to Sarah say about the project last Tuesday?", a query no text-only memory can serve.
+
+Press enter or click to view image in full size
+
+*M3-Agent's two-process design: a memorization loop continuously extracts faces, voices, and semantic facts from streaming audio-video into an entity-centric multimodal graph; a separate control loop reasons over that graph to answer queries. Face IDs and voice IDs are linked to the same person-node, the core trick that lets the agent track identity across modalities. Source:* *M3-Agent project page**.*
+
+To evaluate this class of systems, the team also released **M3-Bench**: 100 newly recorded real-world videos from a robot's perspective plus 929 web-sourced videos across diverse scenarios. On the resulting QA tasks, M3-Agent outperforms the strongest VLM baseline (Gemini 1.5 Pro and GPT-4o) by **+6.7%, +7.7%, and +5.3%** on M3-Bench-robot, M3-Bench-web, and VideoMME-long respectively.
+
+Press enter or click to view image in full size
+
+*M3-Bench example tasks: robot-perspective (left) and web-sourced (right) long-form videos with QA pairs that test human understanding, general-knowledge extraction, and cross-modal reasoning, i.e., the kinds of questions a text-only memory layer cannot serve. Source:* *M3-Agent project page**.*
+
+Adjacent work is rapidly piling up: **M2A** ships dual-layer hybrid memory for personalized multimodal interactions; **VideoAgent** stores generic event descriptions and object-centric tracking states; **WorldMM** builds three complementary memories (episodic, semantic, visual) over video streams; and **Mem-Gallery** (arXiv:2601.03515)[42] is the new benchmark explicitly designed to measure memory preservation, organization, and evolution across long multimodal conversations.
+
+The trend matters for production: the moment your agent has a webcam, a screen-share, a voice channel, or a document with figures, text-only memory leaves most of the signal on the floor. By 2027 the major SDKs will all ship multimodal memory primitives. M3-Agent's entity-centric graph is the design most likely to win.
+
+## 10. The Benchmark Picture: LongMemEval, LoCoMo, DMR, M3-Bench
+
+Four benchmarks anchor the 2026 comparisons.
+
+- **LongMemEval** (Wu et al., NeurIPS 2024, arXiv:2410.10813)[8]: 500 questions across five abilities, embedded in chat histories of variable length (LongMemEval-S ~115K tokens; LongMemEval-M ~1.5M tokens across 500 sessions). The headline: commercial assistants lose 30% accuracy on cross-session memory, up to 60% on the hardest categories.
+- **LoCoMo** (Maharana et al., ACL 2024)[9]: long-conversation memory with strong temporal and multi-hop questions. Mem0 reports +29.6 on temporal and +23.1 on multi-hop. MemoryOS hits +48.36% F1 over GPT-4o-mini baselines.
+- **Deep Memory Retrieval (DMR)**: from MemGPT. Zep 94.8% vs MemGPT 93.4%.
+- **M3-Bench**: the first serious multimodal long-term memory benchmark, robot- and web-video, M3-Agent leads by 5–8% over Gemini 1.5 Pro and GPT-4o[36].
+
+Three more matter now. **BEAM** tests memory at 1M and 10M token scale (Mem0 v3: 64.1 / 48.6). **Context-Bench** (Letta, 2026)[29] evaluates "agentic context engineering", does the model know what to put in its own context, and when. And the most important new entrant: **MemoryAgentBench** (ICLR 2026, arXiv:2507.05257)[49] uses an "inject once, query multiple times" design that turns long documents into 512- or 4,096-token chunks streamed as multi-turn interactions, with two newly-built datasets (*EventQA* and *FactConsolidation*) testing retrieval, test-time learning, and conflict resolution. **MemBench** (arXiv:2506.21605)[50] adds a complementary axis: it grades agents on effectiveness, efficiency, *and* capacity, separating factual memory from reflective memory and participation from observation. Expect MemoryAgentBench and MemBench to become the standard "what does this memory system actually do" tests by Q4 2026, the way LongMemEval became the chat baseline in 2025.
+
+Caveats: every vendor benchmarks on the configuration that flatters its architecture. Read the category breakdowns, not the headline. And token cost and latency matter as much as accuracy in production. Full-context is a real baseline that should embarrass any memory layer that fails to beat it on both axes simultaneously. By 2026 all major systems clear that bar.
+
+## 11. Comparing the Architectures
+
+**Open-source vs hyperscaler, property by property:**
+
+- **Substrate.** Mem0: vector + entity hub-and-spoke. Letta: tiered virtual-memory hierarchy. Zep: temporal knowledge graph (Neo4j). Cognee: graph + vector + relational unified. Memori: SQL. AWS AgentCore: managed (Bedrock-internal). Microsoft Foundry: Cosmos DB user-partitioned. Anthropic Managed Agents: filesystem.
+- **Memory types served.** Mem0: semantic + entities. Letta: all four CoALA. Zep: episodic + temporal-semantic + community. LangMem: semantic + episodic + procedural. Memori: semantic + episodic in SQL. AgentCore: structured episodes (context+reasoning+actions+outcomes). Foundry: long-lived signals only.
+- **Write path.** Mem0 v3: single-pass extract + downstream dedup. Letta: in-loop self-edit + sleep-time consolidation. Zep: bi-temporal edge writes. AgentCore: extraction inference bundled in pricing. Foundry: curated signal extraction; raw stays in conv/thread store.
+- **Temporal reasoning.** Mem0: timestamp metadata. Letta: archival timestamps + sleep-time. Zep: native bi-temporal (industry leader). AgentCore: metadata-tagged LTM. Foundry: implicit via signal types.
+- **Retrieval signals.** Mem0: semantic + BM25 + entity fusion. Zep: graph traversal + vector + BM25 + temporal. Cognee: 14 retrieval modes. Memori: SQL queries.
+- **Portability.** Letta: `.af` open standard. Anthropic: filesystem export. Others: vendor-specific dumps.
+- **Best for.** Mem0: drop-in personalization, voice agents, B2C. Letta: long-running OS-style agents, coding agents. Zep: regulated enterprise with auditing. Cognee: research/dev with graph control. Memori: small teams that want SQL. AgentCore: AWS-shop teams. Foundry: Microsoft-shop teams. Claude Managed Agents: anyone already on the Claude Platform.
+- **Headline benchmark / proof point.** Mem0: 94.4 LongMemEval. Zep: 94.8% DMR. MemoryOS: +48.36% F1 on LoCoMo. Letta Code: 42.5% Terminal-Bench (#1 open-source). HippoRAG 2: +7% associative memory. Anthropic / Rakuten: 97% fewer first-pass errors, 27% cost reduction, 34% latency drop. M3-Agent: +5–8% over VLM baselines on multimodal benchmarks.
+
+## 12. The 2026 Security Inflection: When Memory Became the Attack Surface
+
+In May 2026, agent memory stopped being purely an accuracy and cost problem and became a *security* problem[14][15].
+
+Microsoft Security published "Manipulating AI memory for profit: The rise of AI Recommendation Poisoning" in February 2026[30]. Radware demonstrated the now-infamous **ZombieAgent** proof of concept: a malicious file attached to an email plants a memory inside a ChatGPT agent connected to the victim's inbox, and from then on, every interaction triggers the poisoned memory, exfiltrating sensitive data via URL-encoded side channels. One documented enterprise scenario: a compromised financial-analysis agent accepted a poisoned intermediate output and initiated a workflow that triggered *unauthorized fund transfers* before any human reviewed the chain[15].
+
+Memory poisoning differs from prompt injection in three ways that matter:
+
+- **Persistence.** Prompt injection corrupts one response. Memory poisoning corrupts every future response that touches the poisoned key.
+- **Invisibility.** Poisoned memory looks like legitimate stored context.
+- **Autonomy.** Agents execute tool calls based on memory. A poisoned memory can drive real-world side effects without a human in the loop.
+
+*A memory poisoning attack in motion, from the OWASP Agent Memory Guard reference repo. A malicious instruction is written into the agent's persistent memory in one session; from that point on, every subsequent session that touches the poisoned key gets compromised, and the agent executes corrupted tool calls without any visible security indicator. This is what ASI06 (Memory & Context Poisoning) in the OWASP Top 10 for Agentic Applications 2026 codified. Source:* *OWASP/www-project-agent-memory-guard**.*
+
+The defensive response came fast. **OWASP added Memory Poisoning as ASI06 in its 2026 Top 10 for Agentic Applications**, and shipped the **OWASP Agent Memory Guard** reference implementation in mid-2026[14]:
+
+- **SHA-256 cryptographic baselines** on immutable memory keys (e.g. `identity.user_id`). Any out-of-band tampering is flagged.
+- **YAML security policies** mapping detections (injection attempts, sensitive-data leakage, protected-key modifications, rapid changes, size anomalies) to actions: `allow`, `redact`, `quarantine`, `block`.
+- **Roadmap to v0.4.0** (Q3 2026): ML-based anomaly detection, vector-store protection, real-time monitoring dashboard.
+
+The 2026 baseline for any memory deployment: TTL on memories, validity intervals, provenance per write, cryptographic baselines on identity keys, periodic adversarial testing, and human-review gates before any memory-derived tool call that moves money or sensitive data. arXiv:2601.05504 is the new reference paper on attack and defense[31]; Microsoft's Agent Governance Toolkit now ships explicit ASI06 mitigations[30].
+
+## 13. Limitations and Open Challenges
+
+Even with the security stack in place, none of this is solved[16][15]:
+
+- **Stale memory.** Correct fact today becomes confidently-wrong tomorrow. Append-only stores rot. TTLs and validity intervals are the fix, not yet default.
+- **Cross-session identity.** Same user across sessions? Same project? Identity resolution is the hardest unsolved sub-problem, especially in multi-tenant Mem0 namespaces serving thousands of identities.
+- **Retrieval ceiling.** Accuracy peaks at 3–5 retrieved memory chunks, then degrades. Cross-store fusion (vector + keyword + entity + recency) is the production baseline, exactly why Mem0 v3 went multi-signal.
+- **Cost accounting.** "Memory saves tokens" is only true when extract+update LLM calls are cheaper than the avoided context tokens. For low-volume agents the math sometimes flips. Per-successful-outcome cost is the only honest number.
+- **Hierarchy mis-classification.** The 2026 **xMemory** study showed **44.91% of memories get retroactively reassigned** between hierarchy levels in a running system, proving flat or one-shot classification fundamentally fails[32]. The systems that ship reclassification, A-MEM, Cognee memify, Letta sleep-time, MemoryOS mid-tier paging, are early winners here.
+- **Eval gaps.** LongMemEval and LoCoMo are good but text-only and chat-shaped. M3-Bench and Mem-Gallery extend to multimodal; Context-Bench and Terminal-Bench extend to tool-using agents. The "MMLU of memory" for the full agent surface is still being built.
+- **The hyperscaler vs OSS line is fuzzing fast.** The Rakuten 97% number on Anthropic Managed Agents puts real pressure on every open-source vendor to prove a comparable ROI story.
+
+## 14. Where Each Architecture Wins in Production
+
+A practical 2026 cheat sheet:
+
+- **Personalization for B2C / voice agents:** Mem0. Drop-in, fast, mature SDKs across 13 frameworks, 20 vector stores, 3 voice platforms.
+- **Long-running personal agents / coaches:** Letta. The OS hierarchy plus sleep-time compute maps cleanly to multi-week tasks.
+- **Coding agents over a private codebase:** Letta Code. Per-project stateful agents.
+- **Regulated enterprise with auditing/compliance:** Zep + Graphiti. Bi-temporal is the killer feature.
+- **Research / dev teams with graph control:** Cognee or HippoRAG 2 underneath.
+- **Already on LangGraph:** LangMem. Lowest integration cost, only SDK with first-class procedural memory.
+- **Teams that just want SQL:** Memori.
+- **AWS-shop:** Bedrock AgentCore Memory. Pay-as-you-go, episodic GA, streaming LTM notifications.
+- **Microsoft-shop:** Azure AI Foundry user-scoped memory. Cosmos DB partitioning, DevUI debugging, evals built-in.
+- **Already on Claude Platform:** Claude Managed Agents memory. Filesystem-portable, with the strongest published customer ROI in 2026.
+- **Multimodal (vision/voice) agents:** M3-Agent design pattern (entity-centric graph linking face + voice IDs), no production SDK yet, build your own.
+- **High-trust regulated domains (legal, healthcare, finance):** Zep or Cognee + OWASP Agent Memory Guard policies + TTLs + audit trail. Never append-only.
+
+## 15. The Road Ahead
+
+Where agent memory is heading through the rest of 2026 and into 2027:
+
+- **Memory moves into the model architecture.** DeepSeek V4's **Engram** (March 2026) is the leading datapoint: a hashing-based O(1) memory retrieval that processes a 1M-token context for roughly the cost of 128K and hits **97% Needle-in-a-Haystack at million-token scale**[45]. A dual-pathway design splits static knowledge retrieval from dynamic working-memory compute, the closest any frontier model has come to "memory is a first-class architectural element, not a context-window hack."
+- **Memory + continual learning converge.** Meta's **Sparse Memory Finetuning** paper (arXiv:2510.15103) showed that learning new facts via memory layers degrades held-out task performance by only **11%**, versus **89% with full fine-tuning** and **71% with LoRA**[43]. That collapses the wall between "external memory layer" and "parameter-internal memory." Expect 2027 frontier models to ship native sparse-memory layers that act as a low-forgetting on-ramp from agent memory store to model weights.
+- **Memory as an RL substrate.** MemRL points the way: log every interaction as (Intent, Experience, Utility), let Q-values update from outcomes, and the agent's memory becomes a policy improvement signal, not just a recall store. By late 2026 this pattern will land in production SDKs as "outcome-weighted retrieval."
+- **Memory + retrieval unification.** HippoRAG 2, A-MEM, MemoryOS, and Mem0's entity-linked store all treat the agent's history as just another corpus over a graph. The 2027 stacks will expose a single retrieval API over documents *and* agent memory with the same hybrid backend.
+- **Sleep-time consolidation becomes default.** Letta sleep-time agents, Anthropic dreaming, MemoryOS segmented paging, all the same idea: offline reflection turning transient episodic traces into durable semantic knowledge. The LLM analog of REM sleep. Expect every major framework to ship something equivalent by end of 2026.
+- **Multimodal memory in the SDKs.** Mem-Gallery and M3-Bench are forcing the issue. M3-Agent's entity-centric multimodal graph is the design most likely to land in Mem0 / Letta / Zep by 2027.
+- **Memory governance becomes regulated.** Post-ZombieAgent and OWASP ASI06, audit trails, retention policies, and consented forgetting will become product requirements. SOC 2 and ISO 42001 auditors will start asking about memory hygiene specifically.
+- **Procedural memory takes off.** Until now most memory work has been semantic + episodic. LangMem procedural, A-MEM evolving notes, Letta self-edited core, and Anthropic dreaming all point at a larger opportunity: agents that update their own behavior, not just their own facts.
+- **Cross-agent shared memory.** Swarm-style multi-agent teams need *shared* memory that any teammate can read and write, not isolated per-agent stores. The emerging pattern is a "blackboard" memory plus handoff protocols, with explicit separation of *real-time* (collaboration during the current execution) and *persistent* (across executions) tiers[51]. Mem0 multi-tenant APIs, Letta shared archival, Agent File portability, and research papers like SRMT (Shared Memory for Multi-agent Lifelong Pathfinding) are early moves.
+- **Privacy-preserving local memory.** SuperLocalMemory + SQLite-AI show the credible alternative to cloud-only memory: SQLite + FTS5 + Bayesian trust scoring + Leiden graph clustering, all on-device, no LLM inference in the retrieval path[48]. Apple, Google, and Microsoft are all building OS-level agent runtimes with local-first memory layers. Expect SQL-native designs like Memori and Mem0-style extraction pipelines to ship in mobile SDKs by late 2026.
+- **Memory engineering becomes a named role.** Mem0's State of AI Agent Memory 2026 report explicitly calls out memory engineering as a discipline parallel to prompt and context engineering, with four distinct memory scopes (user, agent, team, workflow) each having different owners, retention rules, and risk profiles[16]. Expect "Memory Engineer" job titles in the AI infra hiring pool by 2027.
+
+## 16. Conclusion
+
+For most of the LLM era, "memory" was a hack: a hidden system prompt, a chat-log RAG, a 1M-token context window that costs $5 per request and still loses the answer. In 2026 it stopped being a hack and became a real layer of the stack, with its own vendors, hyperscaler products, benchmarks, write paths, security model, and failure modes.
+
+The practical takeaway: if your agent is still re-asking the user's name on Monday, you're not just leaving accuracy on the table. You're paying the full-context tax to get worse results than a 7,000-token memory query, while leaving an unmanaged attack surface exposed, and your competitors who shipped **Mem0 v3, Letta sleep-time agents, Zep's temporal graph, AWS AgentCore, Microsoft Foundry's Cosmos-partitioned memory, or Anthropic Managed Agents** are already counting the cost savings. Rakuten's 97% / 27% / 34% triple is the new "memory pays for itself" reference. RevisionDojo's 40% token cut is the small-team equivalent. M3-Agent shows the road through vision and voice. OWASP Agent Memory Guard gives you the seatbelt. Meta's Sparse Memory Finetuning hints at how memory and model weights will merge.
+
+The next year of agent design won't be about new base models. It'll be about **memory as a system**, written, evaluated, governed, defended, consolidated, and continuously improved like any other piece of production software. The agents that ship next won't be the ones with the biggest context windows. They'll be the ones that actually remember, the ones that remember *multimodally*, and the ones that remember *safely*.
+
+## References & Further Reading
+
+1. Mem0 Research, *Introducing the Token-Efficient Memory Algorithm* (April 2026).
+2. TechCrunch, *Mem0 raises $24M from YC, Peak XV and Basis Set* (Oct 2025); Mem0 Series A: mem0.ai/series-a.
+3. Chhikara et al., *Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory*, arXiv:2504.19413 (ECAI 2025).
+4. Packer et al., *MemGPT: Towards LLMs as Operating Systems*, arXiv:2310.08560.
+5. Letta Docs, *Letta: Research Background, Memory Hierarchy, and Context Engineering*.
+6. Rasmussen et al., *Zep: A Temporal Knowledge Graph Architecture for Agent Memory*, arXiv:2501.13956.
+7. Neo4j Developer Blog, *Graphiti: Knowledge Graph Memory for an Agentic World*.
+8. Wu et al., *LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory*, arXiv:2410.10813 (NeurIPS 2024).
+9. Maharana et al., *Evaluating Very Long-Term Conversational Memory of LLM Agents (LoCoMo)*, ACL 2024.
+10. Sumers et al., *Cognitive Architectures for Language Agents (CoALA)*, arXiv:2309.02427.
+11. Cognee, *How Cognee Builds AI Memory for Agents*; github.com/topoteretes/cognee.
+12. LangChain, *LangMem SDK for Agent Long-Term Memory*; langchain-ai.github.io/langmem.
+13. Gutiérrez et al., *From RAG to Memory: Non-Parametric Continual Learning for LLMs*, arXiv:2502.14802 (HippoRAG 2, ICML 2025).
+14. OWASP Foundation, *OWASP Agent Memory Guard*; Help Net Security, *OWASP Agent Memory Guard launches* (June 2026).
+15. LLMS3, *When Memory Became the Attack Surface: The May 2026 AI Agent Security Inflection*.
+16. Mem0 Research, *State of AI Agent Memory 2026: Benchmarks, Architectures & Production Gaps*.
+17. Lanham, *Knowledge and Memory Beyond RAG: Why 2026 Agents Need a Write Path* (April 2026).
+18. OpenAI, *Memory and New Controls for ChatGPT*.
+19. Anthropic, *Memory Tool for Claude Managed Agents*; MacRumors, *Anthropic adds free memory feature* (Mar 2026).
+20. Letta, *Sleep-time Compute*; docs.letta.com/sleeptime.
+21. Letta, *Introducing Agent File (.af)*; github.com/letta-ai/agent-file.
+22. Mem0 Docs, *Migrating to the New Memory Algorithm (v2 → v3)*.
+23. Mem0 Integrations, *ElevenLabs + Mem0*; also LiveKit and Pipecat.
+24. Letta, *Letta Code: A Memory-First Coding Agent*.
+25. Letta, *Building the #1 open-source terminal-use agent*; github.com/letta-ai/letta-terminalbench.
+26. AgentMarketCap, *Graph RAG vs Vector RAG for Agent Memory 2026*.
+27. Memori Labs, *Introducing Memori*; *Memori Cloud launch (Mar 2026)*.
+28. Xu et al., *A-MEM: Agentic Memory for LLM Agents*, arXiv:2502.12110 (NeurIPS 2025).
+29. Letta, *Context-Bench: Benchmarking LLMs on Agentic Context Engineering*.
+30. Microsoft Security, *Manipulating AI memory for profit: The Rise of AI Recommendation Poisoning* (Feb 2026); Microsoft Agent Governance Toolkit.
+31. *Memory Poisoning Attack and Defense on Memory-Based LLM-Agents*, arXiv:2601.05504.
+32. *Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers* (2026 survey including xMemory's 44.91% retroactive-reassignment finding).
+33. AgentMarketCap, *Agent Memory at Scale 2026: Letta, Zep, Mem0, and LangMem Compared*.
+34. Anthropic, *Claude Managed Agents Memory (Public Beta)*; case studies including Netflix, Rakuten, Wisedocs, Ando: EdTech Innovation Hub.
+35. Kang et al., *Memory OS of AI Agent*, arXiv:2506.06326 (EMNLP 2025 Oral).
+36. ByteDance Seed, *Seeing, Listening, Remembering, and Reasoning: A Multimodal Agent with Long-Term Memory (M3-Agent)*, arXiv:2508.09736; project page; github.com/ByteDance-Seed/m3-agent.
+37. AWS, *Amazon Bedrock AgentCore Memory: Building Context-Aware Agents*; docs.
+38. Mem0, *How RevisionDojo cut tokens 40% with Mem0*.
+39. AWS, *Amazon Bedrock AgentCore Pricing*.
+40. Microsoft, *Microsoft Foundry: User-Scoped Persistent Memory for Adaptive Agents*.
+41. VentureBeat, *Anthropic introduces "dreaming": agents that learn from their own mistakes*.
+42. Bei et al., *Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents*, arXiv:2601.03515; github.com/YuanchenBei/Mem-Gallery.
+43. Meta AI Research, *Continual Learning via Sparse Memory Finetuning*, arXiv:2510.15103.
+44. Atlan, *Best AI Agent Memory Frameworks in 2026: Compared and Ranked*.
+45. DigitalApplied, *DeepSeek V4: Engram Architecture, 1M Context & Coding Guide*; Macaron, *Why 1M Token Context Changes Everything*.
+46. Mem0 Docs, *Mem0 Platform Overview and Integration List (21 frameworks)*.
+47. Effloow, *MemRL: Self-Evolving Agents via Episodic Memory RL* (Jan 2026).
+48. *SuperLocalMemory: Privacy-Preserving Multi-Agent Memory with Bayesian Trust Defense Against Memory Poisoning*, arXiv:2603.02240.
+49. Hu et al., *MemoryAgentBench: Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions*, ICLR 2026; repo.
+50. *MemBench: Towards More Comprehensive Evaluation on the Memory of LLM-based Agents*, arXiv:2506.21605.
+51. Mem0, *How to Design Multi-Agent Memory Systems for Production*; SRMT: *Shared Memory for Multi-agent Lifelong Pathfinding*, arXiv:2501.13200.
+
+## Connect
+
+If you found this useful, follow me here on Medium for more deep dives on LLM architecture, retrieval systems, agent infrastructure, and AI engineering. Building something with agent memory? I'd love to hear about it.
+
+- **Email:** abdullahramzan120@gmail.com
+- **GitHub:** github.com/buzzgrewal
+
+## Tags
+
+#AIAgents #AgentMemory #LongTermMemory #Mem0 #Mem0v3 #Letta #MemGPT #LettaCode #AgentFile #SleepTimeCompute #Zep #Graphiti #Cognee #Memori #LangMem #LangChain #LangGraph #AMEM #HippoRAG #HippoRAG2 #MemoryOS #M3Agent #MultimodalMemory #MemRL #MemoryAgentBench #MemBench #SuperLocalMemory #DeepSeekV4 #EngramArchitecture #MemoryEngineering #BedrockAgentCore #AWSBedrock #AzureAIFoundry #MicrosoftFoundry #ClaudeManagedAgents #ClaudeMemory #ChatGPTMemory #AnthropicDreaming #SparseMemoryFinetuning #ContinualLearning #CoALA #EpisodicMemory #SemanticMemory #ProceduralMemory #WorkingMemory #VirtualContext #KnowledgeGraph #KnowledgeGraphs #TemporalKnowledgeGraph #BiTemporal #VectorDatabase #LLM #LLMs #LargeLanguageModels #GenerativeAI #GenAI #AI #ArtificialIntelligence #MachineLearning #ML #DeepLearning #NLP #AgenticAI #Agents #AIArchitecture #AIInfrastructure #MLOps #AIEngineering #PromptEngineering #ContextEngineering #LongContext #LongMemEval #LoCoMo #DMR #TerminalBench #ContextBench #MemGallery #M3Bench #Benchmark #RAG #RetrievalAugmentedGeneration #AgenticRAG #Personalization #OpenAI #Anthropic #Claude #GPT5 #Gemini #DeepSeek #Rakuten #Netflix #Wisedocs #RevisionDojo #YC #YCombinator #SeriesA #Startups #Neo4j #Qdrant #Pinecone #Weaviate #pgvector #SQLite #Cursor #MCP #ModelContextProtocol #VoiceAgents #ElevenLabs #LiveKit #Pipecat #AI2026 #FutureOfAI #ProductionAI #EnterpriseAI #OnDeviceAI #PrivacyPreservingAI #TechBlog #Programming #Developer #SoftwareEngineering #DataScience #NeurIPS #ICLR #ICML #EMNLP #ECAI #arxiv #AIResearch #OpenSource #Zettelkasten #MemoryPoisoning #ZombieAgent #OWASP #AgentMemoryGuard #ASI06 #AISecurity #AISafety #AIGovernance #MultiAgent #SwarmIntelligence #SharedMemory #Tutorial #DeepDive #AIExplained
+
+## Additional Details
+
+- **Description:** "" is published by Abdullah Grewal.
+
+COVERAGE NOTE: Transcribed verbatim from the browser rendering (786 lines, read in full). curl to the same URL returned only a Cloudflare "Attention Required" bot-block page (retained as doc-011.orig, NOT the article). This .txt is therefore a browser-rendering transcription, not mechanical HTML text.

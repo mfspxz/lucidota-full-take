@@ -1,0 +1,543 @@
+
+
+   KIOXIA achieves 4.8 billion high-dimensional vector search database on a single server, with 7.8x index build time acceleration via GPUs | KIOXIA - Europe (English)
+
+The JavaScript function for the browser is disabled. Some functions of this website will not work properly.
+
+KIOXIA Europe GmbH
+
+							Contact Us
+
+							Europe (English)
+
+Select your country or region (language)
+
+											Japan
+
+Japan (日本語)
+
+Japan (English)
+
+											Asia Pacific
+
+China (简体中文)
+
+Hong Kong (English)
+
+Republic of Korea (한국어)
+
+Taiwan (繁體中文)
+
+Asia Pacific (English)
+
+											Americas
+
+Brazil (Português)
+
+Canada (English)
+
+United States (English)
+
+Americas (Español)
+
+											Europe
+
+France (Français)
+
+Germany (Deutsch)
+
+Greece (Ελληνική)
+
+Hungary (Magyar)
+
+Italy (Italiano)
+
+Netherlands (Nederlands)
+
+Poland (Polski)
+
+Portugal (Português)
+
+Spain (Español)
+
+Turkey (Türkçe)
+
+Europe (English)
+
+											Middle East & Africa
+
+Middle East & Africa (English)
+
+										Close
+
+									Close
+
+					Corporate / Investor Relations
+
+For KIOXIA Group corporate / investor relations information, please visit the KIOXIA Holdings Corporation official website.
+
+											About KIOXIA Group
+
+											Investor Relations
+
+											Sustainability
+
+								Close
+
+							Business Products
+
+Back
+
+Business Products
+
+Memory
+
+Back
+
+Memory
+
+3D Flash Memory “BiCS FLASH™”
+
+UFS & e-MMC for Consumer & Industrial
+
+UFS for Automotive
+
+XL-FLASH™ | Storage Class Memory (SCM)
+
+SSD
+
+Back
+
+SSD
+
+Enterprise SSD
+
+Data Center SSD
+
+Client SSD
+
+Download SSD Documents
+
+Applications
+
+Back
+
+Applications
+
+AI (Artificial Intelligence) Applications
+
+Enterprise Storage Applications
+
+Data Center Storage Applications
+
+Client Computing Applications
+
+Mobile Applications
+
+Automotive Applications
+
+Consumer Applications
+
+Industrial Applications
+
+Where to Purchase
+
+Back
+
+Where to Purchase
+
+Semiconductor Distributors
+
+Storage Products Distributors
+
+										Close
+
+							Personal Products
+
+Back
+
+Personal Products
+
+SSD
+
+Back
+
+SSD
+
+EXCERIA PRO G2 - NVMe™ SSD
+
+EXCERIA PRO - NVMe™ SSD
+
+EXCERIA PLUS G4 - NVMe™ SSD
+
+EXCERIA PLUS G3 - NVMe™ SSD
+
+EXCERIA G3 - NVMe™ SSD
+
+EXCERIA G2 - NVMe™ SSD
+
+EXCERIA - NVMe™ SSD
+
+EXCERIA with Heatsink - NVMe™ SSD
+
+EXCERIA BASIC - NVMe™ SSD
+
+EXCERIA SATA SSD
+
+EXCERIA PLUS G2 Portable SSD
+
+EXCERIA PLUS Portable SSD
+
+KIOXIA Software
+
+microSD Memory Card
+
+Back
+
+microSD Memory Card
+
+EXCERIA HIGH ENDURANCE G2 microSD Memory Card
+
+EXCERIA HIGH ENDURANCE microSD Memory Card
+
+EXCERIA PLUS G3 microSD Memory Card
+
+EXCERIA PLUS G2 microSD Memory Card
+
+EXCERIA PLUS microSD Memory Card
+
+EXCERIA G3 microSD Memory Card
+
+EXCERIA G2 microSD Memory Card
+
+EXCERIA microSD Memory Card
+
+SD Memory Card
+
+Back
+
+SD Memory Card
+
+EXCERIA PRO G2 SD Memory Card V90
+
+EXCERIA PRO G2 SD Memory Card V60
+
+EXCERIA PRO SD Memory Card
+
+EXCERIA PLUS G2 SD Memory Card
+
+EXCERIA PLUS SD Memory Card
+
+EXCERIA G2 SD Memory Card
+
+EXCERIA SD Memory Card
+
+USB Flash Drive
+
+Back
+
+USB Flash Drive
+
+TransMemory U366 USB Flash Drive
+
+TransMemory U365 USB Flash Drive
+
+TransMemory U301 USB Flash Drive
+
+TransMemory U203 USB Flash Drive
+
+TransMemory U202 USB Flash Drive
+
+Support
+
+Back
+
+Support
+
+Support FAQ
+
+Documents and Software Downloads
+
+KIOXIA Warranty Information for Personal Products
+
+Important Notices Regarding Personal Products
+
+KIOXIA EOL Products
+
+Legacy Products
+
+Where to Buy
+
+										Close
+
+							KIOXIA Europe GmbH
+
+Back
+
+KIOXIA Europe GmbH
+
+About Us
+
+Back
+
+About Us
+
+Careers
+
+Diversity. Equity. Inclusion.
+
+Back
+
+Diversity. Equity. Inclusion.
+
+2026 International Women's Day (IWD)
+
+News
+
+Events
+
+Back
+
+Events
+
+Virtual Booth for Business
+
+Virtual Booth for Consumers
+
+										Close
+
+							KIOXIA Insights(external KIOXIA Corporation Website)
+
+							Corporate / Investor Relations
+
+Back
+
+For KIOXIA Group corporate / investor relations information, please visit the KIOXIA Holdings Corporation official website.
+
+													About KIOXIA Group
+
+													Investor Relations
+
+													Sustainability
+
+								Contact Us
+
+								Europe (English)
+
+Back
+
+Select your country or region (language)
+
+														Japan
+
+Japan (日本語)
+
+Japan (English)
+
+														Asia Pacific
+
+China (简体中文)
+
+Hong Kong (English)
+
+Republic of Korea (한국어)
+
+Taiwan (繁體中文)
+
+Asia Pacific (English)
+
+														Americas
+
+Brazil (Português)
+
+Canada (English)
+
+United States (English)
+
+Americas (Español)
+
+														Europe
+
+France (Français)
+
+Germany (Deutsch)
+
+Greece (Ελληνική)
+
+Hungary (Magyar)
+
+Italy (Italiano)
+
+Netherlands (Nederlands)
+
+Poland (Polski)
+
+Portugal (Português)
+
+Spain (Español)
+
+Turkey (Türkçe)
+
+Europe (English)
+
+														Middle East & Africa
+
+Middle East & Africa (English)
+
+								Search
+
+Back
+
+Welcome to KIOXIA Corporation
+
+Please select your location and preferred language where available.
+
+							Select location and language
+
+								Japan (日本語)
+								Japan (English)
+
+								China (简体中文)
+
+								Hong Kong (English)
+
+								Republic of Korea (한국어)
+								Taiwan (繁體中文)
+								Asia Pacific (English)
+
+								Brazil (Português)
+								Canada (English)
+								United States (English)
+								Americas (Español)
+
+								France (Français)
+								Germany (Deutsch)
+								Greece (Ελληνική)
+								Hungary (Magyar)
+								Italy (Italiano)
+								Netherlands (Nederlands)
+								Poland (Polski)
+								Portugal (Português)
+
+								Spain (Español)
+								Turkey (Türkçe)
+								Europe (English)
+
+								Middle East & Africa (English)
+
+									GO
+
+				Close×
+
+KIOXIA achieves 4.8 billion high-dimensional vector search database on a single server, with 7.8x index build time acceleration via GPUs
+
+Leveraging the NVIDIA cuVS library with KIOXIA AiSAQ™ technology to index vectors of 1024 dimensions with minimal DRAM use
+
+				Düsseldorf, Germany, 16 March 2026
+
+KIOXIA Europe GmbH
+
+KIOXIA Europe GmbH today announced KIOXIA Corporation's successful demonstration of achieving high-dimensional vector search scaling to 4.8 billion vectors on a single server with its open-source KIOXIA AiSAQ™ approximate nearest neighbor search (ANNS) technology. Additionally, KIOXIA demonstrated a significant reduction in index build time by leveraging GPU acceleration through the NVIDIA cuVS. These two achievements mark a significant advancement for retrieval augmented generation (RAG) search solutions. Continued development is underway to support larger-scale deployments beyond 4.8 billion vectors.
+
+Index build time on a massive-scale vector database is a crucial pain point for the industry. In collaboration with NVIDIA, KIOXIA demonstrated up to 20x improvement in KIOXIA AiSAQ™ index build time for high-dimensional vectors of 1024 dimensions, and up to 7.8x improvement in end-to-end build times. This 20x improvement represents a reduction from 28.4 days using CPU to 1.4 days using four NVIDIA Hopper GPUs to build the index, and a reduction from 31 days to 4 days in end-to-end testing.[1]
+
+AI applications may now rely on larger volumes of vectorized information reaching tens of billions of vectors and beyond stored on SSDs, while DRAM alone becomes impractical even at a billion scale. KIOXIA enables a highly scalable storage architecture with KIOXIA AiSAQ™ technology by achieving billion-scale search, exceeding RAG application latency requirements using a single query server in a Milvus vectorDB environment powered by GPU acceleration on index builds that make large scale deployments practical.
+
+"Vector databases provide a backbone for applications that need to understand intent, context, and similarity across massive, unstructured datasets in real time," said Jason Hardy, Vice President, Storage Technologies, NVIDIA. "By leveraging GPU-accelerated indexing with the NVIDIA cuVS library, KIOXIA supports high-dimensional vector databases that can scale and build indexes with unprecedented efficiency."
+
+First announced last year, KIOXIA AiSAQ™ open-source software technology addresses RAG scalability challenges by enabling vector search directly from SSDs, with reduced DRAM usage. KIOXIA AiSAQ™ technology provides high scalability, making it well-suited for both multi-tenant environments and large-scale monolithic index deployments. The technology leverages an innovative Global Index algorithm that combines hybrid clustering and graph search to deliver efficient vector search at extreme scale. With flexible tuning options to balance performance and high-volume vector scalability, KIOXIA AiSAQ™ software makes large-scale deployments more accessible and easier to expand.
+
+"Achieving scalable vector search at the multi-billion scale on a single server is a major milestone for the industry," said Axel Stoermann, Chief Technology Officer & Vice President, KIOXIA Europe GmbH. "With KIOXIA AiSAQ™ SSD-based vector search and GPU-accelerated indexing with the NVIDIA cuVS, we are reducing index build times from weeks to days – a critical step toward making large-scale RAG systems operational."
+
+KIOXIA remains committed to advancing storage-driven AI solutions that support intelligent data processing at scale and continues to evolve KIOXIA AiSAQ™ toward trillion-vector deployments.
+
+Link to download KIOXIA AiSAQ™ open-source software: https://github.com/kioxia-jp/aisaq-diskann
+
+Notes
+
+[1] A total of 19.66 TB of vector data was processed for this benchmark. Performance or benchmark results may vary depending on the host device, read and write conditions, data sizes and other factors.
+
+KIOXIA AiSAQ is a trademark of KIOXIA.
+
+The following trademarks, service and/or company names – NVIDIA, NVIDIA Corporation – are not applied, registered, created and/or owned by KIOXIA Europe GmbH or by affiliated KIOXIA group companies. However, they may be applied, registered, created and/or owned by third parties in various jurisdictions and therefore protected against unauthorized use.
+
+###
+
+About KIOXIA Europe GmbH
+
+KIOXIA Europe GmbH is the European based subsidiary of KIOXIA Corporation, a leading worldwide supplier of flash memory and solid-state drives (SSDs). From the invention of flash memory to today's breakthrough BiCS FLASH™ 3D technology, KIOXIA continues to pioneer innovative memory, SSD and software solutions that enrich people's lives and expand society's horizons. The company's innovative 3D flash memory technology, BiCS FLASH™, is shaping the future of storage in high-density applications, including advanced smartphones, PCs, automotive systems, data centers and generative AI systems.
+
+Information in this document, including product prices and specifications, content of services and contact information, is correct on the date of the announcement but is subject to change without prior notice.
+
+News Links
+
+		English
+
+		Français
+
+		Español
+
+		Deutsch
+
+		Italiano
+
+		Polski
+
+		Русский
+
+		Türkçe
+
+		Svenska
+
+		العربية
+
+	Share
+
+                Home
+
+                Business Products
+
+                News
+
+                KIOXIA achieves 4.8 billion high-dimensional vector search database on a single server, with 7.8x index build time acceleration via GPUs
+
+Icon definitions:
+
+A new window will open.
+
+PDF will open in a new window.
+
+A modal window will open.
+
+									News
+
+									Events
+
+									Contact Us
+
+KIOXIA Holdings Corporation (Corporate / Investor Relations)
+
+									KIOXIA Holdings Corporation Home
+
+									Investor Relations
+
+						Privacy Policy
+
+Cookie Settings
+
+						Terms and Conditions
+
+						Trademarks
+
+						Parallel Import and Counterfeit Products
+
+						Site Map
+
+						(European) Regulations
+
+						Whistleblower System
+
+						Imprint
+
+                        Copyright © 2022 KIOXIA Europe GmbH. All Rights Reserved.
+

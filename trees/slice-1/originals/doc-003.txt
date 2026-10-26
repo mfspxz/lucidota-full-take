@@ -1,0 +1,131 @@
+# LLM-Based Multi-Agent Orchestration: A Survey of Frameworks, Communication Protocols, and Emerging Patterns
+Review, 15 June 2026, 61 Pages. Future Internet (MDPI) 18(6):326.
+Authors: Y.Z., L.L., J.Y., D.Z. — Rice University; University of Wisconsin–Madison; George Washington University; University of Southern California.
+Literature cutoff: March 2026. This file: section-complete verbatim passages from a full browser read (2458/2458 lines viewed). See coverage note at end.
+
+## Abstract (verbatim)
+"The proliferation of large language model (LLM) agents has enabled increasingly complex multi-step automation; however, composing multiple agents into coherent systems introduces significant orchestration challenges that remain poorly documented. This survey examines LLM-based multi-agent orchestration from 2023 through early 2026 (literature cutoff: March 2026), with explicit attention to the evidence hierarchy used to interpret deployment claims. We propose a three-topology, one-adaptivity taxonomy—centralized, decentralized, and hierarchical coordination topologies, each optionally augmented with a dynamic–adaptive control axis—grounded in classical multi-agent systems theory and recent empirical evidence. We compare six leading frameworks (LangGraph, CrewAI, AutoGen/Microsoft Agent Framework, OpenAI Agents SDK, MetaGPT, and DSPy) along axes directly relevant to practitioners: state-management granularity, token-cost structure, failure-recovery options, and design philosophy. The emerging protocol stack is examined in terms of why MCP (agent-to-tool) and A2A (agent-to-agent) occupy complementary layers, how the ACP–A2A merger signals protocol convergence, and where ANP's decentralized-discovery design fits. Production design considerations—state management, task planning, error handling, scalability, and security—are evaluated with reference to published benchmarks. Vendor-reported figures are marked † throughout and held to a documented evidence hierarchy, which separates them from peer-reviewed and government-evaluator measurements. We close by identifying eight open challenges and proposing a six-dimension evaluation framework for multi-agent coordination quality. This paper offers practitioners a decision framework covering taxonomy, framework selection, protocol adoption, and early operational pilots."
+
+## 1. Introduction (verbatim passages)
+"the field has moved toward agentic AI, in which an LLM is wrapped with tools, persistent memory, and planning scaffolds so that it can act, observe, iterate, and self-correct"
+"orchestration covers five interrelated mechanisms: (1) task decomposition and allocation; (2) inter-agent communication and context sharing; (3) state management and persistence; (4) control-flow sequencing; and (5) error detection and recovery"
+"Without the orchestration layer, a multi-agent system collapses into a collection of independent programs that duplicate effort, contradict one another, or loop without termination"
+"LangChain's 2025 State of AI Agents report (1340 respondents) shows 57.3% of organizations with agents in production, with customer service (26.5%) and research/data analysis (24.4%) as the leading use cases (vendor-reported†)"
+"McKinsey's 2025 State of AI survey reports that 23% of organizations are scaling agentic AI systems, with an additional 39% experimenting (industry survey†)"
+"Gartner projects 40% enterprise application penetration by end of 2026, yet separately predicts that over 40% of agentic AI projects will be canceled by end of 2027, citing spiraling costs, unclear business value, and inadequate risk management (analyst projection†)"
+"Multi-agent systems grow harder to manage past a handful of agents: five agents yield ten pairwise interaction channels; ten agents yield forty-five."
+"Guo et al. identify coordination failures—agents that contradict one another, duplicate effort, or produce inconsistent shared state—as the dominant cause of system-level degradation, distinct from the individual model errors that single-agent benchmarks measure."
+Contributions: taxonomy (Section 4); comparative framework analysis (Section 5); protocol stack treatment (Section 6); production design considerations (Section 7); evaluation gaps + six-dimension framework, seven sectors, eight open challenges (Sections 8, 9, 10).
+
+## 2. Background (verbatim passages)
+"Wang et al. decompose an LLM-based agent into four components: a Brain (LLM core handling reasoning and planning), Perception (input modules for instructions and observations), Memory (short-term via context window; long-term via external vector stores), and Action (output modules for API calls, code execution, and inter-agent messaging)."
+"On ALFWorld, ReAct achieves a 34% absolute improvement over imitation-learning baselines using one or two in-context examples versus 105 training samples."
+"Reflexion reaches 91% pass@1 on HumanEval, surpassing GPT-4's 80%"
+"LATS pushes further by unifying reasoning, acting, and planning within a Monte Carlo Tree Search framework, achieving 92.7% on HumanEval with GPT-4."
+"MetaGPT's publish–subscribe mechanism, in which each agent subscribes only to role-relevant messages, offers a concrete alternative to full-broadcast approaches and halves token consumption per line of code in software development benchmarks"
+"Without a dedicated orchestration layer, agents exhibit three canonical failure modes: task duplication (multiple agents independently solving the same subtask), contradictory outputs (agents producing inconsistent artifacts from shared premises), and convergence failure (the system cycles indefinitely without reaching a terminal state)."
+"MetaGPT's Standardized Operating Procedures attack this problem with structured intermediate outputs (e.g., requirements documents, UML diagrams, and interface specifications) at each stage, cutting cascading hallucinations and achieving 85.9% on HumanEval at 124.3 tokens per line versus ChatDev's 248.9"
+Two perspectives: workflow orchestration (routing a fixed/routing-dynamic set of agents through a task graph; LangGraph, CrewAI, Microsoft Agent Framework) vs organization-level coordination (constituting the collective itself; AgentVerse four-stage expert-recruitment loop; GPTSwarm; DyLAN).
+
+## 3. Survey Methodology (verbatim passages)
+"This paper is a structured narrative survey rather than a fully systematic review."
+"We searched six databases: Scopus, Web of Science, IEEE Xplore, ACM Digital Library, arXiv, and Google Scholar. The search window spanned January 2022 to March 2026."
+"Screening flow (PRISMA-style). (1) Initial retrieval: Approximately 1200 records... (2) After automated deduplication... approximately 400 unique entries... (3) After title-and-abstract screening, approximately 200 survivors... (4) After full-text review... 120 records passed. (5) Final corpus: Approximately 80 primary references... the major revision then added 24 further references... bringing the bibliography to 104 numbered entries. All stage counts are estimates"
+Evidence tiers: Tier 1 peer-reviewed major venues; Tier 2 high-citation preprints (≥10 citations) and official specifications; Tier 3 industry reports, vendor announcements, SDK documentation, marked †.
+"All screening was performed by a single reviewer (Y.Z.), which may introduce selection bias."
+Six-label hierarchy (Section 3.1): Peer-reviewed; Preprint; Vendor-reported (†); Industry survey; Regulatory; Standards.
+"Example: The MetaGPT framework paper reports 85.9% on HumanEval and 124.3 tokens per line of code, both verified through the journal review process."
+
+## 4. Taxonomy (verbatim passages)
+"We propose a two-dimensional taxonomy. The first dimension is coordination topology... The second dimension is runtime adaptivity: whether the topology evolves during execution."
+Definition 1 (coordination topology): "The coordination topology of an LLM multi-agent system is the directed graph G = (V, E) whose vertices are agents and whose edge set E is the set of permitted message-passing or delegation pathways declared at design time. A topology is centralized when G is a star with a designated supervisor; decentralized when G is a (possibly complete) peer graph with no designated supervisor; hierarchical when G is a tree."
+Centralized: "A single supervisor agent owns the workflow. It decomposes the incoming task, assigns subtasks to worker agents, collects their outputs, and decides what happens next." Works well at roughly 3–7 agents; supervisor is a single point of failure and throughput bottleneck.
+Decentralized: "No central coordinator exists. Agents communicate directly, each deciding autonomously when to act, whom to consult, and how to contribute." Suits open-ended exploration; coherent global behavior hard to guarantee.
+Hierarchical: "Agents are organized in a tree. Manager agents delegate downward; results percolate upward." Fits systems beyond 10–15 agents; communication scales linearly within the tree.
+Definition 2 sub-modes: Routing-dynamic (E_t changes, V fixed); Membership-mutating (V changes); Learned coordination (policy learned, e.g., GPTSwarm REINFORCE edge probabilities, DyLAN Agent Importance Score).
+Decision criteria: task structure known → centralized/hierarchical; >~10 agents → hierarchical likely necessary; fault tolerance → decentralized/hierarchical; token cost binding → hierarchical SOPs best cost-per-task; cross-organizational → A2A decentralized.
+"GPTSwarm's learned topologies achieve 20× cost reduction over hand-designed dynamic–adaptive alternatives."
+
+## 5. Frameworks (verbatim passages)
+"The fundamental question each framework answers differently is: what is the right primitive for organizing agent interaction? LangGraph answers 'a stateful graph.' CrewAI answers 'a role-playing team.' AutoGen answers 'a multi-turn conversation.' The OpenAI Agents SDK answers 'a handoff.'"
+"All framework-specific benchmark numbers cited in this section (HumanEval scores, SWE-bench rates, and tokens-per-line metrics) are drawn from each framework's original publication, tested under different model versions, task subsets, and evaluation dates. Direct cross-framework numeric comparison is not supported."
+LangGraph: StateGraph, nodes return deltas, reducers merge; checkpointing to in-memory, SQLite, PostgreSQL; "Every state mutation creates a checkpoint, enabling pause/resume, human-in-the-loop approval gates, replay, and rollback to any prior state."
+CrewAI: Agent = role, goal, backstory; sequential and hierarchical process modes; unified memory (short-term, long-term, entity, user) over vector store.
+AutoGen/Microsoft Agent Framework: ConversableAgent; GroupChatManager speaker-selection policies auto, round_robin, random, manual + custom functions; Oct 2025 merger with Semantic Kernel.
+OpenAI Agents SDK (Mar 2025): Agent, Handoff (transfer_to_ tool call), Guardrails, Tracing; "onboarding takes hours, not days."
+MetaGPT: "yields 100% task completion at 124.3 tokens per line versus ChatDev's 248.9 tokens per line and 2.5 human corrections per task."
+DSPy: "achieving 25–65% improvement over standard few-shot prompting on GPT-3.5 and Llama2-13b."
+OpenHands CodeActAgent v1.8 with claude-3.5-sonnet: "26% resolve rate on SWE-Bench Lite".
+Self-evolving: AgentVerse four-stage loop (recruitment, collaborative decision, action, evaluation); EvoMAC test-time textual backpropagation; MaAS/Agentic Supernet: "6–45% of baseline inference cost at +0.5 to +16.9% accuracy" across six benchmarks.
+"only LangGraph and the Microsoft Agent Framework offer first-class, mutation-level state semantics and the corresponding rollback story"; "only the Microsoft Agent Framework treats both A2A and MCP as first-class citizens at the framework level."
+
+## 6. Protocols (verbatim passages)
+"MCP is an agent-to-tool protocol and explicitly does not handle agent-to-agent communication."
+"MCP is built on JSON-RPC 2.0 with a strict client–server model: hosts (LLM applications) initiate connections; clients reside inside hosts and maintain one-to-one sessions with servers; servers expose three primitives—resources (structured data), tools (callable functions), and prompts (reusable instruction templates)."
+"In December 2025, Anthropic reported that within roughly its first year, MCP had reached millions of monthly SDK downloads and thousands of community servers, with first-class support in ChatGPT, Claude, Cursor, Gemini, and Microsoft Copilot (vendor-reported†), and announced that MCP was being donated to the Agentic AI Foundation (AAIF) under the Linux Foundation, with OpenAI and Block as co-founders"
+A2A: "Google introduced A2A in April 2025, launching it with more than 50 technology partners including Atlassian, Salesforce, SAP, and ServiceNow"; "Agent Cards—JSON documents published at /.well-known/agent.json"; Tasks six-state lifecycle (submitted → working → input-required → completed/failed/canceled).
+"Tools are stateless capabilities: a database query, an API call, a file read. They do not have goals, do not negotiate, and do not push back. Agents are stateful entities with goals, partial knowledge, and the ability to accept, refuse, or renegotiate a task."
+"Collapsing the two layers would force one of two bad outcomes: either the tool-integration protocol would need task lifecycles, capability negotiation, and multi-turn interaction (bloating a simple problem), or the agent collaboration protocol would need to handle low-level resource reads and prompt templates (diluting its focus)."
+ACP–A2A merger: "IBM and Google merged ACP into A2A under the Linux Foundation in August 2025, with the BeeAI platform transitioning to A2A compliance."
+ANP: "targets decentralized agent discovery on the open internet, without centralized registries or pre-established trust"; "W3C Decentralized Identifiers (DIDs) for identity"; "Adoption remains early-stage."
+Adoption path (Ehtesham et al.): "start with MCP for tool access, add A2A when structured agent collaboration becomes necessary, and extend to ANP when open-internet discovery is required."
+
+## 7. Design Considerations (verbatim passages)
+"LangGraph checkpoints every state mutation via reducer functions, enabling replay and rollback to any prior point"
+Long-horizon task defined as "more than roughly 100 LLM calls, persists across multiple user sessions, or interacts with an external state machine... whose lifetime exceeds any single agent invocation."
+"Trajectory-reduction work reporting 40–60% input-token reduction at <2% performance loss"
+"OPTIMA demonstrates that training-based optimization of multi-agent communication can yield up to 2.8x performance gains with fewer than 10% of the tokens on information-exchange-heavy tasks."
+Failure layers: agent level, communication level, orchestration level, infrastructure level. Defenses: AgentScope retry with exponential backoff; Reflexion self-critique; LangGraph checkpoints; OpenAI SDK guardrails; CrewAI max_iter (default 20) and max_retry_limit (default 2).
+Threat classes: Prompt Infection; privilege escalation; data exfiltration. "Prompt Infection is specifically demonstrated in this setting: malicious prompts self-replicate across interconnected agents even when communications are not fully public."
+"What current protocols do not address is the harder case of Prompt Infection within authenticated channels: a correctly signed, correctly authorized agent that has itself been compromised by upstream prompt injection can still propagate adversarial content through messages that pass every cryptographic and capability check."
+"HackAPrompt's 600,000-prompt corpus demonstrates that no current model is robust to all prompt-manipulation variants."
+"The 2025 AI Agent Index reports that 25 of 30 surveyed deployed agentic systems disclose no internal safety evaluation"
+
+## 7.6 Vendor vs independent discrepancies (verbatim, three cases)
+(i) GitHub Copilot: Peng et al. RCT "developers given Copilot completed an HTTP-server task 55.8% faster than the control group" vs Becker et al. RCT on 16 experienced open-source developers: "allowing AI actually increases completion time by 19%—AI tooling slowed developers down".
+(ii) Microsoft 365 Copilot UK pilot: UK DBT evaluation (Sep 2025, period Oct 2024–Mar 2025): "Small time savings were observed across most use cases", and "The evaluation did not find evidence that time savings have led to improved productivity, and control group participants had not observed productivity improvements from colleagues taking part in the M365 Copilot pilot."
+(iii) SWE-Bench Illusion: "state-of-the-art models achieve up to 76% accuracy in identifying buggy file paths using only issue descriptions, without access to repository structure. This performance is merely up to 53% on tasks from repositories not included in SWE-Bench, pointing to possible data contamination or memorization."
+"we are aware of no peer-reviewed RCT or field study that replicates vendor-claimed productivity gains from a deployed multi-agent orchestration system specifically."
+
+## 8. Evaluation (verbatim passages)
+"No widely adopted benchmark specifically targets multi-agent orchestration—evaluating coordination patterns, protocol compliance, and system-level emergent behaviors as distinct from task outcomes. The field evaluates what agents produce, not how well they collaborate."
+Benchmarks: SWE-bench original "Claude 2 resolved only 1.96% of 2294 issues"; SWE-Agent 12.5%; SWE-bench Verified 500 human-validated instances; top systems above 70% on SWE-bench Verified (leaderboard†).
+"GAIA targets multi-step reasoning with tool use. Humans score 92%; GPT-4 with plugins scores 15%—a 77-percentage-point gap"
+"WebArena creates a realistic web environment with 812 long-horizon tasks. The best GPT-4-based agent achieves 14.41% end-to-end success versus human performance of 78.24%"
+"OSWorld benchmarks multi-modal agents in real computer environments. Humans accomplish 72.36% of tasks; the best model achieves only 12.24%"
+"Even state-of-the-art function-calling agents (GPT-4o) succeed on fewer than 50% of tasks overall—about 61% single-trial (pass1) in retail and 35% in airline—with reliability (pass8) below 25% in the retail domain" (tau-bench).
+Six-dimension framework: TaskPerformance, CoordinationEfficiency, Scalability, Robustness, CostEfficiency, EmergentBehavior; formulas over topology graph G=(V,E); EmergentBehavior counts messages whose edge falls outside declared E_plan.
+Study A (MAST-Data): "1242 multi-agent execution traces (the publicly released HuggingFace snapshot... the source paper reports 1642 annotated traces, with the additional 400 being non-public)"; seven frameworks, seven benchmarks, 14-mode failure taxonomy; "MAST-Data is failure-biased by design (~80% failed traces)"; headline cells ChatDev × ProgramDev, MetaGPT × ProgramDev, Magentic-One × GAIA, AG2 × GSM-Plus, AppWorld × Test-C; stratified subset n=30 per cell, 150 total, seed 20260525.
+"coord_proxy = 0.0000 rows reflect a measurement-instrument limitation (the framework's trajectory format does not surface explicit role tags), not zero coordination overhead."
+Study B (Appendix B): CrewAI harness, 108 live runs (54 DeepSeek-V4-Flash + 54 Gemini-2.5-Flash), spend "$0.099 for DeepSeek-V4-Flash (54 runs, 366 s wall) and $0.303 for Gemini-2.5-Flash (54 runs, 551 s wall), $0.402 across both backends, well under the $1.50 budget cap"; "The 100% perturbed-task success rate on both backends is a ceiling effect"; "no statement in Section 1... depends on the magnitudes reported below."
+
+## 9. Applications (verbatim passages)
+"MetaGPT achieves 85.9% on HumanEval and 87.7% on MBPP with 100% task completion at 124.3 tokens per line, versus ChatDev's 248.9 tokens/line and 2.5 human corrections (peer-reviewed)"
+"Klarna's AI assistant... was reported to handle two-thirds of support chats in early 2024—2.3 million conversations—reducing average resolution time from 11 min to under 2 min (vendor-reported†, first-month snapshot, no independent audit)"
+"A Heathrow deployment of Salesforce Agentforce has been reported to resolve around 90% of passenger inquiries without human escalation in early production use (vendor-reported†, scope limited to a single customer announcement)"
+"Deloitte's 2025 survey (industry survey†, self-reported organizational data) finds that organizations deploying agentic systems report 15–30% cost reduction in targeted processes, with 6–18 month payback periods"
+Healthcare: Polaris "one-trillion-parameter 'constellation' architecture"; ">3475-conversation clinician evaluation (over 1100 registered nurses and over 130 physicians)"; AMIE "randomized double-blind OSCE-style study with validated patient actors (peer-reviewed, Nature 2025)".
+"VOYAGER achieves 3.3× unique item acquisition and up to 15.3× milestone speed versus prior methods in Minecraft using only GPT-4 prompting with no fine-tuning."
+
+## 10. Open Challenges (verbatim passages)
+Eight challenges: protocol bridging; self-organization; evaluation methodology; cost optimization; trust/safety; self-evolving organizations; long-horizon coordination; generalization of learned orchestration.
+"GPTSwarm demonstrated that effective collaboration topologies can be learned via REINFORCE, automatically discovering structures resembling Tree of Thought and Reflexion at 1/20th the cost of hand-designed systems."
+"DyLAN's... 25.0% accuracy gain reported on certain MMLU subjects comes from removing weak agents rather than from adding capacity"
+"OFA-MAS... reaches 93.02% average accuracy and outperforms per-domain 'one-for-one' topology specialists" (WWW 2026, peer-reviewed); TopoPrior preprint.
+"MasFACT names and quantifies a new failure mode—'topology forgetting'"
+"NetSafe... task performance under attack dropping by 29.7% in a Star Graph Topology"; "FlowSteer/FlowGuard... raising malicious-signal success by up to +55% over naive prompting, and shows that the proposed input-side FlowGuard defense cuts malicious success by up to 34% while preserving prompt utility"
+"Individually aligned agents can collectively produce misaligned outcomes—a multi-agent analog of the alignment problem"
+"only 4 of 30 surveyed agents provide agent-specific system cards"; "25/30 disclose no internal safety evaluation, 21/30 do not disclose their AI nature to end users or third parties by default, and 10/30 publish detailed execution traces"
+
+## 11. Conclusions (verbatim passages)
+"Progress in this field is driven less by any single architecture than by three interacting factors: explicit state management that survives agent failures and context overflow, disciplined coordination protocols that separate tool integration from inter-agent collaboration, and task-aligned evaluation that measures coordination quality rather than only task outcomes."
+"Near-term advances are most likely from interoperable, auditable systems with bounded autonomy—where humans remain in the decision loop for high-stakes actions—rather than from fully autonomous multi-agent ecosystems."
+"Closing the eight open challenges identified in Section 10—protocol bridging, self-organization, evaluation methodology, cost optimization, trust/safety, self-evolving organizations, long-horizon coordination, and generalization of learned orchestration—will determine whether that adoption delivers durable value."
+Funding: "This research study received no external funding." Conflicts: "The authors declare no conflicts of interest." License: CC BY. References: 106 numbered entries (bibliography expanded from 104 in text; entries 105–106 NetSafe, FlowSteer).
+Appendices: Appendix A Study A extraction details + Table A2; Appendix B pipeline-portability illustration, Table A3, Zenodo bundle DOI 10.5281/zenodo.19774439 (concept), current version 10.5281/zenodo.20469702.
+
+## COVERAGE NOTE (honest limitation, read by parent before claiming byte-verbatim)
+- Browser read: COMPLETE — all 2458 browser lines viewed in order (0–154, 154–310, 310–484, 484–648, 648–787, 787–930, 930–1072, 1072–1293, 1293–1441, 1441–1571, 1571–1699, 1699–2066, 2066–2256, 2256–2435, 2435–2458).
+- Saved file: section-complete verbatim passages (abstract + every section 1–11 and appendices represented with verbatim quotes). It is NOT a byte-identical copy of the browser rendering: reference-list entries beyond the cited ones, table bodies rendered as captions only, and figure graphics are not reproduced line-for-line.
+- Direct download of true source bytes FAILED: curl to the MDPI XML endpoint returned "Access Denied" (EdgeSuite), so no .orig bytes file exists for this document. The failed-fetch artifact was deleted, not kept as an original.
+- read_status "full" in extracted.jsonl therefore means: full browser read + section-complete verbatim passage file. It does NOT mean byte-complete transcription. Parent must not upgrade this to byte-verbatim.
