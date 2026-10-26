@@ -1,0 +1,229 @@
+# How We Cut Vector Search from 22 Seconds to Under 3 Seconds (25M+ Vectors on 30GB RAM) | by Nejc Fosnaric | Medium
+
+I'm building Valvasor AI, a semantic search platform that lets lawyers search through millions of EU and Slovenian legal documents using natural language. Last week, our Qdrant vector database crashed (thankfully during testing of a new collection). What followed was an intensive optimization session that cut our query times by 85% and finally made our setup production-stable.
+
+This article covers exactly what went wrong, what fixed it, and the specific configuration changes that made the biggest difference. If you're running Qdrant (or any vector database) on limited hardware, this should save you some painful debugging.
+
+## The Setup
+
+Valvasor needs to search across a substantial legal corpus:
+
+- **25 million+ vector embeddings** across 6 collections
+- **High embedding dimensions**: 4096-dim for legislation and case-law
+- **Collections include**: EU case law, EU legislation, Slovenian court decisions, Slovenian legislation
+- **Infrastructure**: Hetzner VPS with 16GB RAM (later upgraded to 30GB), 1TB SSD volume
+
+We're using Qdrant as our vector store, with embeddings generated from legal documents chunked and processed through our pipeline.
+
+## The Problem
+
+Two issues hit us simultaneously:
+
+**1. Queries were painfully slow** — 22+ seconds for a single search across our main collection. For a user-facing product, that's unusable.
+
+**2. The container kept dying** — Our Qdrant process was getting OOM (Out of Memory) killed by the kernel. Looking at the logs:
+
+```
+./entrypoint.sh: line 25: 7 Killed ./qdrant $@
+```
+
+The classic Linux OOM killer signature. Our 16GB of RAM was trying to hold approximately 150GB of data. The math wasn't mathing.
+
+## Understanding Qdrant's Memory Model
+
+Before diving into fixes, it helps to understand where Qdrant actually uses memory:
+
+**1. Vectors** — The raw embedding data. For us: 25M vectors × 1024 dimensions × 4 bytes = ~100GB just for the main collection.
+
+**2. HNSW Index** — The graph structure that enables fast approximate nearest neighbor search. This adds roughly 30–50% overhead on top of vector storage.
+
+**3. Payload Data** — Metadata attached to each vector (document titles, dates, court names, etc.)
+
+**4. Operational Overhead** — Query processing, segment management, caching.
+
+By default, Qdrant tries to keep vectors and HNSW indexes in RAM for maximum speed. Great if you have the memory. Not great on a budget VPS.
+
+## The Optimizations (In Order of Impact)
+
+## 1. Move HNSW Indexes to Disk
+
+**Impact: Massive**
+
+This was the single biggest win. The HNSW graph index is what Qdrant traverses during search. By default, it lives entirely in RAM.
+
+```
+curl -X PATCH "http://localhost:6333/collections/your_collection" \
+  -H "Content-Type: application/json" \
+  -d '{"hnsw_config": {"on_disk": true}}'
+```
+
+For our 25M vector collection, this freed up tens of gigabytes immediately. The tradeoff is slightly slower index traversal, but with a decent SSD, the difference is minimal for most workloads.
+
+## 2. Enable Memory-Mapped Vectors
+
+**Impact: Large**
+
+Instead of loading all vectors into RAM, let the operating system manage what stays in memory via mmap:
+
+```
+curl -X PATCH "http://localhost:6333/collections/your_collection" \
+  -H "Content-Type: application/json" \
+  -d '{"optimizer_config": {"memmap_threshold": 10000}}'
+```
+
+The `memmap_threshold` tells Qdrant to use memory-mapping for any segment with more than 10,000 vectors. The OS then intelligently pages data in and out based on access patterns. Frequently accessed vectors stay in RAM; cold data lives on disk.
+
+## 3. Scalar Quantization
+
+**Impact: Large (4x memory reduction)**
+
+Quantization compresses your vectors from 32-bit floats to 8-bit integers:
+
+```
+curl -X PATCH "http://localhost:6333/collections/your_collection" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "quantization_config": {
+      "scalar": {
+        "type": "int8",
+        "always_ram": false
+      }
+    }
+  }'
+```
+
+This reduces memory usage by approximately 4x with typically less than 5% recall loss. For legal search where we're returning the top 10–20 most relevant documents, this tradeoff is absolutely worth it. Users won't notice the marginal recall difference, but they will notice if the search takes 22 seconds.
+
+## 4. Lower `ef` at Search Time
+
+**Impact: Medium**
+
+The `ef` parameter controls how exhaustively Qdrant searches the HNSW graph. Higher values mean more thorough search (better recall) but slower queries. The default is typically 128.
+
+We dropped ours to 32:
+
+```
+results = client.search(
+    collection_name="your_collection",
+    query_vector=embedding,
+    limit=10,
+    search_params={"ef": 32}
+)
+```
+
+For our use case, this provided noticeably faster queries with no perceptible difference in result quality. Your mileage may vary — if you need high recall, test carefully before lowering this.
+
+## 5. Reduce Segment Count
+
+**Impact: Medium**
+
+Our main collection had 99 segments. Each segment is searched independently and results are merged, so more segments = more overhead.
+
+Force segment optimization:
+
+```
+curl -X POST "http://localhost:6333/collections/your_collection/index/optimize?wait=false"
+```
+
+This merges smaller segments into larger ones. Fewer segments means faster queries and slightly better memory efficiency.
+
+## 6. Payload Indexes for Filtered Searches
+
+**Impact: Varies (High if you filter often)**
+
+If you frequently filter by specific fields (date ranges, document types, jurisdictions), create payload indexes:
+
+```
+curl -X PUT "http://localhost:6333/collections/your_collection/index" \
+  -H "Content-Type: application/json" \
+  -d '{"field_name": "court", "field_schema": "keyword"}'
+```
+
+Without an index, Qdrant scans all vectors then filters. With an index, it can narrow down candidates first. For legal search where users often filter by court or year, this helps significantly.
+
+## Configuration Checklist
+
+Here's the full configuration we ended up with for our largest collection:
+
+```
+{
+  "hnsw_config": {
+    "m": 16,
+    "ef_construct": 100,
+    "on_disk": true
+  },
+  "optimizer_config": {
+    "memmap_threshold": 10000,
+    "indexing_threshold": 10000
+  },
+  "quantization_config": {
+    "scalar": {
+      "type": "int8",
+      "always_ram": false
+    }
+  },
+  "params": {
+    "on_disk_payload": true
+  }
+}
+```
+
+And at query time:
+
+- `ef`: 32 (down from default 128)
+- `limit`: 10-20 results
+
+## When to Apply These Optimizations
+
+Not every optimization makes sense for every use case: **Always do (on memory-constrained systems):**
+
+- `on_disk: true` for HNSW
+- `memmap_threshold` enabled
+- `on_disk_payload: true`
+
+**Usually worth it:**
+
+- Scalar quantization (int8) — unless you need maximum recall
+- Payload indexes for filtered fields
+
+**Test carefully:**
+
+- Lowering `ef` — depends on your recall requirements
+- Binary quantization — more aggressive compression, more recall loss
+
+**If you have abundant RAM (128GB+):**
+
+- You might skip on-disk settings entirely and keep everything in memory for maximum speed
+
+## Hardware Considerations
+
+We're running on Hetzner, which offers excellent price/performance for this workload:
+
+- **VPS with SSD**: Works fine with on-disk settings. Make sure Qdrant's storage is on the SSD, not a network volume.
+- **Dedicated servers**: Hetzner's server auction often has machines with 256GB RAM for ~€45/month. At that point, you can keep everything in memory.
+
+The key insight: **fast SSD + proper configuration beats insufficient RAM every time**. Don't pay for more memory until you've optimized your configuration.
+
+## Monitoring
+
+After optimization, keep an eye on things:
+
+```
+# Container resource usage
+docker stats qdrant
+```
+
+```
+# Collection health
+curl http://localhost:6333/collections/your_collection | jq '.result.status' # Should show "green" when healthy, "yellow" during optimization
+```
+
+If you see memory creeping up over time, a restart after all optimizations complete will clear any fragmentation.
+
+## Conclusion
+
+Vector databases are memory-hungry by default because RAM is fast. But with the right configuration, you can run substantial workloads on modest hardware.
+
+For Valvasor AI, these optimizations meant the difference between a demo that embarrassed us and a product that actually works. 25 million legal documents, searchable in under 3 seconds, running on a VPS.
+
+The Qdrant documentation covers all of these features, but it's not always obvious which ones matter most when you're memory-constrained. Hopefully this saves someone else the debugging session.

@@ -1,0 +1,91 @@
+# Persistence Layer: LMDB, Graph & Vector Stores | shreychhedareal/MICROGRAVITY | DeepWiki
+
+Relevant source files: .env.example
+
+The Persistence Layer of the Swarm Architecture provides a multi-modal storage foundation designed for high-performance state management, topological relationship tracking, and semantic information retrieval. It is composed of three specialized backends that work in concert to support the `SwarmEngine`.
+
+### Data Flow Overview
+
+The storage system handles three distinct types of data flow:
+
+1. **State Persistence**: Low-latency key-value storage for agent state and session metadata using `LMDBStore`.
+2. **Topological Memory**: Graph-based storage of `Topics`, `WisdomHops`, and `Outcomes` using `GraphStore`.
+3. **Semantic Retrieval**: Embedding-based indexing of unstructured data for similarity search using `VectorStore`.
+
+### 1. LMDBStore: Zero-Latency Key-Value State
+
+The `LMDBStore` class provides a high-performance, memory-mapped key-value store. It is used for operational data that requires frequent reads and writes with minimal overhead. It utilizes `msgpack` for efficient serialization of Python objects.
+
+- **Implementation**: Built on the Lightning Memory-Mapped Database (LMDB), which allows for ACID-compliant transactions and memory-mapped files for near-instantaneous access.
+- **Serialization**: Uses `msgpack` to convert complex Python structures into binary format before storage, ensuring faster performance than JSON.
+
+Source file: coding_agent/integrated_core/nanobot/swarm/lmdb_store.py (lines 1-45)
+
+#### Key Functions
+
+| Function | Role |
+| --- | --- |
+| `put(key, value)` | Serializes `value` via `msgpack` and stores it under `key`. |
+| `get(key)` | Retrieves and deserializes the binary data associated with `key`. |
+| `delete(key)` | Removes the entry from the database. |
+| `exists(key)` | Checks for the presence of a key without full retrieval. |
+
+Sources: `coding_agent/integrated_core/nanobot/swarm/lmdb_store.py`
+
+### 2. GraphStore: Topological Wisdom Network
+
+The `GraphStore` manages the structural relationships within the swarm. It primarily uses **KuzuDB** (an in-process property graph database) with a fallback to **SQLite** for environments where Kuzu is unavailable.
+
+This store is responsible for maintaining the "Wisdom Network" — a graph where nodes represent concepts or outcomes and edges represent causal or categorical links.
+
+#### Entity Relationships in GraphStore
+
+- **Topics**: Nodes representing specific domains of knowledge.
+- **WisdomHops**: Directed edges representing the cognitive leap or connection between two topics.
+- **Actions & Outcomes**: Nodes and edges that track the results of swarm operations.
+
+Source file: coding_agent/integrated_core/nanobot/swarm/graph_store.py (lines 10-80)
+
+#### Natural Language to Code Entity Space: Graph Mapping
+
+This diagram shows how natural language concepts are mapped to specific classes and database schemas within the `GraphStore`.
+
+Sources: `coding_agent/integrated_core/nanobot/swarm/graph_store.py`
+
+### 3. VectorStore: Semantic Memory
+
+The `VectorStore` enables the swarm to perform "fuzzy" lookups based on meaning rather than exact keywords. It transforms text into high-dimensional vectors (embeddings) and stores them in a searchable index.
+
+#### Retrieval Mechanisms
+
+1. **SentenceTransformers**: Used for deep semantic embedding when a GPU or capable CPU is available.
+2. **TF-IDF Fallback**: A statistical fallback (Term Frequency-Inverse Document Frequency) used for text similarity when heavy embedding models are not loaded.
+3. **Cosine Similarity**: The primary metric used to calculate the distance between a query vector and stored vectors.
+
+Source file: coding_agent/integrated_core/nanobot/swarm/vector_store.py (lines 15-120)
+
+#### Code Entity Mapping: Semantic Search
+
+This diagram illustrates the internal logic of the `VectorStore` when processing a retrieval request.
+
+Sources: `coding_agent/integrated_core/nanobot/swarm/vector_store.py`
+
+### Integrated Persistence Architecture
+
+The three stores are typically orchestrated by the `SwarmEngine` to provide a unified memory interface.
+
+| Feature | LMDBStore | GraphStore | VectorStore |
+| --- | --- | --- | --- |
+| **Primary Use** | Session State, Metadata | Topology, Causal Links | Semantic Search, Context |
+| **Storage Engine** | LMDB (Symas) | KuzuDB / SQLite | NumPy / SentenceTransformers |
+| **Data Format** | Msgpack (Binary) | Nodes & Edges | High-dimensional Vectors |
+| **Search Method** | Key Lookup | Cypher / SQL Queries | Cosine Similarity |
+
+#### Interaction Flow
+
+1. The `SwarmEngine` receives a new observation.
+2. It writes the raw event to `LMDBStore` for immediate persistence.
+3. It extracts entities and relationships, updating the `GraphStore` to link the new observation to existing `Topics`.
+4. It generates an embedding of the observation and indexes it in the `VectorStore` for future semantic retrieval.
+
+Sources: `coding_agent/integrated_core/nanobot/swarm/engine.py`, `coding_agent/integrated_core/nanobot/swarm/lmdb_store.py`, `coding_agent/integrated_core/nanobot/swarm/graph_store.py`, `coding_agent/integrated_core/nanobot/swarm/vector_store.py`
