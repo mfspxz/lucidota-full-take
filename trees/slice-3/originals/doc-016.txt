@@ -1,0 +1,44 @@
+Reasoning Structure of Large Language Models
+Proceedings of the 43rd International Conference on Machine Learning, PMLR 306:7613-7640, 2026.
+
+IMPORTANT SCOPE NOTE: the slice URL is the PMLR abstract page (berdoz26b.html), not the paper PDF. The fetched page text (98 lines, all read) contains only the abstract, citation metadata, and a related-material header. The full paper PDF is a DIFFERENT URL (https://raw.githubusercontent.com/mlresearch/v306/main/assets/berdoz26b/berdoz26b.pdf, given in the BibTeX on this page) and was NOT fetched or read, because it is not in the slice manifest. Do not treat this document as the full paper.
+
+#### Abstract
+
+Large reasoning models (LRMs) are often evaluated using metrics such as final-answer accuracy or token count. However, identical scores on these metrics can hide fundamentally different reasoning structures. To address this limitation, we introduce a scalable LRM benchmark of logic puzzles and a pipeline that converts unstructured traces into verifiable reasoning graphs of claims and dependencies. This turns reasoning into a structured, measurable object whose topology can be quantitatively analyzed. Building on this, we define a reasoning efficiency metric that quantifies how concentrated the model's logical flow is. Our analysis on open-source reasoning models shows that structural measurements separate behaviors that token count and accuracy conflate, providing a practical tool for diagnosing failure modes and comparing how reasoning scales with puzzle difficulty.
+
+#### Cite this Paper
+
+BibTeX:
+@InProceedings{pmlr-v306-berdoz26b,
+  title = {Reasoning Structure of Large Language Models},
+  author = {Berdoz, Frederic and Lanzendorfer, Luca A and Farestam, Fabian and Wattenhofer, Roger},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  pages = {7613--7640},
+  year = {2026},
+  editor = {Zhang, Tong and Dudik, Miroslav and Jaggi, Martin and Agarwal, Alekh and Li, Sharon and Schuurmans, Dale and Zhu, Jerry and Berkenkamp, Felix and Dong, Hanze and Bietti, Alberto},
+  volume = {306},
+  series = {Proceedings of Machine Learning Research},
+  month = {06--11 Jul},
+  publisher = {PMLR},
+  pdf = {https://raw.githubusercontent.com/mlresearch/v306/main/assets/berdoz26b/berdoz26b.pdf},
+  url = {https://proceedings.mlr.press/v306/berdoz26b.html},
+}
+
+Endnote:
+%0 Conference Paper
+%T Reasoning Structure of Large Language Models
+%A Frederic Berdoz
+%A Luca A Lanzendorfer
+%A Fabian Farestam
+%A Roger Wattenhofer
+%B Proceedings of the 43rd International Conference on Machine Learning
+%C Proceedings of Machine Learning Research
+%D 2026, %E Tong Zhang, %E Miroslav Dudik, %E Martin Jaggi, %E Alekh Agarwal, %E Sharon Li, %E Dale Schuurmans, %E Jerry Zhu, %E Felix Berkenkamp, %E Hanze Dong, %E Alberto Bietti, %F pmlr-v306-berdoz26b, %I PMLR, %P 7613--7640, %U https://proceedings.mlr.press/v306/berdoz26b.html, %V 306
+%X Large reasoning models (LRMs) are often evaluated using metrics such as final-answer accuracy or token count. However, identical scores on these metrics can hide fundamentally different reasoning structures. To address this limitation, we introduce a scalable LRM benchmark of logic puzzles and a pipeline that converts unstructured traces into verifiable reasoning graphs of claims and dependencies. This turns reasoning into a structured, measurable object whose topology can be quantitatively analyzed. Building on this, we define a reasoning efficiency metric that quantifies how concentrated the model's logical flow is. Our analysis on open-source reasoning models shows that structural measurements separate behaviors that token count and accuracy conflate, providing a practical tool for diagnosing failure modes and comparing how reasoning scales with puzzle difficulty.
+
+APA:
+Berdoz, F., Lanzendorfer, L.A., Farestam, F. & Wattenhofer, R.. (2026). Reasoning Structure of Large Language Models. Proceedings of the 43rd International Conference on Machine Learning, in Proceedings of Machine Learning Research 306:7613-7640. Available from https://proceedings.mlr.press/v306/berdoz26b.html.
+
+#### Related Material
+(The fetched page ends here; no related-material entries were returned in the page text.)

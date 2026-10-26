@@ -1,0 +1,348 @@
+Deep Dive: DiskANN — Taking Graph-Based ANN Beyond Memory
+by Pranshu Shukla, Vector Search From First Principles, Oct 2, 2026, Medium. 17 min read.
+
+In the previous articles, we saw why graph-based ANN works so well: methods such as NSW and HNSW turn nearest-neighbor search into a navigation problem rather than an exhaustive scan.
+
+But that efficiency comes with an important systems assumption: the graph and the vectors are available in memory.
+
+At millions of vectors, that may be manageable. At hundreds of millions or billions, it becomes much harder. The graph itself consumes substantial memory, the vectors consume even more, and keeping the entire search structure resident in RAM quickly becomes one of the dominant costs of the system.
+
+One option is to distribute the graph across many machines, but that has its own challenges around infrastructure cost, query fan-out, result aggregation, and operational complexity as the dataset grows.
+
+DiskANN asks a different question: Can we move the graph out of main memory, store it on disk, and still keep ANN search fast?
+
+For this to work, the storage medium matters. Traditional hard drives are poorly suited to graph traversal because random reads are expensive, whereas SSDs offer much lower random-access latency and can sustain many small reads. This makes it practical for DiskANN to keep the graph on SSD rather than in RAM. But that also changes what makes a good ANN graph: once traversal depends on storage access, every unnecessary hop can become another random I/O and directly add to query latency.
+
+This is the problem explored in the 2019 NeurIPS paper "DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node" by Subramanya et al.
+
+Their solution is not simply to move an existing graph index onto SSD, but to redesign the system around storage constraints — building a graph that converges in fewer hops, keeping compact vector representations in memory, issuing disk reads in parallel, caching frequently visited nodes, and recovering full-precision accuracy without paying for a separate round of disk reads.
+
+## HNSW's Memory Bottleneck
+
+The difficulty appears as the index grows. HNSW is designed around fast access to both the graph structure and the vectors used to score nodes during traversal. When these structures remain in RAM, visiting another node is relatively cheap, so the search can afford to explore a reasonably large candidate set.
+
+Modern embedding models also make this memory pressure much more significant. BGE-large-en-v1.5 uses 1024 dimensions, Amazon Titan Text Embeddings V2 uses 1024 by default, Cohere Embed v4.0 defaults to 1536, and OpenAI's text-embedding-3-large uses 3072 dimensions by default. These are representative of the high-dimensional embeddings now common in production RAG, semantic search, and recommendation systems.
+
+Figure: Representative embedding dimensions across widely used production models. Modern embedding systems commonly operate at 768–3072 dimensions, making vector storage and in-memory ANN indexes increasingly expensive at large scale.
+
+So even the paper's example of one billion 128-dimensional vectors is relatively modest compared with many embeddings used today. At float32, those billion 128-dimensional vectors alone require roughly approximately 512 GB (And that is before storing a single graph edge!)
+
+To address this, there are two common approaches:
+
+1. The first is aggressive compression — Systems such as FAISS use structures like inverted indices together with techniques such as Product Quantization to reduce the memory footprint.
+2. The second is sharding — Split the dataset across multiple machines, keep an in-memory graph on each machine, search every shard, and combine the results.
+
+Both approaches work, but each introduces a trade-off. If compressed vectors are also used for the final ranking, quantization error can reduce recall; sharding, meanwhile, increases the number of machines required as the dataset grows.
+
+DiskANN explores another direction: Keep the high-quality graph-based search, but move the large graph and vectors onto SSD.
+
+That immediately raises a simpler question: if SSDs provide much more capacity at a lower cost, why not just take the graph we already have, store it on SSD, and search it exactly the same way?
+
+## Why Not Just Put the Graph on an SSD?
+
+At first, the obvious solution seems simple: put the graph and vectors on SSD and run the same graph traversal we previously ran in memory.
+
+The problem is that a graph designed for RAM does not automatically become an efficient graph for SSD.
+
+Suppose the search begins at an entry point. We read that node from disk and obtain its neighbors. To decide which neighbor is most promising, however, we also need to score those candidates against the query.
+
+But their vectors live on disk too.
+
+This means graph traversal can quickly turn into a sequence of random I/O operations: read a node, inspect its neighbors, fetch candidate vectors, score them, choose which candidates to explore next, and repeat.
+
+That is where the naive design breaks down.
+
+The DiskANN paper notes that simply moving an in-memory ANN index onto SSD can require hundreds of disk reads for a single query. Even if a commodity SSD can sustain roughly 300,000 random reads per second, an individual random read still costs hundreds of microseconds. A long chain of dependent reads therefore makes it difficult to keep nearest-neighbor search within a few milliseconds.
+
+There are really two kinds of information the search needs during this process:
+
+1. The graph neighborhood of an expanded node, which tells us where the search can move next.
+2. The vector representation of a candidate, which lets us estimate how promising that candidate is.
+
+DiskANN therefore needs a way to keep enough information in memory to make search decisions, while leaving the much larger graph and full-precision vectors on SSD.
+
+But even after reducing how often candidate vectors must be fetched, another problem remains: every additional graph hop can still require another SSD access.
+
+This gives DiskANN two separate problems to solve:
+
+1. How can we score candidates without reading every full-precision vector from SSD?
+2. How can we construct the graph so that reaching the nearest neighbors requires fewer SSD accesses?
+
+The first leads to keeping compressed vector representations in memory. The second leads to Vamana.
+
+To understand why Vamana helps, we first need to look at the graph property it is trying to improve.
+
+## From Neighborhood Graphs to Vamana
+
+As we saw earlier, HNSW and NSG use neighbor-selection heuristics with an idea closely related to the Sparse Neighborhood Graph (SNG) property: candidates are examined from closest to farthest, and a candidate is kept only if the neighbors already selected do not provide an equally good or better route toward it.
+
+But DiskANN points out an important limitation: being navigable does not mean being fast to navigate.
+
+An SNG guarantees that there is always a neighbor that moves us closer to the destination, but it places no strong bound on how many such moves may be required. For example, points arranged along a line can form a valid SNG by connecting primarily to their immediate neighbors. Search will eventually reach the target, but moving across the dataset may require a long sequence of hops.
+
+Figure: A sparse neighborhood graph can remain navigable while still requiring many small steps. In a line-like arrangement, search keeps moving closer to the target, but may need a long sequence of hops to get there.
+
+For an in-memory graph, those extra hops cost CPU and distance computations. For an SSD-resident graph, they can translate directly into additional storage accesses.
+
+Vamana therefore asks for something stronger than navigability: can we construct the graph so that each useful step makes substantially more progress toward the target?
+
+That is what leads to its RobustPrune heuristic.
+
+## RobustPrune: What If Every Hop Made More Progress?
+
+The problem with the SNG was that it only asked for some progress toward the target. Vamana strengthens this idea through a pruning procedure called RobustPrune.
+
+An edge is pruned when an already-selected neighbor provides a sufficiently good indirect route to the same candidate.
+
+RobustPrune introduces a parameter alpha >= 1 that determines how much better that indirect route must be before the direct edge is removed. As alpha increases, this condition becomes harder to satisfy, so more useful long-range edges remain in the graph.
+
+If alpha = 1, RobustPrune behaves like the SNG rule: as soon as an already-selected neighbor provides a better route to a candidate, Vamana removes the direct edge from the current node to that candidate.
+
+As alpha increases, Vamana becomes more conservative about pruning. An already-selected neighbor must now provide a substantially better route to a candidate before the direct edge is removed.
+
+Suppose a candidate p' is 10 units away from p.
+
+- With alpha = 1, an already-selected neighbor p* only needs to be closer than 10 units to p' for the direct edge to be pruned.
+- With alpha = 2, p* must be within 5 units of p' before that pruning condition is satisfied.
+
+Increasing alpha therefore raises the bar for pruning. More direct edges survive, including useful longer-range connections that can help the search make larger jumps through the graph.
+
+[Formal RobustPrune condition was rendered as an image in the article and is not present in the fetched text.]
+
+So a larger alpha allows more edges to survive pruning, including longer-range connections that can let search skip several intermediate nodes.
+
+That is precisely the trade-off Vamana wants for SSD search: spend a little more on graph connectivity to save expensive graph hops later.
+
+## How Vamana Builds the Graph
+
+Vamana does not know the right long-range connections upfront. It begins with a random graph, where each point is connected to a small number of other random points, and then repeatedly improves those connections based on what greedy search discovers while traversing the graph.
+
+### Phase 1: Start with a Random Graph
+
+Vamana begins with a directed graph, giving every point (R) randomly chosen outgoing neighbors — nodes that the search can move to directly from that point.
+
+This is different from HNSW, which starts with no graph and builds its structure incrementally as points are inserted.
+
+The purpose of this phase is simply to give the algorithm a connected structure to improve. Vamana starts with a complete set of vertices already present and then progressively rewires that graph into a useful ANN structure.
+
+Vamana also chooses the medoid of the dataset — the data point whose aggregate distance to the other points is smallest — and uses it as the fixed starting point for graph search.
+
+### Phase 2: Search for Each Point Using the Current Graph
+
+Vamana then processes the dataset in a random order, taking one point p at a time.
+
+For each p, it runs GreedySearch from the dataset medoid s, using p itself as the target. This shows which parts of the current graph are actually useful for reaching p.
+
+Vamana records the nodes visited along the way. These visited nodes form a natural candidate set for p's outgoing edges: they are the points the current graph already considered relevant while trying to navigate toward p.
+
+Vamana then applies RobustPrune to this candidate set to decide which of those connections should actually be kept.
+
+### Phase 3: Replace p's Random Neighbors Using RobustPrune
+
+Vamana now applies RobustPrune to p. Its candidate pool contains the nodes visited during the search together with p's existing outgoing neighbors.
+
+RobustPrune then selects at most R outgoing edges from this combined pool, removing connections that are redundant through another selected neighbor. The initial random edges are therefore not blindly discarded: they compete with the newly discovered candidates, and only the useful connections survive.
+
+This is the self-improving part of Vamana: the current graph is used to discover p, and the nodes encountered during that search are then used to improve p's own connections.
+
+At this point, however, the update is still one-way. If p now points to x, there is no guarantee that x points back to p. Vamana handles that in the next phase by adding backward edges.
+
+Figure: Vamana builds its graph by starting from random directed connections, using greedy search to discover useful candidate neighbors, pruning them with RobustPrune, adding reverse edges, and repeating this process across all points. A second pass with (alpha > 1) preserves more useful long-range edges, helping reduce the number of hops needed during search.
+
+### Phase 4: Add Backward Edges
+
+Once p has chosen its outgoing neighbors, Vamana adds a backward edge from each selected neighbor back to p. So if p points to x, Vamana also tries to add the reverse connection x -> p.
+
+This matters because Vamana's graph is directed: p -> x does not automatically imply x -> p. Adding the reverse edge improves connectivity around p and makes it easier for future searches to reach it from nearby parts of the graph.
+
+There is one complication. Adding x -> p may push x beyond the maximum out-degree R. When that happens, Vamana runs RobustPrune on x again, trimming its outgoing neighbors back to at most R.
+
+### Phase 5: Repeat for Every Point
+
+Vamana processes the dataset in a random order and repeats the same cycle:
+
+search for the point -> collect visited nodes -> prune its neighbors -> add backward edges -> repair degree violations.
+
+With each iteration, the graph becomes better suited for the same GreedySearch procedure that will eventually be used at query time.
+
+### Phase 6: Run a Second Pass with alpha > 1
+
+Vamana runs this graph-refinement process twice.
+
+The first pass uses alpha = 1. This aggressively removes redundant edges and produces a sparse, navigable graph.
+
+The second pass repeats the same process using the configured alpha > 1. Because RobustPrune now requires a much better indirect route before removing an edge, more useful long-range connections are retained.
+
+These longer-range edges give the search opportunities to make larger jumps through the graph, reducing the number of hops required to reach the target region — and, once the graph is stored on SSD, reducing the number of storage accesses required during search.
+
+## But How Do You Build Vamana for a Billion Points?
+
+During construction, Vamana repeatedly searches through the current graph, evaluates candidate neighbors, and rewires edges. At billion-point scale, keeping the entire dataset in memory while doing this is no longer practical.
+
+DiskANN therefore builds the graph in smaller pieces.
+
+### Divide and Conquer: Partitioning the Dataset
+
+DiskANN partitions the dataset using k-means clustering. K-means identifies k representative points, called centroids, and groups vectors around the centroids they are closest to.
+
+Building each partition independently introduces a problem: two nearby vectors may fall on opposite sides of a cluster boundary, causing an important connection between them to be missed.
+
+To avoid this, DiskANN makes the partitions overlap. Instead of assigning each vector only to its nearest centroid, it assigns the vector to its l nearest centroids — typically l = 2.
+
+Vectors near a boundary can therefore appear in multiple partitions, allowing useful connections across neighboring regions to be discovered during construction.
+
+Figure: DiskANN makes billion-scale graph construction feasible by first partitioning the dataset into overlapping regions, building a Vamana graph within each partition, and then merging the discovered edges into a single global graph.
+
+### Stitching the Graph Back Together
+
+DiskANN builds a Vamana graph independently for each partition and then combines the results by taking the union of their edges.
+
+If a point appears in multiple partitions, it may acquire different outgoing edges in each one. All of those discovered connections are brought together in the merged graph.
+
+The partitioning is therefore only a construction strategy. After the partial graphs are merged, DiskANN produces a single global Vamana graph, rather than a collection of separate indices that must be searched independently.
+
+## What Lives in RAM and What Lives on SSD?
+
+We have now solved the problem of building the graph without fitting the entire dataset in memory.
+
+But search creates a different problem: once a graph expansion reveals many new candidate nodes, how do we decide which of them are worth exploring without reading every full-precision vector from SSD?
+
+### PQ in RAM: Decide Which Candidates Are Worth Exploring
+
+When DiskANN expands a node, it may discover dozens of new candidate neighbors. To decide which of those candidates are closest to the query, the search needs some representation of their vectors.
+
+Fetching every candidate's full-precision vector from SSD would defeat the purpose of moving the index out of memory: a single graph expansion could trigger many additional random reads.
+
+DiskANN avoids this by keeping a Product Quantization (PQ) representation of every vector in RAM.
+
+These PQ codes are much smaller than the original vectors, but still allow DiskANN to estimate each candidate's distance to the query. Newly discovered candidates can therefore be scored and ranked entirely in memory.
+
+This means DiskANN can discover many candidates, evaluate all of them using PQ, and spend SSD reads only on the small number that look promising enough to explore further.
+
+### SSD: Expand Only the Promising Nodes
+
+Once DiskANN decides that a candidate is worth exploring, it must expand that node to discover its outgoing neighbors.
+
+Those graph neighborhoods live on SSD, so expansion still requires a disk read. DiskANN stores the graph together with the original full-precision vectors, while the PQ representations used for candidate scoring remain in RAM.
+
+The division of responsibility is therefore:
+
+- RAM -> score many candidates cheaply using PQ
+- SSD -> fetch graph neighborhoods only for candidates selected for expansion
+
+This prevents DiskANN from spending an SSD read on every candidate merely to decide where to search next.
+
+The full-precision vector stored beside each neighborhood will become important later, when we look at how DiskANN recovers the accuracy lost through PQ.
+
+## Beam Search: Reduce Sequential SSD Round Trips
+
+With candidate distances available in memory, DiskANN knows which graph nodes look promising.
+
+The remaining problem is actually fetching their neighborhoods.
+
+With ordinary greedy search, we might choose the single best candidate, fetch its neighborhood from SSD, inspect what we discovered, choose the next candidate, and then issue another read.
+
+That creates exactly the dependency chain we were trying to avoid:
+
+read -> wait -> decide -> read -> wait -> decide
+
+DiskANN replaces this with a small beam. Instead of expanding only the single closest unvisited candidate, it takes the W most promising candidates and requests their neighborhoods together.
+
+This matches the way SSDs are designed to work. Unlike a single dependent chain of reads, several independent random reads can be issued at the same time and serviced concurrently. DiskANN therefore uses the beam width W to turn graph expansion from a mostly sequential process into a small batch of parallel SSD requests.
+
+The important point is that these parallel reads are not free. DiskANN may actually perform more I/O than a strictly sequential search, because some of those four neighborhoods may turn out not to have been necessary. But the reads overlap in time, so the query spends less time waiting for one read to finish before it can issue the next.
+
+There is therefore a trade-off in choosing W.
+
+- If W is too small, DiskANN leaves too much I/O sequential.
+- If W is too large, it may fetch many neighborhoods that were never needed, wasting bandwidth and increasing pressure on the SSD.
+
+The paper explores relatively small beam widths such as W = 2, 4, 8 to balance these effects.
+
+So the two ideas work together:
+
+Vamana reduces how many hops the search needs. Beam Search gets more graph expansion out of each round of SSD waiting.
+
+## Caching the Beginning of the Search
+
+There is one more obvious source of repeated I/O.
+
+Vamana searches begin from the same starting point, and many queries therefore traverse some of the same vertices near the beginning of the graph.
+
+DiskANN can simply keep those frequently visited vertices in RAM.
+
+If the query distribution is known, the system can cache nodes that are commonly accessed. But the paper also proposes a simpler strategy: cache all vertices within roughly C = 3-4 graph hops of the starting point.
+
+That allows the early portion of many searches to happen entirely in memory before the traversal reaches the parts of the graph that need SSD access.
+
+The cache cannot grow indefinitely — the number of reachable nodes grows quickly with every additional hop — but a small cached region removes some of the most repetitive disk reads.
+
+## Full-Precision Reranking Without Another I/O Phase
+
+Earlier, we saw that DiskANN uses PQ in RAM to score the many candidates it discovers, allowing it to decide which few nodes are promising enough to fetch from SSD.
+
+But PQ is lossy. Those approximate distances are useful for navigating the graph, but they may not preserve the exact ordering of the nearest neighbors.
+
+Fortunately, DiskANN already performs an SSD read whenever it chooses to expand one of those promising nodes. It takes advantage of that read by storing the node's full-precision vector alongside its graph neighborhood on disk.
+
+So the two stages are different:
+
+- Candidate discovered -> score it approximately using its PQ code in RAM.
+- Candidate selected for expansion -> fetch its neighborhood from SSD, and receive its fp32 vector in the same read.
+
+The paper points out why this layout is effective. SSD reads occur in aligned blocks, so reading only a small portion of a block is not necessarily cheaper than reading the whole block.
+
+In the paper's 128-dimensional setup, the graph neighborhood and full-precision vector fit within the same 4 KB disk sector, so retrieving the exact vector requires no additional disk read. With much larger modern embeddings, the exact physical layout may require more data to be read, but the underlying idea remains the same: co-locate full-precision coordinates with graph data so reranking can reuse I/O already performed during traversal.
+
+As BeamSearch progresses, DiskANN temporarily keeps the full-precision vectors of the nodes whose neighborhoods it has fetched. By the end of the traversal, it therefore already has exact vectors for the promising portion of the graph it actually explored.
+
+Those vectors can then be used to re-rank the final candidates using exact distances, correcting errors introduced by PQ.
+
+The important point is that DiskANN does not fetch the fp32 vector of every candidate PQ evaluates. It obtains exact vectors only for nodes it was already going to read from SSD for graph expansion.
+
+Figure: During search, DiskANN first expands the current node to discover many candidate IDs, then uses PQ codes kept in RAM to estimate their distances and choose only a promising subset. Only those selected nodes are fetched from SSD — bringing back both their neighborhoods and full-precision vectors — after which the exact vectors are used to re-rank the final candidates into the top-k results.
+
+## Did the Design Actually Work?
+
+### Did Vamana Reduce the Number of Hops?
+
+The reason for introducing Vamana was straightforward: if graph hops translate into rounds of SSD reads, then reaching the target in fewer hops directly reduces query latency.
+
+The experiments show that Vamana does exactly that.
+
+At a target 98% 5-recall@5, Vamana requires substantially fewer hops than HNSW and NSG at higher graph degrees. More importantly, increasing the maximum number of neighbors each node can keep continues to reduce Vamana's hop count, while HNSW and NSG largely plateau. The extra degree only helps if those additional edges create useful shortcuts; with alpha > 1, Vamana is better able to use that additional capacity to preserve long-range connections.
+
+Figure: Average graph hops required to achieve 98% 5-recall@5 on SIFT1M as the maximum number of neighbors per node increases. HNSW and NSG largely plateau, while Vamana continues to reduce the number of hops by making better use of the additional graph degree. Values are approximately digitized and redrawn from Figure 2(c) of the DiskANN paper.
+
+This is the behavior alpha > 1 was designed to enable. By retaining useful long-range edges, Vamana can make larger jumps through the graph and make better use of the additional degree available to each node.
+
+### Does Partitioned Construction Hurt the Graph?
+
+DiskANN also needs to show that building Vamana in overlapping pieces does not destroy those properties.
+
+On SIFT1B, the paper compares two billion-point indices:
+
+- a one-shot Vamana graph built over the entire dataset, and
+- a merged graph built from 40 overlapping k-means partitions, with every point assigned to its 2 closest partitions.
+
+The merged graph does require more traversal than the one-shot graph, but the cost is relatively small: at a fixed recall, the paper reports no more than about 20% additional latency. In return, the billion-point index could be constructed while keeping memory usage below 64 GB, compared with roughly 1.1 TB peak memory for the one-shot build.
+
+That is the important trade-off: a modest loss in search efficiency makes billion-point graph construction practical on a much smaller machine.
+
+### Putting the Whole System Together
+
+Finally, the paper evaluates the complete SSD-based DiskANN system.
+
+On SIFT1B, DiskANN achieves more than 95% 1-recall@1 in under 3.5 ms while using the same memory footprint as the 32-byte compressed baseline.
+
+The headline result in the paper's abstract is even broader: on its 16-core, 64 GB workstation, DiskANN serves more than 5,000 queries per second with under 3 ms mean latency at 95%+ 1-recall@1.
+
+Those numbers are not the result of Vamana alone. They come from the pieces working together.
+
+## What DiskANN Changed
+
+DiskANN's main contribution is not simply moving a graph onto SSD. It recognizes that once the index leaves RAM, the optimization target itself changes. Distance computations still matter, but now random I/O, sequential round trips, and physical data layout become part of the search algorithm.
+
+Vamana reduces the number of hops. PQ lets the search evaluate many candidates without reading them from disk. BeamSearch overlaps the SSD accesses that remain. Caching removes repeated reads near the entry point, while full-precision vectors recovered during traversal repair the ranking error introduced by PQ.
+
+The result is an important shift in how we think about graph-based ANN: the best graph is not determined only by geometry. It also depends on the memory hierarchy on which that graph will be searched.

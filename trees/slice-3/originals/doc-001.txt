@@ -1,0 +1,167 @@
+# LightRAG VPS Docker | One-Click RAG Knowledge Graph
+
+## What you can build with LightRAG
+
+LightRAG is a lightweight retrieval-augmented generation framework designed to analyze complex documents in domains such as law, healthcare, and finance. It bridges the gap between vector-based RAG and graph-based RAG by managing knowledge graphs and vector embeddings together in a single dual-level architecture, dramatically reducing the LLM calls required at both indexing and query time compared to community-report-based GraphRAG implementations.
+
+Self-hosting LightRAG on your own VPS keeps your documents, embeddings, and knowledge graph entirely under your control. Connect to OpenAI, Azure, Ollama, Anthropic, or any OpenAI-compatible endpoint, and update knowledge bases incrementally without rebuilding the global index — so dynamic data stays fresh without exorbitant reprocessing costs.
+
+[Image 0: What you can build with {name}]
+
+Dual-level retrieval
+
+Vector embeddings and knowledge graph entities combine in one pipeline, beating flat vector search at cross-document reasoning while keeping indexing costs low.
+
+Incremental knowledge updates
+
+New documents merge into the existing graph without rebuilding the global index, so dynamic data stays fresh without expensive reprocessing.
+
+Multi-LLM provider support
+
+Connect to OpenAI, Azure, Ollama, Anthropic, Bedrock, or any OpenAI-compatible endpoint without rewriting prompts or reindexing your documents.
+
+Five query modes
+
+Switch between Naive, Local, Global, Hybrid, and Mix retrieval strategies to match query complexity against latency and cost requirements.
+
+Built-in web UI
+
+Browser-based dashboard for ingesting documents, running queries, and visualizing the generated knowledge graph interactively.
+
+REST API for integrations
+
+Authenticated REST endpoints let you embed LightRAG into existing applications and automate document ingestion pipelines.
+
+## Why run LightRAG on Hostinger
+
+### Launch in one click
+
+Get your application up and running instantly with a preconfigured setup. No manual installation or complex setup steps.
+
+[Image 1: Launch in one click]
+
+### Security you can rely on
+
+Keep your applications protected with a built-in firewall, DDoS protection, and continuous monitoring.
+
+[Image 2: Security you can rely on]
+
+### Built in Docker manager
+
+Run and manage multiple Docker containers from one place. Deploy, update, and monitor your projects with ease.
+
+[Image 3: Built in Docker manager]
+
+### Launch in one click
+
+Get your application up and running instantly with a preconfigured setup. No manual installation or complex setup steps.
+
+[Image 4: Launch in one click]
+
+### Security you can rely on
+
+Keep your applications protected with a built-in firewall, DDoS protection, and continuous monitoring.
+
+[Image 5: Security you can rely on]
+
+### Built in Docker manager
+
+Run and manage multiple Docker containers from one place. Deploy, update, and monitor your projects with ease.
+
+[Image 6: Built in Docker manager]
+
+Recommended server location: Checking...
+
+## Launch locally. Grow globally
+
+Choose a server location close to your audience to boost loading speeds. We have data centers across North America, Europe, Asia, and South America.
+
+[Image 7: Launch locally. Grow globally]
+
+## Docker VPS hosting you can rely on
+
+[Image 8: Gad Iradufasha]
+
+Gad Iradufasha
+
+I'm incredibly happy with Hostinger's VPS hosting! Their uptime is consistently top-notch, keeping my site running smoothly. Whenever I've needed help, their technical support team has been quick, knowledgeable, and genuinely helpful.
+
+[Image 9: Maxim Shishkin]
+
+Maxim Shishkin
+
+Everything is smooth and great with Hostinger, the AI chat bot + human chat, if AI can't resolve your question. Oh and them VPS is just fire, no ups and downs. Thank you dev team and everyone else involved. Keep it up 🚀
+
+[Image 10: Noel]
+
+Noel
+
+Finally a VPS hosting company that does it right! Well-priced. Excellent portal that respects their users' time. Seamless backups. Good support. Reliable. Feels rock-solid.
+
+[Image 11: Omkar]
+
+Omkar
+
+I reached out to Hostinger support after losing access to my self-hosted n8n instance, and I couldn’t be more impressed. Hostinger Agent and Mohammad from the support team were incredibly patient and thorough.
+
+[Image 12: Sylvain]
+
+Sylvain
+
+Many thanks to Carla for helping me with this N8N upgrade on my Hostinger VPS. Professional and knowledgeable, thank you again Carla.
+
+[Image 13: Herriman]
+
+Herriman
+
+Hostinger VPS is absolutely outstanding. It just always works. It is always fast and stable. Never down, never crashes.
+
+[Image 14: Martin K]
+
+Martin K
+
+The company is doing well, I am very happy with the specific services I use through them. Not as expensive as some places with really great VPS set ups and price plans.
+
+30-day money-back guarantee
+
+Try it risk-free with our 30-day money-back guarantee. See our refund policy for details.
+
+## Explore more apps to deploy
+
+[Image 15: 9router]
+
+### 9router
+
+AI API routing proxy with token optimization for 40+ LLM providers
+
+Select
+
+[Image 16: Agent Zero]
+
+### Agent Zero
+
+Open-source AI agent framework with multi-agent cooperation and persistent memory
+
+Select
+
+[Image 17: Dify]
+
+### Dify
+
+Open-source platform for building LLM applications with RAG, agents, and workflows
+
+Select
+
+## Additional Details
+
+- **Description:** Deploy LightRAG on your VPS in one click with a ready-to-use Docker template. Run a fast graph-based RAG server with multi-LLM support and full control.
+
+## Product Offer
+
+**Product:** VPS hosting
+
+**Price:** 6.49 USD
+
+**Availability:** InStock
+
+**Source:** JSON-LD Product.offers

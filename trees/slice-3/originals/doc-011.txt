@@ -1,0 +1,140 @@
+Knowledge Graph Management — DeepWiki page for 0fism/kenny-rag (LightRAG-based), section 2.4.
+
+Relevant source files: README-zh.md, README.md, lightrag/kg/age_impl.py, lightrag/kg/postgres_impl.py, lightrag/kg/tidb_impl.py, lightrag/lightrag.py, lightrag/operate.py, lightrag/prompt.py, lightrag/utils_graph.py, reproduce/Step_3_openai_compatible.py.
+
+This document explains how LightRAG constructs, manages, and queries knowledge graphs from documents. Knowledge graphs in LightRAG represent entities and their relationships extracted from text documents, stored across multiple storage backends, and made available for retrieval-augmented generation.
+
+For information about the overall LightRAG architecture, see Architecture and Components. For details about storage implementations, see Storage Layer. For query processing that uses the knowledge graph, see the API documentation in REST API Endpoints.
+
+## Knowledge Graph Construction Pipeline
+
+LightRAG transforms raw documents into structured knowledge graphs through a multi-stage pipeline that extracts entities and relationships, merges duplicates, and stores the results in both graph and vector databases.
+
+### Document Processing to Knowledge Graph
+
+The pipeline begins with document chunking via chunking_by_token_size() (lightrag/operate.py 46-98) followed by LLM-based entity extraction using prompts from lightrag/prompt.py 17-56. The extract_entities() function (lightrag/operate.py 657-775) coordinates the extraction process, while individual entities and relationships are processed by _handle_single_entity_extraction() and _handle_single_relationship_extraction() (lightrag/operate.py 152-246).
+
+Sources: lightrag/operate.py 46-98, lightrag/operate.py 152-246, lightrag/operate.py 657-775, lightrag/prompt.py 17-56.
+
+### Entity and Relationship Extraction
+
+The extraction process uses LLM prompts to identify entities and relationships from text chunks. The system extracts:
+
+| Component | Attributes | Example |
+| Entities | entity_name, entity_type, description, source_id, file_path | Person, Organization, Location |
+| Relationships | src_id, tgt_id, description, keywords, weight, source_id | "works for", "located in" |
+
+Entity types are configurable through PROMPTS["DEFAULT_ENTITY_TYPES"] (lightrag/prompt.py 13) and include person, organization, geo, event, and category by default. The extraction uses specialized prompts with examples (lightrag/prompt.py 58-135) to guide the LLM in producing structured output.
+
+Sources: lightrag/prompt.py 13, lightrag/prompt.py 58-135, lightrag/operate.py 152-199, lightrag/operate.py 201-246.
+
+### Merging and Deduplication
+
+After extraction, the system merges duplicate entities and relationships through _merge_nodes_then_upsert() and _merge_edges_then_upsert() functions (lightrag/operate.py 248-513). This process:
+
+1. Combines descriptions using GRAPH_FIELD_SEP (lightrag/prompt.py 4) as a delimiter
+2. Triggers LLM summarization when fragments exceed force_llm_summary_on_merge threshold
+3. Preserves entity types by selecting the most common type
+4. Accumulates source tracking across multiple documents
+
+The merging process ensures that entities mentioned across different documents are consolidated while preserving attribution to source materials.
+
+Sources: lightrag/operate.py 248-513, lightrag/prompt.py 4, lightrag/operate.py 101-150.
+
+## Storage Layer Architecture
+
+Knowledge graphs are stored across three interconnected storage systems, each optimized for different access patterns and query types.
+
+### Multi-Storage Architecture
+
+The storage layer is initialized in the LightRAG constructor (lightrag/lightrag.py 406-433) with configurable backends. The chunk_entity_relation_graph stores the graph structure, while entities_vdb and relationships_vdb provide vector search capabilities for entity and relationship retrieval.
+
+Sources: lightrag/lightrag.py 406-433, lightrag/base.py, lightrag/kg/postgres_impl.py, lightrag/kg/age_impl.py.
+
+### Graph Storage Operations
+
+Graph storage implementations provide core operations through the BaseGraphStorage interface:
+
+| Method | Purpose | Implementation |
+| upsert_node() | Create/update entities | lightrag/kg/age_impl.py 515-544 |
+| upsert_edge() | Create/update relationships | lightrag/kg/age_impl.py 550-577 |
+| get_node() | Retrieve entity data | lightrag/kg/age_impl.py 395-412 |
+| get_edge() | Retrieve relationship data | lightrag/kg/age_impl.py 451-476 |
+| has_node() | Check entity existence | lightrag/kg/age_impl.py 357-372 |
+| has_edge() | Check relationship existence | lightrag/kg/age_impl.py 374-393 |
+
+The PostgreSQL AGE implementation (lightrag/kg/age_impl.py) demonstrates how graph operations are translated to Cypher queries wrapped in PostgreSQL functions.
+
+Sources: lightrag/kg/age_impl.py 357-577, lightrag/base.py.
+
+## Entity and Relationship Management
+
+LightRAG provides comprehensive CRUD operations for managing knowledge graph entities and relationships after initial construction.
+
+### Entity Management Operations
+
+The aedit_entity() function (lightrag/utils_graph.py 120-314) handles entity editing with optional renaming, ensuring consistency across both graph and vector storage. When renaming entities, the system:
+
+1. Creates the new entity with updated data
+2. Migrates all relationships to point to the new entity name
+3. Updates vector embeddings with new content
+4. Deletes old records from both storages
+
+Sources: lightrag/utils_graph.py 120-314, lightrag/lightrag.py 810-867.
+
+### Relationship Management
+
+Relationship operations maintain referential integrity between entities and update vector representations for retrieval:
+
+The relationship content for embedding combines source entity, target entity, keywords, and description using a tab-separated format (lightrag/utils_graph.py 392-393). This provides rich context for vector-based relationship retrieval.
+
+Sources: lightrag/utils_graph.py 332-433, lightrag/lightrag.py 869-926.
+
+## Graph Operations and Querying
+
+Knowledge graph querying combines graph traversal with vector similarity search to retrieve relevant context for user queries.
+
+### Query Processing Pipeline
+
+The kg_query() function (lightrag/operate.py 1133-1305) implements the core graph querying logic.
+
+Query modes determine the retrieval strategy:
+
+- Local mode: Focuses on entity descriptions and immediate relationships
+- Global mode: Emphasizes relationship patterns and community-level insights
+- Hybrid mode: Combines both approaches for comprehensive coverage
+
+Sources: lightrag/operate.py 1133-1305, lightrag/base.py 188-315.
+
+### Context Building
+
+Context building functions construct retrieval context from graph and vector search results:
+
+| Function | Purpose | Token Limit |
+| query_with_keywords() | Vector similarity search | max_token_for_text_unit |
+| build_local_context() | Entity-centric context | max_token_for_local_context |
+| build_global_context() | Relationship-centric context | max_token_for_global_context |
+
+The process_combine_contexts() function (lightrag/utils.py) merges and deduplicates context from multiple sources while respecting token limits.
+
+Sources: lightrag/operate.py 776-1132, lightrag/utils.py.
+
+## Advanced Features
+
+### Custom Knowledge Graph Integration
+
+LightRAG supports direct insertion of pre-structured knowledge graphs via insert_custom_kg() (lightrag/lightrag.py 700-809). This enables integration of domain-specific ontologies or external knowledge bases.
+
+### Entity Merging and Consolidation
+
+The merge_entities() function (lightrag/lightrag.py 928-1026) provides sophisticated entity consolidation with configurable merge strategies:
+
+- Description merging: Concatenate, keep first, or join unique values
+- Relationship migration: Automatically update all edges to new entity
+- Duplicate detection: Prevent circular references and self-relationships
+
+### Graph Lock Management
+
+Graph operations use distributed locking via get_graph_db_lock() (lightrag/kg/shared_storage.py) to ensure consistency across concurrent modifications. This prevents race conditions during entity renaming, relationship updates, and bulk operations.
+
+Sources: lightrag/lightrag.py 700-809, lightrag/lightrag.py 928-1026, lightrag/kg/shared_storage.py, lightrag/utils_graph.py 24-314.

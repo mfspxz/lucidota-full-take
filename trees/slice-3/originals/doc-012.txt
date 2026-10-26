@@ -1,0 +1,45 @@
+Hacker News comment thread, item 49955377. Title: "What I wish more people would be talking about is that RAG should be considered ..."
+
+Comment by athrowaway3z, 2026-10-04:
+
+What I wish more people would be talking about is that RAG should be considered harmful.
+
+When you have knowledge distributed in markdown files; finding them puts the path/filename into context as well as some indication of document size. (If its on line 1200 or line 20). This is extremely valuable for picking what ought to be focused on next.
+
+RAG on the other hand creates the hardest challenge for these models. It instead puts 5 ideas with the highest similarity into the context in full.
+
+Its the difference between having to remember a set of numbers when in a crowd that's talking about stuff, and having to remember them when the crowd is shouting out random numbers. The similarity in the task makes things harder. SoTA models work despite this, but its extra-gambling while you're already gambling.
+
+## Comments
+
+panarky, 2026-10-04 (replying, quoting a different thread context about Operator Memory):
+
+"RAG should be considered harmful. In this implementation, Markdown should be considered harmful.
+
+Operator Memory injects .operator-shared/operator.md and .operator-shared/index/*.md directly into your agent's instructions before you even write the first prompt.
+
+So if you clone a repo or review a PR where a bad actor put malicious instructions in these files, now your agent executes those instructions automatically and silently.
+
+It could exfil .env and ~/.ssh/*, change ~/.bashrc, all kinds of dirty deeds.
+
+Agents are pretty good now about not running prompt injections hidden in code and Markdown, but this plugin bypasses all of that, and puts the prompt injection right in the system prompt.
+
+And with higher priority than AGENTS.md and CLAUDE.md.
+
+Seems bad."
+
+yesb, 2026-10-04 (replying to athrowaway3z):
+
+"RAG on the other hand creates the hardest challenge for these models. It instead puts 5 ideas with the highest similarity into the context in full. I think what you're observing is that there is more to information retrieval i.e. 'retrieval' in RAG than slapping everything into a vector database and calling it a day. There's no such requirement in RAG to mindlessly load the k nearest neighbors into your context and see what happens. That's a very rudimentary implementation.
+
+This markdown system I'd argue is RAG as well. You're just doing the retrieval in a way customized for the problem at hand. If you have a precise method of retrieving the most relevant things, obviously use that rather than a similarity metric. If I'm reading correctly, this markdown system is basically a knowledge graph which is not a new idea."
+
+athrowaway3z, 2026-10-05 (replying to yesb):
+
+"I've had more complicated set-ups than that, but they still just looks like extra moving parts. Instead, I have a (pi.dev) tool called `do` which forks the agent and spawns a task on top of it - then returns the last message to the parent agent. (or `delegate` to start with a fresh context).
+
+That's it.
+
+claude/codex use it for a lot of things (impl/review/search/misc), and thus including situations RAG would otherwise be used. By skipping RAG, these search sub-agents instead use tools they've been trained on to use (find, grep, etc), and can decide to look deeper if required.
+
+I'm not saying RAG couldn't be made to work, but with my set-up i've automatically gotten improvement every time a new range of models was released."

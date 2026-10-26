@@ -1,0 +1,9 @@
+FETCH FAILURE RECORD — NOT fetched document text.
+
+doc-015 manifest URL (verbatim from slice.txt line 15): https://doi.org/10.1016/S0364-0213(83)80009-3
+
+Correction to an earlier mistaken record: the manifest URL is COMPLETE, not truncated. An earlier attempt used a truncated variant (https://doi.org/10.1016/S0364-0213(83) taken from a stale summary, not from slice.txt) and returned HTTP 404. That truncated attempt was an error on my side and is not the manifest URL's status.
+
+Attempt of the manifest-verbatim URL via browser.open returned HTTP 403 (access denied). The fetch was not repeated and no alternate endpoint or workaround was used.
+
+No document text was fetched for doc-015. Gentner 1983 Structure-Mapping content is therefore NOT extracted here; the parent agent may arrange a live-browser check or another legitimate access route for this DOI.
