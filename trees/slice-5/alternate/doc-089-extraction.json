@@ -1,0 +1,97 @@
+{
+ "doc": "doc-089",
+ "url": "https://doi.org/10.1016/0004-3702(89)90077-5",
+ "alternate_url": "https://groups.psych.northwestern.edu/gentner/papers/FalkenhainerGentner86.pdf",
+ "read_status": "full-alternate-version-1986",
+ "note": "DOI target is the 1989 Artificial Intelligence journal version; ScienceDirect bot-walled it (bot check, no article text). What was read in full (1310 viewer lines, 6-page PDF, 609KB) is the author-hosted 1986 version of the same SME paper. DOI-version text remains unread; do NOT present the 1986 text as the 1989 text.",
+ "sha256": "4cb18cc4555f38d461b777ac3aebd1040cf5854542f0f41e2554d07297d3190c",
+ "bytes": 622706,
+ "lines_read_viewer": 1310,
+ "nodes": {
+  "entities": [
+   {
+    "name": "Structure-Mapping Engine (SME)",
+    "type": "system",
+    "span": "This paper describes the Structure-Mapping Engine (SME), a cognitive simulation program for studying human analogical processing"
+   },
+   {
+    "name": "Gmap",
+    "type": "construct",
+    "span": "create a collection of globally consistent matches, called Gmaps"
+   },
+   {
+    "name": "match hypothesis",
+    "type": "construct",
+    "span": "SME begins by finding for each entity and predicate in the base the set of entities or predicates in the target that could plausibly match that item"
+   },
+   {
+    "name": "Emap",
+    "type": "construct",
+    "span": "entity correspondences (called Emaps)"
+   },
+   {
+    "name": "candidate inference",
+    "type": "construct",
+    "span": "Candidate inferences are base predicates that would fill in structure which is not in the Gmap"
+   },
+   {
+    "name": "systematicity",
+    "type": "principle",
+    "span": "The systematicity principle is central to analogy. Analogy conveys a system of connected knowledge, not a mere assortment of independent facts"
+   }
+  ],
+  "assertions": [
+   {
+    "claim": "SME constructs all syntactically consistent analogical mappings between base and target descriptions",
+    "polarity": "supported",
+    "span": "SME constructs all syntactically consistent analogical mappings between them"
+   },
+   {
+    "claim": "In analogy only relational predicates are mapped; object attributes are dropped",
+    "polarity": "supported",
+    "span": "In analogy, only relational predicates are mapped"
+   },
+   {
+    "claim": "Higher-order relational structure is preferred over isolated relations (systematicity)",
+    "polarity": "supported",
+    "span": "Prefering systems of predicates that contain higher-order relations with inferential import"
+   },
+   {
+    "claim": "Match-hypothesis evidence is combined with a simplified Dempster-Shafer rule for scoring, not true probabilities",
+    "polarity": "supported",
+    "span": "We use the Dempster-Shafer formalism for probabilities and combine evidence with a simplified form of Dempster rule of combination"
+   },
+   {
+    "claim": "Water-flow/heat-flow match took 0.7 seconds on a Symbolics 3840 including Gmap construction",
+    "polarity": "supported",
+    "span": "the program took only 0.7 seconds to perform the entire match on a Symbolics 3840"
+   },
+   {
+    "claim": "Solar-system/Rutherford preferred Gmap weight 0.99 vs temperature-mass Gmap weight 0.01",
+    "polarity": "supported",
+    "span": "mapping (given a weight of 0.99) pairs up the nucleus with the sun and the planet with the electron"
+   }
+  ],
+  "relations": [
+   {
+    "from": "SME",
+    "predicate": "MAPS",
+    "to": "base-target predicates",
+    "span": "Predicates are mapped from the base to the target according to the following mapping rules"
+   },
+   {
+    "from": "Gmap",
+    "predicate": "SANCTIONS",
+    "to": "candidate inferences",
+    "span": "the set of candidate inferences sanctioned by the analogy"
+   },
+   {
+    "from": "systematicity",
+    "predicate": "PREFERS",
+    "to": "connected relational systems",
+    "span": "keep relations belonging to a systematic relational structure in preference to isolated relationships"
+   }
+  ],
+  "contradictions": []
+ }
+}
