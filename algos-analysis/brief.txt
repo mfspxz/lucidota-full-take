@@ -1,0 +1,1416 @@
+================================================================================
+bandit_router.py 28 LOC defs: 4 classes: 2
+LinUCB/Thompson/epsilon-greedy-lite action router.
+   class BanditAction :: 
+   class BanditUpdate :: 
+   def reset_policy() :: 
+   def update_policy(updates) :: 
+   def _reward(a) :: 
+   def select_action(context, actions, algorithm, epsilon, seed) :: 
+================================================================================
+bayes_claim_kernel.py 22 LOC defs: 2 classes: 0
+(no module docstring)
+   def update_hypothesis(hypothesis, evidence, likelihood_ratio) :: 
+   def compute_log_likelihood_ratio(claim, hypothesis_id, evidence) :: 
+================================================================================
+bayes_update.py 13 LOC defs: 2 classes: 0
+Bayesian evidence update primitives.
+   def bayes_marginal(prior, likelihood, false_positive) :: 
+   def bayes_update(prior, likelihood, marginal) :: 
+================================================================================
+caputo_fractional.py 294 LOC defs: 4 classes: 0
+Caputo Fractional Derivative — power-law memory kernel for SSMs and decay models.
+
+Standard exponential decay forgets with rate e^{-lambda t}: memory is Markovian
+and geometric. The Caputo fractional derivative replaces exponential memory with
+a power-law kernel, giving infinite non-local history with algebraic (slow) decay.
+
+Definition (Caputo, 1967):
+
+    D^alpha f(t) = 1/Gamma(1 - alpha) * integral_0^t f'(tau) / (t - tau)^alpha dtau
+
+where 0 < alpha < 1. As alpha -> 1 the operator approaches 
+   def gamma_lanczos(z) :: Lanczos approximation of Gamma(z) for z > 0.
+   def caputo_derivative(f_vals, t_vals, alpha) :: Numerical Caputo derivative via trapezoidal rule.
+   def fractional_decay(t_array, alpha, scale) :: Power-law decay: t^(alpha-1) / Gamma(alpha).
+   def fractional_ssm_step(h_history, x, alpha, A, B, C, dt) :: SSM step with Caputo memory kernel.
+================================================================================
+capybara_optimization.py 42 LOC defs: 4 classes: 0
+Capybara Optimization Algorithm movement primitives.
+   def social_interaction(x, g_best, k, r1, seed) :: 
+   def evasion_delta(t, t_max, delta_max, alpha) :: 
+   def predator_evasion(x, delta, r2, seed) :: 
+   def clamp(x, lower, upper) :: 
+================================================================================
+chelydrid_ambush.py 47 LOC defs: 3 classes: 1
+Chelydrid ambush-strike kinematics primitive.
+
+Biology origin: neck-force acceleration opposed by quadratic drag. LUCIDOTA use:
+burst/action admission model: short decisive actions accelerate quickly, but
+cost/drag dominates if the action is too large or too long.
+   class StrikeState :: 
+   def integrate_strike(force_series, dt, m_head, drag_cd, fluid_density, area, v0) :: 
+   def pulse_force(peak_force, steps) :: 
+   def burst_admission_score(work_value, cost_drag, urgency_force, steps) :: Dimensionless score for whether a burst action is worth taking now.
+================================================================================
+cockpit_metrics.py 13 LOC defs: 3 classes: 0
+Cockpit honesty / evidence-coverage metrics.
+   def anti_slop_ratio(claims_with_evidence, total_claims_emitted) :: 
+   def cockpit_honesty(displayed_ok, unknown_displayed_as_ok) :: 
+   def audit_debt(exports_missing_audit_step) :: 
+================================================================================
+counterfactual_effects.py 20 LOC defs: 3 classes: 1
+Lightweight causal/counterfactual effect estimates.
+   class CausalEffect :: 
+   def estimate_causal_effect(treatment, outcome, confounders, data) :: 
+   def estimate_heterogeneous_effects(treatment, outcome, confounders, data) :: 
+   def run_refutation_suite(effect, methods) :: 
+================================================================================
+decision_hygiene.py 98 LOC defs: 5 classes: 0
+Decision hygiene scoring algorithms.
+
+Reusable deterministic text-feature counts and scoring. Scripts own DB scans/writes.
+No LLM calls.
+   def counts(text) :: 
+   def score_features(c) :: 
+   def excerpt(text, n) :: 
+   def monthly(rows) :: 
+   def compare_halves(rows) :: 
+================================================================================
+decreasing_pruning.py 17 LOC defs: 2 classes: 0
+Decreasing-rate pruning schedule.
+   def prune_probability(t, lam, alpha) :: 
+   def prune_edges(edges, t, lam, alpha, seed) :: 
+================================================================================
+dendritic_compartment.py 496 LOC defs: 7 classes: 0
+Multi-Compartment Dendritic ODEs — Hodgkin-Huxley cable model.
+
+ODE for each compartment i:
+
+    C_m * dV_i/dt = -g_L*(V_i - E_L)
+                  + sum_{j in N(i)} g_ij * (V_j - V_i)
+                  + I_ion(V_i)
+                  + I_syn(t)
+
+Where:
+  V_i      — membrane potential of compartment i (mV)
+  C_m      — membrane capacitance (uF/cm^2)
+  g_L      — passive leak conductance (mS/cm^2)
+  E_L      — leak reversal potential (mV)
+  g_ij     — axial coupling conductance between compartment
+   def sodium_current(V, m, h, g_Na, E_Na) :: Hodgkin-Huxley sodium current.
+   def potassium_current(V, n, g_K, E_K) :: Hodgkin-Huxley potassium current.
+   def leak_current(V, g_L, E_L) :: Passive leak current.
+   def alpha_beta_gates(V) :: Hodgkin-Huxley gating variable rate functions.
+   def compartment_step(V, gating, adj_V, g_axial, I_syn, C_m, g_L, E_L, dt) :: One forward-Euler step for a single compartment.
+   def simulate_tree(tree_adj, V0, I_syn_seq, dt, T) :: Simulate a full dendritic tree over time T.
+   def build_linear_dendrite(n_compartments, g_axial) :: Build a linear dendritic cable as a tree_adj dict.
+================================================================================
+dense_associative_memory.py 306 LOC defs: 8 classes: 0
+Dense Associative Memory — Modern Hopfield Networks.
+
+Classical Hopfield networks store patterns as fixed points of a Hebbian weight
+matrix.  Capacity is O(d) patterns in d dimensions, and retrieval is a linear
+threshold update.
+
+Modern Hopfield networks (Ramsauer et al. 2020) replace the binary threshold
+with a softmax (Boltzmann distribution over stored patterns) and derive it from
+an energy function:
+
+    E(xi) = -beta^{-1} log( sum_i exp(beta * M_i . xi) )
+            + 0.5 * xi . xi
+       
+   def _softmax(z) :: Numerically stable softmax over 1-D array z.
+   def _lse(z) :: log-sum-exp of 1-D array z (numerically stable).
+   def energy(xi, M, beta) :: Compute the Dense AM energy E(xi).
+   def update_rule(xi, M, beta) :: One Dense AM retrieval step.
+   def retrieve(xi, M, beta, steps, tol) :: Iterate update_rule until convergence or max steps.
+   def capacity_estimate(d, beta) :: Approximate maximum storable patterns before retrieval degrades.
+   def attention_as_hopfield(Q, K, V, beta) :: Scaled dot-product attention IS Dense AM retrieval.
+   def store_patterns(patterns, noise_level, rng) :: Add Gaussian noise to patterns to create corrupted queries.
+================================================================================
+diffusion_forcing.py 340 LOC defs: 6 classes: 0
+Diffusion Forcing — reference implementation for sequence planning.
+
+Standard diffusion assigns a single noise level t to the entire sequence at each
+training step. Every token is corrupted uniformly: x_t = sqrt(alpha_bar_t) * x_0
++ sqrt(1 - alpha_bar_t) * epsilon.
+
+Diffusion Forcing (Chen et al. 2024) assigns an independent noise level t_i to
+each token i in the sequence of length N. This lets the model see a mixture of
+clean and noisy tokens simultaneously, enabling:
+
+  - Causal planning: cond
+   def noise_schedule(T, schedule) :: Return the cumulative noise schedule alpha_bar, shape (T+1,).
+   def add_noise_token(x0_i, t_i, alpha_bars, rng) :: Corrupt a single token x0_i to noise level t_i.
+   def add_noise_sequence(x0, t_seq, alpha_bars, rng) :: Corrupt every token in a sequence with its own independent noise level.
+   def weighting_lambda(t, T, alpha_bars) :: Per-timestep loss weighting lambda(t).
+   def diffusion_forcing_loss(x0, eps_pred, t_seq, alpha_bars, rng) :: Compute the Diffusion Forcing loss L_DF for one example.
+   def sample_causal_t_seq(N, T, clean_prefix, rng) :: Sample a per-token noise-level sequence for causal planning.
+================================================================================
+distributed_leader_election.py 36 LOC defs: 2 classes: 0
+Local randomized leader election primitive for graph neighborhoods.
+   def broadcast_probability(phase, step) :: Return p=1/2^(phase-step), clamped to [0, 1].
+   def maximal_independent_set(graph, phases, seed) :: Approximate a maximal independent set using local broadcast rounds.
+================================================================================
+doomsday_calendar.py 7 LOC defs: 1 classes: 0
+Doomsday/calendar weekday helper, 0=Sunday..6=Saturday.
+   def doomsday(year, month, day) :: 
+================================================================================
+endpoint_circuit_breaker.py 120 LOC defs: 1 classes: 4
+Endpoint circuit-breaker and dual-engine pool selection primitives.
+   def now_z() :: 
+   class EndpointCircuitBreaker :: 
+     .__init__(self, failure_threshold) :: 
+     .record_success(self) :: 
+     .record_failure(self) :: 
+     .allow(self) :: 
+     .as_dict(self) :: 
+   class EndpointPool :: 
+     .__init__(self, endpoints) :: 
+     .available(self) :: 
+   class EngineEndpoint :: 
+     .as_dict(self) :: 
+   class DualEngineEndpointPool :: Route work across resident CPU FairyFuse and GPU DeepSeek Q4 lanes.
+     .__init__(self, failure_threshold) :: 
+     .available(self) :: 
+     .select(self) :: 
+     .record(self, engine_id, success) :: 
+     .plan(self) :: 
+================================================================================
+entropic_bayes_damper.py 361 LOC defs: 8 classes: 2
+Hybrid Bayesian‑Entropy Pruning Module.
+Parents:
+- hybrid_bayes_claim_kernel_hybrid_ternary_lens__m26_s2.py (Bayesian update with
+  classification‑weighted pruning).
+- hybrid_hybrid_decision_hygi_decreasing_pruning_m17_s1.py (Shannon‑entropy
+  feature extraction + decreasing‑rate pruning schedule).
+
+Mathematical Bridge:
+For each piece of evidence *e* we compute three scalars:
+1. **w_c** – the normalised classification weight derived from the audit
+   manifest (parent A).
+2. **H(e)** – the Shanno
+   class MathEvidence :: A single piece of evidence.
+   class MathHypothesis :: A hypothesis about a claim.
+   def extract_features(text) :: Return a Counter mapping feature family names to occurrence counts in *text*.
+   def shannon_entropy(counter) :: Shannon entropy of a discrete distribution given by *counter*.
+   def normalised_entropy(counter) :: Normalised entropy in [0,1].
+   def classification_weights(evidences) :: Compute normalised weights w_c for each classification label.
+   def pruning_probability(t, lam, alpha) :: Time‑decaying pruning probability p(t) = min(1, λ·exp(−α·t)).
+   def hybrid_likelihood(raw_likelihood, t, classification_weight, entropy_factor, lam, alpha) :: Apply the hybrid damping factor:
+   def bayesian_update(hypothesis, evidence, raw_likelihood, t, class_weights, lam, alpha) :: Return a new hypothesis with posterior updated using the hybrid likelihood.
+   def process_evidence_sequence(evidences, hypothesis_id, prior, lam, alpha, seed) :: Process *evidences* in chronological order (according to .timestamp) and
+================================================================================
+epistemic_certainty.py 102 LOC defs: 7 classes: 1
+(no module docstring)
+   class CertaintyFlag :: 
+     .__post_init__(self) :: 
+     .as_dict(self) :: 
+   def certainty(label) :: 
+   def filesystem_observation() :: 
+   def parser_extraction() :: 
+   def abductive_hypothesis() :: 
+   def comment_prior() :: 
+   def contradiction() :: 
+   def normalize_flag(value, default) :: 
+================================================================================
+fisher_localization.py 23 LOC defs: 3 classes: 0
+Fisher-information scoring for off-axis sensing.
+   def gaussian_beam(theta, center, width) :: 
+   def fisher_score(theta, center, width, eps) :: 
+   def best_angle(candidates, center, width) :: 
+================================================================================
+fold_change_detection.py 21 LOC defs: 2 classes: 0
+Fold-change detection update equations.
+   def step(u, x, y, dt, gain, decay_x, decay_y, eps) :: Advance the feed-forward state using Euler integration.
+   def response_series(inputs, x0, y0) :: 
+================================================================================
+fractional_hdc.py 403 LOC defs: 9 classes: 0
+Fractional Power Binding in Hyperdimensional Computing.
+
+Z = X (*) Y^alpha = F^{-1}(F(X) . exp(i*alpha*angle(F(Y))))
+
+F: Fourier transform.  angle(F(Y)): phase of Y's Fourier spectrum.
+Y^alpha: raise Y to fractional power alpha by scaling its phase by alpha.
+(*): circular convolution — the binding operator in HDC.
+
+In standard HDC concepts are encoded as random d-dimensional bipolar/complex
+vectors.  Binding X (*) Y associates two concepts (role-filler binding).
+Unbinding recovers X via X (*) Y^
+   def random_hv(d, kind, seed) :: Generate a random hypervector of dimension d.
+   def bind(X, Y) :: Bind two hypervectors via circular convolution.
+   def unbind(Z, Y) :: Invert binding: recover X from Z = X (*) Y.
+   def fractional_power(Y, alpha) :: Raise hypervector Y to fractional power alpha via phase scaling.
+   def bundle(hvs, weights) :: Superpose a list of hypervectors into a single bundle.
+   def similarity(X, Y) :: Cosine similarity between two hypervectors.
+   def cleanup(query, codebook) :: Nearest-neighbor lookup: find the closest HV in codebook to query.
+   def encode_sequence(items, d) :: Encode an ordered sequence of hypervectors using position binding.
+   def fractional_blend(X, Y, alpha) :: Continuously interpolate between X and Y using fractional binding.
+================================================================================
+ga_ttt_rotor.py 356 LOC defs: 12 classes: 1
+Hybrid GA‑TTT VRAM Scheduler.
+
+Parents:
+- geometric_product.py (Clifford geometric product on multivectors)
+- hybrid_model_vram_scheduler_ttt_linear_m11_s1.py (TTT‑Linear model + VRAM scheduler)
+
+Mathematical bridge:
+Both parents rely on a bilinear map.  In Clifford algebra the geometric
+product `a * b` is bilinear and, when restricted to grade‑1 blades, is
+exactly the matrix‑vector multiplication `A @ x`.  We therefore embed the
+TTT‑Linear weight matrix `W` in a GA‑rotor `R`.  Each input vector
+   def _blade_sign(indices) :: Return (sorted_blade, sign) after bubble‑sorting index list.
+   def _multiply_blades(blade_a, blade_b) :: Multiply two basis blades (frozenset of indices).
+   class Multivector :: Clifford multivector represented as a dict {blade: coeff}.
+     .__init__(self, components, n) :: 
+     .grade(self, k) :: 
+     .scalar_part(self) :: 
+     .__repr__(self) :: 
+     .__add__(self, other) :: 
+     .__sub__(self, other) :: 
+     .__neg__(self) :: 
+     .__mul__(self, other) :: 
+   def geometric_product(a, b) :: Full Clifford (geometric) product.
+   def reverse(a) :: Reverse (grade involution).
+   def outer_product(a, b) :: Wedge product a ∧ b = (ab - ba)/2.
+   def vector_to_mv(v, n) :: Convert a Euclidean vector to a grade‑1 multivector.
+   def mv_to_vector(mv) :: Extract the grade‑1 part of a multivector as a NumPy array.
+   def plan_dual_engine_residency(payload, state, include_gpu) :: Simple VRAM budget decision.
+   def gpu_memory() :: Placeholder for GPU memory query.
+   def apply_rotor(R, x) :: Rotate Euclidean vector `x` by rotor `R` using the sandwich product.
+   def ttt_ga_forward(W, R, x, eta_w, eta_r) :: One hybrid step.
+   def hybrid_ttt_ga_vram(x_seq, W0, R0, eta_w, eta_r, d_model) :: Process a token sequence with the hybrid GA‑TTT + VRAM scheduler.
+================================================================================
+gini_coefficient.py 11 LOC defs: 1 classes: 0
+Gini inequality coefficient.
+   def gini_coefficient(values) :: 
+================================================================================
+gliner_zero_shot_extractor.py 459 LOC defs: 15 classes: 1
+Sovereign GLiNER zero-shot extraction instrument for the proof hoard.
+
+Purpose:
+- Accept raw text plus target labels.
+- Return exact character-offset spans: start, end, text, label, score.
+- Stay decoupled from production ABSURD/runtime imports.
+
+Dependency:
+- Optional: pip install gliner
+- Model loading is explicit. No remote model is downloaded unless the operator passes
+  --allow-remote-model with a non-local --model name.
+
+Fallback:
+- If GLiNER/model is unavailable, this tool can perform lit
+   def _compile_code_patterns() :: Lazy-compile code entity regex patterns on first use.
+   def code_entity_fallback(text) :: Regex-based code entity extraction for when GLiNER is unavailable.
+   def code_entity_extract(text, labels) :: Extract code entities from source text.
+   class Span :: 
+   def now_iso() :: 
+   def sha256_text(text) :: 
+   def parse_labels(raw) :: 
+   def _get_cached_model(model_name, allow_remote_model) :: 
+   def _set_cached_model(model_name, allow_remote_model, model) :: 
+   def load_text(args) :: 
+   def gliner_available() :: 
+   def model_is_local(model) :: 
+   def literal_fallback(text, labels) :: 
+   def run_gliner(text, labels, model_name, threshold) :: 
+   def extract(text, labels) :: 
+   def main() :: 
+================================================================================
+hard_truth_math.py 163 LOC defs: 10 classes: 0
+Hard-truth telemetry algorithms for LUCIDOTA.
+
+Pure/reusable math: LSM vectors, stylometry features/classifier helpers,
+ISO/vector parsing. Runtime scripts own DB reads/writes only.
+No LLM calls.
+   def words(text) :: 
+   def lsm_vector(text) :: 
+   def lsm_score(a, b) :: 
+   def parse_iso(s) :: 
+   def stable_hash(text) :: 
+   def stylometry_features(text, dim) :: 
+   def persona_label(text) :: 
+   def train_hinge_classifier(samples, epochs) :: 
+   def softmax(scores) :: 
+   def parse_vector(text) :: 
+================================================================================
+hdc.py 46 LOC defs: 6 classes: 0
+Hyperdimensional computing primitives using bipolar vectors.
+   def random_vector(dim, seed) :: 
+   def symbol_vector(symbol, dim) :: 
+   def bind(a, b) :: 
+   def bundle(vectors) :: 
+   def permute(v, shifts) :: 
+   def similarity(a, b) :: 
+================================================================================
+hoeffding_gini_split.py 259 LOC defs: 9 classes: 2
+Hybrid Hoeffding‑Gini module.
+
+This file merges two classic stream‑learning components:
+
+* **Hoeffding bound** (from ``hoeffding_tree.py``) – a concentration
+  inequality that yields a confidence radius ``ε`` for the difference
+  between two statistics after observing ``n`` examples.
+* **Gini coefficient / impurity** (from ``gini_coefficient.py``) – a
+  measure of inequality that, in classification, is used as an impurity
+  metric.  The reduction in Gini impurity produced by a candidate split
+  
+   def hoeffding_bound(r, delta, n) :: Return the Hoeffding bound ε for range ``r``, confidence ``1‑δ`` and
+   class SplitDecision :: Result of a Hoeffding‑Gini split test.
+   def gini_coefficient(values) :: Compute the Gini inequality coefficient for a non‑negative iterable.
+   def gini_impurity(labels) :: Gini impurity of a categorical label distribution.
+   def _to_counts(labels_or_counts) :: 
+   def gini_gain(parent_labels, left_labels, right_labels) :: Reduction in Gini impurity obtained by splitting ``parent`` into
+   def _gini_impurity_from_counts(counts, total) :: 
+   def should_split_hybrid(gains, delta, n, tie_threshold) :: Apply Hoeffding’s bound to a list of Gini gains.
+   class StreamingNode :: A minimal streaming decision node that tracks class counts and
+     .__init__(self, delta, tie_threshold) :: 
+     .update(self, features, label) :: Ingest a single instance.
+     .evaluate_splits(self) :: Compute Gini gains for all observed binary features and decide
+   def _synthetic_stream(num_instances, num_features, num_classes) :: Yield random binary feature dictionaries and class labels.
+   def main() :: 
+================================================================================
+hoeffding_tree.py 28 LOC defs: 2 classes: 1
+CapyMOA/MOA-style Hoeffding bound helpers for stream splits.
+   def hoeffding_bound(r, delta, n) :: 
+   class SplitDecision :: 
+   def should_split(best_gain, second_best_gain, r, delta, n, tie_threshold) :: 
+================================================================================
+honeybee_store.py 11 LOC defs: 2 classes: 0
+Common-store feedback primitive for decentralized resource rate control.
+   def update_store(store, inflow, outflow, alpha, beta, dt) :: 
+   def dance_duration(delta_store, base, gain, limit) :: 
+================================================================================
+indy_learning_vector.py 129 LOC defs: 7 classes: 0
+INDY_READs deterministic book-learning vectors.
+
+Pure math/packet layer. Runtime scripts own I/O and receipts. No model calls.
+   def sha256_json(value) :: 
+   def load_go_terms(root) :: 
+   def tokenize(text) :: 
+   def chunk_text_tokens(text) :: 
+   def ontology_hits_for_text(text, terms) :: 
+   def build_learning_vector() :: 
+   def build_lora_rows() :: 
+================================================================================
+infotaxis.py 23 LOC defs: 3 classes: 0
+Gradient-free entropy search helpers.
+   def entropy(probabilities, eps) :: 
+   def expected_entropy(p_hit, hit_state, miss_state) :: 
+   def best_action(actions) :: 
+================================================================================
+jepa_energy.py 444 LOC defs: 8 classes: 0
+Joint Embedding Predictive Architecture (JEPA) — Energy-Based Latent Variable Prediction.
+
+Standard generative models predict raw observations (pixels, tokens) from a latent variable.
+They measure error in observation space, forcing the model to account for irreducible
+perceptual variance (lighting, texture, pose jitter) that carries no semantic content.
+
+JEPA (LeCun 2022) reframes prediction entirely in representation space:
+
+    E(x, y, z) = || s_theta(x) - p_phi(s_theta(y), z) ||_2^2
+
+  s_the
+   def _normalize(v) :: Project vector v onto the unit sphere.  Returns v unchanged if near-zero.
+   def encoder(x, W_enc, b_enc) :: Linear encoder: s = W_enc @ x + b_enc, normalized to unit sphere.
+   def predictor(s_y, z, W_pred, b_pred) :: Linear predictor: p = W_pred @ concat(s_y, z) + b_pred, normalized.
+   def jepa_energy(x, y, z, W_enc, W_pred, b_enc, b_pred) :: Compute the JEPA energy E(x, y, z).
+   def jepa_loss_batch(X_batch, Y_batch, Z_batch, W_enc, W_pred, b_enc, b_pred) :: Mean JEPA energy over a mini-batch.
+   def collapse_check(W_enc, X_samples) :: Check for representation collapse: variance of encoded representations.
+   def vicreg_regularizer(Z1, Z2, lambda_var, lambda_cov) :: VICReg regularization to prevent representation collapse.
+   def init_jepa(d_in, d_rep, d_latent, scale, seed) :: Initialize JEPA encoder and predictor weight matrices.
+================================================================================
+kan.py 255 LOC defs: 4 classes: 0
+Kolmogorov-Arnold Networks (KAN) — clean numpy reference implementation.
+
+Theory
+------
+The Kolmogorov-Arnold representation theorem (1957) states that any continuous
+multivariate function f: [0,1]^n → R can be written as
+
+    f(x) = Σ_{q=1}^{2n+1} Φ_q( Σ_{p=1}^n ϕ_{q,p}(x_p) )
+
+where Φ_q and ϕ_{q,p} are continuous univariate functions.  KANs (Liu et al.,
+2024) operationalise this as a deep network where *every edge* carries a
+learnable univariate function (a B-spline) rather than a fixed activa
+   def bspline_basis(x, grid, k) :: Evaluate B-spline basis functions of order k at positions x.
+   def kan_layer(x, spline_weights, grid, k) :: Apply one KAN layer.
+   def kan_forward(x, layers) :: Compose L KAN layers: KAN(x) = Φ_{L-1} ∘ ... ∘ Φ_0 ∘ x.
+   def init_kan_layer(n_in, n_out, grid_size, k, grid_range) :: Initialise a KAN layer with zero spline weights and a uniform grid.
+================================================================================
+koopman_operator.py 325 LOC defs: 5 classes: 0
+Koopman Operator — linearize nonlinear dynamics in observable space.
+
+Given a nonlinear dynamical system  x_{t+1} = f(x_t),  the Koopman operator K
+acts on *observables* (functions of state) rather than on the state directly:
+
+    K psi(x) = psi(f(x))
+
+Because K is linear (even when f is not), the evolution of any observable
+satisfies  psi(x_t) = K^t psi(x_0),  a pure matrix power.  In practice we
+pick a finite dictionary of observables and approximate K from data using
+Dynamic Mode Decompositio
+   def dmd(X, X_prime, rank) :: Standard Dynamic Mode Decomposition.
+   def fit_koopman(trajectory, rank) :: Fit a Koopman operator from a state trajectory.
+   def koopman_forecast(x0, model, steps) :: Forecast forward in time using the Koopman matrix.
+   def reconstruction_error(trajectory, model) :: MSE between actual trajectory and Koopman forecast from trajectory[0].
+   def observable_lift(x, degree) :: Polynomial feature lift for Koopman observable dictionary.
+================================================================================
+korpus_text.py 21 LOC defs: 3 classes: 0
+KORPUS low-level text math helpers: minhash, entropy, CKDOG vector literals.
+   def minhash_for_text(text, k) :: 
+   def entropy_for_text(text) :: 
+   def vector_literal(text) :: 
+================================================================================
+krampus_brainmap.py 86 LOC defs: 3 classes: 0
+Krampus brain-map projection algorithms. No runtime orchestration here.
+   def extract_full_features(text) :: 
+   def extract_master_vector(text) :: Human-readable 20+ dimension vector for exports/maps.
+   def brain_xyz(master) :: Tiny deterministic 3-axis projection for initial plotting.
+================================================================================
+krampus_chrono.py 250 LOC defs: 9 classes: 0
+KORPUS/KRAMPUS chronological date extraction algorithms.
+
+Reusable math/regex layer: scripts should call this; scripts should not own it.
+No LLM calls.
+   def normalize_ws(text) :: 
+   def read_text(path, max_bytes) :: 
+   def parse_loose_datetime(raw) :: Parse common dump/note timestamps into UTC datetimes.
+   def chrono_candidates_for_path(path, text_sample) :: Find deterministic original-date candidates from frontmatter, path, text, then OS.
+   def archive_chrono_candidates(path, max_members) :: Cheap archive-level chronological evidence without extracting payloads.
+   def chrono_file_date(path, max_bytes) :: 
+   def circadian_activity_curve(timestamps, bins, sigma) :: Return a normalized UTC time-of-day activity curve.
+   def circadian_match_metrics(a_times, b_times, bins, dead_quantile) :: Reusable circadian biometric comparison: curve correlation + low-activity overlap.
+   def chronological_key(item) :: Content/path/frontmatter date first; OS time only as fallback.
+================================================================================
+krampus_stickers.py 731 LOC defs: 17 classes: 0
+KORPUS/KRAMPUS cognitive-document sticker algorithms.
+
+Reusable deterministic feature math lives here; runtime scripts only orchestrate.
+These are document/communication telemetry metrics, not diagnosis. No LLM calls.
+   def normalize_ws(text) :: 
+   def token_count(text) :: 
+   def entropy_for_text(text) :: 
+   def links_from_text(text) :: 
+   def extract_operator_vibes(text) :: Northern.Strike / Ponyboy stickers: deterministic cognition-control features.
+   def rhymeish(left, right) :: 
+   def extract_psyche_vibes(text) :: Lexical/format safety stickers; not diagnosis, only deterministic document signals.
+   def extract_resilience_vibes(text) :: Final operational stickers: protector-mode, exhaustion, sprint, verification, humor-tax.
+   def extract_rainmaker_vibes(text) :: Capital/pitch/package-mode stickers: money traps, launch clocks, asset grids.
+   def extract_operator_telemetry(text) :: Cybernetic/operator telemetry stickers: agent merge, protocol discipline, rapidthink.
+   def operator_cluster_hint(features) :: 
+   def component_features(comp) :: 
+   def hst_features(features) :: Bound features to [0,1] because River HalfSpaceTrees assumes that range.
+   def dbstream_features(features) :: Small bounded cognitive sticker vector for unsupervised River DBSTREAM.
+   def heuristic_river_label(comp, features) :: 
+   def sticker_score(value, full_scale) :: 
+   def vibe_tags_for(comp) :: 
+================================================================================
+label_foundry.py 32 LOC defs: 3 classes: 3
+Weak supervision labeling primitives.
+   class LabelingFunctionResult :: 
+   class ProbabilisticLabel :: 
+   class LabelError :: 
+   def labeling_function(name) :: 
+   def aggregate_labels(batches) :: 
+   def find_label_errors(docs, given, probs, threshold) :: 
+================================================================================
+liquid_time_constant.py 240 LOC defs: 5 classes: 0
+Liquid Time-Constant Networks (LTCs) — reference implementation.
+
+Theory
+------
+LTCs are a class of continuous-time recurrent neural networks derived from
+biophysical models of neurons.  The hidden state x(t) evolves according to
+an ODE whose time constant is *itself a function of the current input*, making
+the network's temporal dynamics input-dependent.
+
+Biological origin
+-----------------
+The architecture was inspired by the *C. elegans* connectome — a nematode worm
+with exactly 302 neurons, 
+   def sigmoid(x) :: Numerically stable element-wise sigmoid σ(x) = 1 / (1 + exp(-x)).
+   def ltc_f(x, I, W, b) :: Network function f(x, I, t, θ) = σ(W @ [x; I] + b).
+   def ltc_step(x, I, params, dt) :: Advance the LTC state by one Euler step.
+   def ltc_forward(I_seq, params, x0, dt) :: Run the LTC over a full input sequence.
+   def init_ltc(hidden_dim, input_dim, tau, seed) :: Initialise LTC parameters.
+================================================================================
+ltc.py 292 LOC defs: 3 classes: 2
+Liquid Time-Constant (LTC) Networks — continuous-time ODE recurrent cells.
+
+LTC (Hasani et al. 2020/2021) replaces the fixed recurrence of standard RNNs
+with a coupled ODE:
+
+    τ_sys(x, I, θ) * dx/dt  =  -x  +  f(x, I, θ) * (A - x)
+
+where:
+  x          : hidden state vector  (shape: hidden_size)
+  I          : input at time t       (shape: input_size)
+  τ_sys      : state- and input-dependent time constant (the "liquid" part)
+  A          : saturating attractor  (defaults to +1 or -1 per neuron
+   def _sigmoid(x) :: 
+   class LTCCell :: Single Euler-discretised LTC cell with fixed random weights.
+     .__init__(self, input_size, hidden_size, seed, tau_base, epsilon, attractor) :: 
+     .zero_state(self) :: 
+     .step(self, x, I, dt, max_sub_dt) :: Euler step with sub-stepping for stability.
+   class LTCSequence :: Run LTCCell over a sequence of (timestamp_seconds, input_vector) pairs.
+     .__init__(self, cell, dt_scale) :: 
+     .run(self, sequence, x0) :: Return list of hidden states after each observation.
+   def feature_hash(text, dim, seed) :: Deterministic bag-of-chars feature hash → dim-dimensional unit vector.
+   def evidence_intensity(states) :: Summary statistics over a sequence of LTC hidden states.
+================================================================================
+minhash.py 34 LOC defs: 4 classes: 0
+MinHash signatures for approximate Jaccard similarity.
+   def _hash(seed, token) :: 
+   def signature(tokens, k) :: 
+   def similarity(sig_a, sig_b) :: 
+   def shingles(text, width) :: 
+================================================================================
+minimum_cost_tree.py 27 LOC defs: 2 classes: 0
+Minimum-cost tree scoring for length/path trade-offs.
+   def length(a, b) :: 
+   def tree_cost(nodes, edges, root, path_weight) :: 
+================================================================================
+mistletoe_graph.py 281 LOC defs: 8 classes: 0
+ALGOS/mistletoe_graph.py  -- WO-6 MISTLETOE REVIVAL
+
+READ-ONLY graph scoring primitives ported from KRAMPUSCHEWING
+MISTLETOE (pagerank.py + centrality.py).  Zero DB writes.
+Zero canonical mutation.  mutation_class = read_only.
+
+Source provenance:
+  KRAMPUSCHEWING/Lucidota/Lucidota/PROJECTS/KRAMPUS_EXPRESS/MISTLETOE/pagerank.py
+  KRAMPUSCHEWING/Lucidota/Lucidota/PROJECTS/KRAMPUS_EXPRESS/MISTLETOE/centrality.py
+
+Algorithms (all pure stdlib, no networkx):
+  - pagerank()          -- iterative PageRa
+   def _normalize(scores) :: 
+   def pagerank(nodes, adj, damping, iterations, tolerance) :: Iterative PageRank on an undirected adjacency list.
+   def degree_centrality(nodes, adj) :: Raw undirected degree for each node, sorted descending.
+   def connected_components(nodes, adj) :: BFS connected-component labelling.  Returns list of component lists.
+   def _psql_csv(query) :: Execute a read-only query via psql subprocess, return rows as list of lists.
+   def _load_from_graph_edge() :: Load canonical edges from lucidota_go.graph_edge.
+   def _load_from_staging_cooccurrence() :: Build an edge list from proposed_term co-occurrence within the same source_id.
+   def run_mistletoe_scores() :: Compute PageRank, degree centrality, and connected components on live data.
+================================================================================
+model_pool.py 29 LOC defs: 0 classes: 3
+(no module docstring)
+   class ModelLoadError :: 
+   class ModelTier :: 
+   class ModelPool :: 
+     .__init__(self, ram_ceiling_mb) :: 
+     .is_loaded(self, name) :: 
+     ._used(self) :: 
+     .load(self, model) :: 
+     .load_with_eviction(self, model) :: 
+================================================================================
+model_vram_scheduler.py 721 LOC defs: 23 classes: 4
+(no module docstring)
+   def _env_int(name, default) :: 
+   class VramSlotPlan :: 
+     .as_dict(self) :: 
+   class RuntimePreemptionReceipt :: 
+     .as_dict(self) :: 
+   class DualEngineResidencyPlan :: 
+     .as_dict(self) :: 
+   def now_z() :: 
+   def _rel(path) :: 
+   def _append_runtime_receipt(receipt) :: 
+   def gpu_memory() :: 
+   def _file_receipt(path) :: 
+   def plan_dual_engine_residency(payload, state) :: Plan the always-on CPU FairyFuse + GPU Q4 DeepSeek residency envelope.
+   def _int(value, default) :: 
+   def load_lora_manifests(root) :: 
+   def manifest_adapter_paths(manifest) :: Return concrete local GGUF adapter paths advertised by a LoRA manifest.
+   def select_adapters(payload, state) :: 
+   def has_mtime_snapshot_tag(payload, state) :: 
+   def lora_context_token_ceiling(payload, state) :: 
+   def _slot(action, artifact_id, artifact_kind, mb, reason, detail) :: 
+   def plan_lora_preemption(payload, state) :: 
+   def persist_governor_decision(conn, plan) :: 
+   def evict_transient_embedding_context(reason) :: Best-effort memory eviction hook for transient embedding lanes.
+   class EmbeddingFlashEvictionContext :: Context manager for on-demand embedding model residency.
+     .__init__(self, plan) :: 
+================================================================================
+nlms.py 20 LOC defs: 2 classes: 0
+Normalized least mean squares update.
+   def predict(weights, x) :: 
+   def update(weights, x, target, mu, eps) :: 
+================================================================================
+omni_chaotic_sprint.py 230 LOC defs: 4 classes: 1
+LUCIDOTA Chaotic Omni-Front Synthesis Core
+Wires: Seismic Ray-Tracer, Fluidic Triage, and Non-Parametric Triad Text Compilation
+Safeguards: Strict 1536MB DuckDB caps, 7,200 tok/sec Needle throttles, and draft_only gates.
+   def utc_now() :: 
+   def table_exists(conn, schema, table) :: 
+   def safe_fetchall(conn, sql, params) :: Fetch bounded rows in batches; avoids client-side unbounded fetchall.
+   class ChaoticOmniEngine :: 
+     .verify_environment(self) :: 
+     .execute_seismic_ray_trace(self, conn, root_node_uuid) :: 
+     .execute_fluidic_triage_router(self, conn, event_stream) :: 
+     .execute_non_parametric_triad_generator(self, conn) :: 
+     .run_sprint_cycle(self, mock_event_stream) :: 
+   def main() :: 
+================================================================================
+path_signature.py 185 LOC defs: 7 classes: 0
+Path signature and iterated-integral algebra.
+
+S(X)^k_{s,t} = integral_{s<u1<...<uk<t} dX_{u1} (x) ... (x) dX_{uk}
+
+Time-reparametrization invariant. Captures path geometry, not just values.
+Lead-lag transform encodes causality by interleaving (X_t, X_{t-1}) channels.
+
+Mutation class: read_only
+   def lead_lag_transform(path) :: Lead-lag transform: interleave (lead, lag) channels for causality encoding.
+   def signature_level1(path) :: Level-1 signature: total increment vector.
+   def signature_level2(path) :: Level-2 iterated integral tensor.
+   def signature(path, depth) :: Signature up to given depth.
+   def signature_flat(path, depth) :: Flatten all signature terms to a 1D feature vector.
+   def logsig_level2(path) :: Level-2 log-signature: antisymmetric part of S2.
+   def normalize_path(path) :: Translate to origin, scale to unit total-variation length.
+================================================================================
+pathsig_sheaf_restriction.py 131 LOC defs: 10 classes: 1
+This module represents a mathematical fusion of 'hybrid_hybrid_hybrid_sketch_dense_associative_me_m32_s1.py' 
+and 'path_signature.py'. The bridge between the two is the integration of the sheaf 
+structure from the former with the path signature calculations of the latter. 
+Specifically, the sheaf's node values are used as input paths for the path signature 
+calculations, while the path signature results are used to update the restriction maps 
+in the sheaf. The energy function from the former is
+   class Sheaf :: 
+     .__init__(self, node_dims, edges) :: 
+     .set_restriction(self, edge, src_map, dst_map) :: 
+     .set_section(self, node, value) :: 
+   def _softmax(z) :: 
+   def _lse(z) :: 
+   def energy(xi, M, beta) :: 
+   def hybrid_energy(sheaf, query_node, M, beta) :: 
+   def lead_lag_transform(path) :: 
+   def signature_level1(path) :: 
+   def signature_level2(path) :: 
+   def signature(path, depth) :: 
+   def update_restriction(sheaf, edge, path) :: 
+   def hybrid_update(sheaf, query_node, M, path) :: 
+================================================================================
+perceptual_dedupe.py 21 LOC defs: 4 classes: 0
+Perceptual hash-lite dedupe helpers for visual/evidence channels.
+   def compute_dhash(values) :: 
+   def compute_phash(values) :: 
+   def hamming_distance(a, b) :: 
+   def cluster_by_phash(hashes, max_distance) :: 
+================================================================================
+perceptual_rbf_kernel.py 326 LOC defs: 9 classes: 1
+HybridRBFPerceptual – Fusion of `hybrid_rbf_surrogate_tri_algo_conduit_m8_s0.py` and `perceptual_dedupe.py`.
+
+The original RBF surrogate (Parent A) builds a kernel matrix **K** from Euclidean distances
+between feature vectors and solves **K·w = y** for the weights *w*.
+The perceptual‑hash utilities (Parent B) map a numeric vector to a binary hash and
+provide a Hamming distance *d_H* between two hashes.
+
+The mathematical bridge is a **combined kernel** that mixes the Euclidean metric
+used by the 
+   def signal_scores(data, status_code, mime, keyword_hits, structural_links) :: 
+   def compute_phash(values) :: Return a 64‑bit perceptual hash of the numeric vector.
+   def hamming_distance(a, b) :: Hamming distance between two integer hashes.
+   def euclidean(a, b) :: 
+   def combined_kernel(xs, hs, epsilon_e, epsilon_h, bits) :: Build the hybrid kernel matrix K_ij = exp(-ε_e * ||x_i - x_j||² - ε_h * (d_H/bits)²).
+   def solve_linear(A, b) :: Solve A·x = b using Gaussian elimination with partial pivoting.
+   class HybridRBFSurrogate :: RBF surrogate that incorporates perceptual‑hash similarity via the combined kernel.
+     .__init__(self, centers, hashes, weights, epsilon_e, epsilon_h, bits) :: 
+     .predict(self, x, h) :: Predict a scalar using the hybrid kernel.
+   def fit_hybrid(points, values, epsilon_e, epsilon_h, ridge) :: Fit a HybridRBFSurrogate to training data.
+   def hybrid_decide(data, observations, status_code, mime, keyword_hits, structural_links, epsilon_e, epsilon_h, ridge) :: End‑to‑end decision function.
+   def cluster_hashes(data_items, max_distance) :: Compute perceptual hashes for a list of byte strings and cluster them
+================================================================================
+percyphon.py 250 LOC defs: 14 classes: 1
+Percyphon.ai: zero-VRAM procedural entity generator.
+
+Architecture:
+  Slots 1-28   — fixed identity mask (mirrors CKDOG1 soul positions)
+  Slots 29-128 — procedural verbosity expansion (runtime fluid domain slots)
+  Total: 128 xxHash128 coordinate slots per villager scaffold.
+
+Constitutional constraint: emits only `procedural_scaffold_candidate_not_truth`.
+No DB writes. No model calls. No randomness. Pure SHA-256 arithmetic.
+   def _sha256_hex(data) :: 
+   def _xxhash128_int(data) :: 128-bit deterministic hash via xxhash128 (or sha256 fallback).
+   def _uuid_from_sha256(seed) :: 
+   def _slot_name(seed, idx) :: 
+   def _ternary_state(seed, idx, base_offset) :: Per-slot ternary modulation: base_offset ± hash spread → {-1, 0, +1}.
+   def relevance_confidence_bps(seed) :: Deterministic relevance confidence in basis points (0-10000).
+   def concept_expansion(seed, n) :: Generates n semantically adjacent seed strings by hashing variants.
+   def village_curator(village_seeds, top_k) :: Ranks seeds by relevance_confidence_bps descending, returns top_k.
+   def scaffold_log_entry(scaffold, dsn) :: Inserts into lucidota_go.percyphon_scaffold_log.
+   class ProceduralSlot :: 
+     .as_dict(self) :: 
+   def procedural_entity_generator(villagers, psyche_wrath_velocity, psyche_forensic_shield_ratio, fluid_slots) :: 
+   def villager_scaffold(seed) :: 
+   def _matrix_terms(villagers, column_count) :: 
+   def _matrix_row_label(row_index) :: 
+   def procedural_matrix_generator(villagers) :: Deterministic Percyphon matrix snapshot.
+================================================================================
+percyphon_comms_filter.py 316 LOC defs: 6 classes: 0
+percyphon_comms_filter.py — deterministic comms/identity/proxy/burn filter.
+
+Mutation class: read_only
+No DB writes. No model calls. No randomness.
+Pure keyword-set classification over text snippets.
+
+Wires to percyphon_village for villager scaffold enrichment (read-only).
+   def _match_signals(text_lower, signal_defs) :: Return list of signal labels that fired.
+   def _bps_from_hit_count(n) :: Map number of signal hits to a confidence_bps value.
+   def classify_comms_pattern(text) :: Classify a text snippet for comms infrastructure patterns.
+   def classify_batch(texts) :: Batch version of classify_comms_pattern.
+   def enrich_villager(vuuid, text, dsn) :: Read a villager scaffold from percyphon_village, classify text, return
+   def run_smoke_test() :: Run 6 example texts; print classification results and pattern class counts.
+================================================================================
+pheromone.py 68 LOC defs: 10 classes: 0
+Darwinian surface pheromone worker.
+
+Executable lifecycle scaffold: records surface usage/promote/decay signals in
+lucidota_runtime.surface_pheromone. It never mutates canonical graph/state.
+   def ts() :: 
+   def now() :: 
+   def rel(p) :: 
+   def db(a) :: 
+   def _clamp_limit(limit) :: 
+   def write(name, payload) :: 
+   def ensure_schema(cur) :: 
+   def signal(a) :: 
+   def decay(a) :: 
+   def main() :: 
+================================================================================
+physarum_network.py 14 LOC defs: 2 classes: 0
+Flux-based conductance update primitive.
+   def flux(conductance, edge_length, pressure_a, pressure_b, eps) :: 
+   def update_conductance(conductance, q, dt, gain, decay) :: 
+================================================================================
+poikilotherm_schoolfield.py 46 LOC defs: 3 classes: 1
+Schoolfield-Rollinson poikilotherm rate primitive.
+
+Biology origin: temperature-dependent embryo development. LUCIDOTA use: a
+nonlinear activity/admission curve for systems that should move fastest in a
+safe operating band and slow down when too cold/stalled or too hot/overloaded.
+   class SchoolfieldParams :: 
+   def c_to_k(celsius) :: 
+   def developmental_rate(temp_k, params) :: 
+   def normalized_activity(temp_c, low_c, high_c, samples) :: Map an observed operating temperature to a 0..1 activity gate.
+================================================================================
+possum_filter.py 56 LOC defs: 4 classes: 1
+Possum-style local diversity filter.
+
+Suppresses near-duplicate entities that share a category/address signature inside
+a distance threshold, keeping the first/highest-ranked item from the caller's
+ordering.
+   class Entity :: 
+   def haversine_m(a, b) :: 
+   def signature(e) :: 
+   def keep_candidate(candidate, selected, delta_m) :: 
+   def filter_entities(entities, delta_m, sort_by_score) :: 
+================================================================================
+rbf_surrogate.py 63 LOC defs: 5 classes: 1
+Tiny OPOSSUM-style radial-basis surrogate model.
+   def gaussian(r, epsilon) :: 
+   def euclidean(a, b) :: 
+   def solve_linear(a, b) :: 
+   class RBFSurrogate :: 
+     .predict(self, x) :: 
+   def fit(points, values, epsilon, ridge) :: 
+   def grid_search(model, candidates, minimize) :: 
+================================================================================
+rectified_flow.py 353 LOC defs: 7 classes: 0
+Rectified Flow Matching — straight-line generative transport.
+
+Standard diffusion (DDPM) corrupts data along curved, variance-exploding paths,
+requiring hundreds of denoising steps at inference.  Rectified Flow (Liu et al.
+2022) replaces the curved schedule with a straight-line interpolant between source
+and target distributions:
+
+    Z_t = t * X_1 + (1 - t) * X_0,   t in [0, 1]
+
+where X_0 ~ source (noise) and X_1 ~ target (data).  The constant-velocity
+vector field that exactly follows these st
+   def interpolant(x0, x1, t) :: Straight-line interpolant: Z_t = t * x1 + (1 - t) * x0.
+   def flow_target(x0, x1) :: Constant-velocity target for v_theta: simply (x1 - x0).
+   def flow_loss(v_pred, x0, x1) :: MSE between predicted velocity and the straight-line target.
+   def euler_solve(v_fn, x0, steps) :: Euler integration of the learned vector field v_fn from t=0 to t=1.
+   def midpoint_solve(v_fn, x0, steps) :: Heun (improved Euler / midpoint) solver — higher accuracy at same step count.
+   def straightness(trajectory) :: Measure how straight a trajectory is.
+   def sample_t(batch_size, mode) :: Sample t values in [0, 1] for flow matching training.
+================================================================================
+regret_engine.py 19 LOC defs: 2 classes: 2
+Regret-weighted strategy and EV ranking.
+   class MathAction :: 
+   class MathCounterfactual :: 
+   def compute_regret_weighted_strategy(actions, counterfactuals) :: 
+   def rank_actions_by_ev(actions) :: 
+================================================================================
+rete_bandit_gate.py 369 LOC defs: 12 classes: 1
+RETE-style deterministic pruning + bandit/regret routing for Bytewax/Absurd.
+
+Pure local execution only. No network calls. No canonical graph writes.
+   class ReteBanditDecision :: 
+   def stable_hash(obj) :: 
+   def file_type_from_packet(packet) :: 
+   def friction_from_packet(packet) :: 
+   def ontology_set(packet) :: 
+   def valid_algorithms(names) :: 
+   def engine_for_algorithm(algorithm) :: 
+   def parallel_engine_plan(pool, selected_algorithm, packet) :: 
+   def rete_prune(packet) :: 
+   def execute_algorithm(algorithm, packet) :: 
+   def calculate_reward(packet, result, runtime_ms, algorithm) :: 
+   def apply_rete_bandit(packet) :: 
+   def bandit_update_from_decision(decision) :: 
+================================================================================
+rlct_grokking.py 443 LOC defs: 6 classes: 0
+Real Log Canonical Threshold (RLCT) and Grokking -- Singular Learning Theory.
+
+Watanabe's free energy asymptotic:
+    F_n(w) ~ n*L_n(w0) + lambda*log(n) - (m-1)*log(log(n))
+
+lambda is the RLCT: measures geometric degeneracy (singularity) of the loss
+landscape at the true parameter w0.  Lower lambda = more singular geometry =
+simpler internal structure = better generalization.
+
+Grokking is a phase transition: the network crosses a critical dataset size
+n_crit where the singular geometry collapses
+   def bayesian_information_criterion(log_likelihood, n_params, n_samples) :: Standard BIC.
+   def waic_estimate(log_likelihoods_per_sample) :: Widely Applicable Information Criterion (Watanabe 2010).
+   def estimate_rlct_from_losses(train_losses_per_n, n_values) :: Estimate the RLCT lambda from a training-loss curve over dataset sizes.
+   def free_energy_asymptotic(n, L0, lambda_rlct, m) :: Asymptotic Bayesian free energy from Singular Learning Theory.
+   def grokking_threshold(lambda_memorize, lambda_generalize, n_train) :: Find the critical dataset size where generalisation beats memorisation.
+   def activation_pattern_count(W_layers, x_samples) :: Count distinct ReLU activation patterns across samples.
+================================================================================
+rsa_cipher.py 11 LOC defs: 2 classes: 0
+Tiny textbook RSA integer primitive for demos/tests only; not production crypto.
+   def rsa_encrypt(message, e, n) :: 
+   def rsa_decrypt(ciphertext, d, n) :: 
+================================================================================
+runtime_caps.py 56 LOC defs: 4 classes: 0
+Small hot-loop runtime caps shared by LUCIDOTA algo organs.
+
+These helpers are deliberately boring: clamp scalar knobs, cap text/JSON
+surfaces, and reject oversized array-like payloads before prototype algos turn
+into laptop-murder buttons.
+   def clamp_int(x, lo, hi, name) :: 
+   def cap_text(s, limit) :: 
+   def bounded_payload(payload, max_chars) :: 
+   def assert_array_budget() :: 
+================================================================================
+semantic_neighbors.py 12 LOC defs: 4 classes: 0
+In-memory semantic-neighbor enclave.
+   def clear_enclave() :: 
+   def register_document(doc_id, vector) :: 
+   def _cos(a, b) :: 
+   def semantic_neighbors(doc_id, k) :: 
+================================================================================
+serpentina_self_righting.py 43 LOC defs: 4 classes: 1
+Chelydra serpentina self-righting morphology primitive.
+
+Biology origin: shell shape and body mass influence flip time. LUCIDOTA use:
+recovery scoring for toppled workflows: long/flat/high-mass states need stronger
+assistance; compact/spherical states self-recover faster.
+   class Morphology :: 
+   def sphericity_index(length, width, height) :: 
+   def flatness_index(length, width, height) :: 
+   def righting_time_index(m, b, k, neck_lever) :: 
+   def recovery_priority(m, max_index) :: 0..1 priority for scheduler rescue/rollback assistance.
+================================================================================
+shannon_entropy.py 17 LOC defs: 1 classes: 0
+Shannon entropy for observations or probability distributions.
+   def shannon_entropy(observations, is_distribution) :: 
+================================================================================
+shap_attribution.py 96 LOC defs: 5 classes: 0
+SHAP/Shapley attribution mathematics and tree-model helpers.
+
+Algorithm 2: SHAP (SHapley Additive exPlanations)
+
+For feature set F and model value function f_S(x_S), the Shapley value of
+feature j is
+
+    \phi_j = \sum_{S \subseteq F \setminus \{j\}}
+             |S|!(|F|-|S|-1)! / |F|!
+             [f_{S\cup\{j\}}(x_{S\cup\{j\}}) - f_S(x_S)]
+
+The additive explanation model is
+
+    f(x) = \phi_0 + \sum_{j=1}^{|F|} \phi_j
+
+for the model output space being explained. For XGBoost tree ensembles we 
+   def shapley_kernel_weight(subset_size, feature_count) :: 
+   def exact_shapley_value(value_fn, feature_index, feature_count) :: Exact generic Shapley value by enumerating every coalition.
+   def xgboost_tree_shap_tensor(booster, matrix) :: Deterministic TreeSHAP tensor from an XGBoost Booster.
+   def mean_abs_shap_by_feature(shap_tensor, feature_names) :: Aggregate a TreeSHAP contribution tensor into ranked feature importances.
+   def try_shap_tree_explainer(model, matrix) :: Optional shap.TreeExplainer path; returns None if unavailable/incompatible.
+================================================================================
+sheaf_cohomology.py 288 LOC defs: 1 classes: 1
+Cellular sheaf cohomology over undirected graphs.
+
+A cellular sheaf F assigns:
+  - A vector space F(v) = R^{dim_v} to each node v.
+  - A vector space F(e) = R^{dim_e} to each edge e = (u, v).
+  - A restriction map F(u->e) : F(u) -> F(e) for each node-edge incidence.
+
+The coboundary operator delta : C^0 -> C^1 measures local disagreement:
+  delta(s)[e=(u,v)] = F(v->e) s_v - F(u->e) s_u
+
+  C^0 = direct sum of all node spaces (global sections space).
+  C^1 = direct sum of all edge spaces (cochains 
+   class Sheaf :: Cellular sheaf over a graph.
+     .__init__(self, node_dims, edge_list) :: 
+     .set_restriction(self, edge, src_map, dst_map) :: Assign restriction maps for an oriented edge.
+     .set_section(self, node, value) :: Assign a local section to a node.
+     ._edge_dim(self, u, v) :: Return the stalk dimension at edge (u,v).
+     ._c0_layout(self) :: Return ordered node list and cumulative offsets in C^0.
+     ._c1_layout(self) :: Return ordered edge list and cumulative offsets in C^1.
+     .coboundary_operator(self) :: Build the full coboundary matrix delta as a numpy array.
+     .consistency_residual(self) :: Compute delta(s) using current sections.
+     .global_inconsistency(self) :: Return ||delta(s)||^2 as a float.
+     .inconsistent_edges(self, tol) :: Return list of (u, v, residual_norm) for edges with nonzero residual.
+   def identity_sheaf(adj, dim) :: Build a constant-fiber sheaf with identity restriction maps.
+================================================================================
+sparse_wta.py 29 LOC defs: 3 classes: 0
+Sparse winner-take-all tags for high-dimensional similarity.
+   def expand(values, m, salt) :: 
+   def top_k_mask(values, k) :: 
+   def hamming(a, b) :: 
+================================================================================
+ssim.py 20 LOC defs: 1 classes: 0
+Structural similarity index for equal-length grayscale samples.
+   def ssim(x, y, dynamic_range, k1, k2) :: 
+================================================================================
+ssim_vfe.py 357 LOC defs: 9 classes: 0
+Hybrid Ternary‑Router / Variational Free‑Energy (HTR‑VFE)
+
+Parent A: ``hybrid_ternary_router_ssim_m1_s1.py`` – provides a ternary‑router
+that maps an input text to an output text and a structural similarity index
+(SSIM) that quantifies reconstruction quality between the two character streams.
+
+Parent B: ``variational_free_energy.py`` – defines the variational free‑energy
+(F) for Gaussian generative models, together with KL divergence and a gradient
+descent belief‑update.
+
+Mathematical bridge
+---
+   def ssim(x, y, dynamic_range, k1, k2) :: Structural Similarity Index between two 1‑D signals.
+   def kl_gaussian(mu_q, sigma_q, mu_p, sigma_p) :: KL[N(μ_q,σ_q²)‖N(μ_p,σ_p²)] – summed over all dimensions.
+   def free_energy_gaussian(mu_q, sigma_q, mu_p, sigma_p, obs, sigma_obs) :: Variational free energy for a Gaussian generative model.
+   def belief_update(mu_q, sigma_q, obs, A, sigma_obs, eta) :: One gradient‑descent step on free energy w.r.t. μ_q (perception).
+   def _text_to_vector(text) :: Encode a string as a vector of Unicode code points (uint8 range).
+   def hybrid_route_packet(packet) :: Run the ternary router, compute SSIM similarity and the corresponding
+   def hybrid_belief_refine(packet, eta) :: Perform a single perception update on the router's belief (output vector)
+   def evaluate_packet(packet) :: Convenience wrapper returning the key scalar metrics for a packet:
+   def _random_packet() :: Generate a synthetic packet compatible with the ternary router.
+================================================================================
+state_space_duality.py 221 LOC defs: 5 classes: 0
+Mamba-2 / SSD State Space Duality — sequential and parallel forms.
+
+Sequential SSM (time-varying parameters):
+    h_t = A_t h_{t-1} + B_t x_t       # state update
+    y_t = C_t h_t                       # output projection
+
+Duality (semiseparable parallel form):
+    Y = M X
+    M[i, j] = C_i * prod(A_{j+1} .. A_i) * B_j    for i >= j
+    M[i, j] = 0                                     for i < j
+
+M is 1-semiseparable and lower-triangular (causal).
+The parallel form computes the same output as the
+   def ssm_step(h, x, A, B, C) :: Single sequential SSM step.
+   def ssm_sequential(x_seq, A, B, C, h0) :: Run SSM sequentially over a sequence.
+   def semiseparable_matrix(A_seq, B_seq, C_seq) :: Build the (T, T) semiseparable causal matrix.
+   def ssm_parallel(x_seq, A_seq, B_seq, C_seq) :: Parallel semiseparable form: Y = M X.
+   def verify_duality(T, d_state, d_model, tol) :: Generate random SSM params, compare sequential vs parallel outputs.
+================================================================================
+temporal_motifs.py 26 LOC defs: 3 classes: 2
+Temporal session, burst, and motif mining helpers.
+   class BurstSignal :: 
+   class TemporalMotif :: 
+   def sessionize_events(events, gap_seconds) :: 
+   def detect_bursts(events, key) :: 
+   def mine_temporal_motifs(sessions, key, min_support) :: 
+================================================================================
+ternary_lens_audit.py 133 LOC defs: 6 classes: 0
+Offline Ternary Lens Lab audit.
+
+No external network calls. Uses the local vendor manifest plus local path/reference scan.
+   def utc_now() :: 
+   def load_manifest(path) :: 
+   def enforce_fast_path_rule(candidate) :: 
+   def scan_local(root, max_hits) :: 
+   def build_report(manifest, root) :: 
+   def main() :: 
+================================================================================
+ternary_lens_router.py 164 LOC defs: 8 classes: 0
+Tiny ternary Command Envelope Router scaffold for FairyFuse/LUCIDOTA.
+
+No external network calls. No hard-coded DB user. Hardware/BitNet execution is STUB
+until a real FairyFuse/BitNet backend is wired and benchmarked.
+   def utc_now() :: 
+   def payload_hash(raw_command, normalized_intent, context) :: 
+   def stable_primitive_id(raw_command, normalized_intent, context) :: 
+   def ternary_vector(raw_command, normalized_intent, context, dims) :: 
+   def confidence_bps(raw_command, normalized_intent, context) :: 
+   def parse_context(text) :: 
+   def optional_db_schema_check(database_url, lens_key) :: 
+   def main() :: 
+================================================================================
+ternary_router.py 139 LOC defs: 9 classes: 0
+Always-on FairyFuse ternary router.
+
+CPU-bound resident route for LUCIDOTA dual-engine inference.  It keeps the
+FairyFuse backend initialized, memory-maps packed ternary weights when present,
+and exposes status/route/daemon commands for Bytewax and Absurd workers.
+   def now_z() :: 
+   def parse_context(text) :: 
+   def route_packet(packet) :: 
+   def emit_json(obj) :: 
+   def status_cmd(args) :: 
+   def route_cmd(args) :: 
+   def daemon_cmd(args) :: 
+   def build_parser() :: 
+   def main(argv) :: 
+================================================================================
+thanatosis.py 35 LOC defs: 3 classes: 1
+Thanatosis / simulated-annealing dormancy primitives.
+   def acceptance_probability(delta_e, temperature) :: 
+   def cooling_temperature(k, t0, alpha) :: 
+   class DormancyDecision :: 
+   def decide(delta_e, k, t0, alpha, dormancy_floor, seed) :: 
+================================================================================
+tri_algo_conduit.py 136 LOC defs: 5 classes: 1
+Tri-algo conduit: passive monitor -> Hoeffding gate -> self-righting recovery.
+
+Pure resource-efficiency primitive for capture/ingress nodes. It keeps heavy
+work dormant until a signal is statistically worth a burst, then supplies a
+recovery score for quickly shedding malformed/heavy payloads back to standby.
+   class ConduitDecision :: 
+   def _byte_entropy(data, sample) :: 
+   def signal_scores(data, status_code, mime, keyword_hits, structural_links) :: Return bounded (signal, noise) scores for an ingress candidate.
+   def recovery_from_payload(data, max_bytes, parse_error) :: Serpentina-style state complexity score for fast recovery priority.
+   def decide(data, observations, status_code, mime, keyword_hits, structural_links, max_bytes, delta, range_r, tie_threshold, standby_temperature, parse_error) :: Decide whether to stay dormant, burst, or recover.
+   def decide_path(path, observations, status_code, mime, keyword_hits, structural_links, max_bytes, sample_bytes) :: Decide from a filesystem path using stat + bounded sample only.
+================================================================================
+tropical_map_belief.py 333 LOC defs: 13 classes: 0
+Hybrid tropical‑Bayesian tree algorithm.
+
+Parents
+-------
+* tropical_maxplus.py – defines the max‑plus semiring (⊕ = max, ⊗ = +) and
+  matrix/polynomial utilities.
+* hybrid_hybrid_minimum_cost__hybrid_decision_hygi_m7_s0.py – builds Euclidean
+  tree metrics, performs Bayesian updates and computes Shannon‑entropy based
+  decision scores.
+
+Mathematical bridge
+-------------------
+Probabilities are handled in log‑space.  In log‑space a product of probabilities
+becomes an ordinary addition, which is 
+   def t_add(x, y) :: Tropical addition (⊕): max(x, y). Broadcasts.
+   def t_mul(x, y) :: Tropical multiplication (⊗): x + y. Broadcasts.
+   def t_matmul(A, B) :: Tropical matrix multiplication.
+   def t_polyval(coeffs, x) :: Evaluate a tropical polynomial p(x) = max_i (coeffs[i] + i * x).
+   def length(a, b) :: Euclidean distance between two points.
+   def tree_metrics(nodes, edges, root) :: Build adjacency, compute Euclidean edge lengths and root‑to‑node distances.
+   def bayes_marginal(prior, likelihood, false_positive) :: Exact marginal: P(E) = L·p + FP·(1‑p)
+   def bayes_update(prior, likelihood, marginal) :: Exact posterior: P(H|E) = L·p / P(E)
+   def shannon_entropy(p) :: Standard Shannon entropy H(p) = -∑ p log p (base e).
+   def log_to_prob(log_vals) :: Convert log‑probabilities to ordinary probabilities, normalising.
+   def tropical_bayes_update_log(prior_log, likelihood_log, false_pos_log) :: Perform a Bayesian update in log‑space using tropical primitives.
+   def tropical_tree_propagation(nodes, edges, root, init_log_belief) :: Propagate log‑beliefs from ``root`` through the tree using tropical matrix
+   def hybrid_decision_score(nodes, edges, root, prior, likelihood, false_positive) :: Compute a decision‑hygiene score that blends:
+================================================================================
+tropical_maxplus.py 307 LOC defs: 8 classes: 0
+Tropical max-plus algebra for LUCIDOTA.
+
+Semiring: x ⊕ y = max(x, y),  x ⊗ y = x + y.
+Additive identity (tropical zero): -∞.
+Multiplicative identity (tropical one): 0.
+
+Core equivalence exploited here:
+  ReLU(Wx + b) = tropical polynomial in x
+  → ReLU networks ARE tropical rational functions (exact, not metaphor).
+  → Tropical polynomial = piecewise-linear convex function.
+  → Region boundaries = decision/activation boundaries of the network.
+
+All functions use -np.inf as tropical zero. Numpy o
+   def t_add(x, y) :: Tropical addition: max(x, y). Broadcasts.
+   def t_mul(x, y) :: Tropical multiplication: x + y. Broadcasts.
+   def t_matmul(A, B) :: Tropical matrix multiply.
+   def t_polyval(coeffs, x) :: Evaluate a tropical polynomial at x.
+   def relu_layer_to_tropical(W, b) :: Convert a single ReLU layer  y = ReLU(W x + b)  to tropical form.
+   def tropical_network_eval(x, layers) :: Evaluate a list of (W_trop, b_trop) ReLU layers tropically.
+   def find_linear_regions(W, b, x_range) :: Find breakpoints of a single tropical (ReLU) layer for scalar input.
+   def verify_output_bound(layers, x_min, x_max, y_bound) :: Verify output <= y_bound for all x in [x_min, x_max] analytically.
+================================================================================
+ttt_linear.py 192 LOC defs: 6 classes: 0
+Test-Time Training with Linear Hidden States (TTT-Linear).
+
+Core recurrence:
+
+    W_t = W_{t-1} - eta * grad_W loss(W_{t-1}, x_t)
+    h_t = W_t x_t
+
+The hidden state is not a vector. It is a weight matrix. On every new input
+token, the network executes one gradient descent step before producing output.
+The model literally rewrites its synaptic weights during inference. Training
+never stops.
+
+This is the opposite of a KV cache. A KV cache stores all past tokens
+explicitly and looks them up at que
+   def init_ttt(d_in, d_out, scale, seed) :: Initialize W shape (d_out, d_in).
+   def ttt_loss(W, x, target) :: Self-supervised loss for TTT.
+   def ttt_grad(W, x, target) :: Gradient of ttt_loss w.r.t. W.
+   def ttt_step(W, x, eta, target) :: One TTT weight update: W_new = W - eta * grad_W loss(W, x).
+   def ttt_forward(W, x, eta) :: Full TTT forward pass for one token.
+   def ttt_sequence(x_seq, W0, eta, d_model) :: Process a full token sequence through TTT-Linear.
+================================================================================
+variational_free_energy.py 413 LOC defs: 5 classes: 0
+Variational Free Energy — Active Inference / Free Energy Principle.
+
+F = E_{q(s)}[ln q(s) - ln p(o,s)]
+  = KL[q(s) || p(s|o)] - ln p(o)
+
+F is always an upper bound on surprise (-ln p(o)).
+
+Minimizing F tightens two screws simultaneously:
+  - UPDATE BELIEFS (perception): move q(s) toward the true posterior p(s|o).
+    The gap KL[q || p(s|o)] shrinks. The agent becomes less wrong about the world.
+  - ALTER THE WORLD (action): change o until p(o|s) matches q's predictions.
+    Surprise -ln p(o) shr
+   def kl_gaussian(mu_q, sigma_q, mu_p, sigma_p) :: KL divergence KL[N(mu_q, sigma_q^2) || N(mu_p, sigma_p^2)].
+   def free_energy_gaussian(mu_q, sigma_q, mu_p_s, sigma_p_s, obs, sigma_obs) :: Variational free energy for a Gaussian generative model.
+   def belief_update(mu_q, sigma_q, obs, A, sigma_obs, eta) :: Gradient descent step on F w.r.t. mu_q (perception update).
+   def active_inference_step(mu_q, sigma_q, obs, A, sigma_obs, world_fn, eta_belief, eta_action) :: One full active inference step: update beliefs AND compute action gradient.
+   def precision_weighted_update(predictions, obs_list, precisions) :: Hierarchical precision-weighted prediction error minimization.
+================================================================================
+voronoi_partition.py 22 LOC defs: 3 classes: 0
+Small Voronoi assignment helpers for space partitioning.
+   def distance(a, b) :: 
+   def nearest(point, seeds) :: 
+   def assign(points, seeds) :: 
+================================================================================
+workshare_allocator.py 83 LOC defs: 3 classes: 0
+Deterministic Project 2501 workshare math.
+
+Pure allocator: scripts own receipts/DB/queue writes. No model calls.
+   def _pct(value) :: 
+   def allocate_workshare() :: 
+   def summarize_savings() :: 
+================================================================================
+xgboost_objective.py 117 LOC defs: 5 classes: 1
+XGBoost objective mathematics and a small sklearn-compatible wrapper.
+
+Algorithm 1: eXtreme Gradient Boosting (XGBoost)
+
+Ensemble prediction after t rounds:
+    \hat y_i^{(t)} = \hat y_i^{(t-1)} + f_t(x_i),    f_t \in \mathcal{F}
+
+Regularized objective:
+    Obj^{(t)} = \sum_i l(y_i, \hat y_i^{(t-1)} + f_t(x_i)) + \Omega(f_t)
+
+Second-order Taylor approximation used to select the next tree:
+    Obj^{(t)} \approx \sum_i [g_i f_t(x_i) + 1/2 h_i f_t(x_i)^2] + \Omega(f_t)
+
+where
+    g_i = \partial_{\h
+   def sigmoid(margin) :: 
+   def binary_logistic_grad_hess(y_true, margin) :: First and second gradients for binary logistic loss in margin space.
+   def optimal_leaf_weight(gradient_sum, hessian_sum, reg_lambda) :: 
+   def split_gain(left_gradient, left_hessian, right_gradient, right_hessian) :: 
+   class XGBoostConfig :: 
+   def build_xgb_classifier(num_class, config) :: Return an XGBClassifier using the objective above.
+================================================================================
+distilled/clifford_voronoi.py 302 LOC defs: 12 classes: 1
+Hybrid module combining geometric algebra (geometric_product.py) and
+Voronoi partitioning (voronoi_partition.py).
+
+Mathematical bridge:
+- A 2‑D point (x, y) is represented as a grade‑1 multivector
+  **p = x·e₁ + y·e₂** in the Euclidean Clifford algebra Cl(2,0).
+- The Euclidean squared distance between two points a and b is the scalar
+  part of the inner product ⟨a‑b, a‑b⟩, i.e. `(a - b).inner(b - a).scalar_part()`.
+- Voronoi assignment can therefore be performed by comparing these scalar
+  dista
+   def _blade_sign(indices) :: Return (sorted_blade, sign) after bubble‑sorting index list.
+   def _multiply_blades(blade_a, blade_b) :: Multiply two basis blades, returning (result_blade, sign).
+   class Multivector :: Element of Cl(n,0) represented as a sum of basis blades.
+     .__init__(self, components, n) :: 
+     .grade(self, k) :: 
+     .scalar_part(self) :: 
+     .__repr__(self) :: 
+     .__add__(self, other) :: 
+     .__sub__(self, other) :: 
+     .__mul__(self, other) :: 
+     .__rmul__(self, scalar) :: 
+     .__neg__(self) :: 
+   def geometric_product(a, b) :: Full Clifford product a*b.
+   def inner_product(a, b) :: Symmetric inner product (ab + ba)/2.
+   def outer_product(a, b) :: Antisymmetric wedge product (ab - ba)/2.
+   def reverse(a) :: Reverse of a multivector: sign flip for grades k where k%4 in {2,3}.
+   def point_to_mv(p) :: Convert a 2‑D Euclidean point to a grade‑1 multivector in Cl(2,0).
+   def mv_to_point(mv) :: Extract (x, y) coordinates from a grade‑1 multivector.
+   def mv_distance(a, b) :: Euclidean distance between two points using geometric‑algebra inner product.
+   def nearest_mv(point, seeds) :: Index of the nearest seed to *point* using multivector distances.
+   def voronoi_partition_mv(points, seeds) :: Assign each point to the region of its nearest seed using GA distances.
+   def rotate_toward(v, target, angle) :: Rotate vector *v* toward *target* by *angle* (radians) using a rotor.
+================================================================================
+distilled/entropic_bayes_damper.py 361 LOC defs: 8 classes: 2
+Hybrid Bayesian‑Entropy Pruning Module.
+Parents:
+- hybrid_bayes_claim_kernel_hybrid_ternary_lens__m26_s2.py (Bayesian update with
+  classification‑weighted pruning).
+- hybrid_hybrid_decision_hygi_decreasing_pruning_m17_s1.py (Shannon‑entropy
+  feature extraction + decreasing‑rate pruning schedule).
+
+Mathematical Bridge:
+For each piece of evidence *e* we compute three scalars:
+1. **w_c** – the normalised classification weight derived from the audit
+   manifest (parent A).
+2. **H(e)** – the Shanno
+   class MathEvidence :: A single piece of evidence.
+   class MathHypothesis :: A hypothesis about a claim.
+   def extract_features(text) :: Return a Counter mapping feature family names to occurrence counts in *text*.
+   def shannon_entropy(counter) :: Shannon entropy of a discrete distribution given by *counter*.
+   def normalised_entropy(counter) :: Normalised entropy in [0,1].
+   def classification_weights(evidences) :: Compute normalised weights w_c for each classification label.
+   def pruning_probability(t, lam, alpha) :: Time‑decaying pruning probability p(t) = min(1, λ·exp(−α·t)).
+   def hybrid_likelihood(raw_likelihood, t, classification_weight, entropy_factor, lam, alpha) :: Apply the hybrid damping factor:
+   def bayesian_update(hypothesis, evidence, raw_likelihood, t, class_weights, lam, alpha) :: Return a new hypothesis with posterior updated using the hybrid likelihood.
+   def process_evidence_sequence(evidences, hypothesis_id, prior, lam, alpha, seed) :: Process *evidences* in chronological order (according to .timestamp) and
+================================================================================
+distilled/ga_ttt_rotor.py 356 LOC defs: 12 classes: 1
+Hybrid GA‑TTT VRAM Scheduler.
+
+Parents:
+- geometric_product.py (Clifford geometric product on multivectors)
+- hybrid_model_vram_scheduler_ttt_linear_m11_s1.py (TTT‑Linear model + VRAM scheduler)
+
+Mathematical bridge:
+Both parents rely on a bilinear map.  In Clifford algebra the geometric
+product `a * b` is bilinear and, when restricted to grade‑1 blades, is
+exactly the matrix‑vector multiplication `A @ x`.  We therefore embed the
+TTT‑Linear weight matrix `W` in a GA‑rotor `R`.  Each input vector
+   def _blade_sign(indices) :: Return (sorted_blade, sign) after bubble‑sorting index list.
+   def _multiply_blades(blade_a, blade_b) :: Multiply two basis blades (frozenset of indices).
+   class Multivector :: Clifford multivector represented as a dict {blade: coeff}.
+     .__init__(self, components, n) :: 
+     .grade(self, k) :: 
+     .scalar_part(self) :: 
+     .__repr__(self) :: 
+     .__add__(self, other) :: 
+     .__sub__(self, other) :: 
+     .__neg__(self) :: 
+     .__mul__(self, other) :: 
+   def geometric_product(a, b) :: Full Clifford (geometric) product.
+   def reverse(a) :: Reverse (grade involution).
+   def outer_product(a, b) :: Wedge product a ∧ b = (ab - ba)/2.
+   def vector_to_mv(v, n) :: Convert a Euclidean vector to a grade‑1 multivector.
+   def mv_to_vector(mv) :: Extract the grade‑1 part of a multivector as a NumPy array.
+   def plan_dual_engine_residency(payload, state, include_gpu) :: Simple VRAM budget decision.
+   def gpu_memory() :: Placeholder for GPU memory query.
+   def apply_rotor(R, x) :: Rotate Euclidean vector `x` by rotor `R` using the sandwich product.
+   def ttt_ga_forward(W, R, x, eta_w, eta_r) :: One hybrid step.
+   def hybrid_ttt_ga_vram(x_seq, W0, R0, eta_w, eta_r, d_model) :: Process a token sequence with the hybrid GA‑TTT + VRAM scheduler.
+================================================================================
+distilled/hoeffding_gini_split.py 259 LOC defs: 9 classes: 2
+Hybrid Hoeffding‑Gini module.
+
+This file merges two classic stream‑learning components:
+
+* **Hoeffding bound** (from ``hoeffding_tree.py``) – a concentration
+  inequality that yields a confidence radius ``ε`` for the difference
+  between two statistics after observing ``n`` examples.
+* **Gini coefficient / impurity** (from ``gini_coefficient.py``) – a
+  measure of inequality that, in classification, is used as an impurity
+  metric.  The reduction in Gini impurity produced by a candidate split
+  
+   def hoeffding_bound(r, delta, n) :: Return the Hoeffding bound ε for range ``r``, confidence ``1‑δ`` and
+   class SplitDecision :: Result of a Hoeffding‑Gini split test.
+   def gini_coefficient(values) :: Compute the Gini inequality coefficient for a non‑negative iterable.
+   def gini_impurity(labels) :: Gini impurity of a categorical label distribution.
+   def _to_counts(labels_or_counts) :: 
+   def gini_gain(parent_labels, left_labels, right_labels) :: Reduction in Gini impurity obtained by splitting ``parent`` into
+   def _gini_impurity_from_counts(counts, total) :: 
+   def should_split_hybrid(gains, delta, n, tie_threshold) :: Apply Hoeffding’s bound to a list of Gini gains.
+   class StreamingNode :: A minimal streaming decision node that tracks class counts and
+     .__init__(self, delta, tie_threshold) :: 
+     .update(self, features, label) :: Ingest a single instance.
+     .evaluate_splits(self) :: Compute Gini gains for all observed binary features and decide
+   def _synthetic_stream(num_instances, num_features, num_classes) :: Yield random binary feature dictionaries and class labels.
+   def main() :: 
+================================================================================
+distilled/pathsig_sheaf_restriction.py 131 LOC defs: 10 classes: 1
+This module represents a mathematical fusion of 'hybrid_hybrid_hybrid_sketch_dense_associative_me_m32_s1.py' 
+and 'path_signature.py'. The bridge between the two is the integration of the sheaf 
+structure from the former with the path signature calculations of the latter. 
+Specifically, the sheaf's node values are used as input paths for the path signature 
+calculations, while the path signature results are used to update the restriction maps 
+in the sheaf. The energy function from the former is
+   class Sheaf :: 
+     .__init__(self, node_dims, edges) :: 
+     .set_restriction(self, edge, src_map, dst_map) :: 
+     .set_section(self, node, value) :: 
+   def _softmax(z) :: 
+   def _lse(z) :: 
+   def energy(xi, M, beta) :: 
+   def hybrid_energy(sheaf, query_node, M, beta) :: 
+   def lead_lag_transform(path) :: 
+   def signature_level1(path) :: 
+   def signature_level2(path) :: 
+   def signature(path, depth) :: 
+   def update_restriction(sheaf, edge, path) :: 
+   def hybrid_update(sheaf, query_node, M, path) :: 
+================================================================================
+distilled/perceptual_rbf_kernel.py 326 LOC defs: 9 classes: 1
+HybridRBFPerceptual – Fusion of `hybrid_rbf_surrogate_tri_algo_conduit_m8_s0.py` and `perceptual_dedupe.py`.
+
+The original RBF surrogate (Parent A) builds a kernel matrix **K** from Euclidean distances
+between feature vectors and solves **K·w = y** for the weights *w*.
+The perceptual‑hash utilities (Parent B) map a numeric vector to a binary hash and
+provide a Hamming distance *d_H* between two hashes.
+
+The mathematical bridge is a **combined kernel** that mixes the Euclidean metric
+used by the 
+   def signal_scores(data, status_code, mime, keyword_hits, structural_links) :: 
+   def compute_phash(values) :: Return a 64‑bit perceptual hash of the numeric vector.
+   def hamming_distance(a, b) :: Hamming distance between two integer hashes.
+   def euclidean(a, b) :: 
+   def combined_kernel(xs, hs, epsilon_e, epsilon_h, bits) :: Build the hybrid kernel matrix K_ij = exp(-ε_e * ||x_i - x_j||² - ε_h * (d_H/bits)²).
+   def solve_linear(A, b) :: Solve A·x = b using Gaussian elimination with partial pivoting.
+   class HybridRBFSurrogate :: RBF surrogate that incorporates perceptual‑hash similarity via the combined kernel.
+     .__init__(self, centers, hashes, weights, epsilon_e, epsilon_h, bits) :: 
+     .predict(self, x, h) :: Predict a scalar using the hybrid kernel.
+   def fit_hybrid(points, values, epsilon_e, epsilon_h, ridge) :: Fit a HybridRBFSurrogate to training data.
+   def hybrid_decide(data, observations, status_code, mime, keyword_hits, structural_links, epsilon_e, epsilon_h, ridge) :: End‑to‑end decision function.
+   def cluster_hashes(data_items, max_distance) :: Compute perceptual hashes for a list of byte strings and cluster them
+================================================================================
+distilled/tropical_map_belief.py 333 LOC defs: 13 classes: 0
+Hybrid tropical‑Bayesian tree algorithm.
+
+Parents
+-------
+* tropical_maxplus.py – defines the max‑plus semiring (⊕ = max, ⊗ = +) and
+  matrix/polynomial utilities.
+* hybrid_hybrid_minimum_cost__hybrid_decision_hygi_m7_s0.py – builds Euclidean
+  tree metrics, performs Bayesian updates and computes Shannon‑entropy based
+  decision scores.
+
+Mathematical bridge
+-------------------
+Probabilities are handled in log‑space.  In log‑space a product of probabilities
+becomes an ordinary addition, which is 
+   def t_add(x, y) :: Tropical addition (⊕): max(x, y). Broadcasts.
+   def t_mul(x, y) :: Tropical multiplication (⊗): x + y. Broadcasts.
+   def t_matmul(A, B) :: Tropical matrix multiplication.
+   def t_polyval(coeffs, x) :: Evaluate a tropical polynomial p(x) = max_i (coeffs[i] + i * x).
+   def length(a, b) :: Euclidean distance between two points.
+   def tree_metrics(nodes, edges, root) :: Build adjacency, compute Euclidean edge lengths and root‑to‑node distances.
+   def bayes_marginal(prior, likelihood, false_positive) :: Exact marginal: P(E) = L·p + FP·(1‑p)
+   def bayes_update(prior, likelihood, marginal) :: Exact posterior: P(H|E) = L·p / P(E)
+   def shannon_entropy(p) :: Standard Shannon entropy H(p) = -∑ p log p (base e).
+   def log_to_prob(log_vals) :: Convert log‑probabilities to ordinary probabilities, normalising.
+   def tropical_bayes_update_log(prior_log, likelihood_log, false_pos_log) :: Perform a Bayesian update in log‑space using tropical primitives.
+   def tropical_tree_propagation(nodes, edges, root, init_log_belief) :: Propagate log‑beliefs from ``root`` through the tree using tropical matrix
+   def hybrid_decision_score(nodes, edges, root, prior, likelihood, false_positive) :: Compute a decision‑hygiene score that blends:

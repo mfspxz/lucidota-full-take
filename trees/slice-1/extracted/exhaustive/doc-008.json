@@ -1,0 +1,178 @@
+{
+ "doc": "doc-008",
+ "url": "https://europe.kioxia.com/en-europe/business/news/2026/20260316-1.html",
+ "original_file": "doc-008.txt",
+ "sha256": "6b6e703abde73acab179a899ad649fc993b385fb831b0df98ec67d7cf73a7236",
+ "bytes": 11846,
+ "lines_read": 543,
+ "read_status": "full",
+ "nodes": {
+  "entities": [
+   {
+    "name": "KIOXIA AiSAQ",
+    "type": "technology",
+    "span": "Announcement"
+   },
+   {
+    "name": "NVIDIA cuVS",
+    "type": "library",
+    "span": "Announcement"
+   },
+   {
+    "name": "NVIDIA Hopper GPU",
+    "type": "hardware",
+    "span": "Index build time"
+   },
+   {
+    "name": "Milvus",
+    "type": "system",
+    "span": "Scalability statement"
+   },
+   {
+    "name": "RAG",
+    "type": "application",
+    "span": "Announcement"
+   },
+   {
+    "name": "Jason Hardy",
+    "type": "person",
+    "span": "NVIDIA quote"
+   },
+   {
+    "name": "Axel Stoermann",
+    "type": "person",
+    "span": "CTO quote"
+   },
+   {
+    "name": "KIOXIA Europe GmbH",
+    "type": "org",
+    "span": "Announcement"
+   },
+   {
+    "name": "KIOXIA Corporation",
+    "type": "org",
+    "span": "About KIOXIA"
+   },
+   {
+    "name": "BiCS FLASH",
+    "type": "technology",
+    "span": "About KIOXIA"
+   }
+  ],
+  "assertions": [
+   {
+    "claim": "KIOXIA demonstrated high-dimensional vector search scaling to 4.8 billion vectors of 1024 dimensions on a single server with open-source AiSAQ approximate nearest neighbor search",
+    "polarity": "support",
+    "span": "Announcement"
+   },
+   {
+    "claim": "GPU acceleration via NVIDIA cuVS gave up to 20x improvement in AiSAQ index build time: 28.4 days on CPU down to 1.4 days on four NVIDIA Hopper GPUs",
+    "polarity": "support",
+    "span": "Index build time"
+   },
+   {
+    "claim": "End-to-end build time improved up to 7.8x, from 31 days to 4 days; the headline 7.8x and body 20x figures are distinct metrics (end-to-end vs index build)",
+    "polarity": "support",
+    "span": "Index build time"
+   },
+   {
+    "claim": "Benchmark processed 19.66 TB of vector data; results may vary with host device, read/write conditions, and data sizes",
+    "polarity": "support",
+    "span": "Notes"
+   },
+   {
+    "claim": "AiSAQ enables vector search directly from SSDs with reduced DRAM usage, addressing RAG scalability as DRAM becomes impractical even at billion scale",
+    "polarity": "support",
+    "span": "AiSAQ background"
+   },
+   {
+    "claim": "AiSAQ uses a Global Index algorithm combining hybrid clustering and graph search, with tuning to balance performance and high-volume scalability",
+    "polarity": "support",
+    "span": "AiSAQ background"
+   },
+   {
+    "claim": "AiSAQ suits both multi-tenant environments and large-scale monolithic index deployments",
+    "polarity": "support",
+    "span": "AiSAQ background"
+   },
+   {
+    "claim": "Demonstration exceeded RAG application latency requirements using a single query server in a Milvus vector database environment",
+    "polarity": "support",
+    "span": "Scalability statement"
+   },
+   {
+    "claim": "Continued development targets larger deployments beyond 4.8 billion vectors and toward trillion-vector scale",
+    "polarity": "support",
+    "span": "Forward commitment"
+   },
+   {
+    "claim": "AiSAQ was first announced in the prior year (2025); the release is dated 16 March 2026, Düsseldorf",
+    "polarity": "support",
+    "span": "AiSAQ background"
+   }
+  ],
+  "relations": [
+   {
+    "args": [
+     "KIOXIA AiSAQ",
+     "SSDs"
+    ],
+    "predicate": "SEARCHES_DIRECTLY_FROM",
+    "span": "AiSAQ background"
+   },
+   {
+    "args": [
+     "NVIDIA cuVS",
+     "index build"
+    ],
+    "predicate": "ACCELERATES",
+    "span": "Announcement"
+   },
+   {
+    "args": [
+     "KIOXIA AiSAQ",
+     "hybrid clustering"
+    ],
+    "predicate": "COMBINES_WITH_GRAPH_SEARCH",
+    "span": "AiSAQ background"
+   },
+   {
+    "args": [
+     "KIOXIA",
+     "4.8 billion vectors"
+    ],
+    "predicate": "DEMONSTRATES_ON_SINGLE_SERVER",
+    "span": "Announcement"
+   },
+   {
+    "args": [
+     "KIOXIA AiSAQ",
+     "DRAM usage"
+    ],
+    "predicate": "REDUCES",
+    "span": "AiSAQ background"
+   },
+   {
+    "args": [
+     "KIOXIA AiSAQ",
+     "RAG"
+    ],
+    "predicate": "ENABLES_AT_SCALE",
+    "span": "Announcement"
+   }
+  ],
+  "contradictions": []
+ },
+ "sections_covered": [
+  "Headline and announcement",
+  "Index build time",
+  "Scalability statement",
+  "NVIDIA quote",
+  "AiSAQ background",
+  "CTO quote",
+  "Forward commitment",
+  "Notes",
+  "About KIOXIA"
+ ],
+ "note": "Exhaustive read of all 543 render lines. Roughly 430 lines of site navigation, product menus, country selectors, and footer yielded no nodes: site chrome only. Contradictions empty: vendor press release with a single voice and no competing claims. All performance figures are vendor benchmark claims with the source's own vary-by-conditions caveat."
+}

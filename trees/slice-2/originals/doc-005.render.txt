@@ -1,0 +1,186 @@
+Computer Science > Machine Learning
+
+arXiv:2206.13223 (cs)
+
+[Submitted on 24 Jun 2022]
+
+Title:MultiSAGE: a multiplex embedding algorithm for inter-layer link prediction
+
+Authors:Luca Gallo, Vito Latora, Alfredo Pulvirenti
+
+View a PDF of the paper titled MultiSAGE: a multiplex embedding algorithm for inter-layer link prediction, by Luca Gallo and Vito Latora and Alfredo Pulvirenti
+
+View PDF HTML (experimental)
+
+Abstract:Research on graph representation learning has received great attention in recent years. However, most of the studies so far have focused on the embedding of single-layer graphs. The few studies dealing with the problem of representation learning of multilayer structures rely on the strong hypothesis that the inter-layer links are known, and this limits the range of possible applications. Here we propose MultiSAGE, a generalization of the GraphSAGE algorithm that allows to embed multiplex networks. We show that MultiSAGE is capable to reconstruct both the intra-layer and the inter-layer connectivity, outperforming GraphSAGE, which has been designed for simple graphs. Next, through a comprehensive experimental analysis, we shed light also on the performance of the embedding, both in simple and in multiplex networks, showing that either the density of the graph or the randomness of the links strongly influences the quality of the embedding.
+
+Subjects:
+
+Machine Learning (cs.LG); Discrete Mathematics (cs.DM); Social and Information Networks (cs.SI); Physics and Society (physics.soc-ph)
+
+Cite as:
+
+arXiv:2206.13223 [cs.LG]
+
+(or arXiv:2206.13223v1 [cs.LG] for this version)
+
+https://doi.org/10.48550/arXiv.2206.13223
+
+Focus to learn more
+
+arXiv-issued DOI via DataCite
+
+Submission history
+
+From: Luca Gallo [view email] [v1] Fri, 24 Jun 2022 08:50:55 UTC (2,383 KB)
+
+Full-text links:
+
+Access Paper:
+
+View a PDF of the paper titled MultiSAGE: a multiplex embedding algorithm for inter-layer link prediction, by Luca Gallo and Vito Latora and Alfredo Pulvirenti
+
+- View PDF
+
+- HTML (experimental)
+
+- TeX Source
+
+view license
+
+Additional Features
+
+- Audio Summary
+
+Current browse context:
+
+cs.LG
+
+< prev | next >
+
+new | recent | 2022-06
+
+Change to browse by:
+
+cs cs.DM cs.SI physics physics.soc-ph
+
+References & Citations
+
+- SciX
+
+- Google Scholar
+
+- Semantic Scholar
+
+export BibTeX citation
+
+Loading...
+
+BibTeX formatted citation
+
+loading...
+
+Data provided by:
+
+Bookmark
+
+Bibliographic Tools
+
+Bibliographic and Citation Tools
+
+Bibliographic Explorer Toggle
+
+Bibliographic Explorer (What is the Explorer?)
+
+Connected Papers Toggle
+
+Connected Papers (What is Connected Papers?)
+
+Litmaps Toggle
+
+Litmaps (What is Litmaps?)
+
+scite.ai Toggle
+
+scite Smart Citations (What are Smart Citations?)
+
+Code, Data, Media
+
+Code, Data and Media Associated with this Article
+
+alphaXiv Toggle
+
+alphaXiv (What is alphaXiv?)
+
+Links to Code Toggle
+
+CatalyzeX Code Finder for Papers (What is CatalyzeX?)
+
+DagsHub Toggle
+
+DagsHub (What is DagsHub?)
+
+GotitPub Toggle
+
+Gotit.pub (What is GotitPub?)
+
+Huggingface Toggle
+
+Hugging Face (What is Huggingface?)
+
+ScienceCast Toggle
+
+ScienceCast (What is ScienceCast?)
+
+Demos
+
+Demos
+
+Replicate Toggle
+
+Replicate (What is Replicate?)
+
+Spaces Toggle
+
+Hugging Face Spaces (What is Spaces?)
+
+Spaces Toggle
+
+TXYZ.AI (What is TXYZ.AI?)
+
+Related Papers
+
+Recommenders and Search Tools
+
+Link to Influence Flower
+
+Influence Flower (What are Influence Flowers?)
+
+Core recommender toggle
+
+CORE Recommender (What is CORE?)
+
+IArxiv recommender toggle
+
+IArxiv Recommender (What is IArxiv?)
+
+- Author
+
+- Venue
+
+- Institution
+
+- Topic
+
+About arXivLabs
+
+arXivLabs: experimental projects with community collaborators
+
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+
+Have an idea for a project that will add value for arXiv's community? Learn more about arXivLabs.
+
+Which authors of this paper are endorsers? | Disable MathJax (What is MathJax?)
+

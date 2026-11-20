@@ -1,0 +1,32 @@
+[
+  {
+    "task_kind": "generation",
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "rationale": "DeepSeek first for generation: paid priority resource"
+  },
+  {
+    "task_kind": "critique",
+    "provider": "gemini-via-ai-router",
+    "model": "gemini-2.5-flash",
+    "rationale": "critique through Gemini via ai-router"
+  },
+  {
+    "task_kind": "volume",
+    "provider": "groq",
+    "model": "groq-volume-lane",
+    "rationale": "Groq for volume work by standing order"
+  },
+  {
+    "task_kind": "compute_heavy",
+    "provider": "nvidia",
+    "model": "nvidia-nim-lane",
+    "rationale": "NVIDIA at quota for compute-heavy work"
+  },
+  {
+    "task_kind": "verification",
+    "provider": "muse",
+    "model": "muse-spark",
+    "rationale": "Muse orchestrates and verifies; never delegated to the generator"
+  }
+]

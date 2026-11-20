@@ -1,0 +1,8 @@
+{
+  "baseline_mean": 3.0,
+  "baseline_sd": 0.0,
+  "frequency_unusual": false,
+  "note": "frequency only; never semantic truth",
+  "observed": 3,
+  "z": 0.0
+}

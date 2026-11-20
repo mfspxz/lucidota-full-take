@@ -1,0 +1,172 @@
+{
+ "doc": "doc-005",
+ "url": "http://arxiv.org/abs/2206.13223",
+ "original_file": "doc-005.txt",
+ "sha256": "94f4f125158b450474bf2286659bb3797ed0b6421d1f58b73a56c1effda8262d",
+ "bytes": 42320,
+ "lines_read": 186,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "MultiSAGE",
+   "entity_type": "algorithm",
+   "span": "Abstract"
+  },
+  {
+   "type": "entity",
+   "name": "GraphSAGE",
+   "entity_type": "algorithm",
+   "span": "Abstract"
+  },
+  {
+   "type": "entity",
+   "name": "Multiplex network",
+   "entity_type": "concept",
+   "span": "Abstract"
+  },
+  {
+   "type": "entity",
+   "name": "Inter-layer link prediction",
+   "entity_type": "task",
+   "span": "Title"
+  },
+  {
+   "type": "entity",
+   "name": "Luca Gallo",
+   "entity_type": "person",
+   "span": "Authors"
+  },
+  {
+   "type": "entity",
+   "name": "Vito Latora",
+   "entity_type": "person",
+   "span": "Authors"
+  },
+  {
+   "type": "entity",
+   "name": "Alfredo Pulvirenti",
+   "entity_type": "person",
+   "span": "Authors"
+  },
+  {
+   "type": "entity",
+   "name": "arXiv:2206.13223",
+   "entity_type": "paper",
+   "span": "Header"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "MultiSAGE generalizes the GraphSAGE algorithm to embed multiplex networks, rather than only single-layer graphs."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "MultiSAGE reconstructs both intra-layer and inter-layer connectivity, outperforming GraphSAGE, which was designed for simple graphs."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Most prior representation-learning studies focused on single-layer graphs, and the few multilayer studies assumed inter-layer links are known, limiting applications."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Either graph density or link randomness strongly influences embedding quality, in both simple and multiplex networks."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Subjects",
+   "text": "Subjects: Machine Learning (cs.LG), Discrete Mathematics (cs.DM), Social and Information Networks (cs.SI), Physics and Society (physics.soc-ph)."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Submission history",
+   "text": "Version v1 submitted 24 June 2022, 2,383 KB, with DOI 10.48550/arXiv.2206.13223."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Full-text links",
+   "text": "Full-text links offered: PDF, experimental HTML, and TeX source; the abstract page itself does not contain the paper body."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "MultiSAGE",
+    "GraphSAGE"
+   ],
+   "predicate": "generalizes",
+   "span": "Abstract"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "MultiSAGE",
+    "Multiplex network"
+   ],
+   "predicate": "embeds",
+   "span": "Abstract"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "MultiSAGE",
+    "Inter-layer link prediction"
+   ],
+   "predicate": "performs",
+   "span": "Title"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Luca Gallo",
+    "arXiv:2206.13223"
+   ],
+   "predicate": "authored",
+   "span": "Authors"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Vito Latora",
+    "arXiv:2206.13223"
+   ],
+   "predicate": "authored",
+   "span": "Authors"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Alfredo Pulvirenti",
+    "arXiv:2206.13223"
+   ],
+   "predicate": "authored",
+   "span": "Authors"
+  }
+ ],
+ "sections_covered": [
+  "Header",
+  "Title",
+  "Authors",
+  "Abstract",
+  "Subjects",
+  "Cite as",
+  "Submission history",
+  "Full-text links",
+  "Browse context",
+  "References and Citations tools",
+  "Bibliographic Tools",
+  "Code Data Media",
+  "Related Papers tools",
+  "About arXivLabs"
+ ],
+ "note": "SCOPE HONESTY: the manifest URL is the arXiv abstract page, not the paper PDF; all 186 render lines of the abstract page were read in full, so read_status full applies to the abstract page as saved. The full paper body was NOT read under this item and must not be cited from it. Render: HTML visible-text extraction (main/article), doc-005.render.txt; original sha/bytes verified. No contradictions found. Navigation, bookmark, and tool-list sections are site boilerplate with no article claims."
+}

@@ -1,0 +1,155 @@
+{
+ "doc": "doc-009",
+ "url": "https://microsoft.github.io/graphrag/query/drift_search/",
+ "original_file": "doc-009.txt",
+ "sha256": "515ce4fe501c0a56d1da1676c01bd60d49d0628c6d9f84f2a6ed7d9df8ae119e",
+ "bytes": 41652,
+ "lines_read": 38,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "DRIFT search",
+   "entity_type": "method",
+   "span": "DRIFT Search"
+  },
+  {
+   "type": "entity",
+   "name": "GraphRAG",
+   "entity_type": "technique",
+   "span": "DRIFT Search"
+  },
+  {
+   "type": "entity",
+   "name": "Local search",
+   "entity_type": "method",
+   "span": "Methodology"
+  },
+  {
+   "type": "entity",
+   "name": "Global search",
+   "entity_type": "method",
+   "span": "Methodology"
+  },
+  {
+   "type": "entity",
+   "name": "Community report",
+   "entity_type": "artifact",
+   "span": "Methodology"
+  },
+  {
+   "type": "entity",
+   "name": "DRIFTSearch class",
+   "entity_type": "software",
+   "span": "Configuration"
+  },
+  {
+   "type": "entity",
+   "name": "Query State",
+   "entity_type": "component",
+   "span": "Configuration"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "DRIFT Search",
+   "text": "DRIFT (Dynamic Reasoning and Inference with Flexible Traversal) builds on Microsoft GraphRAG, combining local and global search to balance computational cost with answer quality."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "DRIFT Search",
+   "text": "GraphRAG uses LLMs to build knowledge graphs and summaries from unstructured text, giving global overviews of large private corpora plus detailed local exploration."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Methodology",
+   "text": "DRIFT adds community information to local search, expanding the breadth of the query's starting point and the variety of facts used in the final answer."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Methodology",
+   "text": "Phase A (Primer): DRIFT compares the query with the top K most semantically relevant community reports, generating a broad initial answer and follow-up questions."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Methodology",
+   "text": "Phase B (Follow-Up): DRIFT uses local search to refine queries, producing intermediate answers and further follow-up questions; a glyph on each node shows confidence to continue expansion."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Methodology",
+   "text": "Phase C (Output Hierarchy): the final output is a hierarchical structure of questions and answers ranked by relevance, mixing global insights and local refinements."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Configuration",
+   "text": "DRIFTSearch parameters are model (chat completion object), context_builder (from community reports and query information), config (hyperparameters), tokenizer (budget tracking), and query_state (execution state including follow-up questions and actions)."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "How to Use",
+   "text": "A worked drift search scenario is given in a linked notebook, and a deeper treatment is in the linked DRIFT Search blog post."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DRIFT search",
+    "GraphRAG"
+   ],
+   "predicate": "builds-on",
+   "span": "DRIFT Search"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DRIFT search",
+    "Local search"
+   ],
+   "predicate": "combines-with-global",
+   "span": "DRIFT Search"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DRIFT search",
+    "Global search"
+   ],
+   "predicate": "combines-with-local",
+   "span": "DRIFT Search"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DRIFT search",
+    "Community report"
+   ],
+   "predicate": "primes-with",
+   "span": "Methodology"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DRIFTSearch class",
+    "Query State"
+   ],
+   "predicate": "tracks-with",
+   "span": "Configuration"
+  }
+ ],
+ "sections_covered": [
+  "DRIFT Search",
+  "GraphRAG background",
+  "Methodology",
+  "Configuration",
+  "How to Use",
+  "Learn More"
+ ],
+ "note": "Render: HTML visible-text extraction (full-body), doc-009.render.txt, 38 lines read in full; original sha/bytes verified. No contradictions found. The Skip-to-content line is navigation boilerplate with no claims. Figure 1 is described in prose in the Methodology section and is covered by the phase nodes."
+}

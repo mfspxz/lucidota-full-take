@@ -1,0 +1,667 @@
+                                                           Stronger Baselines for Retrieval-Augmented Generation
+                                                                    with Long-Context Language Models
+
+                                                          Alex Laitenberger and Christopher D. Manning and Nelson F. Liu
+                                                                              Stanford University, USA
+                                                              alex.laitenberger@gmail.com / alaiten@stanford.edu,
+                                                                        {manning, nfliu}@cs.stanford.edu
+
+
+
+                                                                   Abstract
+                                                                                                                         92.5
+                                                 With the rise of long-context language mod-                             90.0
+arXiv:2506.03989v2 [cs.CL] 12 Jan 2026
+
+
+
+
+                                                                                                          Accuracy (%)
+                                                 els (LMs) capable of processing tens of thou-                           87.5
+                                                 sands of tokens in a single context window,                             85.0
+                                                 do multi-stage retrieval-augmented generation
+                                                                                                                         82.5
+                                                 (RAG) pipelines still offer measurable ben-
+                                                 efits over simpler, single-stage approaches?                            80.0                          DOS RAG
+                                                                                                                         77.5                          Vanilla RAG
+                                                 To assess this question, we conduct a con-                                                            RAPTOR
+                                                 trolled evaluation for QA tasks under system-                           75.0                          ReadAgent
+                                                 atically scaled token budgets, comparing two                            72.5
+                                                                                                                                0    5K 10K     20K    30K      40K   85K 90K
+                                                 recent multi-stage pipelines, ReadAgent and                                        Average LM Input Tokens per Question
+                                                 RAPTOR, against three baselines, including
+                                                 DOS RAG (Document’s Original Structure                    Figure 1: ∞Bench En.MC performance of various
+                                                 RAG), a simple retrieve-then-read method that             multi-stage RAG systems and long-context baselines
+                                                 preserves original passage order. Despite its             (mean ± standard deviation over five runs). All methods
+                                                 straightforward design, DOS RAG consistently              use GPT-4o as the underlying reader. For token budgets
+                                                 matches or outperforms more intricate meth-               greater than 5K, DOS RAG outperforms the complex
+                                                 ods on multiple long-context QA benchmarks.               multi-stage methods (ReadAgent and RAPTOR) by 2–8
+                                                 We trace this strength to a combination of                points.
+                                                 maintaining source fidelity and document struc-
+                                                 ture, prioritizing recall within effective context
+                                                 windows, and favoring simplicity over added
+                                                 pipeline complexity. We recommend establish-                 RAG systems traditionally combine a retriever,
+                                                 ing DOS RAG as a simple yet strong baseline               which selects passages from a large corpus rele-
+                                                 for future RAG evaluations, paired with state-            vant to a given query, and a reader, typically an
+                                                 of-the-art embedding and language models, and             LM, to generate a final answer (Lewis et al., 2020).
+                                                 benchmarked under matched token budgets, to               de Prior work has proposed a variety of complex,
+                                                 ensure that added pipeline complexity is jus-
+                                                                                                           multi-stage retrieval strategies to circumvent the
+                                                 tified by clear performance gains as models
+                                                 continue to improve.1
+                                                                                                           limited long-context reasoning ability of earlier
+                                                                                                           reader LMs. For example, abstractive preprocess-
+                                                                                                           ing, iterative passage summarization, and agent-
+                                         1       Introduction                                              based retrieval loops have been used to compress or
+                                         Recent advances in long-context language mod-                     reason over documents that might otherwise exceed
+                                         els (LMs) have expanded their token processing                    the input limits of early LMs (Chen et al., 2023;
+                                         capabilities, enabling them to handle tens of thou-               Sarthi et al., 2024; Lee et al., 2024; Sun et al., 2024,
+                                         sands of tokens in a single context window. This                  inter alia). While effective, these pipelines often
+                                         raises a pivotal question: Are complex, multi-stage               introduce significant complexity and computational
+                                         retrieval-augmented generation (RAG) pipelines                    overhead.
+                                         still necessary when simpler, single-stage methods                   In contrast, modern long-context LMs can now
+                                         can now leverage these extended contexts effec-                   directly process substantial amounts of text, sug-
+                                         tively?                                                           gesting that simpler retrieve-then-read strategies
+                                             1
+                                             We release our code at https://github.com/                    might suffice in certain settings. To compare multi-
+                                         alex-laitenberger/stronger-baselines-rag.                         stage pipelines vs. simpler retrieve-then-read strate-
+
+                                                                                                      1
+                            Preprocessing                                                    Inference
+    Single-Stage                                                                                  (Reorder)
+
+    Vanilla RAG / DOS RAG           Embedding                                         Retriever               Reader (LM)
+
+
+
+    Multi-Stage
+
+    RAPTOR         Embedding         Clustering        Summarization (LM)             Retriever               Reader (LM)
+
+
+
+    ReadAgent            Pagination (LM)          Gisting (LM)                       Lookup (LM)              Reader (LM)
+
+
+
+
+Figure 2: Comparison of single-stage vs. multi-stage RAG pipelines. Vanilla RAG/DOS RAG use a minimal
+retrieve-then-read setup, while RAPTOR and ReadAgent add additional preprocessing and LM-based steps (e.g.,
+clustering, iterative summarization, pagination, gisting, lookup), increasing pipeline complexity and cost.
+
+
+gies, we conduct a controlled evaluation in which             document baseline, and DOS RAG) on three
+we systematically increase token budgets, analyz-             long-context question-answering tasks (∞Bench,
+ing how effectively each approach leverages ex-               QuALITY and NarrativeQA). See Figure 2 for a vi-
+tended contexts using a representative modern long-           sual method overview and Appendix A for further
+context LM (GPT-4o) as the downstream reader                  details about experimental setup, implementation,
+(see §2). We compare two recent multi-stage                   and used prompts.
+pipelines (ReadAgent and RAPTOR; Lee et al.,
+2024; Sarthi et al., 2024) against three baselines, in-
+cluding DOS RAG (Document’s Original Structure                2.1   Benchmarks
+RAG). DOS RAG maintains a simple retrieve-
+                                                              ∞Bench. We evaluate systems on the En-
+then-read strategy and presents retrieved passages
+                                                              glish multiple-choice (En.MC) subset of ∞Bench
+in their original document order. Despite its sim-
+                                                              (Zhang et al., 2024). The benchmark contains 229
+plicity, our findings across three QA benchmarks
+                                                              multiple-choice questions on 58 documents (aver-
+(∞Bench, QuALITY, NarrativeQA) indicate that
+                                                              age length of 184K tokens).
+DOS RAG can match or even outperform more
+complex multi-stage pipelines on all evaluated re-
+trieval token budgets (see §3). Our analysis sug-             QuALITY. We use the QuALITY benchmark
+gests that DOS RAG’s strength lies in preserving              (Pang et al., 2022), a multiple-choice question-
+original passages and document structure, priori-             answering dataset over English context passages
+tizing recall within effective context windows, and           containing between 2K to 8K tokens. We evaluate
+maintaining simplicity over added pipeline com-               systems on the development set, which contains
+plexity (see §4).                                             115 documents and 2,086 questions.
+   This work advocates for establishing DOS RAG
+as a simple yet strong baseline for RAG evalua-
+                                                              NarrativeQA. The NarrativeQA benchmark is a
+tions, paired with state-of-the-art embedding and
+                                                              long-document question-answering dataset in En-
+language models and benchmarked under matched
+                                                              glish that challenges models to answer questions
+token budgets, so that added pipeline complexity
+                                                              about stories by reading entire books or movie
+is justified only when it delivers clear performance
+                                                              scripts (Kočiský et al., 2018). We evaluate on the
+gains as model capabilities continue to evolve.
+                                                              test set, which contains 355 stories (avg. 57K to-
+2   Experimental Setup                                        kens, up to 404K) and 10,557 questions. Each
+                                                              story’s questions are constructed such that high per-
+We compare the performance of two recent multi-               formance requires understanding the underlying
+stage RAG pipelines (ReadAgent and RAPTOR)                    narrative, versus relying on shallow pattern match-
+against three baselines (Vanilla RAG, the full-               ing.
+
+                                                          2
+                                                                     Vanilla RAG. In our implementation the docu-
+               90                                                    ment is first split into passages capped at 100 to-
+                                                                     kens, while preserving sentence boundaries where
+Accuracy (%)
+
+               85                                                    possible. We use neural retrieval with a sentence
+                                                 Full Document       embedding model (Snowflake Arctic-embed-m 1.5
+               80
+                                                 DOS RAG             by Merrick, 2024) to encode both the query and the
+                                                 ReadAgent           resulting passages into a shared embedding space.
+               75                                Vanilla RAG         At inference time, passages are ranked by cosine
+                                                 RAPTOR
+                                                                     similarity to the query embedding, with the top-
+                       1K       2K   3K   4K    5K       6K          ranked passages retrieved until a fixed input token
+                       Average LM Input Tokens per Question
+                                                                     budget (e.g., 10K tokens) is reached. The selected
+ Figure 3: QuALITY performance of various multi-stage                passages, ordered by decreasing similarity, are then
+ RAG systems and long-context baselines. All methods                 concatenated with the query to construct the input
+ use GPT-4o as the underlying reader. Prompting long-                to the language model.
+ context language models with entire documents (the full-
+ document baseline) outperforms retrieval-augmented                  Full-Document Baseline. Standard RAG
+ approaches, while DOS RAG performs the best under                   pipelines do not preserve the narrative structure
+ token budget constraints.                                           within documents, as passages are concatenated
+                                                                     solely by retrieval rank. Moreover, retrieval errors
+                                                                     can propagate to the downstream language model,
+ 2.2                Multi-Stage RAG Pipelines                        which must then reason over potentially missing
+ ReadAgent. ReadAgent handles long input con-                        and disjoint content. To better understand how
+ texts with a method inspired by human reading                       long-context LMs handle such challenges, we
+ strategies (Lee et al., 2024). Concretely, Read-                    compare against a full-document baseline that
+ Agent prompts the LM with three steps: (1) episode                  simply prompts the model with all available
+ pagination, where the LM forms a sequence of                        text—eliminating the need to filter passages. We
+ pages by identifying natural breakpoints in the text;               evaluate this baseline only on the QuALITY
+ (2) memory gisting, which compresses the con-                       benchmark, where all documents fit within the
+ tent of each page into shorter “gist” summaries;                    language model’s context window.
+ and (3) interactive look-up, where the LM uses the                  Using the Document’s Original Structure
+ query and the gists to identify pages to re-read and                (DOS RAG). DOS RAG follows the same re-
+ use to solve the final query. This approach extends                 trieval and embedding process as Vanilla RAG, but
+ the language model’s context window by offloading                   with one key difference: retrieved passages are
+ the document’s full detail into a page-wise gisted                  reordered to match their original order in the docu-
+ memory, retrieving original text only when needed.                  ment, not sorted by similarity score. This reorder-
+                                                                     ing, achieved by tracking passage positions, pre-
+ RAPTOR. RAPTOR handles long documents
+                                                                     serves original passage order like the full-document
+ by recursively organizing the text into a tree of
+                                                                     baseline while still filtering irrelevant content like
+ hierarchical summaries (Sarthi et al., 2024). Con-
+                                                                     Vanilla RAG.
+ cretely, it partitions the text into sentence-level pas-
+                                                                        Formally, given a query q and a document d seg-
+ sages, clusters related passages, and uses a lan-
+                                                                     mented into passages (p1 , p2 , . . . , pn ), let sim(q, p)
+ guage model to summarize each cluster. This pro-
+                                                                     denote the similarity score between q and passage
+ cess repeats, generating higher-level summaries
+                                                                     p. Vanilla RAG retrieves and orders a subset of
+ until a final set of root nodes represents the entire
+                                                                     passages as
+ document. At inference time, RAPTOR retrieves
+ from different levels of the summary tree, balanc-                                  (pi1 , pi2 , . . . , pik )     where
+ ing broad coverage against local detail.
+                                                                        sim(q, pi1 ) ≥ sim(q, pi2 ) ≥ · · · ≥ sim(q, pik ).
+ 2.3                Baselines                                        In contrast, DOS RAG reorders the same retrieved
+                                                                     passages by their original position in the document
+ Our three baselines are designed to benefit from
+                                                                     as
+ and scale with stronger language models with im-
+ proved long-context reasoning abilities.                            (pj1 , pj2 , . . . , pjk )   where           j1 < j2 < · · · < jk .
+
+                                                                 3
+           22                                                    NarrativeQA. Figure 4 presents the results for
+                                                                 NarrativeQA across retrieval token budgets ranging
+           20
+                                                                 from 1.5K to 40K, with GPT-4o-mini as the reader.
+           18
+F1 Score
+
+
+                                                                 Once again, we find that ReadAgent and RAPTOR
+           16                                                    consistently underperform DOS RAG. In particular,
+                                               DOS RAG           DOS RAG achieves superior results while using
+           14                                  Vanilla RAG       only one third of the tokens required by ReadAgent.
+           12                                  RAPTOR
+                                               ReadAgent         These trends remain consistent across five different
+           10                                                    evaluation metrics (see Table 5 in Appendix C for
+                0    5K   10K 15K 20K 25K 30K 35K                detailed results).
+                    Average LM Input Tokens per Question
+ Figure 4: NarrativeQA performance of various multi-             4   Analysis
+ stage RAG systems and long-context baselines. All
+ methods use GPT-4o-mini as the underlying reader. At            Why is DOS RAG effective? We identify four
+ each evaluated token budget, DOS RAG outperforms                key factors that underlie DOS RAG’s performance
+ multi-stage retrieval systems and Vanilla RAG.                  and are supported by empirical findings from our
+                                                                 evaluation:
+                                                                    1. Retrieving from original passages rather than
+ 3         Results                                               generated summaries, thereby preserving source in-
+                                                                 formation, as in Vanilla RAG and the full-document
+ On all of ∞Bench, QuALITY, and NarrativeQA                      baseline: We implemented Vanilla RAG as an ex-
+ we find that DOS RAG performance consistently                   act ablation of RAPTOR that excludes generated
+ surpasses or matches complex multi-stage systems.               summaries from the retrieval process. Vanilla RAG
+ See Appendix C for full results tables for all evalu-           consistently outperforms RAPTOR across datasets
+ ated methods and benchmarks.                                    and retrieval sizes, reinforcing our hypothesis that
+                                                                 retrieving directly from original passages results
+ ∞Bench. Figure 1 summarizes performance un-                     in more robust QA, particularly as long-context
+ der varying retrieval token budgets (from 1.5K to               LMs reduce the need for intermediate abstraction.
+ 40K tokens) when using GPT-4o as the reader.                    While RAPTOR demonstrated superiority in the
+    At 30K tokens, DOS RAG achieves 93.1%, out-                  original paper, its key ablation used UnifiedQA-
+ performing Vanilla RAG (87.8%) and both multi-                  3B (Khashabi et al., 2020) as the reader model,
+ stage methods by 2–8 points. Despite consuming                  restricted to a 400-token input. Such a setting high-
+ more tokens (86K on average), ReadAgent under-                  lights RAPTOR’s benefits under constrained con-
+ performs DOS RAG at moderate budgets (20K),                     text and model capacity, but does not generalize
+ highlighting the diminishing returns of multi-stage             to today’s stronger long-context LMs. Our results
+ complexity when a single-pass prompt can already                with GPT-4o show that, once stronger models and
+ incorporate the relevant context.                               larger context windows are available, retrieving
+    Finally, we see that DOS RAG performance be-                 directly from original passages tends to be more
+ gins to plateau as the retrieval budget grows beyond            robust. This illustrates how advances in model
+ 30K tokens, while Vanilla RAG and RAPTOR also                   capacity and context length can shift the relative
+ saturate at lower accuracies.                                   effectiveness of different pipeline designs.
+                                                                    2. Prioritizing retrieval recall over precision
+ QuALITY. Figure 3 shows performance on the                      while staying within the LM’s effective context size:
+ QuALITY benchmark, again with GPT-4o as the                     DOS RAG’s performance increases consistently as
+ reader model. In this setting, we see that all ap-              the retrieval budget expands up to 30K tokens, after
+ proaches show a steady rise in accuracy as the re-              which it plateaus and declines, aligning with prior
+ trieval budget grows. In particular, full-document              findings that LMs’ effective context length remains
+ baseline with GPT-4o achieves 91.2%, outperform-                limited (Liu et al., 2024). For shorter documents
+ ing the best retrieval-augmented systems. Among                 (6K–8K tokens), the full-document baseline out-
+ the retrieval-augmented methods, DOS RAG again                  performs all methods, indicating that maximizing
+ achieves the highest performance for token budgets              recall, by including critical information anywhere
+ of up to 8K.                                                    in the input, can be more effective than precision
+
+                                                             4
+filtering. However, beyond the effective context            augmented performance beyond the long-context
+window, eliminating irrelevant passages remains             full-document baseline.
+essential to maintain performance.                             In contrast, rather than debating the merits of re-
+    3. Reordering retrieved passages to maintain            trieval vs. long-context language models, our work
+narrative and argument continuity: Vanilla RAG              compares the combination of retrieval and long-
+serves as an exact ablation of DOS RAG, exclud-             context language models (e.g., DOS RAG) against
+ing the reordering step. Across all benchmarks and          more-complex multi-stage retrieval systems (i.e.,
+retrieval budgets, DOS RAG consistently outper-             ReadAgent and RAPTOR) to draw conclusions
+forms Vanilla RAG, underscoring the benefits of             about design priorities for next-generation RAG
+preserving passage order. Performance gain is es-           systems. We believe that retrieval and long-context
+pecially high when the retrieval budget is expanded         LMs are complementary in a variety of real-world
+to tens of thousands of tokens. Retrieving more             applications.
+passages brings us closer to the original document,
+but without order, the input becomes a disjointed,
+shuffled version.                                           6   Conclusion
+    4. Favoring simple over complex pipelines:
+Multi-stage, agentic approaches like ReadAgent              This work examined whether complex multi-stage
+decompose QA into multiple LM calls, increas-               retrieval pipelines still justify their added complex-
+ing token usage and latency. However, our eval-             ity given the emergence of long-context LMs capa-
+uation shows that this added complexity does not            ble of processing tens of thousands of tokens. Our
+necessarily improve performance. ReadAgent un-              controlled evaluation under systematically scaled
+derperforms compared to DOS RAG at lower token              token budgets shows that simpler methods like
+budgets, highlighting the effectiveness of simpler          DOS RAG can effectively match or even outper-
+RAG pipelines that use strong embedding models              form multi-stage pipelines such as ReadAgent and
+and long-context LMs.                                       RAPTOR in QA tasks, without intermediate sum-
+                                                            marization or agentic processing.
+5   Related Work                                               We identified four key strategies that contributed
+Our results contribute to a growing body of work            to DOS RAG’s performance:
+on comparing and combining retrieval-augmented                1. Retrieving from original passages rather than
+methods against and with long-context LMs.                  generated summaries, maintaining source fidelity
+   In particular, a variety of past work has studied        and minimizing information loss.
+whether retrieval remains necessary in the retrieve-           2. Prioritizing retrieval recall over precision,
+then-read setting as language models gain better            ensuring critical information is included within the
+long-context reasoning capabilities. However, con-          effective context window, even at the cost of some
+clusions differ over time depending on the long-            less relevant content.
+context abilities of the specific LMs used in ex-
+                                                              3. Reordering retrieved passages to preserve
+periments. For example, Xu et al. (2024) show
+                                                            original passage order, which proved particularly
+that a 4K-context LM (Llama2-70B) with simple
+                                                            beneficial when dealing with large retrieval bud-
+retrieval augmentation matches the performance
+                                                            gets.
+of a context-extended 16K-context Llama2-70B
+model prompted with the full document, while                   4. Favoring simple over complex pipelines, while
+using far less computation. Li et al. (2024) re-            leveraging strong embedding and language models
+visit this question with a stronger long-context lan-       for robustness.
+guage model (GPT-4, with 32K token context) and                Based on these findings, we recommend estab-
+find that directly prompting it with entire docu-           lishing DOS RAG as a simple yet strong baseline
+ments outperforms retrieval-augmented methods               for future RAG evaluations, paired with state-of-
+on several benchmarks, but at the cost of requiring         the-art embedding and language models and bench-
+substantially higher input token budgets. Finally,          marked under matched token budgets, to ensure
+work by Yu et al. (2024) shows that preserving the          that any added complexity is justified by clear per-
+original document order when prompting (i.e., as            formance improvements as models continue to ad-
+done in our DOS RAG baseline) improves retrieval-           vance.
+
+                                                        5
+Limitations                                                 Tomáš Kočiský, Jonathan Schwarz, Phil Blunsom, Chris
+                                                              Dyer, Karl Moritz Hermann, Gábor Melis, and Ed-
+Although our results indicate that simpler retrieve-          ward Grefenstette. 2018. The NarrativeQA reading
+then-read approaches can match or outperform                  comprehension challenge. Transactions of the Asso-
+more intricate multi-stage RAG pipelines when                 ciation for Computational Linguistics, 6:317–328.
+paired with long-context language models, our               Kuang-Huei Lee, Xinyun Chen, Hiroki Furuta, John
+study has several limitations that qualify the gener-         Canny, and Ian Fischer. 2024. A human-inspired
+ality of these findings.                                      reading agent with gist memory of very long contexts.
+                                                              In Proc. of ICML.
+   Our experiments focus on multiple-choice and
+short-answer reading comprehension tasks over sin-          Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio
+gle long documents. We used GPT-4o and GPT-4o-                Petroni, Vladimir Karpukhin, Naman Goyal, Hein-
+mini as readers and Snowflake’s Arctic-Embed as               rich Küttler, Mike Lewis, Wen tau Yih, Tim Rock-
+                                                              täschel, Sebastian Riedel, and Douwe Kiela. 2020.
+the embedding model for neural retrieval. While               Retrieval-augmented generation for knowledge-
+these settings provide useful testbeds for long-              intensive NLP tasks. In Proc. of NeurIPS.
+context reasoning, it is unclear whether the trends
+                                                            Zhuowan Li, Cheng Li, Mingyang Zhang, Qiaozhu Mei,
+hold for more diverse tasks such as open-ended                and Michael Bendersky. 2024. Retrieval augmented
+generation, tasks that require reasoning over multi-          generation or long-context LLMs? A comprehensive
+ple documents, or complex reasoning that requires             study and hybrid approach. In Proc. of EMNLP:
+specialized domain knowledge (e.g., in scientific             Industry Track.
+or legal domains). It also remains open whether             Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paran-
+the findings generalize to other reader LMs (pro-             jape, Michele Bevilacqua, Fabio Petroni, and Percy
+prietary or open-weight), or alternative retrieval            Liang. 2024. Lost in the middle: How language mod-
+setups with different embedding models. Future                els use long contexts. Transactions of the Association
+                                                              for Computational Linguistics, 12:157–173.
+work should investigate whether the benefits of
+simply preserving document continuity extend to             Luke Merrick. 2024. Embedding and clustering
+these settings, or whether specialized retrieval or           your data can improve contrastive pretraining.
+                                                              ArXiv:2407.18887.
+summarization steps prove more valuable.
+   Efficiency is also a key factor in practice. While       Richard Yuanzhe Pang, Alicia Parrish, Nitish Joshi,
+our comparisons matched token budgets for infer-              Nikita Nangia, Jason Phang, Angelica Chen, Vishakh
+ence and show DOS RAG competitive across both                 Padmakumar, Johnny Ma, Jana Thompson, He He,
+                                                              and Samuel R. Bowman. 2022. QuALITY: Question
+smaller and larger retrieval windows, we did not              answering with long input texts, yes! In Proc. of
+measure end-to-end costs of embedding and pre-                NAACL.
+processing. We estimate that more complex pre-
+                                                            Parth Sarthi, Salman Abdullah, Aditi Tuli, Shubh
+processing, as in RAPTOR and ReadAgent, incurs
+                                                              Khanna, Anna Goldie, and Christopher D. Manning.
+additional cost, but future work should provide full          2024. RAPTOR: Recursive abstractive processing
+cost analyses, especially for high-throughput or              for tree-organized retrieval. In Proc. of ICLR.
+resource-limited scenarios.
+                                                            Simeng Sun, Yang Liu, Shuohang Wang, Dan Iter, Chen-
+                                                              guang Zhu, and Mohit Iyyer. 2024. PEARL: Prompt-
+Acknowledgments                                               ing large language models to plan and execute actions
+                                                              over long documents. In Proc. of EACL.
+We would like to thank the anonymous reviewers
+for their helpful comments and feedback.                    Peng Xu, Wei Ping, Xianchao Wu, Lawrence McAfee,
+                                                              Chen Zhu, Zihan Liu, Sandeep Subramanian, Evelina
+                                                              Bakhturina, Mohammad Shoeybi, and Bryan Catan-
+References                                                    zaro. 2024. Retrieval meets long context large lan-
+                                                              guage models. In Proc. of ICLR.
+Howard Chen, Ramakanth Pasunuru, Jason Weston, and
+  Asli Celikyilmaz. 2023. Walking down the mem-             Tan Yu, Anbang Xu, and Rama Akkiraju. 2024. In
+  ory maze: Beyond context limit through interactive          defense of RAG in the era of long-context language
+  reading. ArXiv:2310.05029.                                  models. ArXiv:2409.01666.
+
+Daniel Khashabi, Sewon Min, Tushar Khot, Ashish             Xinrong Zhang, Yingfa Chen, Shengding Hu, Zihang
+  Sabharwal, Oyvind Tafjord, Peter Clark, and Han-            Xu, Junhao Chen, Moo Hao, Xu Han, Zhen Thai,
+  naneh Hajishirzi. 2020. UNIFIEDQA: Crossing for-            Shuo Wang, Zhiyuan Liu, and Maosong Sun. 2024.
+  mat boundaries with a single QA system. In Findings         ∞Bench: Extending long context evaluation beyond
+  of EMNLP.                                                   100K tokens. In Proc. of ACL.
+
+
+                                                        6
+A     Experimental Setup Details                            derivatives were created, ensuring that any poten-
+                                                            tial privacy risks remain within the scope of the
+A.1    Models and Computational Resources
+                                                            original dataset publication.
+Throughout our experiments, we use the Snowflake
+Arctic-embed-m 1.5 model to embed queries and               A.3   Hyperparameters
+documents for retrieval, which has a size of 109M           In this study, we analyze the impact of retrieval
+parameters (Merrick, 2024).                                 hyperparameters on RAG performance. Unlike
+   To better understand the effect of reader ca-            prior work, we do not train new models but instead
+pability, we conduct experiments with GPT-4o-               evaluate how different retrieval depth, input token
+mini ("gpt-4o-mini-2024-07-18") and GPT-4o                  length, and chunking strategies influence final per-
+("gpt-4o-2024-11-20") as the reader language                formance.
+models. OpenAI does not publicly disclose the                  The primary hyperparameters studied include
+number of parameters for these models.                      the maximum input length to the reader model. It
+   All experiments use greedy decoding for re-              varied from 500, 1K, 1.5K, 2K, 4K, 6K, 8K, 10K,
+sponse generation. Our computational budget pri-            20K, 30K, 40K tokens.
+marily consisted of API calls to OpenAI, with an
+estimated total token usage of 2 billion tokens (2B)        A.4   Parameters for Packages
+across all experiments. Since inference was con-            For sentence segmentation, we use NLTK with its
+ducted via API, no local GPUs were used for model           default model. For evaluation, we use the ’evalu-
+execution.                                                  ate’ package (evaluate.load()), computing the
+   For retrieval and preprocessing, we used a local         following metrics with default parameters:
+MacBook. The total compute time for retrieval and
+data preparation was approximately 12 CPU hours.               • F1-score
+A.2    Benchmark Licensing and Usage                           • BLEU-1, BLEU-4
+The benchmarks used in this study have the follow-
+ing license terms:                                             • METEOR
+
+    • ∞Bench: MIT License                                      • ROUGE-L
+
+    • QuALITY: CC BY 4.0                                       All implementations are taken from the Hug-
+                                                            ging Face evaluate library, using the latest
+    • NarrativeQA: Apache-2.0 License                       available version at the time of the experiments
+                                                            (evaluate==0.4.3). No modifications were made
+These datasets have been used strictly in accor-
+                                                            to the implementations.
+dance with their intended research purposes, as
+specified by their respective licenses. No modifica-        A.5   Use of AI Assistance
+tions were made that would alter their intended
+                                                            During this research, we used ChatGPT to assist
+scope or permitted usage. All evaluations con-
+                                                            with coding, debugging, and editing. Specifically:
+ducted in this study fall within standard research
+practices, and no dataset derivatives have been de-
+                                                               • Coding and Debugging: ChatGPT was used
+ployed outside of a research context.
+                                                                 as a coding assistant for troubleshooting er-
+   We did not conduct separate checks for person-                rors, generating boilerplate code, and refining
+ally identifiable information (PII) or offensive con-            scripts.
+tent beyond the dataset providers’ original curation
+efforts. The responsibility for anonymization and              • Paper Writing and Editing: ChatGPT was
+content moderation lies with the original dataset                used for grammar suggestions, phrasing im-
+creators. However, we relied on the fact that these              provements, and structural refinements of the
+benchmarks are widely used in research and re-                   paper. All technical content and research con-
+leased under established licenses, which include                 tributions were fully authored by the authors.
+ethical considerations in their curation.
+   No personal data was stored, processed, or col-          The final decisions on all implementations and
+lected as part of this work. Additionally, no dataset       manuscript edits were made by the authors.
+
+                                                        7
+A.6    ReadAgent                                                       B   Comparing GPT-4o-mini to GPT-4o
+In our experiments, we adapt ReadAgent from                            Figure 5 provides a side-by-side comparison of
+its official public demo notebook with minimal                         GPT-4o-mini and GPT-4o for the ∞Bench results.
+changes. Since many of the documents in our
+benchmarks do not contain reliable paragraph                           C   Full Results
+boundaries, we use individual sentences as the
+                                                                       ∞Bench Results. Table 1 presents the ∞Bench
+smallest unit for pre-processing and building Read-
+                                                                       results for various systems and baselines using
+Agent’s “pages”. Following Lee et al. (2024), we
+                                                                       GPT-4o-mini. Table 2 reports the same results with
+allow ReadAgent to look up between 1 and 6 pages
+                                                                       GPT-4o.
+during inference (the best-performing range in the
+original paper). In rare cases where the shortened                     QuALITY Results. Table 3 presents the QuAL-
+pages plus gists still exceeded the token limit, we                    ITY results for various systems and baselines us-
+omitted those queries from evaluation (for instance,                   ing GPT-4o-mini. Figure 6 illustrates the accuracy
+one document in ∞Bench was dropped).                                   progression as LM input tokens increase. Table 4
+                                                                       reports the same results but with GPT-4o as the
+A.7    RAPTOR                                                          reader.
+We implement RAPTOR using the official repos-                          NarrativeQA Results. Table 5 presents the re-
+itory. To match our other systems, we use the                          sults for the NarrativeQA test set across various
+NLTK library for sentence segmentation and the                         systems and baselines, using GPT-4o-mini as the
+Snowflake Arctic-embed-m 1.5 embedding model                           reader. Some documents contain up to 404K to-
+(Merrick, 2024) to embed and cluster passages. In                      kens, far exceeding the 128K context size, which
+all experiments, we use GPT-4o-mini to build the                       is why we do not report a full-document baseline.
+tree of hierarchical summaries to reduce API costs                     Due to issues with the original NarrativeQA down-
+(though note that we experiment with both GPT-4o-                      load script, three out of 355 stories from the test
+mini and GPT-4o as the downstream reader).                             set were inaccessible, as their document files were
+                                                                       empty. Consequently, our results are reported for
+A.8    Prompting
+                                                                       352 documents and 10,391 questions for all meth-
+ Prompt A.1: multiple-choice QA                                        ods.
+ [Start of Context]:
+ {context}
+ [End of Context]
+ [Start of Question]:
+ {questionAndOptions}
+ [End of Question]
+ [Instructions:] Based on the context provided, select the
+ most accurate answer to the question from the given op-
+ tions. Start with a short explanation and then provide your
+ answer as [[1]] or [[2]] or [[3]] or [[4]]. For example, if you
+ think the most accurate answer is the first option, respond
+ with [[1]].
+
+
+ Prompt A.2: QA generation
+ [Start of Context]:
+ {context}
+ [End of Context]
+ [Start of Question]:
+ {question}
+ [End of Question]
+ [Instructions:] - Answer the question **only** based on
+ the provided context.
+ - Keep the answer **short and factual** (preferably be-
+ tween 1-20 words).
+ - Do **not** provide explanations or additional details
+ beyond what is necessary.
+ - If the answer is **not explicitly stated** in the context,
+ respond with: "Not found in context."
+
+
+                                                                   8
+                85
+                                                                                                 92.5
+                                                                                                 90.0
+                80
+Accuracy (%)
+
+
+
+
+                                                                                  Accuracy (%)
+                                                                                                 87.5
+                                                                                                 85.0
+                75
+                                                                                                 82.5
+
+                70                                DOS RAG                                        80.0                               DOS RAG
+                                                  Vanilla RAG                                    77.5                               Vanilla RAG
+                                                  RAPTOR                                                                            RAPTOR
+                                                  ReadAgent                                      75.0                               ReadAgent
+                65
+                                                                                                 72.5
+                      0    5K 10K          20K    30K      40K    85K 90K                               0    5K 10K     20K         30K      40K     85K 90K
+                          Average LM Input Tokens per Question                                              Average LM Input Tokens per Question
+ Figure 5: ∞Bench En.MC performance of various multi-stage RAG systems and long-context baselines (mean
+ ± standard deviation over five runs). Comparison between GPT-4o-mini (left) and GPT-4o (right) as the reader.
+ GPT-4o generally achieves higher accuracy, with DOS RAG peaking at a higher LM input token count, suggesting a
+ larger effective context size. The ReadAgent results further indicate that GPT-4o can better utilize large context
+ sizes, reaching performance levels generally comparable to the DOS RAG results despite using an excessive number
+ of input tokens.
+
+                                                                  Maximum Retrieval Token Budget
+       Method                            1.5K            5K                 10K                              20K              30K                  40K
+       Vanilla RAG               69.9% ± 1.2%      73.9% ± 0.6%     76.0% ± 0.5%                    77.0% ± 1.0%       77.8% ± 0.4%         77.2% ± 0.4%
+       DOS RAG                   68.9% ± 1.0%      78.9% ± 1.0%     84.1% ± 0.8%                    83.6% ± 0.7%       82.5% ± 0.4%         81.6% ± 0.7%
+       RAPTOR                    65.6% ± 1.2%      71.6% ± 1.1%     75.0% ± 1.1%                    75.2% ± 0.8%       75.6% ± 0.7%         75.3% ± 1.2%
+       ReadAgent                                                  76.2% ± 1.0%                   (Avg. Tokens: 86K)
+
+ Table 1: ∞Bench En.MC performance of various systems with GPT-4o-mini (mean ± standard deviation over
+ five runs). ReadAgent uses its default configuration, and its average tokens-per-query is shown for comparison.
+ DOS RAG consistently outperforms all other methods for retrieval budgets of 5K tokens and above being the
+ preferred choice in terms of both performance and efficiency.
+
+
+
+
+               80.0
+               77.5
+Accuracy (%)
+
+
+
+
+               75.0
+               72.5                                        DOS RAG
+               70.0                                        ReadAgent
+               67.5                                        Vanilla RAG
+                                                           RAPTOR
+               65.0                                        Full Document
+                            1K      2K       3K   4K      5K       6K
+                            Average LM Input Tokens per Question
+ Figure 6: Accuracy progression with increasing LM
+ input tokens for the QuALITY development set with
+ GPT-4o-mini (mean ± standard deviation over five runs)
+
+
+
+
+                                                                             9
+                                                Maximum Retrieval Token Budget
+ Method             1.5K              5K              10K               20K                30K              40K
+ Vanilla RAG     76.2% ± 0.6%    82.6% ± 0.8%     86.0% ± 0.7%     86.9% ± 0.5%       87.8% ± 0.4%      86.6% ± 0.4%
+ DOS RAG         75.6% ± 0.2%    85.9% ± 0.6%     90.0% ± 0.5%     91.4% ± 0.2%       93.1% ± 0.5%      91.9% ± 0.7%
+ RAPTOR          73.8% ± 0.3%    79.0% ± 0.4%     82.4% ± 0.5%     84.4% ± 0.6%       85.0% ± 0.2%      85.9% ± 0.4%
+ ReadAgent                                      90.3% ± 0.9%     (Avg. Tokens: 86K)
+
+Table 2: ∞Bench En.MC performance of various systems with GPT-4o (mean ± standard deviation over five runs).
+ReadAgent uses its default configuration, and its average tokens-per-query is shown for comparison. DOS RAG
+consistently outperforms all other methods for retrieval budgets of 5K tokens and above being the preferred choice
+in terms of both performance and efficiency.
+
+
+
+
+                                                  Maximum Retrieval Token Budget
+ Method                500              1K              1.5K               2K                4K              8K
+ Vanilla RAG      66.5% ± 0.2%     71.3% ± 0.2%     73.7% ± 0.3%     74.7% ± 0.2%        75.9% ± 0.2%    76.6% ± 0.3%
+ DOS RAG          68.2% ± 0.3%     73.1% ± 0.3%     75.9% ± 0.4%     77.1% ± 0.4%        79.0% ± 0.1%    81.2% ± 0.2%
+ RAPTOR           63.9% ± 0.3%     69.7% ± 0.3%     71.0% ± 0.2%     72.9% ± 0.3%        75.3% ± 0.2%    76.3% ± 0.4%
+ ReadAgent                                        79.7% ± 0.2%     (Avg. Tokens: 4.8K)
+ Full Document                                    81.0% ± 0.3%     (Avg. Tokens: 5.8K)
+
+Table 3: QuALITY development set performance of various systems with GPT-4o-mini (mean ± standard deviation
+over five runs). ReadAgent uses its default configuration, and its average tokens-per-query is shown for comparison.
+On QuALITY, prompting with entire documents gives the best accuracy. At 8K tokens, DOS RAG effectively
+recovers the full document content and matches that performance; under tighter token budgets, DOS RAG is the
+strongest method.
+
+
+
+
+                                                  Maximum Retrieval Token Budget
+ Method                500              1K              1.5K               2K                4K              8K
+ Vanilla RAG      73.0% ± 0.2%     79.4% ± 0.1%     82.0% ± 0.1%     82.8% ± 0.2%        85.0% ± 0.2%    85.9% ± 0.1%
+ DOS RAG          74.1% ± 0.3%     81.7% ± 0.3%     84.8% ± 0.1%     86.4% ± 0.1%        88.9% ± 0.2%    90.4% ± 0.3%
+ RAPTOR           71.8% ± 0.2%     77.0% ± 0.2%     79.6% ± 0.3%     80.9% ± 0.2%        83.7% ± 0.2%    84.9% ± 0.2%
+ ReadAgent                                        87.4% ± 0.3%     (Avg. Tokens: 4.2K)
+ Full Document                                    91.2% ± 0.2%     (Avg. Tokens: 5.8K)
+
+Table 4: QuALITY development set performance of various systems with GPT-4o (mean ± standard deviation over
+five runs). ReadAgent uses its default configuration, and its average tokens-per-query is shown for comparison.
+On QuALITY, prompting with entire documents gives the best accuracy. Under token budgets, DOS RAG is the
+strongest method.
+
+
+
+
+                                                        10
+            Method               Token                                 Metric
+                           Avg Spent / Budget    F1    BLEU-1     BLEU-4     ROUGE-L      METEOR
+            Vanilla RAG        1.5K / 1.5K      15.1     20.0       3.7         15.6         21.3
+                                 5K / 5K        17.9     21.1       4.3         18.4         24.5
+                               10K / 10K        18.8     21.3       4.4         19.3         25.7
+                               19K / 20K        19.2     21.4       4.5         19.8         26.3
+                               28K / 30K        19.4     21.5       4.5         19.9         26.6
+                               35K / 40K        19.5     21.6       4.6         19.9         26.6
+            DOS RAG            1.5K / 1.5K      16.3     20.4       3.9         16.8         22.5
+                                 5K / 5K        20.1     21.7       4.5         20.6         27.0
+                               10K / 10K        21.2     22.2       4.8         21.7         28.5
+                               19K / 20K        22.1     22.6       5.0         22.5         29.6
+                               28K / 30K        22.1     22.7       5.0         22.5         29.8
+                               35K / 40K        22.0     22.7       5.1         22.3         29.6
+            RAPTOR             1.5K / 1.5K      10.5     18.1       2.9         10.7         16.4
+                                 5K / 5K        14.2     19.6       3.5         14.5         20.3
+                               10K / 10K        15.9     20.2       3.9         16.2         22.3
+                               19K / 20K        17.3     20.8       4.2         17.6         23.8
+                               28K / 30K        17.8     20.9       4.3         18.1         24.5
+                               37K / 40K        17.9     21.1       4.4         18.2         24.7
+            ReadAgent           34K / —         21.0     22.2       4.8         21.4         28.7
+
+Table 5: NarrativeQA test set performance of various systems and metrics with GPT-4o-mini as the reader. For each
+method, the token budget and the actual average tokens used per question are shown; actual usage may fall below
+the budget when documents are shorter. DOS RAG, with budgets of 20–40K tokens, outperforms all other methods
+across all metrics.
+
+
+
+
+                                                       11
+

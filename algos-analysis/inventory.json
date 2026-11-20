@@ -1,0 +1,1228 @@
+[
+ {
+  "file": "bandit_router.py",
+  "loc": 28,
+  "bytes": 1546,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "bayes_claim_kernel.py",
+  "loc": 22,
+  "bytes": 1055,
+  "module_doc": "",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "update_hypothesis",
+    "line": 5,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "compute_log_likelihood_ratio",
+    "line": 21,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__",
+   "dataclasses",
+   "types"
+  ]
+ },
+ {
+  "file": "bayes_update.py",
+  "loc": 13,
+  "bytes": 569,
+  "module_doc": "Bayesian evidence update primitives.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "bayes_marginal",
+    "line": 5,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "bayes_update",
+    "line": 10,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__"
+  ]
+ },
+ {
+  "file": "caputo_fractional.py",
+  "loc": 294,
+  "bytes": 10065,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "capybara_optimization.py",
+  "loc": 42,
+  "bytes": 1512,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "chelydrid_ambush.py",
+  "loc": 47,
+  "bytes": 1845,
+  "module_doc": "Chelydrid ambush-strike kinematics primitive.\n\nBiology origin: neck-force acceleration opposed by quadratic drag. LUCIDOTA use:\nburst/action admission model: short decisive actions accelerate quickly, but\ncost/drag dominates if the action is too large or too long.",
+  "defs": [
+   {
+    "type": "ClassDef",
+    "name": "StrikeState",
+    "line": 15,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "integrate_strike",
+    "line": 21,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "pulse_force",
+    "line": 36,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "burst_admission_score",
+    "line": 44,
+    "doc": "Dimensionless score for whether a burst action is worth taking now."
+   }
+  ],
+  "imports": [
+   "__future__",
+   "collections.abc",
+   "dataclasses"
+  ]
+ },
+ {
+  "file": "cockpit_metrics.py",
+  "loc": 13,
+  "bytes": 619,
+  "module_doc": "Cockpit honesty / evidence-coverage metrics.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "anti_slop_ratio",
+    "line": 5,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "cockpit_honesty",
+    "line": 8,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "audit_debt",
+    "line": 12,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__"
+  ]
+ },
+ {
+  "file": "counterfactual_effects.py",
+  "loc": 20,
+  "bytes": 1667,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "decision_hygiene.py",
+  "loc": 98,
+  "bytes": 4666,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "decreasing_pruning.py",
+  "loc": 17,
+  "bytes": 651,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "dendritic_compartment.py",
+  "loc": 496,
+  "bytes": 16739,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "dense_associative_memory.py",
+  "loc": 306,
+  "bytes": 9830,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "diffusion_forcing.py",
+  "loc": 340,
+  "bytes": 11717,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "distributed_leader_election.py",
+  "loc": 36,
+  "bytes": 1401,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "doomsday_calendar.py",
+  "loc": 7,
+  "bytes": 254,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "endpoint_circuit_breaker.py",
+  "loc": 120,
+  "bytes": 4609,
+  "module_doc": "Endpoint circuit-breaker and dual-engine pool selection primitives.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "now_z",
+    "line": 10,
+    "doc": ""
+   },
+   {
+    "type": "ClassDef",
+    "name": "EndpointCircuitBreaker",
+    "line": 14,
+    "doc": ""
+   },
+   {
+    "type": "ClassDef",
+    "name": "EndpointPool",
+    "line": 38,
+    "doc": ""
+   },
+   {
+    "type": "ClassDef",
+    "name": "EngineEndpoint",
+    "line": 48,
+    "doc": ""
+   },
+   {
+    "type": "ClassDef",
+    "name": "DualEngineEndpointPool",
+    "line": 63,
+    "doc": "Route work across resident CPU FairyFuse and GPU DeepSeek Q4 lanes."
+   },
+   {
+    "type": "FunctionDef",
+    "name": "__init__",
+    "line": 15,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "record_success",
+    "line": 21,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "record_failure",
+    "line": 26,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "allow",
+    "line": 31,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "as_dict",
+    "line": 34,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "__init__",
+    "line": 39,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "available",
+    "line": 43,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "as_dict",
+    "line": 59,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "__init__",
+    "line": 66,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "available",
+    "line": 91,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "select",
+    "line": 94,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "record",
+    "line": 108,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "plan",
+    "line": 112,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__",
+   "dataclasses",
+   "datetime",
+   "typing"
+  ]
+ },
+ {
+  "file": "entropic_bayes_damper.py",
+  "loc": 361,
+  "bytes": 12856,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "epistemic_certainty.py",
+  "loc": 102,
+  "bytes": 4112,
+  "module_doc": "",
+  "defs": [
+   {
+    "type": "ClassDef",
+    "name": "CertaintyFlag",
+    "line": 20,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "certainty",
+    "line": 40,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "filesystem_observation",
+    "line": 57,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "parser_extraction",
+    "line": 70,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "abductive_hypothesis",
+    "line": 88,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "comment_prior",
+    "line": 92,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "contradiction",
+    "line": 96,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "normalize_flag",
+    "line": 100,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "__post_init__",
+    "line": 28,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "as_dict",
+    "line": 36,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__",
+   "dataclasses",
+   "datetime",
+   "runtime_caps",
+   "typing"
+  ]
+ },
+ {
+  "file": "fisher_localization.py",
+  "loc": 23,
+  "bytes": 848,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "fold_change_detection.py",
+  "loc": 21,
+  "bytes": 773,
+  "module_doc": "Fold-change detection update equations.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "step",
+    "line": 5,
+    "doc": "Advance the feed-forward state using Euler integration."
+   },
+   {
+    "type": "FunctionDef",
+    "name": "response_series",
+    "line": 15,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__"
+  ]
+ },
+ {
+  "file": "fractional_hdc.py",
+  "loc": 403,
+  "bytes": 13208,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "ga_ttt_rotor.py",
+  "loc": 356,
+  "bytes": 12709,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "gini_coefficient.py",
+  "loc": 11,
+  "bytes": 416,
+  "module_doc": "Gini inequality coefficient.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "gini_coefficient",
+    "line": 6,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__",
+   "collections.abc"
+  ]
+ },
+ {
+  "file": "gliner_zero_shot_extractor.py",
+  "loc": 459,
+  "bytes": 20473,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "hard_truth_math.py",
+  "loc": 163,
+  "bytes": 5803,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "hdc.py",
+  "loc": 46,
+  "bytes": 1548,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "hoeffding_gini_split.py",
+  "loc": 259,
+  "bytes": 10004,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "hoeffding_tree.py",
+  "loc": 28,
+  "bytes": 958,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "honeybee_store.py",
+  "loc": 11,
+  "bytes": 562,
+  "module_doc": "Common-store feedback primitive for decentralized resource rate control.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "update_store",
+    "line": 5,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "dance_duration",
+    "line": 10,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__"
+  ]
+ },
+ {
+  "file": "indy_learning_vector.py",
+  "loc": 129,
+  "bytes": 5681,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "infotaxis.py",
+  "loc": 23,
+  "bytes": 864,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "jepa_energy.py",
+  "loc": 444,
+  "bytes": 17563,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "kan.py",
+  "loc": 255,
+  "bytes": 8909,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "koopman_operator.py",
+  "loc": 325,
+  "bytes": 10260,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "korpus_text.py",
+  "loc": 21,
+  "bytes": 754,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "krampus_brainmap.py",
+  "loc": 86,
+  "bytes": 4091,
+  "module_doc": "Krampus brain-map projection algorithms. No runtime orchestration here.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "extract_full_features",
+    "line": 15,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "extract_master_vector",
+    "line": 25,
+    "doc": "Human-readable 20+ dimension vector for exports/maps."
+   },
+   {
+    "type": "FunctionDef",
+    "name": "brain_xyz",
+    "line": 58,
+    "doc": "Tiny deterministic 3-axis projection for initial plotting."
+   }
+  ],
+  "imports": [
+   "ALGOS.krampus_stickers",
+   "__future__"
+  ]
+ },
+ {
+  "file": "krampus_chrono.py",
+  "loc": 250,
+  "bytes": 11589,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "krampus_stickers.py",
+  "loc": 731,
+  "bytes": 40455,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "label_foundry.py",
+  "loc": 32,
+  "bytes": 1575,
+  "module_doc": "Weak supervision labeling primitives.",
+  "defs": [
+   {
+    "type": "ClassDef",
+    "name": "LabelingFunctionResult",
+    "line": 8,
+    "doc": ""
+   },
+   {
+    "type": "ClassDef",
+    "name": "ProbabilisticLabel",
+    "line": 10,
+    "doc": ""
+   },
+   {
+    "type": "ClassDef",
+    "name": "LabelError",
+    "line": 12,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "labeling_function",
+    "line": 13,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "aggregate_labels",
+    "line": 16,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "find_label_errors",
+    "line": 26,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "deco",
+    "line": 14,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "typing"
+  ]
+ },
+ {
+  "file": "liquid_time_constant.py",
+  "loc": 240,
+  "bytes": 7419,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "ltc.py",
+  "loc": 292,
+  "bytes": 10794,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "minhash.py",
+  "loc": 34,
+  "bytes": 1264,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "minimum_cost_tree.py",
+  "loc": 27,
+  "bytes": 854,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "mistletoe_graph.py",
+  "loc": 281,
+  "bytes": 9433,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "model_pool.py",
+  "loc": 29,
+  "bytes": 1234,
+  "module_doc": "",
+  "defs": [
+   {
+    "type": "ClassDef",
+    "name": "ModelLoadError",
+    "line": 4,
+    "doc": ""
+   },
+   {
+    "type": "ClassDef",
+    "name": "ModelTier",
+    "line": 7,
+    "doc": ""
+   },
+   {
+    "type": "ClassDef",
+    "name": "ModelPool",
+    "line": 17,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "__init__",
+    "line": 18,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "is_loaded",
+    "line": 20,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "_used",
+    "line": 21,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "load",
+    "line": 22,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "load_with_eviction",
+    "line": 26,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__",
+   "dataclasses"
+  ]
+ },
+ {
+  "file": "model_vram_scheduler.py",
+  "loc": 721,
+  "bytes": 32051,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "nlms.py",
+  "loc": 20,
+  "bytes": 772,
+  "module_doc": "Normalized least mean squares update.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "predict",
+    "line": 7,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "update",
+    "line": 11,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__",
+   "typing"
+  ]
+ },
+ {
+  "file": "omni_chaotic_sprint.py",
+  "loc": 230,
+  "bytes": 9187,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "path_signature.py",
+  "loc": 185,
+  "bytes": 6864,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "pathsig_sheaf_restriction.py",
+  "loc": 131,
+  "bytes": 5087,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "perceptual_dedupe.py",
+  "loc": 21,
+  "bytes": 837,
+  "module_doc": "Perceptual hash-lite dedupe helpers for visual/evidence channels.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "compute_dhash",
+    "line": 5,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "compute_phash",
+    "line": 9,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "hamming_distance",
+    "line": 14,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "cluster_by_phash",
+    "line": 15,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__"
+  ]
+ },
+ {
+  "file": "perceptual_rbf_kernel.py",
+  "loc": 326,
+  "bytes": 11470,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "percyphon.py",
+  "loc": 250,
+  "bytes": 9398,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "percyphon_comms_filter.py",
+  "loc": 316,
+  "bytes": 12533,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "pheromone.py",
+  "loc": 68,
+  "bytes": 4621,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "physarum_network.py",
+  "loc": 14,
+  "bytes": 670,
+  "module_doc": "Flux-based conductance update primitive.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "flux",
+    "line": 5,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "update_conductance",
+    "line": 11,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__"
+  ]
+ },
+ {
+  "file": "poikilotherm_schoolfield.py",
+  "loc": 46,
+  "bytes": 1895,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "possum_filter.py",
+  "loc": 56,
+  "bytes": 1832,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "rbf_surrogate.py",
+  "loc": 63,
+  "bytes": 2374,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "rectified_flow.py",
+  "loc": 353,
+  "bytes": 13456,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "regret_engine.py",
+  "loc": 19,
+  "bytes": 996,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "rete_bandit_gate.py",
+  "loc": 369,
+  "bytes": 19266,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "rlct_grokking.py",
+  "loc": 443,
+  "bytes": 18814,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "rsa_cipher.py",
+  "loc": 11,
+  "bytes": 477,
+  "module_doc": "Tiny textbook RSA integer primitive for demos/tests only; not production crypto.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "rsa_encrypt",
+    "line": 5,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "rsa_decrypt",
+    "line": 9,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__"
+  ]
+ },
+ {
+  "file": "runtime_caps.py",
+  "loc": 56,
+  "bytes": 1773,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "semantic_neighbors.py",
+  "loc": 12,
+  "bytes": 631,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "serpentina_self_righting.py",
+  "loc": 43,
+  "bytes": 1483,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "shannon_entropy.py",
+  "loc": 17,
+  "bytes": 712,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "shap_attribution.py",
+  "loc": 96,
+  "bytes": 3413,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "sheaf_cohomology.py",
+  "loc": 288,
+  "bytes": 9878,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "sparse_wta.py",
+  "loc": 29,
+  "bytes": 993,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "ssim.py",
+  "loc": 20,
+  "bytes": 802,
+  "module_doc": "Structural similarity index for equal-length grayscale samples.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "ssim",
+    "line": 7,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__",
+   "typing"
+  ]
+ },
+ {
+  "file": "ssim_vfe.py",
+  "loc": 357,
+  "bytes": 13043,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "state_space_duality.py",
+  "loc": 221,
+  "bytes": 6616,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "temporal_motifs.py",
+  "loc": 26,
+  "bytes": 1316,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "ternary_lens_audit.py",
+  "loc": 133,
+  "bytes": 5950,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "ternary_lens_router.py",
+  "loc": 164,
+  "bytes": 7045,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "ternary_router.py",
+  "loc": 139,
+  "bytes": 4890,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "thanatosis.py",
+  "loc": 35,
+  "bytes": 1100,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "tri_algo_conduit.py",
+  "loc": 136,
+  "bytes": 5500,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "tropical_map_belief.py",
+  "loc": 333,
+  "bytes": 12203,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "tropical_maxplus.py",
+  "loc": 307,
+  "bytes": 12428,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "ttt_linear.py",
+  "loc": 192,
+  "bytes": 6379,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "variational_free_energy.py",
+  "loc": 413,
+  "bytes": 14935,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "voronoi_partition.py",
+  "loc": 22,
+  "bytes": 666,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ },
+ {
+  "file": "workshare_allocator.py",
+  "loc": 83,
+  "bytes": 3098,
+  "module_doc": "Deterministic Project 2501 workshare math.\n\nPure allocator: scripts own receipts/DB/queue writes. No model calls.",
+  "defs": [
+   {
+    "type": "FunctionDef",
+    "name": "_pct",
+    "line": 12,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "allocate_workshare",
+    "line": 16,
+    "doc": ""
+   },
+   {
+    "type": "FunctionDef",
+    "name": "summarize_savings",
+    "line": 74,
+    "doc": ""
+   }
+  ],
+  "imports": [
+   "__future__",
+   "typing"
+  ]
+ },
+ {
+  "file": "xgboost_objective.py",
+  "loc": 117,
+  "bytes": 3680,
+  "module_doc": "PARSE-ERROR: 'alias' object has no attribute 'module'",
+  "defs": [],
+  "imports": []
+ }
+]

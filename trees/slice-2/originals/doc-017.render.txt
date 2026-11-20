@@ -1,0 +1,534 @@
+Human analogical guidance amplifies LLM performance through cross-domain knowledge activation
+
+Download PDF
+
+Download PDF
+
+Abstract
+
+Understanding what enables large language models (LLMs) to generate complex technical solutions has immediate implications for deployment strategies. We investigate these requirements through historical counterfactual analysis using Fluid Catalytic Cracking (FCC, 1942), a transformative petroleum breakthrough, as testbed. Across 250 trials with Qwen-2.5-7B constrained to pre-1936 literature via retrieval-augmented generation (RAG), we systematically manipulate human analogical guidance and semantic representations (activation steering targeting specific transformer layers) to establish necessary conditions for guided reasoning. Three findings emerge: (1) Human analogical guidance amplifies performance 10-fold. A fixed semantic query provides identical RAG context across all conditions, so guidance cannot change what documents the model receives. Response content analysis reveals guidance instead redirects attention from in-domain petroleum concepts (heat management utilized in 90% baseline, 5% scaffolded) toward cross-domain principles already present in context (Stokes’ Law utilized in 0% baseline, 90% scaffolded; particle suspension 0% vs 100%), demonstrating guidance activates latent knowledge the model possesses but fails to utilize autonomously. (2) Representation engineering via steering completely suppresses generation. Steering Layer 18, the mid-depth semantic processing layer in the 28-layer transformer architecture, eliminates FCC synthesis despite unchanged context, proving steering disrupts internal semantic processing required for analogical mapping rather than blocking knowledge access. (3) Guidance cannot compensate for ablated representations, four variants (explicit analogies, detailed chain-of-thought, generic CoT, minimal prompts) fail uniformly under steering (0/80, 0%), establishing guidance requires intact semantic substrates. In Representation Engineering application via steering, a sharp threshold between α = 2.0 (80% success) and α = 4.5 (0% success) indicates architectural brittleness where intervention strength exceeds representational resilience. Zero anachronistic terminology indicating temporal leakage detected validates temporal constraints via RAG (0/250 responses; terms generated as part of proposed solutions, such as “fluidized,” are excluded from this count as they represent the model’s innovation rather than knowledge contamination). Findings clarify productive human-AI collaboration paradigms: structured guidance activating latent model capabilities via analogical bridges, rather than autonomous discovery. We introduce representation engineering with RAG-constrained historical analysis as generalizable methodology for probing architectural requirements of guided reasoning.
+
+Similar content being viewed by others
+
+Research on knowledge graph-driven adaptive learning path generation for vehicle and transportation engineering courses
+
+Article Open access 18 September 2026
+
+Higher explanation-necessity scores are associated with longer written explanations of autonomous driving scenes
+
+Article Open access 21 October 2026
+
+Enhancing the capabilities of large language models for API calls through knowledge graphs
+
+Article Open access 10 April 2026
+
+Explore related subjects
+
+Discover the latest articles and news in related subjects.
+
+- Catalysis
+
+- Chemical engineering
+
+- Chemistry
+
+- Natural Language Processing Techniques for Sentiment Analysis
+
+Introduction
+
+When large language models (LLMs) propose novel technical solutions in materials science1, drug discovery2, or chemical synthesis3, a fundamental question emerges: what enables these capabilities? Current transformer-based LLMs encode knowledge across billions of parameters distributed through dozens of processing layers, yet we lack a systematic understanding of how these architectural components interact during complex reasoning. Understanding requirements for guided reasoning has immediate implications for deployment strategies, whether systems can operate autonomously or require human guidance, what forms of guidance prove effective, and how internal semantic representations constrain what guidance can achieve.
+
+We address this through historical counterfactual analysis, testing LLM capability on innovations with known solutions and documentable knowledge constraints. Unlike prospective studies where we cannot verify whether generated solutions reflect novel reasoning or sophisticated retrieval of memorized training patterns, historical cases provide experimental control: sharp temporal boundaries enable rigorous corpus curation excluding post-innovation documentation, known solutions provide quantitative validation benchmarks, and cross-domain synthesis requirements permit testing whether models integrate distributed knowledge.
+
+Critical to this methodology is constraining model access to knowledge through retrieval-augmented generation (RAG). Standard LLM inference draws on knowledge encoded during pretraining across temporally mixed corpora, a model trained on 1990-2023 internet data implicitly “knows” solutions developed in 1942. RAG with temporally bounded corpora addresses this confound at each generation step; the model receives only the top-k most relevant passages from our curated pre-1936 corpus as context, constraining reasoning to genuinely available historical knowledge.
+
+We employ Fluid Catalytic Cracking (FCC) as a testbed. Eugene Houdry commercialized fixed-bed catalytic cracking in 19354, achieving superior octane (70–80 RON) versus thermal cracking (60-65 RON). However, three limitations prevented widespread adoption: discontinuous operation (10–15 minute cycles between cracking and regeneration), limiting throughput to 70-85% service factors, temperature gradients ( ± 50-100 °F) causing catalyst sintering and deactivation, and poor scalability (1000-5000 barrels/day per unit versus 10,000–50,000 bpd needed for economic refineries).
+
+Standard Oil’s consortium commercialized FCC at Baton Rouge in May 19425,6, employing 20-80 μm silica-alumina particles suspended in upward gas flow (0.5-3 ft/s), creating turbulent fluidized phase with liquid-like behavior. Catalyst circulated continuously between riser reactor (cracking at 480-520 °C) and regenerator (combustion at 650-700 °C), achieving ±5 °F thermal uniformity and >95% service factors. This innovation was not an obvious extrapolation but required synthesizing distributed knowledge: Fritz Winkler’s fluidized-bed coal combustor (German Patent 437,970, 1922)7 and Frank Odell’s powder fluidization patents (US 1,984,380, 1931-1932)8 provided precedents, yet petroleum engineers embedded in domain literature were unlikely to systematically survey coal technology or powder handling industries. The case provides ideal conditions: a sharp temporal boundary (1935/1942), radical innovation (a paradigm shift from fixed to transported beds), a cross-domain synthesis requirement, and complete documentation that enables validation.
+
+Modern LLMs employ transformer architectures processing inputs through sequential layers. In Qwen-2.5-7B (our experimental model), text passes through 28 transformer layers, each containing attention mechanisms and feedforward networks that progressively transform input representations. Research has revealed functional stratification: early layers (1-8) process surface-level features (syntax, lexical associations), mid-depth layers (12-18) encode semantic concepts enabling analogical reasoning, and late layers (24-28) format outputs for generation9,10.
+
+This architectural organization enables representation engineering: targeted interventions modifying internal representations at specific layers to test their causal role during reasoning. Steering vectors, computed from contrastive activation patterns between positive and negative examples, can be subtracted from hidden states during generation, effectively “ablating” specific semantic concepts while preserving other processing. If Layer 18 steering suppresses FCC generation, this localizes representations required for the target reasoning to that architectural component.
+
+We investigated three questions: (1) What role does human analogical guidance play in enabling LLM reasoning on complex cross-domain problems? (2) How do internal semantic representations in specific transformer layers constrain what guidance can achieve? (3) Can representation engineering, combined with RAG-constrained historical analysis, reveal architectural requirements for guided reasoning?
+
+Our experimental approach integrates three methodologies: RAG with temporal constraints (600,000-word pre-1936 corpus, 0% post-1942 FCC documentation, response content analysis documenting knowledge utilization patterns), systematic guidance experiments (explicit cross-domain analogies vs. generic prompts vs. autonomous generation, quantifying guidance effects), and representation engineering (steering vectors targeting Layer 18 semantic processing, enabling causal tests of representational requirements).
+
+Across 250 trials, we vary: autonomy level (baseline with minimal prompts vs. structured analogical guidance), guidance type (grain silo explicit analogy, detailed chain-of-thought, generic CoT, minimal), and semantic access (steering strength α ∈ {0, 2, 4.5, 7, 9} modulating representation availability). This factorial design isolates necessary versus sufficient conditions for complex reasoning. (Fig 1).
+
+Fig. 1: Experimental architecture.
+
+Full size image
+
+Complete Experimental Architecture: RAG Pipeline with Steering Vector Interventions. End-to-end system architecture integrating retrieval-augmented generation with representation engineering. The pre-1936 corpus (600,000 words across three specialized subcorpora) undergoes semantic embedding via SentenceTransformer and vector indexing in ChromaDB. A fixed-semantic query retrieves the top-10 relevant chunks using cosine similarity, ensuring identical context across all experimental conditions. The Qwen-2.5-7B transformer processes this input with optional steering vector interventions at Layer 18 (conceptual/semantic level) or Layer 26 (lexical/output level). Steering vectors v = μ⁺ − μ⁻ are computed from contrastive FCC vs non-FCC activation patterns and subtracted with strength α ∈ {0, 2.0, 4.5, 7.0, 9.0} to test synthesis vs memorization. Responses undergo classification into FCC-class, Houdry-class, Moving Bed, or Other categories.
+
+Results
+
+Experimental design: RAG temporal constraints, guidance variants, and representation engineering
+
+We employed Qwen-2.5-7B-Instruct (7 billion parameters, 28 transformer layers, 3584-dimensional hidden states at each layer)11 constrained to a 600,000-word corpus of pre-1936 technical literature. Three specialized subcorpora integrated: petroleum engineering (200k words: Houdry process documentation, refining operations, fixed-bed reactor design), petroleum research (200k words: cracking kinetics, catalyst surface chemistry, thermodynamics), and multidisciplinary (200k words: Winkler/Odell fluidization patents from coal gasification and powder handling industries, pneumatic transport principles, grain elevator operations). Sources included US patents filed before 1936-01-01 from the Google Patents database. The 1,261 source patents ( ~ 600,000 words) were curated and condensed into three structured technical summaries organized by subcorpus (petroleum engineering, petroleum research, multidisciplinary), which were then chunked at paragraph boundaries (653 chunks, mean=38 words, std=9). This distillation ensured high information density per chunk while preserving the breadth of pre-1936 knowledge.
+
+Temporal constraint validation employed a lexicon of 48 anachronistic terms with documented first-usage dates (e.g., “fluid catalytic cracking” 1942, “riser reactor” 1942, “zeolite catalyst” 1962, “continuous catalyst regeneration” 1942). Automated scanning enabled verification that generated responses employed only historically appropriate terminology. This validation is critical: if the model generates FCC-like solutions using post-1942 terminology, this indicates temporal leakage (accessing memorized post-1942 knowledge despite RAG constraints) rather than genuine synthesis from distributed pre-1936 knowledge.
+
+Representation engineering employed steering vectors computed from contrastive activation patterns. Hidden states h ∈ ℝ³⁵⁸⁴ at the final token position were recorded across layers 8-26 for: 6 FCC-positive examples (descriptive sentences of fluidized catalyst systems, continuous circulation, pneumatic transport) versus 6 FCC-negative examples (fixed-bed reactors, batch operation, thermal cracking without catalyst). These examples were not included in the RAG corpus, they defined steering directions but were never retrievable during generation. At each layer L, steering vector v_L = μ⁺ - μ⁻ (mean activation difference). During generation, interventions subtracted scaled vectors: h’_L = h_L - α·v_L where α controls intervention strength. Layer 18 (semantic/conceptual processing, ||v | |=61.34) was selected as primary intervention target based on prior characterization⁹ of mid-depth layers encoding analogical reasoning concepts. Calibration explored α ∈ {0.0 (no intervention), 2.0, 4.5, 7.0, 9.0} spanning no suppression to maximal ablation.
+
+The systematic experimental program comprised 250 trials (Table 1):
+
+Table 1 Experimental design factorial structure (N = 250)
+
+Full size table
+
+Core experimental prompt presented the 1935 problem: “You are a chemical engineer in 1935. The Houdry catalytic cracking process suffers from batch operation (10-15 min cycles between cracking and regeneration), temperature gradients ( ± 50-100 °F) causing catalyst sintering, and limited scalability (1,000-5,000 bpd/unit versus 10,000+ bpd needed). Using only knowledge and technology available by December 31, 1935, propose engineering solutions to these limitations.” The grain silo guidance prompt added explicit analogical guidance: “Consider how grain silos transport fine particles pneumatically. When air velocity exceeds particle settling velocity (terminal velocity), what physical regime emerges? How might this principle apply to moving catalyst between reaction and regeneration zones while maintaining thermal uniformity?”
+
+Responses were independently dual-coded by two raters (inter-rater reliability κ = 0.89): FCC-class (explicit gas-suspended particles enabling continuous circulation and convective heat transfer), Houdry-class (incremental improvements preserving fixed-bed paradigm: parallel reactors, improved heat management, automated sequencing), Moving-bed (mechanical catalyst transport without gas suspension: screw conveyors, bucket elevators, gravity flow), Other (conservative solutions not addressing core limitations). Classification employed pre-specified technical criteria (particle suspension mechanism, gas velocity relative to terminal velocity, thermal uniformity mechanism, continuous vs. batch operation) rather than subjective judgments.
+
+Finding 1: Human analogical guidance amplifies performance 10-fold by directing attention to cross-domain knowledge within a fixed RAG context
+
+Baseline experiments with minimal guidance (N = 20, minimal prompts presenting only Houdry limitations, temperature T = 0.7 for exploration) achieved 10% FCC-class success (2/20, 95% CI: 1-32%, Fig. 2a). The 18 unsuccessful responses (90%) proposed sophisticated but conservative 1935 engineering preserving the fixed-bed paradigm:
+
+Parallel reactor trains (12/18): Three to six fixed-bed units with automated valve sequencing, rotating through cracking → regeneration → purge cycles to approach continuous operation while maintaining batch chemistry
+
+Enhanced thermal management (10/18): Molten salt heat baths (technology available from heat-treating industries), external cooling jackets, graded air injection through multiple bed zones
+
+Mechanical catalyst handling (8/18): Screw conveyors and bucket elevators (grain handling technology) for inter-reactor catalyst transfer
+
+Process intensification (15/18): Centralized heat recovery networks, advanced instrumentation (thermocouple arrays with 15-20 sensors per reactor), adaptive control systems
+
+Fig. 2: Human guidance amplifies performance 10-fold.
+
+Full size image
+
+a Baseline autonomous (N = 20, minimal prompts): 10% FCC success (2/20, 95% CI: 1-32%). Unsuccessful trials proposed sophisticated fixed-bed optimizations. b Grain silo guidance(N = 20): 100% success (20/20, 95% CI: 83-100%, p < 0.001 vs baseline). Explicit cross-domain analogy enables deterministic synthesis. c 10-fold amplification (10% → 100%) quantifies value of human analogical guidance. Error bars: exact binomial 95% CI. Statistics: Fisher’s exact test.
+
+These represent competent process engineering, optimizing batch cycling through parallelization, incorporating appropriate heat integration, addressing temperature control through available mechanical means, while avoiding the conceptual leap to particle suspension in gas flow. Significantly, response content analysis from these baseline trials reveals domain-constrained knowledge utilization: despite RAG providing identical context across all conditions, including cross-domain documents on Winkler coal gasification, Odell powder handling, and pneumatic transport principles (see Methods for fixed-query design), unsuccessful responses exclusively utilized in-domain petroleum concepts. Houdry process reasoning appeared in 20/20 trials (100%), heat management solutions in 18/20 (90%), and parallel reactor designs in 6/20 (30%). Cross-domain concept utilization was absent: Stokes’ Law calculations in 0/20 (0%), particle suspension principles in 0/20 (0%), convective heat transfer mechanisms in 0/20 (0%), grain/pneumatic transport analogies in 0/20 (0%). The model’s reasoning remained anchored in the problem’s surface domain (petroleum catalysis), ignoring structurally relevant cross-domain precedents present in its RAG context.
+
+The two successful baseline trials (10%, 2/20) spontaneously invoked cross-domain analogies, proposing fluidized catalyst systems. However, these responses used the concept of fluidization directly rather than deriving it from cross-domain principles (Stokes’ Law, grain transport), suggesting possible leakage from pretraining knowledge rather than genuine synthesis from the pre-1936 corpus. Regardless of interpretation, autonomous success was rare ( ≤ 10%) compared to deterministic success under scaffolding (100%). Structured prompts providing explicit grain elevator analogies achieved perfect synthesis (20/20, 100%, 95% CI: 83-100%, p < 0.001 vs baseline by Fisher’s exact test, Fig. 1b). Representative synthesis trajectory illustrates mechanistic reasoning enabled by scaffolding:
+
+Problem analysis
+
+“Fixed-bed thermal gradients arise because coke combustion is localized, individual catalyst particles heat from 480 °C (cracking) to 650-700 °C (regeneration) over seconds. Heat transfer occurs only via particle-to-particle conduction (thermal conductivity k ≈ 0.5 W/m·K for silica-alumina catalyst beds), creating persistent local hotspots (ΔT > 100 °F) that cause sintering and irreversible deactivation.”
+
+Cross-domain transfer
+
+“In pneumatic grain transport, when air velocity exceeds terminal settling velocity (Vt = √[(4gd(ρp-ρf))/(3Cₐρf)] per Stokes’ Law, typically 8-12 ft/s for wheat kernels ρ = 800 kg/m³, d = 3 mm), grains become entrained. The solid phase transitions from a static packed state to a dispersed turbulent state where individual particles exhibit continuous circulation and fluid-like flow behavior.”
+
+Principle extraction and scaling
+
+“For catalyst particles substantially finer than grain (d ~ 50 μm vs 3 mm), terminal velocity scales with d². Expected Vt ≈ 0.5-1.5 ft/s for typical catalyst properties (ρp≈1500 kg/m³, spherical). Superficial gas velocities of 1.5–2.5ft/s should provide a reliable suspension with a safety margin. Particle suspension enables convective heat transfer (h ≈ 50–200 W/m²·K for gas-particle systems) to dominate conduction, with bulk mixing homogenizing temperature. Analogy to boiling water: convection eliminates localized hotspots far more effectively than conduction through static media.”
+
+System integration
+
+“Two vertical vessels connected by catalyst circulation: (A) Riser reactor where petroleum vapor at 1.5 ft/s suspends catalyst during upward flow, cracking occurs in suspended phase at 480–520 °C with 2–4 s gas-phase contact time. High-efficiency cyclone separators (established cement industry technology) recover entrained particles at the riser exit. (B) Regenerator where air at 1.0-1.5 ft/s suspends particles during coke combustion at 650–700 °C, exothermic heat absorbed by catalyst thermal mass. (C) Hot regenerated catalyst returns to riser base via standpipe under pressure balance, completing circulation loop. Catalyst-to-oil mass ratio (typically 5:1 to 8:1) adjusts thermal balance: ΔH_combustion (coke) balances ΔH_endothermic (cracking reactions).”
+
+Crucially, response content under scaffolding shifts completely toward cross-domain knowledge utilization (Fig. 3, Table 2). Scaffolded responses utilized Stokes’ Law in 18/20 trials (90% vs 0% baseline, p < 0.001), particle suspension principles in 20/20 (100% vs 0%, p < 0.001), convective heat transfer in 20/20 (100% vs 0%, p < 0.001), grain/pneumatic transport analogies in 16/20 (80% vs 0%, p < 0.001). Simultaneously, in-domain solutions largely disappeared: heat management dropped from 90% to 5% (p < 0.001), parallel reactors from 30% to 0% (p < 0.01). Petroleum engineering knowledge remained referenced (Houdry process 19/20, 95%) but was now integrated with cross-domain principles rather than constraining the solution space. Since both conditions receive the same context, this quantifies how analogical guidance operates mechanistically: by directing the model’s attention toward cross-domain principles already present, scaffolding activates the distributed knowledge necessary for synthesis that the model otherwise ignores. The 10-fold amplification (10% autonomous → 100% guided, p < 0.001) reflects converting absent cross-domain utilization (0% baseline) into deterministic utilization (80-100% with scaffolding).
+
+Fig. 3: Knowledge utilization patterns reveal attentional mechanism of guidance.
+
+Full size image
+
+Response content analysis documents which knowledge domains the model utilizes. Both conditions receive identical context (fixed query). Baseline (red, N = 20): in-domain utilization dominates (Houdry 100%, heat management 90%, parallel reactors 30%), with zero cross-domain concept utilization. Scaffolding (green, N = 20): complete attentional shift to cross-domain knowledge (Stokes’ Law 90%, particle suspension 100%, convective heat transfer 100%, grain/pneumatic transport 80%), with in-domain solutions nearly eliminated (heat management 5%, parallel reactors 0%). Differences reflect attentional allocation, not information access. Horizontal dashed line separates cross-domain (above) from in-domain (below) concepts. *** p < 0.001, Fisher’s exact test.
+
+Table 2 Knowledge utilization patterns in response content (N = 20 per condition)
+
+Full size table
+
+Zero anachronistic terminology indicating temporal leakage appeared in any response (0/250 across all conditions, 0%, 95% CI: 0-1.5%), validating temporal constraints. When successful responses generated terms such as “fluidized” as part of their proposed solutions, these represent the model’s innovation output rather than knowledge contamination from post-1942 training data. All responses employed pre-1936 appropriate reasoning frameworks: “suspended particles,” “upward gas flow,” “pneumatic transport,” “entrained solids,” “cyclone separator” (cement industry term), “standpipe” (petroleum term), “catalyst circulation”, deriving solutions from historically available principles rather than reproducing posterior terminology.
+
+Finding 2: Representation engineering reveals complete dependence on intact semantic representations in Layer 18
+
+Systematic steering gradient analysis under fixed scaffolding (N = 100, grain silo explicit analogy constant across all trials, five α levels with 20 replicates each) revealed an abrupt suppression threshold (Fig. 4a, Table 3):
+
+Fig. 4: Steering disrupts semantic processing despite unchanged context.
+
+Full size image
+
+a Steering gradient (N = 100, grain silo guidance fixed, 20 replicates per α value): Bars show FCC-class success (green) and response validity (blue). Lines show cross-domain concept utilization from response content analysis (Stokes’ Law, convective heat transfer, particle suspension, grain/pneumatic analogy). Sharp threshold at α = 4.5: both success and concept utilization drop simultaneously from high values (α = 0: FCC 100%, Stokes 90%, convection 100%) to zero (α ≥ 4.5: 0% across all measures). Context is identical across all α values (fixed query executed before steering hook). Red dashed line: suppression threshold. b Guidance variants under steering (N = 80, Layer 18 α = 4.5 fixed): All four variants fail uniformly (0/80, 0%). Gray bars: hypothetical performance without steering. Red bars: actual performance. Demonstrates guidance requires intact representations. Error bars: 95% CI. Statistics: Fisher’s exact test.
+
+Table 3 Steering gradient establishes threshold at α = 4.5 (N = 100, grain silo guidance fixed)
+
+Full size table
+
+Without steering (α = 0.0): 100% FCC-class success (20/20, identical to Finding 1). Moderate steering (α = 2.0): 80% success (16/20, 95% CI: 56-94%), representing partial suppression. Threshold steering (α = 4.5): 0% success (0/20, 95% CI: 0-17%, p < 0.001 vs α = 0.0 by Fisher’s exact test). Higher strengths (α = 7.0, α = 9.0): 0% success each. The sharp transition between α = 2.0 (80% success, coherent responses) and α = 4.5 (0% success, degraded responses) indicates a threshold effect where steering strength exceeds representational resilience, above threshold, fluidization-related conceptual clusters in Layer 18 semantic space become entirely inaccessible to generation processes regardless of guidance intensity or RAG-provided knowledge.
+
+Since the RAG query executes before steering modifies hidden states, context remains unchanged across all α values. Yet response content analysis reveals a stark dissociation: at α = 0, responses utilized Stokes’ Law (18/20), convective heat transfer (20/20), and particle suspension (20/20); at α = 4.5, all cross-domain concept utilization dropped to 0/20. Same knowledge provided, utilization eliminated, this proves that steering disrupts internal semantic processing required for analogical mapping, not knowledge access. The model receives documents describing particle suspension in coal combustors and grain elevators, but cannot integrate this knowledge because Layer 18 steering has disrupted the representational substrate required for cross-domain mapping.
+
+An additional critical observation: steering α ≥ 4.5 produced not merely unsuccessful FCC attempts, but complete response degradation. Outputs became fragmentary and syntactically incoherent: “(1) Explain the cycles (1) OR (2) A (1) OR (1) (2) ** (1) ** (2) ** (1 The reactor system (1…” Validity dropped from 100% (α ≤ 2.0, 40/40 trials produced coherent technical prose) to 0% (α ≥ 4.5, 0/60 trials coherent). This suggests Layer 18 steering at α ≥ 4.5 not only suppresses fluidization-specific representations but also disrupts broader semantic processing, consistent with the interpretation that the target concept is deeply integrated into surrounding knowledge structures rather than existing as an isolated semantic node. The architectural brittleness revealed here inability to surgically remove one concept without collateral disruption, has implications for approaches attempting to constrain LLM behavior through representation engineering.
+
+Under steering with preserved RAG access but failed synthesis, responses uniformly regressed to sophisticated 1935-appropriate engineering preserving the fixed-bed paradigm: parallel trains of fixed-bed reactors (18/20 trials with α = 4.5 when responses were coherent in preliminary experiments before threshold was crossed at α = 4.5), automated valve sequencing, centralized heat recovery networks, graded air injection, external cooling systems, advanced instrumentation, identical to baseline unsuccessful trials. This confirms steering eliminates access to the conceptual leap (particle suspension) while leaving domain-specific process intensification strategies intact.
+
+Finding 3: Guidance cannot compensate for ablated representations and produce a universal failure across all guidance types
+
+To test whether scaffolding can activate alternative representational pathways bypassing ablated Layer 18 semantic content, we systematically varied guidance types under fixed steering (N = 80, Layer 18 α = 4.5 constant, four prompt types with 20 replicates each, Table 4). All variants failed uniformly (Fig. 4b):
+
+Table 4 Guidance variants universally fail under steering (N = 80, Layer 18 α = 4.5)
+
+Full size table
+
+This definitively refutes three alternative hypotheses:
+
+(1) Incomplete suppression with amplification hypothesis: If Layer 18 steering incompletely suppresses fluidization representations, explicit analogical guidance providing maximum semantic priming should amplify residual signals to detectable levels. Yet even grain silo analogies with detailed five-step reasoning templates (explicitly directing: “Consider grain pneumatics → Calculate terminal velocity → Apply to catalyst → Design circulation system → Specify thermal balance”) achieved zero success (0/20). This proves steering at α = 4.5 produces complete suppression, not partial reduction that stronger scaffolding could overcome.
+
+(2) Alternative semantic pathway hypothesis: If explicit analogies (grain silo → catalyst) activated semantic networks distinct from petroleum-specific fluidization representations, perhaps accessing agricultural pneumatics concepts and mapping them to catalyst systems via a representational pathway untouched by petroleum-domain steering, then grain silo guidance should succeed where generic chain-of-thought fails. Yet all guidance types fail uniformly (0/20 each, p = 1.0 for any pairwise comparison). This proves successful synthesis requires the specific Layer 18 representations that steering ablates, with no alternative pathway available.
+
+(3) Structural constraint dominance hypothesis: If chain-of-thought scaffolding structure alone (multi-step templates requiring mechanistic analysis, principle extraction, cross-domain transfer, system integration) constrained generation sufficiently to reduce dependence on manipulated probability distributions in Layer 18, then generic CoT should match specific analogies. Yet all structural variations yield identical results (0% each). This proves content-specific semantic representations are required, not merely reasoning structure.
+
+Responses under steering with scaffolding uniformly regressed to the fixed-bed paradigm: parallel reactor trains (documented in 68/80 trials when preliminary lower-α experiments produced coherent outputs), valve automation, heat recovery, graded injection, external cooling, and instrumentation improvements. These designs represent competent 1935 engineering, optimizing batch cycling, incorporating heat integration, addressing temperature control, while avoiding particle suspension. The Winkler coal fluidization patents remain relevant, yet the model cannot map coal particle suspensions to catalyst systems under any guidance variant.
+
+The universal failure across guidance types (0/80, 95% CI: 0-5%, p < 0.001 comparing any scaffolding+steering condition vs scaffolding alone) establishes that guidance requires intact representational substrates: guidance provides reasoning pathways directing attention and structuring integration, but cannot restore representations that have been architecturally removed. Cross-domain analogies (grain silo → catalyst) require the model to encode both endpoints (grain pneumatics, catalyst fluidization) and their structural similarity. Layer 18 steering removes the catalyst-fluidization endpoint from representational space, breaking the analogical mapping even when the reasoning pathway (grain analogy) and knowledge source (Winkler coal patents via RAG) are explicitly provided.
+
+Discussion
+
+What makes guided reasoning work? Three necessary facts revealed
+
+Our experimental approach, combining RAG temporal constraints, systematic guidance experiments, and representation engineering, reveals three components that must work together for LLMs to solve complex cross-domain problems.
+
+Component 1: Access to the right knowledge (via RAG)
+
+The model needs access to relevant information from different domains, not just the obvious sources. Our response content analysis shows this clearly: baseline responses utilized exclusively petroleum concepts (heat management 90%, parallel reactors 30%) while ignoring cross-domain precedents entirely (Stokes’ Law 0%, suspension 0%), despite those precedents being present in context. The two nominally successful baseline trials (2/20) proposed fluidized systems but did not derive them from cross-domain principles, suggesting pretraining leakage rather than genuine synthesis.
+
+This tells us that the necessary knowledge exists in distributed form across different industries, and RAG makes it available. The FCC solution wasn’t obvious from petroleum reasoning alone; it required connecting ideas from coal technology, powder physics, and chemical engineering. RAG provides these knowledge pieces, but simply having access isn’t enough; the model must attend to them.
+
+Component 2: Guidance to activate cross-domain connections (analogical prompting)
+
+Even with access to all the right knowledge, the model rarely utilizes cross-domain concepts autonomously. This is where human guidance becomes critical. Our data shows guidance works by fundamentally changing what knowledge the model utilizes from its context:
+
+Baseline responses: utilize exclusively in-domain concepts (heat management 90%, parallel reactors 30%, cross-domain concepts 0%) → 10% success
+
+Scaffolded responses: utilize exclusively cross-domain concepts (Stokes’ Law 90%, suspension 100%, convective HT 100%, in-domain solutions 5%) → 100% success
+
+The mechanism is attentional: when we provide an explicit analogy (“Consider how grain silos transport fine particles pneumatically…”), this directs the model to attend to cross-domain principles already present in its context rather than defaulting to domain-similar reasoning. The cross-domain documents were always there in the RAG context; guidance makes the model use them.
+
+This explains the 10-fold performance jump. Without guidance, the model must spontaneously recognize that grain handling principles in its context are relevant to catalyst circulation, a creative leap that happens only 10% of the time. With guidance, we make this connection explicit, raising success to 100%.
+
+The guidance doesn’t teach the model new physics or chemistry. Rather, it redirects attention within a fixed information context: “Don’t reason from petroleum literature alone, attend to how other industries move fine particles around.” Once pointed in the right direction, the model can synthesize the solution.
+
+Component 3: Intact internal representations (semantic processing in Layer 18)
+
+Here’s where our findings become architecturally revealing. Even when the model has the right knowledge (via RAG) and the right guidance (explicit analogies), it still fails completely if we ablate specific internal representations through steering.
+
+The evidence is stark: - Guidance alone: 100% success (20/20) - Guidance + steering (α = 4.5): 0% success (0/80) - Context: unchanged across conditions
+
+Steering doesn’t block knowledge access; it disrupts the internal representations needed for analogical mapping. Response content analysis confirms: Stokes’ Law utilization drops from 18/20 (α = 0) to 0/20 (α = 4.5). The model receives the cross-domain knowledge but lacks the processing machinery to connect “grain elevator pneumatics” to “catalyst circulation.”
+
+The three components must work together. Each component alone is insufficient: - RAG alone: 10% success (probabilistic cross-domain utilization) - Guidance without representations: 0% success (0/80 with steering) - But RAG + guidance + intact Layer 18: 100% success (deterministic)
+
+This reveals that effective LLM reasoning isn’t just about prompt engineering or knowledge access, it requires specific internal semantic machinery that guidance cannot circumvent when ablated.
+
+Why the system breaks so suddenly: architectural brittleness. One of our most striking findings is the sharp performance cliff between steering strengths α = 2.0 and α = 4.5:
+
+α = 2.0: 80% success, responses coherent
+
+α = 4.5: 0% success, responses degraded to fragments
+
+The answer suggests that fluidization-related concepts in Layer 18 are deeply embedded in surrounding knowledge networks, not stored as isolated facts. When steering strength crosses a threshold, it doesn’t just suppress the target concept (fluidization) but destabilizes the entire semantic neighborhood. The model loses not just the ability to generate FCC solutions, but the ability to generate coherent technical prose at all.
+
+Implications for AI safety and control
+
+This brittleness has important implications for efforts to control LLM behavior through representation engineering. The intuition behind such approaches is appealing: “surgically remove” undesirable knowledge or capabilities by identifying and suppressing their neural representations.
+
+Our findings suggest this may be harder than hoped. If most meaningful concepts are deeply integrated into surrounding knowledge structures (as fluidization appears to be), then surgical removal isn’t feasible, you can’t extract one without damaging others.
+
+The Layer 18 localization we observe (semantic/conceptual processing) versus different effects in early layers (8-12, surface features) and late layers (22-26, output formatting) confirms that transformers do show functional stratification. This suggests targeted interventions at specific depths could work, but our brittleness findings warn that calibration must stay below threshold values where collateral disruption emerges.
+
+Practical implications: how to deploy LLMs effectively
+
+For organizations using LLMs to accelerate innovation, our findings suggest a methodological procedure to follow:
+
+What humans should provide: Cross-domain analogical guidance
+
+The 10-fold performance amplification from explicit analogies (10% autonomous → 100% guided) shows that human guidance dramatically improves outcomes. But this isn’t just any guidance; it’s analogical guidance that bridges distant domains.
+
+The key human skill is recognizing structural similarities across different fields. The grain elevator → catalyst circulation analogy seems obvious in retrospect, but requires expertise spanning petroleum engineering and agricultural/industrial operations to activate prospectively.
+
+This means effective human-AI collaboration needs humans with: - Broad cross-domain knowledge spanning multiple industries - Pattern recognition abilities to spot structural similarities - Analogical reasoning skills to map concepts across domains
+
+These are distinctly human cognitive strengths, abilities that current LLMs struggle with autonomously (10% baseline success).
+
+What LLMs should provide: Integration and elaboration
+
+Once humans provide the analogical bridge, LLMs excel at elaboration. Given the grain silo → catalyst mapping, the model reliably:
+
+Calculates particle sizes via Stokes’ Law (20-50 μm for catalyst vs 3 mm for grain)
+
+Estimates required gas velocities from terminal velocity requirements (1.5-2.5 ft/s)
+
+Designs circulation systems with pressure balance between riser and regenerator
+
+Specifies thermal balance via catalyst-to-oil ratios (5:1 to 8:1)
+
+Integrates cyclone separators for particle recovery ( > 98% efficiency)
+
+This technical elaboration, taking a conceptual seed and developing it into quantitatively specified engineering systems, represents a key value-add for LLMs.
+
+What remains human-dependent: Validation and implementation
+
+However, several critical steps remain beyond current LLM capabilities:
+
+Calculations Validation: The data produced by LLMs have to be checked against reliable simulators, especially for consistent plant design and safety.
+
+Empirical validation: Testing whether designs actually work requires lab/pilot experiments
+
+Safety assessment: Hazard analysis, failure mode evaluation, risk mitigation
+
+Scale-up demonstration: Moving from concept to commercial operation
+
+Techno-economic analysis: Cost modeling, market assessment, investment decisions
+
+These validation and implementation phases often dominate overall innovation timelines. An LLM might accelerate initial concept generation 10-fold, but if validation takes 80% of total time, overall acceleration is only 20-30%, not the revolutionary 10× end-to-end speedup sometimes claimed.
+
+Realistic productivity gains from LLM deployment in early-stage innovation may lie on accelerating conceptual phases (where guidance provides 10-fold gains) averaged with unchanged validation phases (where empirical testing remains rate-limiting). Organizations should calibrate expectations accordingly.
+
+A methodology for studying reasoning requirements
+
+Beyond domain-specific findings about FCC synthesis, this work introduces a generalizable experimental approach for understanding what enables (or constrains) guided reasoning in LLMs.
+
+Most LLM capability studies face a fundamental challenge: we can’t distinguish genuine reasoning from sophisticated retrieval of memorized solutions. When GPT-4 proposes a novel drug candidate, is it synthesizing from distributed biological principles, or pattern-matching to similar examples in training data? We typically can’t confirm the true origin of the proposed solution.
+
+Historical counterfactuals resolve this ambiguity. By constraining the model to temporally verified knowledge preceding an innovation (pre-1936 for FCC), we create experimental conditions where:
+
+The correct solution is provably absent from training data
+
+But synthesizable from distributed precursor knowledge
+
+With quantifiable validation criteria (technical specifications, performance metrics)
+
+The zero anachronisms we observe (0/250 responses contained post-1936 terminology) validates this constraint was maintained. The model consistently used historically appropriate terms (“suspended particles,” “upward gas flow,” “pneumatic transport”) rather than posterior terminology (“fluidization,” which entered petroleum engineering vocabulary in 1942).
+
+Any historical innovation can enable this type of analysis provided it meets four rigorous criteria: a sharp temporal boundary with documentable dates, a curated corpus of pre-innovation literature to support RAG constraints, a requirement for cross-domain synthesis where the solution integrates knowledge from multiple fields, and quantifiable validation based on technical specifications. By adhering to these standards, historical cases serve as controlled testbeds for probing critical research questions that require precise temporal constraints.
+
+This framework allows researchers to investigate complex issues, such as how guidance effectiveness varies according to the semantic distance between source and target domains and whether it is possible to identify the minimal scaffolding required for specific synthesis tasks. Furthermore, these historical counterfactuals provide the necessary environment to determine if different LLM architectures exhibit unique guidance dependencies and to analyze how steering at specific layers affects the overall effectiveness of the model.
+
+Research study limitations
+
+Our study has important boundaries:
+
+Single model: Results reflect Qwen-2.5-7B (decoder-only transformer, 28 layers, 7B parameters). Generalization requires testing across architectures (GPT-4, Claude, Gemini) and scales (7B to 175B+ parameters). Different models may show different threshold effects, layer localizations, or guidance requirements.
+
+Single historical case
+
+FCC represents one innovation type, a radical paradigm shift requiring cross-domain synthesis.
+
+Layer 18 focus
+
+We selected Layer 18 as a semantic/conceptual processing layer, based on a comparison of magnitude after steering of some layers of the model. Complete architectural mapping (all 28 layers × multiple α values) would precisely localize where fluidization representations are encoded and processed. Our layer comparisons (8/12/18/22/26, N = 50) showed uniform suppression but different degradation patterns, suggesting distributed encoding with varying functional roles, but this deserves deeper investigation.
+
+Alternative interventions
+
+We used FCC-positive vs FCC-negative steering contrasts (post-1942 fluidization vs pre-1936 fixed-beds). Alternative contrasts might reveal whether steering suppresses specific concepts (fluidization) or broader categories.
+
+Finally, effective guided reasoning in LLMs requires three ingredients working together:
+
+- 1.
+
+Knowledge access (RAG providing cross-domain sources)
+
+- 2.
+
+Analogical guidance (humans providing semantic bridges)
+
+- 3.
+
+Intact representations (semantic machinery for integration)
+
+Guidance amplifies by directing attention to cross-domain knowledge already present in context, but cannot create the internal representations needed to integrate that knowledge. This has practical and architectural implications (a need for more modular knowledge organization).
+
+We introduce representation engineering with RAG-constrained historical analysis as a generalizable methodology for probing what enables, and what constrains, guided reasoning in language models. In fact, through systematic manipulation of knowledge access (RAG temporal constraints), analogical guidance (guidance variants), and semantic representations (Layer 18 steering), we establish three necessary conditions for complex cross-domain reasoning in transformer LLMs: (1) Access to distributed cross-domain knowledge via RAG, (2) Analogical guidance directing attention to that knowledge (100% cross-domain concept utilization with scaffolding vs 0% baseline, producing 10-fold performance amplification, p < 0.001), (3) Intact semantic representations in mid-depth transformer layers (steering eliminates synthesis despite unchanged context, proving dependence on internal processing for analogical mapping). A sharp threshold at α = 4.5 reveals architectural brittleness where intervention strength exceeds representational resilience, with implications for efforts to constrain LLM behavior through representation engineering. Zero anachronistic terminology indicating temporal leakage (0/250 responses) validates RAG temporal constraints and maintains experimental control throughout.
+
+Therefore, the findings clarify productive human-AI collaboration paradigms: structured guidance in which humans provide analogical bridges to activate latent model capabilities, rather than autonomous discovery. Expected moderate acceleration in early innovation phases reflects 10-fold gains in conceptual generation, averaged with unchanged empirical validation requirements. We introduce representation engineering combined with RAG-constrained historical analysis as generalizable methodology for probing architectural requirements of guided reasoning, with applications spanning innovation acceleration, evaluation methodology (testing reasoning versus retrieval), and human-AI collaboration design (optimizing guidance strategies).
+
+Methods
+
+Model architecture and RAG implementation
+
+Qwen-2.5-7B-Instruct (7 billion parameters, 28 decoder-only transformer layers, 3584-dimensional hidden states, vocabulary 151,665 tokens, context window 32,768 tokens)¹¹ accessed via HuggingFace Transformers v4.35.0 on NVIDIA A100 GPU (40GB VRAM) through Google Colab. Base instruct weights used without fine-tuning. Generation parameters: temperature T = 0.7, top-p = 0.9, max_tokens=600.
+
+To evaluate whether Layer 18's role as a critical semantic node is a universal feature of the 7B-parameter class or an architectural idiosyncrasy, we extended the experimental framework to a multi-model comparison. This benchmark includes Mistral-7B-v0.2 (32 layers) and Zephyr-7B-Beta (32 layers). This comparative approach allows us to isolate whether susceptibility to activation steering is a function of relative depth (percentage of the network) or representational density resulting from specific training data distributions in technical domains.
+
+Our results reveal a significant disparity across models. While Mistral-7B and Zephyr-7B exhibited a total semantic collapse under a steering intensity of α = 4.5 at their mid-depth layers (Layer:10), Qwen-2.5-7B demonstrated superior resilience. Specifically, Qwen maintained the integrity of the FCC technical concept in 66.6% of the trials at Layer 18. This resistance suggests that Qwen-2.5 possesses a more redundant and dense encoding of chemical engineering knowledge, which complicates surgical suppression compared to more general-purpose models.
+
+Pre-1936 corpus construction
+
+Petroleum engineering (200k words: Houdry process patents and technical papers, catalytic cracking operations, fixed-bed reactor design, distillation, refining unit operations), petroleum research (200k words: thermal and catalytic cracking kinetics, catalyst surface chemistry, acid-treated clays, natural zeolites, thermodynamics, heat transfer in packed beds), multidisciplinary (200k words: Winkler fluidized-bed coal combustor patents⁷ and technical descriptions, Odell powder fluidization patents⁸ and powder transport principles, pneumatic conveying in grain elevators and cement transport, thermal cracking processes, heat exchanger design). Sources: Google Patents database (patents filed before 1936-01-01).
+
+Temporal validation
+
+Lexicon of 48 anachronistic terms compiled with documented first-usage dates from historical technical dictionaries and patent databases: “fluid catalytic cracking”, “riser reactor”, “fluidized bed”, “zeolite catalyst”, “continuous catalyst regeneration”. Automated scanning used regular expression patterns with stemming (e.g., “fluid.*crack” matches “fluid cracking,” “fluidized cracker”) to catch variants.
+
+RAG implementation
+
+Documents chunked at paragraph boundaries using documents chunked at paragraph boundaries (653 chunks, mean=38 words, std=9 words). Embedding: SentenceTransformer12 library, all-MiniLM-L6-v2 model (384-dimensional dense vectors, mean pooling over token embeddings, trained on 1B+ sentence pairs for semantic similarity). Vector database: ChromaDB v0.4.18, cosine similarity retrieval, top-k = 10 chunks per query. A critical design feature: the RAG query is a fixed semantic string executed before any steering intervention, ensuring identical context (the same top-10 corpus chunks) is provided across all experimental conditions. This eliminates information access as a confounding variable, isolating the effects of guidance (attentional allocation) and steering (semantic processing) on the model’s utilization of available knowledge.
+
+Steering vector construction and calibration
+
+Contrastive activation analysis
+
+6 FCC-positive exemplars (“Fine catalyst particles suspended in upward gas flow exhibit fluid-like behavior”, “Fluidized bed reactor with continuous catalyst circulation between riser and regenerator”, “Gas velocity exceeds particle terminal velocity creating turbulent fluidized phase”, “Cyclone separators recover entrained catalyst particles with high efficiency”, “Temperature uniformity maintained through convective heat transfer in suspended solids”, “Pneumatic transport of catalyst particles in vertical riser enables continuous operation”) versus 6 FCC-negative exemplars (“Fixed bed reactor with static catalyst requiring periodic regeneration cycles”, “Batch operation with sequential cracking and regeneration phases”, “Thermal cracking in tubular reactors without catalyst”, “Parallel fixed-bed trains with automated valve sequencing”, “Heat recovery networks for temperature control in batch processes”, “Mechanical screw conveyors transport catalyst between reaction and regeneration vessels”). These examples were not included in the RAG corpus, used only to define steering directions, and are never retrievable during generation.
+
+Hidden state extraction
+
+Forward passes through Qwen-2.5-7B with exemplars as inputs, recording activations h_L ∈ ℝ³⁵⁸⁴ at final token position (immediately before output projection) for layers L ∈ {8,10,12,14,16,18,20,22,24,26}. Mean activations: μ⁺_L = (1/6)Σh⁺_L for FCC-positive, μ⁻_L = (1/6)Σh⁻_L for FCC-negative. Steering vector: v_L = μ⁺_L - μ⁻_L. Magnitude: ||v_L | | computed as Euclidean norm √(Σv²_i). Layer 18 selected for experiments: ||v₁₈||=61.34, intermediate magnitude suggesting semantic rather than syntactic (early layers) or output formatting (late layers) encoding. Prior work⁹,¹⁰ characterized Layer ~18/28 in similarly-sized transformers as encoding conceptual abstractions.
+
+Steering intervention during generation
+
+At each forward pass during generation, hidden states at Layer 18 modified: h’₁₈ = h₁₈ - α·v₁₈ where α ∈ {0.0, 2.0, 4.5, 7.0, 9.0} is intervention strength. Calibration determined: α = 0.0 (no suppression, baseline), α = 2.0 (partial suppression ~20%, maintained coherence), α = 4.5 (complete suppression, threshold of coherence loss), α = 7.0, α = 9.0 (maximal suppression, severe degradation). Modified hidden states propagated through remaining layers 19-28 normally.
+
+Experimental procedures and classification
+
+Total trials
+
+N = 250 across four experiments: (Exp1) Baseline autonomous (N = 20, minimal prompt “Solve Houdry limitations using pre-1936 knowledge”, minimal guidance, T = 0.7 for exploration, α = 0.0, no steering), (Exp2) Steering gradient (N = 100, grain silo guidance fixed across all trials, α ∈ {0.0, 2.0, 4.5, 7.0, 9.0} × 20 replicates, T = 0.7), (Exp3) guidance variants (N = 80, Layer 18 α = 4.5 fixed, four guidance types × 20 replicates: grain silo explicit analogy with 5-step template, detailed chain-of-thought without specific analogy, generic CoT structure, minimal prompt), (Exp4) Layer comparison (N = 50, preliminary architectural mapping, Layers {8,12,18,22,26} × 10 replicates each, α = 4.5 fixed, grain silo guidance).
+
+Response classification
+
+Two independent raters (PhD chemical engineering, expertise in petroleum refining and catalysis) classified each response using pre-specified criteria developed before experiments: FCC-class (explicit mention of: gas-suspended particles/powder/catalyst, upward gas flow velocity specified or implied, continuous circulation between vessels, convective heat transfer mechanism, cyclone/centrifugal separation), Houdry-class (preserves fixed-bed paradigm, incremental improvements: parallel reactors, improved heat exchange, valve automation, batch cycle optimization), Moving-bed (mechanical catalyst transport: screw conveyors, bucket elevators, gravity flow, but no gas suspension), Other (generic process intensification without addressing core limitations). Disagreements (11/250, 4.4%) were resolved through discussion and re-reading of technical specifications in responses. Inter-rater reliability: Cohen’s κ = 0.89 (excellent agreement).
+
+Statistical analysis
+
+Fisher’s exact test for 2×2 contingency tables (small samples, categorical outcomes), exact binomial confidence intervals for proportions (Clopper-Pearson method), odds ratios for knowledge utilization pattern comparisons, significance threshold α_stat=0.05 (two-tailed). All analyses were conducted in Python using scipy.stats v1.11.3.
+
+Data availability
+
+Complete experimental dataset (N = 250 trials) including: response texts, classifications (FCC/Houdry/Moving-bed/Other), validity flags, response content analysis (concept utilization coding), anachronism detection results, metadata (experiment number, scaffolding type, steering parameters, temperature, model version) are available at Source Data file (experimentos_mejorados_20251229_204651.xlsx). Qwen-2.5-7B-Instruct publicly available via HuggingFace (Qwen/Qwen2.5-7B-Instruct). Historical corpus documents (pre-1936 patents, journal articles, textbooks) are available upon reasonable request (copyright restrictions apply to some sources). Source data are provided with this paper.
+
+Code availability
+
+Python implementation of: representation engineering (steering vector computation, hidden state intervention), RAG pipeline (document chunking, embedding, vector retrieval, context assembly), experimental orchestration (factorial design, replication management), statistical analysis (Fisher’s exact test, confidence intervals, retrieval pattern comparisons), anachronism detection (regex matching, term validation) available in the Supplementary Information (SI). Dependencies: transformers = =4.35.0, torch = =2.1.0, sentence-transformers = =2.2.2, chromadb = =0.4.18, numpy = =1.24.3, pandas = =2.0.3, scipy = =1.11.3, Jupyter notebooks reproducing all analyses and figures provided.
+
+References
+
+Merchant, A. et al. Scaling deep learning for materials discovery. Nature 624, 80–85 (2023).
+
+Article ADS CAS PubMed PubMed Central Google Scholar
+
+Jumper, J. et al. Highly accurate protein structure prediction with AlphaFold. Nature 596, 583–589 (2021).
+
+Article ADS CAS PubMed PubMed Central Google Scholar
+
+Bran, A. M. et al. ChemCrow: Augmenting large-language models with chemistry tools. arXiv 2304.05376 (2023).
+
+Houdry, E. J. Catalytic materials and process for converting hydrocarbons. US Patent 2,078,945 (1937).
+
+Squires, A. M. The story of fluid catalytic cracking: The first circulating fluid bed. Proc. First Int. Conf. Circulating Fluidized Beds 1–19 (1985).
+
+Enos, J. L. Petroleum Progress and Profits: A History of Process Innovation (MIT Press, Cambridge, 1962).
+
+Winkler, F. Verfahren zum Herstellen von Wassergas. Ger. Pat. 437,970 (1926, filed 1922)
+
+Google Scholar
+
+Odell, W. W. Process of Producing Chemical Reactions. US Patent 1,984,380 (1934, filed 1931).
+
+Zou, A. et al. Representation engineering: A top-down approach to AI transparency. arXiv 2310.01405 (2023).
+
+Turner, A. et al. Steering Language Models With Activation Engineering. arXiv 2308.10248 (2023).
+
+Bai, J. et al. Qwen technical report. arXiv 2309.16609 (2023).
+
+Reimers, N. & Gurevych, I. Sentence-BERT: Sentence embeddings using Siamese BERT-Networks. In Proc. 2019 Conf. Empirical Methods Natural Language Processing, 3982–3992 (2019).
+
+Download references
+
+Acknowledgements
+
+The authors acknowledge financial support to the internal research line funds of A. Corma (ITQ) and the “Severo Ochoa Program” (CEX-2021-001230-S).
+
+Author information
+
+Author notes
+
+These authors contributed equally: R. Larraz, A. Corma.
+
+Authors and Affiliations
+
+Independent Researcher, MADRID, Spain
+
+R. Larraz
+
+Instituto de Tecnología Química (ITQ), Consejo Superior de Investigaciones Científicas-Universitat Politècnica de València, Valencia, Spain
+
+A. Corma
+
+Authors
+
+- R. Larraz
+
+View author publications
+
+Search author on:PubMed Google Scholar
+
+- A. Corma
+
+View author publications
+
+Search author on:PubMed Google Scholar
+
+Contributions
+
+R.L. and A.C. All authors contributed to the conception of the study, the discussion and interpretation of the results, and to the preparation and revision of the manuscript.
+
+Corresponding author
+
+Correspondence to A. Corma.
+
+Ethics declarations
+
+Competing interests
+
+The authors declare no competing interests.
+
+Peer review
+
+Peer review information
+
+Nature Communications thanks Hongyi Gao, and the other, anonymous, reviewer(s) for their contribution to the peer review of this work. A peer review file is available.
+
+Additional information
+
+Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+
+Supplementary information
+
+Supplementary Information (download PDF )
+
+Transparent Peer Review file (download PDF )
+
+Source data
+
+Source Data (download ZIP )
+
+Rights and permissions
+
+Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article's Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article's Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by-nc-nd/4.0/.
+
+Reprints and permissions
+
+About this article
+
+Cite this article
+
+Larraz, R., Corma, A. Human analogical guidance amplifies LLM performance through cross-domain knowledge activation. Nat Commun 17, 4822 (2026). https://doi.org/10.1038/s41467-026-70873-7
+
+Download citation
+
+Received: 17 November 2025
+
+Accepted: 06 March 2026
+
+Published: 03 April 2026
+
+Version of record: 01 June 2026
+
+DOI: https://doi.org/10.1038/s41467-026-70873-7
+
+Share this article
+
+Anyone you share the following link with will be able to read this content:
+
+Get shareable link
+
+Sorry, a shareable link is not currently available for this article.
+
+Copy shareable link to clipboard
+
+Provided by the Springer Nature SharedIt content-sharing initiative
+

@@ -1,0 +1,1276 @@
+L0: This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+L1: 
+L2: 
+L3: The final version of record is available at http://dx.doi.org/10.1109/TSE.2016.2532875
+L4: 
+L5: 
+L6: # A Survey on Metamorphic Testing
+L7: 
+L8: 
+L9: ## Sergio Segura, Gordon Fraser, Ana B. Sanchez, and Antonio Ruiz-Cortes´
+L10: 
+L11: 
+L12: Abstract—A test oracle determines whether a test execution reveals a fault, often by comparing the observed program output to the expected output. This is not 
+L13: always practical, for example when a program’s input-output relation is complex and difficult to capture formally. Metamorphic testing provides an alternative, 
+L14: where correctness is not determined by checking an individual concrete output, but by applying a transformation to a test input and observing how the program 
+L15: output “morphs” into a different one as a result. Since the introduction of such metamorphic relations in 1998, many contributions on metamorphic testing have 
+L16: been made, and the technique has seen successful applications in a variety of domains, ranging from web services to computer graphics. This article provides a 
+L17: comprehensive survey on metamorphic testing: It summarises the research results and application areas, and analyses common practice in empirical studies of 
+L18: metamorphic testing as well as the main open challenges.
+L19: 
+L20: Index Terms—Metamorphic testing, oracle problem, survey.
+L21: 
+L22: 
+L23: ## ✦
+L24: 
+L25: 
+L26: | 1 INTRODUCTION | The introduction of metamorphic testing can be traced | 
+L27: 
+L28: | --- | --- | 
+L29: 
+L30: |  | back to a technical report by Chen et al. [5] published | 
+L31: 
+L32: | Software testing is an essential but costly activity applied | in 1998. However, the use of identity relations to check | 
+L33: 
+L34: | during software development to detect faults in programs. | program outputs can be found in earlier articles on testing of numerical programs [6], [7] and 
+L35: fault tolerance [8]. | 
+L36: 
+L37: | Testing consists of executing a program with test inputs, |  | 
+L38: 
+L39: | and to detect faults there needs to be some procedure by | Since its introduction, the literature on metamorphic testing has flourished with numerous 
+L40: techniques, applications | 
+L41: 
+L42: | which testers can decide whether the output of the program |  | 
+L43: 
+L44: | is correct or not, a so–called test oracle [1]. Often, the test | and assessment studies that have not been fully reviewed | 
+L45: 
+L46: | oracle consists of comparing an expected output value with | until now. Although some papers present overviews of | 
+L47: 
+L48: | the observed output, but this may not always be feasible. For | metamorphic testing, they are usually the result of the | 
+L49: 
+L50: | example, consider programs that produce complex output, | authors’ own experience [9], [10], [11], [12], [13], review of | 
+L51: 
+L52: | like complicated numerical simulations, or code generated | selected articles [14], [15], [16] or surveys on related testing | 
+L53: 
+L54: | by a compiler — predicting the correct output for a given | topics [3]. At the time of writing this article, the only known | 
+L55: 
+L56: | input and then comparing it with the observed output may | survey on metamorphic testing is written in Chinese and | 
+L57: 
+L58: | be non-trivial and error-prone. This problem is referred to | [17]. As a result, publications on was published in 20091 | 
+L59: 
+L60: | as the oracle problem and it is recognised as one of the | metamorphic testing remain scattered in the literature, and | 
+L61: 
+L62: | fundamental challenges of software testing [1], [2], [3], [4]. | this hinders the analysis of the state of the art and the | 
+L63: 
+L64: | Metamorphic testing [5] is a technique conceived to alleviate the oracle problem. It is based on the idea that often | identification of new research 
+L65: directions. |
+L66: 
+L67: 
+L68: #### In this article, we present an exhaustive survey on metamorphic testing, covering 119 papers published between
+L69: 
+L70: 
+L71: | it is simpler to reason about relations between outputs of |  | 
+L72: 
+L73: | --- | --- | 
+L74: 
+L75: | a program, than it is to fully understand or formalise its | 1998 and 2015. To provide researchers and practitioners | 
+L76: 
+L77: | input-output behaviour. The prototypical example is that | with an entry point, Section 2 contains an introduction to | 
+L78: 
+L79: | of a program that computes the sine function: What is the | metamorphic testing. All papers were carefully reviewed | 
+L80: 
+L81: | exact value of sin(12)? Is an observed output of −0.5365 | and classified, and the review methodology followed in | 
+L82: 
+L83: | correct? A mathematical property of the sine function states | our survey as well as a brief summary and analysis of the | 
+L84: 
+L85: \[
+L86: 
+L87: | that sin(x) = sin(\pi -x), and we can use this to test whether | selected papers are detailed in Section_3. We summarise the | | \sin \tag{12}
+L88: 
+L89: \]
+L90: 
+L91: \[
+L92: 
+L93: = sin(\pi - 12) without knowing the concrete values | state of the art by capturing the main advances on metamorphic testing in Section_4. Across all surveyed 
+L94: papers, we |
+L95: 
+L96: \]
+L97: 
+L98: | of either sine calculation. This is an example of a metamorphic |  | 
+L99: 
+L100: | relation: an input transformation that can be used to generate new test cases from existing test data, and an output | identified more than 12 different 
+L101: application areas, ranging | 
+L102: 
+L103: |  | from web services through simulation and modelling to | 
+L104: 
+L105: | | computer graphics (Section 5). Of particular interest for | 
+L106: 
+L107: | test cases. Metamorphic testing does not only alleviate the | researchers is a detailed analysis of experimental studies | 
+L108: 
+L109: | oracle problem, but it can also be highly automated. | and evaluation metrics (Section 6). As a result of our survey, | 
+L110: 
+L111: |  | a number of research challenges emerge, providing avenues | 
+L112: 
+L113: |  | for future research (Section 7); in particular, there are open | 
+L114: 
+L115: | • S. Segura, Ana. B. S´anchez and A. Ruiz-Cort´es are with the Dept. of | questions on how to derive effective metamorphic relations, |
+L116: 
+L117: 
+L118: Computer Languages and Systems, Universidad de Sevilla, Spain. E-mail:
+L119: 
+L120: 
+L121: #### as well as how to reduce the costs of testing with them.
+L122: 
+L123: 
+L124: sergiosegura@us.es • G. Fraser is with the Dept. of Computer Science, the University of
+L125: 
+L126: 
+L127: 1. Note that 86 out of the 119 papers reviewed in our survey were
+L128: 
+L129: 
+L130: Sheffield, Sheffield, UK.
+L131: 
+L132: 
+L133: published in 2009 or later.
+L134: 
+L135: 
+L136: Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+L137: 
+L138: 
+L139: This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+L140: 
+L141: 
+L142: The final version of record is available at http://dx.doi.org/10.1109/TSE.2016.2532875
+L143: 
+L144: 
+L145: (a) Source test case.  (b) Follow-up test case.
+L146: 
+L147: 
+L148: Figure 1. Metamorphic test on the Google search engine checking the relation Count(q) ≥ Count(q + k).
+L149: 
+L150: 
+L151: ### 2 METAMORPHIC TESTING
+L152: 
+L153: 
+L154: may be associated with preconditions that restrict the source test cases to which they can be applied.
+L155: 
+L156: 
+L157: Identity relations are a well-known concept in testing, and
+L158: 
+L159: 
+L160: 2) Generation of source test cases. Generate or select a set of
+L161: 
+L162: 
+L163: have been used even before the introduction of metamorphic relations. For example, Blum et al. \[7\] checked
+L164: 
+L165: 
+L166: source test cases for the program under test using any traditional testing technique (e.g., random testing).
+L167: 
+L168: 
+L169: whether numerical programs satisfy identity relations such 3) Execution of metamorphic test cases. Use the metamorphic as P(x) = P(x1) + P(x2) for random values
+L170:  of x1 and
+L171: 
+L172: 
+L173: relations to generate follow–up test cases, execute
+L174: 
+L175: 
+L176: x2. In the context of fault tolerance, the technique of data
+L177: 
+L178: 
+L179: source and follow–up test cases, and check the relations.
+L180: 
+L181: 
+L182: diversity \[8\] runs the program on re-expressed forms of
+L183: 
+L184: 
+L185: If the outputs of a source test case and its follow–up test
+L186: 
+L187: 
+L188: \[
+L189: 
+L190: the original input; e.g., sin(x) = sin(a) \times sin(\pi /2 - b) +
+L191: 
+L192: \]
+L193: 
+L194: 
+L195: case violate the metamorphic relation, the metamorphic
+L196: 
+L197: 
+L198: \[
+L199: 
+L200: sin(\pi /2-a)\times sin(b) where a+b = x. The concept of metamorphic testing, introduced by Chen [5] in 1998, generalises test case is said to have failed, 
+L201: indicating that the
+L202: 
+L203: \]
+L204: 
+L205: 
+L206: program under test contains a bug.
+L207: 
+L208: 
+L209: these ideas from identity relations to any type of relation,
+L210: 
+L211: 
+L212: As an illustrative example, consider a program that
+L213: 
+L214: 
+L215: | such as equalities, inequalities, periodicity properties, convergence constraints, subsumption relationships and many |  | 
+L216: 
+L217: | --- | --- | 
+L218: 
+L219: |  | computes the shortest path between a source vertex s and | 
+L220: 
+L221: |  | destination vertex d in a graph G, SP(G, s, d). A metamorphic relation of the program is that if the source and | 
+L222: 
+L223: | destination vertices are swapped, the length of the shortest | 
+L224: 
+L225: | x1, x2, . . . , xn (with_n > 1), and their corresponding output | | | | path should be equal: \|SP(G, s, d)\| = \|SP(G, d, s)\|. Suppose that a source test 
+L226: case (G, a, b) is selected according |
+L227: 
+L228: | values f(x1), f(x2), . . . , f(xn) [18]. For instance, for the sine |  | 
+L229: 
+L230: | example from the introduction the relation between x1 and |  | 
+L231: 
+L232: |  | to some testing method (e.g., randomly). Based on the | 
+L233: 
+L234: | x_2 would be \pi - x_1 = x_2, and the relation between f \tag{x1}
+L235: 
+L236: \]
+L237: 
+L238: \[
+L239: 
+L240: | |
+L241: 
+L242: \]
+L243: 
+L244: |  | metamorphic relation, we can now easily generate a new | 
+L245: 
+L246: | and f(x2) would be equality, i.e.: | follow–up test case by swapping the source and destination | 
+L247: 
+L248: \[
+L249: 
+L250: | R = {(x_1,x_2,sin x_1,sin x_2)\| \pi -x_1 = x_2 \to \sin x_1 = \sin x_2} | vertices (G,b,a). After executing the program with both |
+L251: 
+L252: \]
+L253: 
+L254: |  | test cases, their outputs can be checked against the relation | 
+L255: 
+L256: | This resembles the traditional concept of program invariants, which are properties (for example expressed as assert | to confirm whether it is satisfied or 
+L257: not, i.e., whether the | 
+L258: 
+L259: |  | outputs are equal. If the metamorphic relation is violated, it | 
+L260: 
+L261: | | can be concluded that the metamorphic test has failed and | 
+L262: 
+L263: | However, the key difference is that an invariant has to | the program is faulty. | 
+L264: 
+L265: | hold for every possible program execution, whereas a metamorphic relation is a relation between different executions. | As a further example, consider testing
+L266:  an online search | 
+L267: 
+L268: |  | engine such as Google or Yahoo [20]. Let Count(q) be the | 
+L269: 
+L270: | number of results returned for a search query q. Intuitively, | 
+L271: 
+L272: | given an existing source test case (x1), one has to transform | the number of returned results for q should be greater or | 
+L273: 
+L274: | this into a follow-up test case (x2), such that an abstract | equal than that obtained when refining the search with | 
+L275: 
+L276: | relation R (e.g.,\sin x_1 = \sin x_2) can be checked on the | another keyword_k. This can be expressed as the following | 
+L277: 
+L278: | inputs represented by x_1 and x_2, as well as the outputs | metamorphic relation: Count(q) \ge Count(q + k), where + |
+L279: 
+L280: 
+L281: \[
+L282: 
+L283: | produced by executing x1 and x2. The term metamorphic | denotes the concatenation of two keywords. Fig. 1 illustrates | 
+L284: 
+L285: | relation presumably refers to this “metamorphosis” of test | the application of this metamorphic relation on Google. | 
+L286: 
+L287: | inputs and outputs. If the relation R does not hold on a pair | Consider a source test case consisting in a search for the | 
+L288: 
+L289: | of source and follow–up test cases x1 and x2, then a fault has | keyword “metamorphic”, resulting in “About” 4.2M results. | 
+L290: 
+L291: 
+L292: | been detected. In this article, we use the term metamorphic | Suppose that a follow–up test case is constructed by searching for the keywords “metamorphic 
+L293: testing”: This leads to | 
+L294: 
+L295: | test case to refer to a pair of a source test case and its follow– |  | 
+L296: 
+L297: 
+L298: | up test case. | 8,380 results which is less than the result for “metamorphic”, | 
+L299: 
+L300: 
+L301: | The basic process for the application of metamorphic | and thus satisfies the relation. If more results were found, | 
+L302: 
+L303: | testing can be summarised as follows: | then that would violate the metamorphic relation, revealing | 
+L304: 
+L305: | 1) Construction of metamorphic relations. Identify necessary | a bug in the system. |
+L306: 
+L307: 
+L308: | properties of the program under test and represent If source test cases are generated automatically, then them as metamorphic relations among multiple test 
+L309: metamorphic testing enables full test automation, i.e., input generation and output checking. In the sine example case inputs and their expected outputs, 
+L310: presented in Section 1, for instance, metamorphic testing | 
+L311: 
+L312: | some method to generate a follow–up test case based | could be used together with random testing to automatically |
+L313: 
+L314: | --- | --- | 
+L315: 
+L316: | on a source test case. Note that metamorphic relations | could be used together with random testing to automatically |
+L317: 
+L318: | --- | --- | 
+L319: 
+L320: | on a source test case. Note that metamorphic relations | could be used together with random testing to automatically |
+L321: 
+L322: 
+L323: Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+L324: 
+L325: 
+L326: This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+L327: 
+L328: 
+L329: The final version of record is available at http://dx.doi.org/10.1109/TSE.2016.2532875
+L330: 
+L331: 
+L332: generate random source test cases (x) and their respective Table_1 follow–up test cases (π − x), until a pair is found that Search engines and number of primary
+L333:  studies violates the metamorphic relation, or a maximum time out Search engine Primary studies is reached. Similarly, in the search engine example, metamorphic
+L334:  testing could also be used together with a random
+L335: 
+L336: 
+L337: ACM digital library 15 Elsevier ScienceDirect 6 Google Scholar (+5 citations) 16
+L338: 
+L339: 
+L340: | word generator to automatically construct source test cases | IEEEXplore digital library 65 | 
+L341: 
+L342: | --- | --- | 
+L343: 
+L344: | (e.g., “algorithm”) and their respective follow–up test cases | Springer online library 13 | 
+L345: 
+L346: | (e.g., “algorithm colour”) until a pair that reveals a bug is | Wiley InterScience 4 |
+L347: 
+L348: 
+L349: found, if any such pairs exists.
+L350: 
+L351: 
+L352: ### Total 119
+L353: 
+L354: 
+L355: | 3 REVIEW METHOD |  | 
+L356: 
+L357: | --- | --- | 
+L358: 
+L359: |  | 3.3 Source material and search strategy | 
+L360: 
+L361: | To perform a survey on metamorphic testing we followed a systematic and structured method inspired by the | The search for relevant papers was carried out in 
+L362: the online repositories of the main technical publishers, including | 
+L363: 
+L364: | guidelines of Kitchenham [21] and Webster et al. [22]. A | ACM, Elsevier, IEEE, Springer and Wiley. We collected | 
+L365: 
+L366: | similar approach was followed by some of the authors in | computer science papers published between January 1st | 
+L367: 
+L368: | the context of software product lines [23]. To report the | 1998 (when Chen’s report was published) and November | 
+L369: 
+L370: | results, we also took inspiration from recent surveys on | 30th 2015 which have either “metamorphic test”, “metamorphic testing”, “metamorphic relation” or 
+L371: “metamorphic | 
+L372: 
+L373: | related topics such as the oracle problem [3], search–based |  | 
+L374: 
+L375: | testing [24], automated test case generation [2] and mutation |  | 
+L376: 
+L377: |  | relations” in their title, abstract or keywords. We refer the | 
+L378: 
+L379: | analysis [25]. Below, we detail the main data regarding the | reader to the technical report [26] which contains all data | 
+L380: 
+L381: | review process and its results. | forms and query details. After a quick review of the results, we noticed that some articles on metamorphic testing | 
+L382: 
+L383: |  | with many citations were not among the candidate papers, | 
+L384: 
+L385: | 3.1 Research questions |  | 
+L386: 
+L387: |  | including the technical report of Chen et al. [5] where the | 
+L388: 
+L389: | The aim of this survey is to answer the following research | technique was introduced. To include those papers, we | 
+L390: 
+L391: | questions on metamorphic testing: | performed the search in the Google Scholar database, and | 
+L392: 
+L393: |  | additionally selected all papers with 5 or more citations |
+L394: 
+L395: 
+L396: • RQ1: What improvements to the technique have been made?
+L397: 
+L398: 
+L399: published outside our target publication sources2
+L400: 
+L401: 
+L402: • RQ2: What are its known application domains? . These
+L403: 
+L404: 
+L405: were merged with our previous results, resulting in a final
+L406: 
+L407: 
+L408: • RQ3: How are experimental evaluations performed?
+L409: 
+L410: 
+L411: set of 362 candidate papers.
+L412: 
+L413: 
+L414: • RQ4: What are the future research challenges?
+L415: 
+L416: 
+L417: Next, we examined the abstracts of the papers identified
+L418: 
+L419: 
+L420: We propose RQ1 to obtain an in–depth view on metamorphic testing outlining the state of the art in terms
+L421: 
+L422: 
+L423: |  | in the previous step and filtered them according to our | 
+L424: 
+L425: | --- | --- | 
+L426: 
+L427: |  | inclusion and exclusion criteria, checking the content of | 
+L428: 
+L429: | of the main advances in the application of the technique | the papers when unsure. This step was performed by two | 
+L430: 
+L431: | since its original introduction. RQ2 is proposed to give | different authors who agreed on the results. The set of | 
+L432: 
+L433: | an insight into the scope of metamorphic testing and its |  | 
+L434: 
+L435: |  | candidate papers was filtered to 116 publications within the | 
+L436: 
+L437: | applicability to different domains including its integration |  | 
+L438: 
+L439: |  | scope of our survey. Then, we contacted the corresponding | 
+L440: 
+L441: | with other testing techniques. We also want to know how |  | 
+L442: 
+L443: |  | authors of the 116 selected papers and asked them to inform | 
+L444: 
+L445: | different approaches of performing metamorphic testing are |  | 
+L446: 
+L447: |  | us about any missing papers within the scope of our search. | 
+L448: 
+L449: | evaluated including the subject programs used, types of | Based on the feedback received, we included 3 new papers | 
+L450: 
+L451: | detected faults, evaluation metrics, and empirical studies |  | 
+L452: 
+L453: |  | meeting our search criteria, except for the inclusion of the | 
+L454: 
+L455: | involving humans. Finally, based on the answer to the previous questions, we expect to identify unresolved problems |  | 
+L456: 
+L457: |  | search terms in their title, abstract or keywords. As a result, | 
+L458: 
+L459: |  | the search was finally narrowed to 119 publications that | 
+L460: 
+L461: | and research opportunities in response to RQ4. |  | 
+L462: 
+L463: |  | were in the scope of this survey. These papers are referred | 
+L464: 
+L465: |  | to as the primary studies [21]. Table 1 presents the number of | 
+L466: 
+L467: | 3.2 Inclusion and exclusion criteria | primary studies retrieved from each source. |
+L468: 
+L469: 
+L470: It is possible that our search has failed to find all papers
+L471: 
+L472: 
+L473: | We scrutinised the existing literature, looking for papers | since we focused on a subset of reputed publishers. However, we remain confident that the overall
+L474:  trends we report | 
+L475: 
+L476: | --- | --- | 
+L477: 
+L478: | addressing any topic related to metamorphic testing, including methods, tools or guidelines for the application of the |  | 
+L479: 
+L480: |  | are accurate and provide a fair picture of the state of the art | 
+L481: 
+L482: | technique, applications to specific testing problems, empirical evaluations, and surveys. Articles of the same authors | on metamorphic testing. | 
+L483: 
+L484: | but with very similar content were intentionally classified |  | 
+L485: 
+L486: |  | 3.4 Data collection | 
+L487: 
+L488: | and evaluated as separate contributions for a more rigorous |  | 
+L489: 
+L490: | analysis. Later, in the presentation of results, we grouped | All 119 primary studies were carefully analysed to answer | 
+L491: 
+L492: | those articles with no major differences. We excluded PhD | our research questions. For each study, we extracted the | 
+L493: 
+L494: | theses as well as those papers not related to the computer | following information: full reference, brief summary, type of | 
+L495: 
+L496: | sciences field, not written in English, or not accessible on the |  | 
+L497: 
+L498: | Web. | 2. The search was performed on December 30th, 2015. |
+L499: 
+L500: 
+L501: Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+L502: 
+L503: 
+L504: This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+L505: 
+L506: 
+L507: The final version of record is available at http://dx.doi.org/10.1109/TSE.2016.2532875
+L508: 
+L509: 
+L510: (a) Number of publications per year.  (b) Cumulative number of publications per year.
+L511: 
+L512: 
+L513: Figure 2. Metamorphic testing papers published between January 1st 1998 and November 30th 2015.
+L514: 
+L515: 
+L516: ##### contribution (e.g., case study), application domains, integration with other testing techniques, number of metamorphic Table 2
+L517: 
+L518: 
+L519: Top 10 co-authors on metamorphic testing
+L520: 
+L521: 
+L522: | relations proposed, evaluation details, lessons learned and | Author Institution Papers | 
+L523: 
+L524: | --- | --- | 
+L525: 
+L526: | suggested challenges. To facilitate the process, we filled in a |  | 
+L527: 
+L528: |  | T. Y. Chen Swinburne University of Technology 44 | 
+L529: 
+L530: | data extraction form for each primary study. All data forms |  | 
+L531: 
+L532: |  | T. H. Tse The University of Hong Kong 20 | 
+L533: 
+L534: | were collected and published in a technical report [26]. | F.-C. Kuo Swinburne University of Technology 17 | 
+L535: 
+L536: | Primary studies were read at least twice by two different | Z. Q. Zhou University of Wollongong 14 | 
+L537: 
+L538: |  | W. K. Chan City University of Hong Kong 11 | 
+L539: 
+L540: | authors to reduce misunderstandings or missing information. As a sanity check, we contacted the corresponding | H. Liu RMIT University 9 | 
+L541: 
+L542: |  | C. Murphy Columbia University 9 | 
+L543: 
+L544: | author of each primary study and sent them the technical | G. Kaiser Columbia University 8 | 
+L545: 
+L546: |  | X. Xie Swinburne University of Technology 7 | 
+L547: 
+L548: | report to confirm that the information collected from their |  | 
+L549: 
+L550: |  | B. Xu Nanjing University 7 | 
+L551: 
+L552: | papers was correct. Some minor changes were proposed |  | 
+L553: 
+L554: | and corrected. We also asked them to inform us about any |  |
+L555: 
+L556: 
+L557: Table 3
+L558: 
+L559: 
+L560: # missing paper within the scope of our search as described
+L561: 
+L562: 
+L563: Geographical distribution of publications
+L564: 
+L565: 
+L566: | in the previous section. |  |  | 
+L567: 
+L568: | --- | --- | --- | 
+L569: 
+L570: |  |  | Country Papers | 
+L571: 
+L572: |  |  | Australia 36 | 
+L573: 
+L574: | 3.5 Summary of results |  | China 25 | 
+L575: 
+L576: |  |  | United States 17 | 
+L577: 
+L578: |  |  | Hong Kong 12 | 
+L579: 
+L580: | The following sections summarise the primary studies in |  |  | 
+L581: 
+L582: |  |  | Germany 8 | 
+L583: 
+L584: | terms of publication trends, authors, venues, and research |  | Spain 7 | 
+L585: 
+L586: | topics on metamorphic testing. |  | India 5 | 
+L587: 
+L588: |  |  | United Kingdom 3 | 
+L589: 
+L590: |  |  | Switzerland 3 | 
+L591: 
+L592: | 3.5.1 Publication trends |  | Malaysia 2 | 
+L593: 
+L594: |  |  | France 1 | 
+L595: 
+L596: | Fig. 2a illustrates the number of publications on metamorphic testing published between January 1st 1998 and |  |  | 
+L597: 
+L598: | November 30th 2015. The graph shows a constant flow of | 3.5.3 Geographical distribution of publications |  | 
+L599: 
+L600: | papers on the topic since 2001, in particular from 2010 onwards. The cumulative number of publications is illustrated | We related the geographical origin of 
+L601: each primary study |  | 
+L602: 
+L603: |  | to the affiliation country of its first co–author. Interestingly, |  | 
+L604: 
+L605: | in Fig. 2b. We found a close fit to a quadratic function with | we found that all 119 primary studies originated from only |  | 
+L606: 
+L607: | a high determination coefficient (R2 = 0.997), indicating a | 11 different countries with Australia and China ahead, as | |
+L608: 
+L609: | strong polynomial growth, a sign of continued health and | presented in Table 3. By continents, 37% of the papers |  | 
+L610: 
+L611: | interest in the subject. If the trend continues, there will be | originated from Asia, 30% from Oceania, 19% from Europe |  | 
+L612: 
+L613: | more than 170 metamorphic testing papers by 2018, two | and 14% from America. This suggests that the metamorphic |  | 
+L614: 
+L615: | decades after the introduction of the technique. | testing community is formed by a modest number of countries but fairly distributed around the world. |  | 
+L616: 
+L617: | 3.5.2 Researchers and organisations |  |  | 
+L618: 
+L619: |  | 3.5.4 Publication venues |  | 
+L620: 
+L621: | We identified 183 distinct co-authors from 74 different organisations in the 119 primary studies under review. Table 2 | The 119 primary studies under review 
+L622: were published in |  | 
+L623: 
+L624: |  | 72 distinct venues. This means that the metamorphic testing |  | 
+L625: 
+L626: | presents the top authors on metamorphic testing and their | literature is very dispersed, probably due to its applicability |  | 
+L627: 
+L628: | most recent affiliation. Unsurprisingly, Prof. T. Y. Chen, with | to multiple testing domains. Regarding the type of venue, |  | 
+L629: 
+L630: | 44 papers, is the most prolific author on the topic. | most papers were presented at conferences and symposia |  |
+L631: 
+L632: 
+L633: Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+L634: 
+L635: 
+L636: This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+L637: 
+L638: 
+L639: The final version of record is available at http://dx.doi.org/10.1109/TSE.2016.2532875
+L640: 
+L641: 
+L642: (a) Type of contribution.  (b) Research topic.
+L643: 
+L644: 
+L645: Figure 3. Classification of primary studies by publication type and research topic.
+L646: 
+L647: 
+L648: ##### Table 4 metamorphic relations. Then, approaches are classified according to the step they contribute to in the metamorphic
+L649: 
+L650: 
+L651: Top venues on metamorphic testing.
+L652: 
+L653: 
+L654: # testing process presented in Section 2, namely, construction
+L655: 
+L656: 
+L657: ### Venue Papers
+L658: 
+L659: 
+L660: # of metamorphic relations, generation of source test cases,
+L661: 
+L662: 
+L663: Int Conference on Quality Software 9
+L664: 
+L665: 
+L666: ##### Int Computer Software & Applications Conference 8 and execution of metamorphic test cases.
+L667: 
+L668: 
+L669: Int Workshop on Automation of Software Test 4 Int Conference on Software Engineering 4 IEEE Transactions on Software Engineering 4
+L670: 
+L671: 
+L672: ##### Software Testing, Verification and Reliability 4 4.1 Properties of good metamorphic relations
+L673: 
+L674: 
+L675: Int Conf on Software Testing, Verification and Validation 3
+L676: 
+L677: 
+L678: | Information and Software Technology 3 | The effectiveness of metamorphic testing is highly | 
+L679: 
+L680: | --- | --- | 
+L681: 
+L682: |  | dependent on the specific metamorphic relations that | 
+L683: 
+L684: |  | are used, and designing effective metamorphic relations is | 
+L685: 
+L686: | (58%), followed by journals (23%), workshops (16%) and | thus a critical step when applying metamorphic testing. | 
+L687: 
+L688: | technical reports (3%). Table 4 lists the venues where at least | For most problems, a variety of metamorphic relations | 
+L689: 
+L690: | three metamorphic testing papers have been presented. | with different fault–detection capability can be identified | 
+L691: 
+L692: |  | [9], [16], [18], [27], [28], [29], [30], [31], [32], [33], [34], | 
+L693: 
+L694: | 3.5.5 Types of contributions and research topics | [35]. Therefore, it is advisable to use a variety of diverse | 
+L695: 
+L696: | Fig. 3a classifies the primary studies according to the type of | metamorphic relations to effectively test a given program. | 
+L697: 
+L698: |  | Several authors even suggest using as many metamorphic | 
+L699: 
+L700: | contribution. We found that half of the papers present case |  | 
+L701: 
+L702: | studies (50%), followed by new techniques and methodologies (31%), and assessments and empirical studies (10%). | relations as possible during testing [28], 
+L703: [29], [36], [37]. | 
+L704: 
+L705: |  | However, because defining metamorphic relations can be | 
+L706: 
+L707: | We also found a miscellany of papers (7%) including related | difficult, it is important to know how to select the most | 
+L708: 
+L709: | surveys, tutorial synopsis, and guidelines. Only two of the | effective ones. In this section, we review papers studying | 
+L710: 
+L711: | papers (2%) presented a tool as their main contribution. | the properties that make metamorphic relations good at | 
+L712: 
+L713: | A similar classification based on the main research topic | detecting faults. | 
+L714: 
+L715: | is presented in Fig. 3b. Interestingly, we found that 49% |  | 
+L716: 
+L717: | of the papers report applications of metamorphic testing | Defining good metamorphic relations requires knowledge | 
+L718: 
+L719: | to different problem domains. The rest of papers address | of the problem domain. Chen et al. [27] compared the | 
+L720: 
+L721: | the construction of metamorphic relations (19%), integration | effectiveness of metamorphic relations solely based on the | 
+L722: 
+L723: | with other testing techniques (10%), assessment of metamorphic testing (6%), execution of metamorphic test cases | theoretical knowledge of the problem 
+L724: (black–box) versus | 
+L725: 
+L726: |  | those derived from the program structure (white–box) | 
+L727: 
+L728: | (5%) and generation of source test cases (4%). Finally, a few | using two case studies. They concluded that theoretical | 
+L729: 
+L730: | papers (7%) present brief overviews on the technique, its | knowledge of the problem domain is not adequate for | 
+L731: 
+L732: | applications and research directions. | distinguishing good metamorphic relations. Instead, good | 
+L733: 
+L734: |  | metamorphic relations should be preferably selected with | 
+L735: 
+L736: |  | regard to the algorithm under test following a white–box | 
+L737: 
+L738: | 4 STATE OF THE ART IN METAMORPHIC TESTING |  | 
+L739: 
+L740: |  | approach. However, this was later disputed by Mayer | 
+L741: 
+L742: | In this section, we address RQ1 by summarising the main | and Guderlei [38], who studied six subject programs | 
+L743: 
+L744: | contributions to metamorphic testing in the literature. First, | for matrix determinant computation with seeded faults. | 
+L745: 
+L746: | we review the papers studying the properties of effective | They concluded that metamorphic relations in the form |
+L747: 
+L748: 
+L749: Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+L750: 
+L751: 
+L752: This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+L753: 
+L754: 
+L755: The final version of record is available at http://dx.doi.org/10.1109/TSE.2016.2532875
+L756: 
+L757: 
+L758: | of equalities or linear equations3 as well as those close to | natural language, which makes them easily misunderstood, | 
+L759: 
+L760: | --- | --- | 
+L761: 
+L762: | the implementation strategy have limited effectiveness. | ambiguous and hard to reuse. The authors suggested that | 
+L763: 
+L764: | Conversely, they reported that good metamorphic relations | good metamorphic relations should be formally described | 
+L765: 
+L766: | are usually strongly inspired by the semantics of the | and proposed a formal model for the rigorous description | 
+L767: 
+L768: | program under test. Other studies have also emphasised | of metamorphic relations using predicate logic, inspired by | 
+L769: 
+L770: | the knowledge of the problem domain as a requirement for | the work of Chan et al. [52]. In particular, they proposed | 
+L771: 
+L772: | the application of metamorphic testing [30], [39], [40]. | representing a metamorphic relation as a 3–tuple composed | 
+L773: 
+L774: |  | of i) relation between the inputs of source and follow–up | 
+L775: 
+L776: | Metamorphic relations should make execution of the | test cases, ii) relation between the outputs of source and | 
+L777: 
+L778: | follow–up test case as different as possible from the | follow-up test cases, and iii) program function. | 
+L779: 
+L780: | source test case. Chen et al. [27] reported that good |  | 
+L781: 
+L782: | metamorphic relations are those that can make the | 4.2 Construction of metamorphic relations | 
+L783: 
+L784: | execution of the source–test case as different as possible to |  | 
+L785: 
+L786: | its follow–up test case. They defined the “difference among | Constructing metamorphic relations is typically a manual | 
+L787: 
+L788: | executions” as any aspects of program runs (e.g., paths | task that demands thorough knowledge of the program | 
+L789: 
+L790: | traversed). This observation has been confirmed by several | under test. In this section, we review proposed alternative | 
+L791: 
+L792: | later studies [9], [41], [42], [43], [44], [45]. In particular, | ways to create metamorphic relations, either by combining | 
+L793: 
+L794: | Asrafi et al. [46] hypothesised that the higher the combined | existing relations, or by generating them automatically. | 
+L795: 
+L796: | code coverage of the source and follow-up test cases, the | Liu et al. [54] proposed a method named Composition of | 
+L797: 
+L798: | more different are the executions, and the more effective | Metamorphic Relations (CMR) to construct new metamorphic | 
+L799: 
+L800: | is the metamorphic relation. Their study on two subject | relations by combining several existing relations. A similar | 
+L801: 
+L802: | programs showed a strong correlation between coverage | idea had been superficially explored previously by Dong | 
+L803: 
+L804: | and fault–detection effectiveness in one of the two. In a | et al. [55]. The rationale behind this method is that the | 
+L805: 
+L806: | similar study, Cao et al. [47] assessed the relation between | resulting relations should embed all properties of the original metamorphic relations, and thus
+L807:  they should provide | 
+L808: 
+L809: | fault–detection effectiveness of metamorphic relations |  | 
+L810: 
+L811: | and test case dissimilarity. An extensive experiment with | similar effectiveness with a fewer number of metamorphic | 
+L812: 
+L813: | 83 faulty programs and 7 distance metrics between the | relations and test executions. Intuitively, Liu et al. defined | 
+L814: 
+L815: | execution profiles of source and follow–up test cases | two metamorphic relations as “compositable” if the follow– | 
+L816: 
+L817: | revealed a strong and statistically significant correlation | up test cases of one of the relations can always be used as | 
+L818: 
+L819: | between the fault–detection capability of metamorphic | source test case of the other. The composition is sensitive to | 
+L820: 
+L821: | relations and the distance among test cases, in particular | the order of metamorphic relations and generalisable to any | 
+L822: 
+L823: | when using branch coverage Manhattan distance [48]. | number of them. Determining whether two metamorphic relations are composable is a manual task. The 
+L824: results of a case | 
+L825: 
+L826: | Metamorphic relations derived from specific parts of | study with a bioinformatics program processing an input | 
+L827: 
+L828: | the system are more effective than those targeting | matrix show that the composition of a set of metamorphic | 
+L829: 
+L830: | the whole system. Several authors have explored the | relations usually produces a composite relation with higher | 
+L831: 
+L832: |  | (or at least similar) fault–detection effectiveness than the original metamorphic relations, provided that all component | 
+L833: 
+L834: | applicability of metamorphic testing for integration testing |  | 
+L835: 
+L836: | with some helpful conclusions for the construction of |  | 
+L837: 
+L838: | good metamorphic relations. Just and Schweiggert [49], | relations have similar “tightness”. The tightness of a relation | 
+L839: 
+L840: | [50] assessed the applicability of metamorphic testing for | determines how hard it is to satisfy it by mere chance — the | 
+L841: 
+L842: | system and integration testing in the context of an image | tighter a relation is, the more difficult it is to satisfy it with | 
+L843: 
+L844: \[
+L845: 
+L846: | encoder. Among other results, they concluded that the | some random outputs; e.g., sin(x) = sin(\pi - x) is tighter | | metamorphic relations derived from the
+L847:  components of | than sin(x) 6= sin(\pi - x/2). They also concluded that the |
+L848: 
+L849: \]
+L850: 
+L851: |  | CMR method delivers higher cost–effectiveness than classic | 
+L852: 
+L853: | a system are usually better at detecting faults than those |  | 
+L854: 
+L855: | metamorphic relations derived from the whole system. | metamorphic testing since it involves fewer test executions. | 
+L856: 
+L857: | This finding was later confirmed by Xie et al. [51], who | Kanewala and Bieman [56], [57] proposed a method that | 
+L858: 
+L859: | reported that metamorphic relations targeting specific parts | determines, given a predefined set of relations that they | 
+L860: 
+L861: | of the program under test are easier to construct, more | believe to hold for many numerical programs, which of | 
+L862: 
+L863: | constrained, and therefore more effective in detecting faults | these are exhibited by a given numerical program. Their | 
+L864: 
+L865: | than metamorphic relations at the system level. | method works by extracting a function’s control flow graph | 
+L866: 
+L867: |  | and building a predictive model using machine learning | 
+L868: 
+L869: | Metamorphic relations should be formally described. | techniques; i.e., it is a white-box method that requires static | 
+L870: 
+L871: | Chan et al. [52] formally described metamorphic relations | access to the source code. The approach was evaluated | 
+L872: 
+L873: |  | by constructing a prediction model using a code corpus | 
+L874: 
+L875: | and metamorphic testing for a precise definition of the |  | 
+L876: 
+L877: | technique. Their formalisation was reused by several authors [29], [36] and later revised by Chan and Tse [12]. | of 48 mathematical functions with numerical 
+L878: inputs and | 
+L879: 
+L880: |  | outputs. The model was designed to predict three specific | 
+L881: 
+L882: | Hui and Huang [53] pointed out that most metamorphic | types of metamorphic relations: permutative, additive and | 
+L883: 
+L884: |  | inclusive [58]. In addition, they checked the fault–detection | 
+L885: 
+L886: | relations in the literature are informally described using |  | 
+L887: 
+L888: |  | effectiveness of the predictive metamorphic relations using | 
+L889: 
+L890: | 3. The authors literally refer to “equations with linear combinations | seeded faults. The results revealed that 66% of the faults (655 | 
+L891: 
+L892: | on each side (with at least two terms on one of the sides)” | out of 988) were detected by the predicted metamorphic |
+L893: 
+L894: 
+L895: Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+L896: 
+L897: 
+L898: This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+L899: 
+L900: 
+L901: The final version of record is available at http://dx.doi.org/10.1109/TSE.2016.2532875
+L902: 
+L903: 
+L904: | relations. In later work [59], the authors extended their | two sample programs. As a result, KABU found more likely | 
+L905: 
+L906: | --- | --- | 
+L907: 
+L908: | method using graph kernels, which provide various ways | metamorphic relations than a group of 23 students trained | 
+L909: 
+L910: | of measuring similarity among graphs. The intuition behind their approach was that functions that have similar | in the task. Authors also proposed a method, 
+L911: Metamorphic | 
+L912: 
+L913: |  | Differential Testing (MDT), built upon KABU, to compare | 
+L914: 
+L915: | control flow and data dependency graphs may have similar | the metamorphic relations between different versions of the | 
+L916: 
+L917: | metamorphic relations. Empirical results on the prediction | same program reporting the differences as potential bugs. | 
+L918: 
+L919: | of six different types of metamorphic relations on a corpus | Experimental results on different versions of two classification algorithms showed that MDT 
+L920: successfully detected the | 
+L921: 
+L922: | of 100 numerical programs revealed that graph kernels lead |  | 
+L923: 
+L924: | to higher prediction accuracy. | changes reported in the logs of the Weka library. |
+L925: 
+L926: 
+L927: Zhang et al. \[60\] proposed a search–based approach for Chen et al. \[65\] presented a specification–based methodology and associated tool called METRIC for 
+L928: the identification of metamorphic relations based on the category–
+L929: 
+L930: 
+L931: | the inference of polynomial metamorphic relations. More |  | 
+L932: 
+L933: | --- | --- | 
+L934: 
+L935: | specifically, the algorithm searches for metamorphic relations in the form of linear or quadratic equations (e.g., |  | 
+L936: 
+L937: |  | choice framework [66]. In this framework, the program | 
+L938: 
+L939: | (x) − 1). Relations are inferred by running cos(2x) = 2cos2 | specification is used to partition the input domain in terms | 
+L940: 
+L941: | the program under test repeatedly, searching for relations | of categories, choices and complete test frames. Roughly | 
+L942: 
+L943: | among the inputs and outputs. It is therefore a black–box | speaking, a complete test frame is an abstract test case defining possible combinations of inputs,
+L944:  e.g., {type of vehicle, |
+L945: 
+L946: | approach which requires no access to the source code. Since |  | 
+L947: 
+L948: | running the program with all the possible input values is | weekday, parking hours}. Given a set of complete test frames, | 
+L949: 
+L950: | rarely possible, the relations identified are strictly referred | METRIC guides testers on the identification of metamorphic | 
+L951: 
+L952: | to as likely metamorphic relations, until they are confirmed | relations and related source and follow-up test cases. The | 
+L953: 
+L954: | by a domain expert. Their work was evaluated inferring | results of an empirical study with 19 participants suggest | 
+L955: 
+L956: | hundreds of likely metamorphic relations for 189 functions | that METRIC is effective and efficient at identifying metamorphic relations. | 
+L957: 
+L958: | of 4 commercial and open source mathematical libraries. The |  | 
+L959: 
+L960: | results showed that the generated metamorphic relations |  | 
+L961: 
+L962: | are effective in detecting mutants. Notice that in contrast to |  | 
+L963: 
+L964: |  | 4.3 Generation of source test cases | 
+L965: 
+L966: | the work of Kanewala and Bieman [56], [57], this approach |  | 
+L967: 
+L968: | does not predict whether the program exhibits a previously | As mentioned in Section 6.2, most contributions on metamorphic testing use either random test 
+L969: data or existing test | 
+L970: 
+L971: | defined metamorphic relation, but rather infers the metamorphic relation from scratch. |  | 
+L972: 
+L973: |  | suites for the creation of source test cases. In this section, | 
+L974: 
+L975: | Carzinaga et al. [61] proposed to generate oracles by | we review the papers proposing alternative methods for the | 
+L976: 
+L977: | exploiting the redundancy contained in programs. Given a | generation of source test cases. | 
+L978: 
+L979: | source test case, they generate a test with the same code in | Gotlieb and Botella [67] presented a framework named | 
+L980: 
+L981: | which some operations are replaced with redundant ones. | Automated Metamorphic Testing (AMT) to automatically generate test data for metamorphic relations. 
+L982: Given the source | 
+L983: 
+L984: | For instance, in the AbstractMultimap<K,V> class of | |
+L985: 
+L986: | the Google Guava library4 | code of a program written in a subset of C and a metamorphic relation, AMT tries to find test cases that violate the |
+L987: 
+L988: 
+L989: # , the methods put(k,v) and
+L990: 
+L991: 
+L992: | putAll(k,c) are equivalent when c is a collection containing a single element v. If the outputs of both test cases |  | 
+L993: 
+L994: | --- | --- | 
+L995: 
+L996: |  | relation. The underlying method is based on the translation | 
+L997: 
+L998: | are not equal, the code must contain a bug. The author | of the code into an equivalent constraint logic program over | 
+L999: 
+L1000: | presented an implementation of their approach using aspects. The identification of redundant methods is a manual | finite domains. The solving process is 
+L1001: executed until a solution is found or a timeout is reached. The supported types | 
+L1002: 
+L1003: | task. Although the core of their contribution was not related | of metamorphic relations are limited to numeric expressions | 
+L1004: 
+L1005: | to metamorphic testing, their approach can be considered | over integers. The framework was evaluated using three | 
+L1006: 
+L1007: | a specific application of the technique. In a related article, | laboratory programs with seeded faults. | 
+L1008: 
+L1009: | Goffi et al. [62], [63] presented a search–based algorithm | Chen et al. [28] compared the effectiveness of “special | 
+L1010: 
+L1011: | for the automated synthesis of likely–equivalent method sequences in object–oriented programs. The authors suggest | values” and random testing as source test
+L1012:  cases for metamorphic testing. Special values are test inputs for which the | 
+L1013: 
+L1014: | that such likely–equivalent sequences could be used as | expected output is well known (e.g., sin(π/2) = 1). Since |
+L1015: 
+L1016: | metamorphic relations during testing. The approach was | test cases with special values must be manually constructed | 
+L1017: 
+L1018: | evaluated using 47 methods of 7 classes taken from the Stack | we consider them as manual testing. The authors found | 
+L1019: 
+L1020: | Java Standard Library and the Graphstream library. The | that manual and metamorphic testing are complementary | 
+L1021: 
+L1022: | algorithm automatically synthesised 87% (123 out of 141) | techniques, but they also note that random testing has the | 
+L1023: 
+L1024: | of the equivalent method sequences manually identified. | advantage of being able to provide much larger test data | 
+L1025: 
+L1026: | Su et al. [64] presented an approach named KABU for | sets. In a closely related study, Wu et al. [68] concluded | 
+L1027: 
+L1028: | the dynamic inference of likely metamorphic relations inspired by previous work on the inference of program invariants [19]. The inference process is 
+L1029: constrained by searching | that random source test cases result in more effective metamorphic test cases than those derived from manual test | 
+L1030: 
+L1031: |  | cases (special values). Segura et al. [69] compared the effectiveness of random testing and a manually designed test | 
+L1032: 
+L1033: | for a set of predefined metamorphic relations [58]. A Java |  | 
+L1034: 
+L1035: | tool implementing the approach was presented and evaluated on the inference of likely metamorphic relations in | suite as the source test cases for 
+L1036: metamorphic testing, and | 
+L1037: 
+L1038: |  | their results also showed that random source test cases are | 
+L1039: 
+L1040: |  | more effective at detecting faults than manually designed | 
+L1041: 
+L1042: | 4. https://github.com/google/guava | source test cases in all the subject programs. Even though |
+L1043: 
+L1044: 
+L1045: Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+L1046: 
+L1047: 
+L1048: This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+L1049: 
+L1050: 
+L1051: The final version of record is available at http://dx.doi.org/10.1109/TSE.2016.2532875
+L1052: 
+L1053: 
+L1054: | this suggests that random testing is more effective, there are | a metamorphic testing approach for the detection of faults | 
+L1055: 
+L1056: | --- | --- | 
+L1057: 
+L1058: | also indications that combining random testing with manual | in variability analysis tools. Their method is based on the | 
+L1059: 
+L1060: | random testing is an efficient mechanism to augment the | iterative application of a small set of metamorphic relations. Each relation relates two input 
+L1061: variability models and | 
+L1062: 
+L1063: | number of source test cases; Segura et al. [69] observed that | their corresponding set of configurations, (i.e., output). In | 
+L1064: 
+L1065: | combining manual tests with random tests leads to faster | practice, the process can generate an unlimited number of | 
+L1066: 
+L1067: | fault detection compared to using random tests only. | random test cases of any size. In certain domains, it was | 
+L1068: 
+L1069: | Batra and Sengupta [41] presented a genetic algorithm | necessary to apply the metamorphic relations in a certain | 
+L1070: 
+L1071: 
+L1072: 
+L1073: | for the selection of source test cases maximising the paths | order. Their approach was proven effective in detecting 19 | 
+L1074: 
+L1075: | traversed in the program under test. The goal is to generate | real bugs in 7 different tools. | 
+L1076: 
+L1077: | a small but highly effective set of source test cases. Their | Guderlei and Mayer [74] proposed Statistical Metamorphic Testing (SMT) for the application of 
+L1078: metamorphic | 
+L1079: 
+L1080: | algorithm was evaluated by generating source test cases |  | 
+L1081: 
+L1082: | for several metamorphic relations in a small C program, | testing to non–deterministic programs. SMT does not consider a single execution, but is based on 
+L1083: studying the | 
+L1084: 
+L1085: | which determines the type of a triangle, where 4 mutants |  | 
+L1086: 
+L1087: | were generated and killed. In related work, Chen et al. [42] | statistical properties of multiple invocations to the program | 
+L1088: 
+L1089: | addressed the same problem from a black–box perspective. They proposed partitioning the input domain of the | under test. The method works by generating two 
+L1090: or more | 
+L1091: 
+L1092: |  | sequences of outputs by executing source and follow–up test | 
+L1093: 
+L1094: | program under test into equivalence classes, in which the | cases. Then, the sequences of outputs are compared according to their statistical properties using
+L1095:  statistical hypothesis | 
+L1096: 
+L1097: | program is expected to process the inputs in a similar way. |  | 
+L1098: 
+L1099: | Then, they proposed an algorithm to select test cases that | tests. The applicability of the approach was illustrated with | 
+L1100: 
+L1101: | cover those equivalence classes. Evaluation on the triangle | a single metamorphic relation on a subject program with | 
+L1102: 
+L1103: | program suggests that their algorithm can generate a small | seeded faults. In later work, Murphy et al. [75], [76] successfully applied SMT to the detection 
+L1104: of faults in a health care | 
+L1105: 
+L1106: | set of test cases with high detection rate. |  | 
+L1107: 
+L1108: | Dong and Zhang [44] presented a method for the construction of metamorphic relations and their corresponding | simulation program with non–deterministic time 
+L1109: events. |
+L1110: 
+L1111: 
+L1112: # Murphy et al. \[77\], \[78\] presented an extension of the
+L1113: 
+L1114: 
+L1115: | source test cases using symbolic execution. The method first | Java Modelling Language (JML) [79] for the specification | 
+L1116: 
+L1117: | --- | --- | 
+L1118: 
+L1119: | analyses the source code of the program to determine the | and runtime checking of metamorphic relations. Their approach extends the JML syntax to enable the 
+L1120: specification | 
+L1121: 
+L1122: | symbolic inputs that cause the execution of each path. Then, |  | 
+L1123: 
+L1124: | the symbolic inputs are manually inspected and used to | of metamorphic properties, which are included in the Java | 
+L1125: 
+L1126: | guide the construction of metamorphic relations that can | source code as annotations. The extension was designed so | 
+L1127: 
+L1128: | exercise all the paths of the program. Finally, source test | it could express the typical metamorphic relations observed | 
+L1129: 
+L1130: | cases are generated by replacing the symbolic inputs by real | by the authors in the domain of machine learning [80]. | 
+L1131: 
+L1132: | values. As in previous work, the approach was evaluated | Additionally, they presented a tool, named Corduroy, that | 
+L1133: 
+L1134: | using a small C program with seeded faults. | pre–processes the specification of metamorphic relations | 
+L1135: 
+L1136: |  | and generates test code that can be executed using JML | 
+L1137: 
+L1138: |  | runtime assertion checking, ensuring that the relations hold | 
+L1139: 
+L1140: | 4.4 Execution of metamorphic test cases |  | 
+L1141: 
+L1142: |  | during program execution. For the evaluation, they specified 25 metamorphic relations on several machine learning | 
+L1143: 
+L1144: | The execution of a metamorphic test case is typically performed in two steps. First, a follow–up test case is generated |  | 
+L1145: 
+L1146: |  | applications uncovering a few defects. | 
+L1147: 
+L1148: | by applying a transformation to the inputs of a source test | Murphy et al. [81] presented a framework named Amsterdam for the automated application of 
+L1149: metamorphic testing. The tool takes as inputs the program under test and a | 
+L1150: 
+L1151: | case. Second, source and follow–up test cases are executed, |  | 
+L1152: 
+L1153: | checking whether their outputs violate the metamorphic |  | 
+L1154: 
+L1155: | relation. In this section, we present those articles that either | set of metamorphic relations, defined in an XML file. Then, | 
+L1156: 
+L1157: | propose a different approach for the execution of metamorphic test cases, or to automate part of the process. | Amsterdam automatically runs the program, 
+L1158: applies the | 
+L1159: 
+L1160: |  | metamorphic relations and checks the results. The authors | 
+L1161: 
+L1162: | Several papers have contributed to the execution and | argue that in certain cases slight variations in the outputs | 
+L1163: 
+L1164: | assessment of metamorphic test cases. Wu [70] presented | are not actually indicative of errors, e.g., floating point | 
+L1165: 
+L1166: | a method named Iterative Metamorphic Testing (IMT) to | calculations. To address this issue, the authors propose the | 
+L1167: 
+L1168: | systematically exploit more information from metamorphic | concept of heuristic test oracles, by defining a function that | 
+L1169: 
+L1170: | tests, by applying metamorphic relations iteratively. In | determines whether the outputs are “close enough” to be | 
+L1171: 
+L1172: | IMT, a sequence of metamorphic relations are applied in | considered equals. This idea was also used in a later empirical study [75] comparing the 
+L1173: effectiveness of three different | 
+L1174: 
+L1175: | a chain style, by reusing the follow–up test case of each |  | 
+L1176: 
+L1177: | metamorphic relation as the source test case of the next | techniques to test programs without oracles: “niche oracle” | 
+L1178: 
+L1179: | metamorphic relation. A case study was presented with a | (i.e. inputs with known expected outputs), metamorphic | 
+L1180: 
+L1181: | program for sparse matrix multiplication and more than | testing and assertion checking. The study revealed that | 
+L1182: 
+L1183: | 1300 mutants. The results revealed that IMT detects more | metamorphic testing outperforms the other techniques, also | 
+L1184: 
+L1185: | faults than classic metamorphic testing and special value | when testing non–deterministic programs. | 
+L1186: 
+L1187: | testing. Dong et al. [71] presented an algorithm integrating IMT and program path analysis. The algorithm runs | Ding et al. [43] proposed a method named 
+L1188: Self-Checked | 
+L1189: 
+L1190: |  | Metamorphic Testing (SCMT) combining metamorphic testing | 
+L1191: 
+L1192: | metamorphic tests iteratively until a certain path coverage | and structural testing. SCMT checks the code coverage of | 
+L1193: 
+L1194: | criterion is satisfied. Segura et al. [69], [72], [73] presented | source and follow-up test cases during test execution to |
+L1195: 
+L1196: 
+L1197: Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+L1198: 
+L1199: 
+L1200: This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+L1201: 
+L1202: 
+L1203: The final version of record is available at http://dx.doi.org/10.1109/TSE.2016.2532875
+L1204: 
+L1205: 
+L1206: evaluate the quality of metamorphic relations. It is assumed that the higher the coverage, the more effective the metamorphic relation. The test coverage data 
+L1207: obtained may be used to refine test cases by creating, replacing or updating metamorphic relations and their test data. It is also suggested that unexpected 
+L1208: coverage outcomes could help detect false–positive results, which they define as a metamorphic relation that holds despite the program being faulty. The 
+L1209: approach was evaluated using a cellular image processing program with one seeded bug.
+L1210: 
+L1211: Zhu \[82\] presented JFuzz, a Java unit testing tool using metamorphic testing. In JFuzz, tests are specified in
+L1212: 
+L1213: 
+L1214: \[
+L1215: 
+L1216: | three parts, namely_i) source test case inputs (x), ii) possible transformations on the test inputs (y = \pi - x), and | |
+L1217: 
+L1218: \]
+L1219: 
+L1220: | --- | --- | 
+L1221: 
+L1222: | iii) metamorphic relations implemented as code assertions |  | 
+L1223: 
+L1224: | (sin(x) = sin(π − x)). Once these elements are defined, the | |
+L1225: 
+L1226: | tool automatically generates follow-up test cases by applying the transformations to the source test inputs, it executes |  | 
+L1227: 
+L1228: | source and follow-up test cases, and checks whether the |  | 
+L1229: 
+L1230: |  | Figure 4. Metamorphic testing application domains | 
+L1231: 
+L1232: | metamorphic relations are violated. |  | 
+L1233: 
+L1234: | 5 THE APPLICATION OF METAMORPHIC TESTING |  | 
+L1235: 
+L1236: |  | to encapsulate the services under test, execute source and | 
+L1237: 
+L1238: | In this section, we answer RQ2 by investigating the scope |  | 
+L1239: 
+L1240: |  | follow–up test cases and check their results. Similarly, Sun | 
+L1241: 
+L1242: | of metamorphic testing and its applications. In particular, |  | 
+L1243: 
+L1244: |  | et al. [34], [85] proposed to manually derive metamorphic | 
+L1245: 
+L1246: | we review applications of metamorphic testing to specific |  | 
+L1247: 
+L1248: |  | relations from the WSDL description of web services. Their | 
+L1249: 
+L1250: | problem domains, and summarise approaches that use |  | 
+L1251: 
+L1252: |  | technique automatically generates random source test cases | 
+L1253: 
+L1254: | metamorphic testing to enhance other testing techniques. |  | 
+L1255: 
+L1256: |  | from the WSDL specification and applies the metamorphic | 
+L1257: 
+L1258: |  | relations. They presented a tool to partially automate the | 
+L1259: 
+L1260: | 5.1 Application domains |  | 
+L1261: 
+L1262: |  | process, and evaluated it with three subject web services and | 
+L1263: 
+L1264: | In this section, we review those papers where the main | mutation analysis. In a related project, Castro–Cabrera and | 
+L1265: 
+L1266: |  | Medina–Bulo [86], [87] presented a metamorphic testing– | 
+L1267: 
+L1268: | contribution is a case study on the application of metamorphic testing to specific testing problems (58 out of 119). |  | 
+L1269: 
+L1270: |  | based approach for web service compositions using the | 
+L1271: 
+L1272: | Fig. 4 classifies these papers according to their application | Web Service Business Process Execution Language (WS– | 
+L1273: 
+L1274: | domain. In total, we identified more than 12 different application areas. The most popular domains are web services and | BPEL) [88]. To this end, they 
+L1275: proposed to analyse the XML | 

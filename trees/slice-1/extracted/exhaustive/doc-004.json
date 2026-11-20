@@ -1,0 +1,319 @@
+{
+ "doc": "doc-004",
+ "url": "https://arxiv.org/pdf/2604.14489",
+ "original_file": "doc-004.txt",
+ "sha256": "40cf8df5010b55d13e786c2189e2375a6317e1daebd698fcb93bff384d197ac8",
+ "bytes": 58321,
+ "lines_read": 1925,
+ "read_status": "full",
+ "nodes": {
+  "entities": [
+   {
+    "name": "CobwebTM",
+    "type": "model",
+    "span": "Abstract"
+   },
+   {
+    "name": "Cobweb algorithm",
+    "type": "algorithm",
+    "span": "Section 2.3"
+   },
+   {
+    "name": "Category Utility",
+    "type": "metric",
+    "span": "Section 3.1"
+   },
+   {
+    "name": "LDA",
+    "type": "model",
+    "span": "Section 1"
+   },
+   {
+    "name": "Online LDA",
+    "type": "model",
+    "span": "Section 2.1"
+   },
+   {
+    "name": "BERTopic",
+    "type": "model",
+    "span": "Section 2.1"
+   },
+   {
+    "name": "DBSTREAM",
+    "type": "algorithm",
+    "span": "Section 4.1"
+   },
+   {
+    "name": "MiniBatchKMeans",
+    "type": "algorithm",
+    "span": "Section 4.1"
+   },
+   {
+    "name": "Lifelong NTM",
+    "type": "model",
+    "span": "Section 4.1"
+   },
+   {
+    "name": "RoBERTa Large",
+    "type": "model",
+    "span": "Section 4.1"
+   },
+   {
+    "name": "c-TF-IDF",
+    "type": "method",
+    "span": "Section 3.2.1"
+   },
+   {
+    "name": "Topic Coherence (Cv)",
+    "type": "metric",
+    "span": "Section 4.1"
+   },
+   {
+    "name": "Adjusted Rand Index",
+    "type": "metric",
+    "span": "Section 4.1"
+   },
+   {
+    "name": "Topic Centroid Drift",
+    "type": "metric",
+    "span": "Section 4.1"
+   },
+   {
+    "name": "Intruder Similarity Score",
+    "type": "metric",
+    "span": "Section 4.1"
+   },
+   {
+    "name": "NPMI",
+    "type": "metric",
+    "span": "Section 5.1"
+   },
+   {
+    "name": "Parent-Child Coherence",
+    "type": "metric",
+    "span": "Section 5.1"
+   },
+   {
+    "name": "Sibling Diversity",
+    "type": "metric",
+    "span": "Section 5.1"
+   },
+   {
+    "name": "TraCo",
+    "type": "model",
+    "span": "Section 5.1"
+   },
+   {
+    "name": "BoxTM",
+    "type": "model",
+    "span": "Section 5.1"
+   },
+   {
+    "name": "20 Newsgroups",
+    "type": "dataset",
+    "span": "Section 5.1"
+   },
+   {
+    "name": "AG News",
+    "type": "dataset",
+    "span": "Section 5.1"
+   },
+   {
+    "name": "TweetNER7",
+    "type": "dataset",
+    "span": "Section 4.1"
+   }
+  ],
+  "assertions": [
+   {
+    "claim": "CobwebTM adapts the Cobweb algorithm to continuous document embeddings, building a semantic hierarchy online without predefining the number of topics",
+    "polarity": "support",
+    "span": "Abstract"
+   },
+   {
+    "claim": "Two-step neurosymbolic process: document-topic inference directly in pretrained transformer embedding space via continuous Cobweb, then topic-word derivation via c-TF-IDF over subtree documents",
+    "polarity": "support",
+    "span": "Section 3"
+   },
+   {
+    "claim": "Each concept node maintains a multivariate Gaussian with diagonal covariance, updated incrementally; category utility measures expected reduction in feature uncertainty",
+    "polarity": "support",
+    "span": "Section 3.1"
+   },
+   {
+    "claim": "Four Cobweb operators at each node: insert into best-matching child, create a new singleton child, merge the two best-matching children, or split the best-matching child",
+    "polarity": "support",
+    "span": "Section 3.1"
+   },
+   {
+    "claim": "Dynamic flat topic extraction selects a cut through the tree bounded by max_clusters and a leaf_ratio threshold, recomputed as the hierarchy evolves",
+    "polarity": "support",
+    "span": "Section 3.2.2"
+   },
+   {
+    "claim": "Lifelong results: CobwebTM outperforms or matches baselines on Cv, ARI, TCD, and ISIM across TweetNER, Stack Overflow, and Spatiotemporal News",
+    "polarity": "support",
+    "span": "Section 4.2"
+   },
+   {
+    "claim": "Topic Centroid Drift of 0.000 on all three lifelong datasets; ARI 0.997 on Stack Overflow and 0.984 on Spatiotemporal News",
+    "polarity": "support",
+    "span": "Section 4.2"
+   },
+   {
+    "claim": "CobwebTM has no learning parameters; the only two parameters are user-specified granularity decisions for flat topic modeling",
+    "polarity": "support",
+    "span": "Section 4.2"
+   },
+   {
+    "claim": "Hierarchical results: highest NPMI and parent-child coherence on all three datasets, with sibling diversity at or above 0.94",
+    "polarity": "support",
+    "span": "Section 5.2"
+   },
+   {
+    "claim": "BoxTM achieves near-perfect sibling diversity but low NPMI and modest PCC, indicating oversegmentation at the expense of coherence",
+    "polarity": "support",
+    "span": "Section 5.2"
+   },
+   {
+    "claim": "Ablations: robust to encoder choice (RoBERTa vs MiniLM variants) and to UMAP dimensionality with no statistically significant difference; per-document update touches O(log N) nodes",
+    "polarity": "support",
+    "span": "Appendix C"
+   },
+   {
+    "claim": "Limitations: topic-word extraction is post hoc, hierarchy quality is bounded by the encoder, arrival order affects results, and memory cost grows with hierarchy size",
+    "polarity": "support",
+    "span": "Limitations"
+   },
+   {
+    "claim": "Risks noted: topic models can amplify training-data bias and hierarchical structure may legitimize biased groupings as coherent topics",
+    "polarity": "support",
+    "span": "Appendix A Risks"
+   },
+   {
+    "claim": "Future work: multimodal topic modeling via contrastively trained encoders, and node-level topic summaries without subtree aggregation",
+    "polarity": "support",
+    "span": "Future Work"
+   }
+  ],
+  "relations": [
+   {
+    "args": [
+     "CobwebTM",
+     "Cobweb algorithm"
+    ],
+    "predicate": "BASED_ON",
+    "span": "Abstract"
+   },
+   {
+    "args": [
+     "CobwebTM",
+     "RoBERTa Large"
+    ],
+    "predicate": "EMBEDS_WITH",
+    "span": "Section 4.1"
+   },
+   {
+    "args": [
+     "CobwebTM",
+     "Category Utility"
+    ],
+    "predicate": "OPTIMIZES",
+    "span": "Section 3.1"
+   },
+   {
+    "args": [
+     "Topic extraction",
+     "c-TF-IDF"
+    ],
+    "predicate": "USES",
+    "span": "Section 3.2.1"
+   },
+   {
+    "args": [
+     "Hierarchy",
+     "flat topic set"
+    ],
+    "predicate": "CUT_INTO",
+    "span": "Section 3.2.2"
+   },
+   {
+    "args": [
+     "CobwebTM",
+     "BERTopic"
+    ],
+    "predicate": "OUTPERFORMS_ON_REPORTED_METRICS",
+    "span": "Section 4.2"
+   },
+   {
+    "args": [
+     "CobwebTM",
+     "Lifelong NTM"
+    ],
+    "predicate": "OUTPERFORMS_ON_REPORTED_METRICS",
+    "span": "Section 4.2"
+   },
+   {
+    "args": [
+     "CobwebTM",
+     "Online LDA"
+    ],
+    "predicate": "OUTPERFORMS_ON_REPORTED_METRICS",
+    "span": "Section 4.2"
+   },
+   {
+    "args": [
+     "CobwebTM",
+     "TraCo"
+    ],
+    "predicate": "OUTPERFORMS_ON_REPORTED_METRICS",
+    "span": "Section 5.2"
+   },
+   {
+    "args": [
+     "CobwebTM",
+     "BoxTM"
+    ],
+    "predicate": "OUTPERFORMS_ON_REPORTED_METRICS",
+    "span": "Section 5.2"
+   }
+  ],
+  "contradictions": [
+   {
+    "a": "CobwebTM shows strong temporal stability with near-perfect ARI on Stack Overflow and Spatiotemporal News",
+    "b": "MiniBatchKMeans scores slightly higher ARI on TweetNER than CobwebTM",
+    "span": "Section 4.2",
+    "note": "Paper attributes the TweetNER exception to fixed cluster constraints rather than adaptive evolution; not a refutation of the stability claim"
+   }
+  ]
+ },
+ "sections_covered": [
+  "Abstract",
+  "Section 1 Introduction",
+  "Section 2 Related Works",
+  "Section 2.1 Lifelong Topic Modeling",
+  "Section 2.2 Hierarchical Topic Modeling",
+  "Section 2.3 Incremental Concept Formation",
+  "Section 3 Methodology",
+  "Section 3.1 Probabilistic Concept Formation",
+  "Section 3.2 Topic Extraction",
+  "Section 3.2.1 Hierarchical Topic Extraction",
+  "Section 3.2.2 Dynamic Flat Topic Extraction",
+  "Section 4 Lifelong Topic Modeling",
+  "Section 4.1 Experimental Setup",
+  "Section 4.2 Results",
+  "Section 5 Hierarchical Topic Modeling",
+  "Section 5.1 Experimental Setup",
+  "Section 5.2 Quantitative Results",
+  "Section 5.3 Qualitative Results",
+  "Section 6 Conclusion",
+  "Limitations",
+  "Future Work",
+  "References",
+  "Appendix A Risks",
+  "Appendix B Datasets and Preprocessing",
+  "Appendix C Ablation Studies",
+  "Appendix D Use of LLMs"
+ ],
+ "note": "Exhaustive read of all 1925 render lines. References yielded no nodes: citation list only, no claims. Figure bodies (word lists, chart axes) yielded nodes only where the text interprets them (Figure 1 hierarchy discussion, Section 5.3); raw figure word lists were not extracted as claims."
+}

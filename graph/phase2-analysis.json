@@ -1,0 +1,2345 @@
+{
+ "totals": {
+  "docs": 91,
+  "nodes": 4612,
+  "edges": 580,
+  "receipts_mirrored": 101
+ },
+ "status_counts": {
+  "full": 89,
+  "full-alternate-version-1986": 1,
+  "failed": 1
+ },
+ "nodes_by_kind": {
+  "entity": 1721,
+  "assertion": 1940,
+  "relation": 899,
+  "contradiction": 52
+ },
+ "payload_key_presence": {
+  "entity": {
+   "entity_type": 258,
+   "name": 1721,
+   "span": 1721,
+   "type": 1721,
+   "kind": 267
+  },
+  "assertion": {
+   "polarity": 1940,
+   "span": 1940,
+   "text": 317,
+   "type": 630,
+   "claim": 1623
+  },
+  "relation": {
+   "args": 450,
+   "predicate": 724,
+   "span": 899,
+   "type": 278,
+   "relation": 175,
+   "source": 175,
+   "target": 175,
+   "from": 274,
+   "to": 274
+  },
+  "contradiction": {
+   "a": 35,
+   "b": 35,
+   "note": 25,
+   "span": 52,
+   "claim": 8,
+   "polarity": 8,
+   "type": 17,
+   "text": 9
+  }
+ },
+ "entity_type_values": {
+  "entity": 525,
+  "system": 141,
+  "method": 94,
+  "model": 88,
+  "person": 52,
+  "Method": 51,
+  "concept": 41,
+  "dataset": 40,
+  "Model": 28,
+  "benchmark": 25,
+  "tool": 24,
+  "software": 24,
+  "organization": 22,
+  "framework": 21,
+  "Person": 20,
+  "Algorithm": 17,
+  "Dataset": 17,
+  "component": 17,
+  "metric": 16,
+  "Library": 15,
+  "hardware": 14,
+  "database": 14,
+  "algorithm": 13,
+  "Database": 12,
+  "construct": 11,
+  "storage_backend": 11,
+  "baseline": 10,
+  "library": 10,
+  "Framework": 9,
+  "artifact": 9,
+  "service": 9,
+  "platform": 8,
+  "Tool": 8,
+  "structure": 8,
+  "technique": 7,
+  "System": 7,
+  "Metric": 7,
+  "org": 7,
+  "Concept": 6,
+  "product": 6
+ },
+ "entity_kind_values": {
+  "technique": 30,
+  "person": 28,
+  "method": 24,
+  "system": 22,
+  "concept": 21,
+  "model": 19,
+  "algorithm": 18,
+  "function": 13,
+  "dataset": 12,
+  "organization": 7,
+  "domain": 5,
+  "metric": 5,
+  "benchmark": 5,
+  "llm_provider": 5,
+  "framework": 4,
+  "storage": 4,
+  "file": 3,
+  "artifact": 3,
+  "app": 3,
+  "tier": 3,
+  "database": 2,
+  "company": 2,
+  "project": 2,
+  "library": 2,
+  "hardware": 2,
+  "tool": 2,
+  "software_framework": 2,
+  "index": 2,
+  "data_structure": 1,
+  "license": 1,
+  "language": 1,
+  "website": 1,
+  "interface": 1,
+  "graph": 1,
+  "heuristic": 1,
+  "paper": 1,
+  "venue": 1,
+  "series": 1,
+  "container_platform": 1,
+  "hosting_product": 1
+ },
+ "relation_predicates": {
+  "USES": 70,
+  "OUTPERFORMS": 25,
+  "EVALUATED_ON": 14,
+  "EXTENDS": 10,
+  "INTEGRATES_WITH": 9,
+  "COMPARED_WITH": 8,
+  "COMBINES": 8,
+  "SUPPORTS": 6,
+  "BUILDS": 6,
+  "INTEGRATES": 6,
+  "VALIDATED_ON": 6,
+  "AUTHORED_BY": 6,
+  "cites": 6,
+  "BEST_IN_DOMAIN": 5,
+  "OUTPERFORMS_ON_REPORTED_METRICS": 5,
+  "REQUIRES": 5,
+  "IMPLEMENTS": 5,
+  "extends": 5,
+  "PRODUCES": 5,
+  "built_on": 4,
+  "implements": 4,
+  "ORCHESTRATES": 4,
+  "AFFECTS": 4,
+  "RUNS_ON_PORT": 4,
+  "ALTERNATIVE_TO": 4,
+  "integrates": 4,
+  "ORGANIZES_AS": 4,
+  "authored": 3,
+  "uses": 3,
+  "STORES": 3,
+  "DEMONSTRATED_ON": 3,
+  "REPRESENTS_AS_GRAPH": 3,
+  "contains": 3,
+  "INGESTS": 3,
+  "BUILT_ON": 3,
+  "EVALUATED_BY": 3,
+  "SEARCHES_WITH": 3,
+  "REDUCES": 3,
+  "HAS_LAYER": 3,
+  "DEPLOYED_AS": 3,
+  "SCORES": 3,
+  "GENERATES": 3,
+  "CONTRASTED_WITH": 3,
+  "implemented-via": 3,
+  "RUNS_ON": 3,
+  "MAPS": 3,
+  "CUSTOMIZED_VIA": 3,
+  "INTRODUCES": 3,
+  "PART_OF": 3,
+  "INCREASES": 3,
+  "STORES_IN": 3,
+  "HAS_TIER": 3,
+  "generalizes": 2,
+  "EXPANDS_UPWARD_VIA": 2,
+  "CONNECT": 2,
+  "MAPS_TO": 2,
+  "TRANSFORMS_INTO": 2,
+  "BUILDS_ON": 2,
+  "STORES_ON_DISK": 2,
+  "COMPOSED_OF": 2
+ },
+ "assertion_polarity_values": {
+  "support": 1458,
+  "supported": 370,
+  "positive": 112
+ },
+ "go50_primitive_coverage": {
+  "nodes_with_db_sha_id": 4612,
+  "nodes_with_span_evidence_locator": 4612,
+  "nodes_with_type_or_kind": 2646,
+  "nodes_with_name": 1721,
+  "nodes_with_explicit_state_field": 0,
+  "nodes_with_time_field": 0,
+  "nodes_with_uuid_field": 0,
+  "nodes_with_source_beyond_doc_url": 175,
+  "total_nodes": 4612
+ },
+ "dimension_presence_approx": {
+  "WHO (person/agent-named entities)": 80,
+  "WHAT (named nodes)": 1721,
+  "TYPE (type/kind field)": 2646,
+  "RELATION (relation nodes)": 899,
+  "SOURCE (doc_url on every node)": 4612,
+  "EVIDENCE (span locator)": 4612,
+  "STATE (explicit state field)": 0,
+  "TIME (time field)": 0,
+  "WHEN/WHERE/WHY/HOW/SEQUENCE/CONTEXT": "not separately fielded in payloads; WHEN/WHERE/WHY/HOW live inside assertion text and section spans, SEQUENCE only as section order, CONTEXT only as doc_url \u2014 counted as 0 fielded"
+ },
+ "per_doc": {
+  "http://arxiv.org/abs/2206.13223": {
+   "manifest_ids": [
+    "doc-026"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 8,
+   "assertions": 7,
+   "relations": 6,
+   "contradictions": 0,
+   "edges_resolved": 6,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "http://www.lmdb.tech/media/20151118-BuildStuffLT.pdf": {
+   "manifest_ids": [
+    "doc-044"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 14,
+   "assertions": 38,
+   "relations": 10,
+   "contradictions": 0,
+   "edges_resolved": 10,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/html/2306.16296v1": {
+   "manifest_ids": [
+    "doc-054"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 20,
+   "assertions": 21,
+   "relations": 11,
+   "contradictions": 0,
+   "edges_resolved": 11,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/html/2310.06684v2": {
+   "manifest_ids": [
+    "doc-025"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 20,
+   "assertions": 14,
+   "relations": 10,
+   "contradictions": 1,
+   "edges_resolved": 4,
+   "relations_unresolved": 6,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/html/2405.14831v1": {
+   "manifest_ids": [
+    "doc-047"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 24,
+   "assertions": 22,
+   "relations": 12,
+   "contradictions": 0,
+   "edges_resolved": 5,
+   "relations_unresolved": 7,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/html/2509.01051v1": {
+   "manifest_ids": [
+    "doc-023"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 24,
+   "assertions": 21,
+   "relations": 11,
+   "contradictions": 0,
+   "edges_resolved": 9,
+   "relations_unresolved": 2,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/html/2603.03056v1": {
+   "manifest_ids": [
+    "doc-020"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 16,
+   "assertions": 18,
+   "relations": 10,
+   "contradictions": 0,
+   "edges_resolved": 10,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/html/2603.06976": {
+   "manifest_ids": [
+    "doc-057"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 21,
+   "assertions": 30,
+   "relations": 8,
+   "contradictions": 2,
+   "edges_resolved": 8,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/html/2603.20622v1": {
+   "manifest_ids": [
+    "doc-022"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 33,
+   "assertions": 39,
+   "relations": 12,
+   "contradictions": 1,
+   "edges_resolved": 3,
+   "relations_unresolved": 9,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/html/2608.31139": {
+   "manifest_ids": [
+    "doc-058"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 16,
+   "assertions": 41,
+   "relations": 8,
+   "contradictions": 1,
+   "edges_resolved": 0,
+   "relations_unresolved": 8,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/pdf/1804.10363": {
+   "manifest_ids": [
+    "doc-027"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 24,
+   "assertions": 23,
+   "relations": 7,
+   "contradictions": 1,
+   "edges_resolved": 7,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/pdf/2006.09610": {
+   "manifest_ids": [
+    "doc-028"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 24,
+   "assertions": 28,
+   "relations": 11,
+   "contradictions": 1,
+   "edges_resolved": 2,
+   "relations_unresolved": 9,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/pdf/2111.08566": {
+   "manifest_ids": [
+    "doc-030"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 22,
+   "assertions": 21,
+   "relations": 14,
+   "contradictions": 0,
+   "edges_resolved": 14,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/pdf/2402.16823": {
+   "manifest_ids": [
+    "doc-015",
+    "doc-083"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 60,
+   "assertions": 61,
+   "relations": 19,
+   "contradictions": 2,
+   "edges_resolved": 13,
+   "relations_unresolved": 6,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/pdf/2506.03989": {
+   "manifest_ids": [
+    "doc-074"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 14,
+   "assertions": 16,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 8,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://arxiv.org/pdf/2604.14489": {
+   "manifest_ids": [
+    "doc-019"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 23,
+   "assertions": 14,
+   "relations": 10,
+   "contradictions": 1,
+   "edges_resolved": 8,
+   "relations_unresolved": 2,
+   "relations_no_args": 0
+  },
+  "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e": {
+   "manifest_ids": [
+    "doc-061"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 20,
+   "assertions": 15,
+   "relations": 9,
+   "contradictions": 1,
+   "edges_resolved": 0,
+   "relations_unresolved": 9,
+   "relations_no_args": 0
+  },
+  "https://community.obsidian.md/plugins/mini-rag": {
+   "manifest_ids": [
+    "doc-079"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 11,
+   "assertions": 16,
+   "relations": 5,
+   "contradictions": 0,
+   "edges_resolved": 2,
+   "relations_unresolved": 3,
+   "relations_no_args": 0
+  },
+  "https://datapace.ai/blog/ai-agent-memory-tools-2026": {
+   "manifest_ids": [
+    "doc-017"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 26,
+   "assertions": 34,
+   "relations": 13,
+   "contradictions": 2,
+   "edges_resolved": 7,
+   "relations_unresolved": 6,
+   "relations_no_args": 0
+  },
+  "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/": {
+   "manifest_ids": [
+    "doc-007",
+    "doc-080"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 28,
+   "assertions": 23,
+   "relations": 17,
+   "contradictions": 1,
+   "edges_resolved": 12,
+   "relations_unresolved": 5,
+   "relations_no_args": 0
+  },
+  "https://dbdb.io/db/lmdb": {
+   "manifest_ids": [
+    "doc-045"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 9,
+   "assertions": 21,
+   "relations": 7,
+   "contradictions": 0,
+   "edges_resolved": 7,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://deepwiki.com/0fism/kenny-rag/2.4-knowledge-graph-management": {
+   "manifest_ids": [
+    "doc-063"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 20,
+   "assertions": 17,
+   "relations": 7,
+   "contradictions": 0,
+   "edges_resolved": 7,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://deepwiki.com/shreychhedareal/MICROGRAVITY/4.1-persistence-layer:-lmdb-graph-and-vector-stores": {
+   "manifest_ids": [
+    "doc-046",
+    "doc-084"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 34,
+   "assertions": 26,
+   "relations": 21,
+   "contradictions": 0,
+   "edges_resolved": 17,
+   "relations_unresolved": 4,
+   "relations_no_args": 0
+  },
+  "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa": {
+   "manifest_ids": [
+    "doc-065"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 7,
+   "assertions": 14,
+   "relations": 8,
+   "contradictions": 1,
+   "edges_resolved": 0,
+   "relations_unresolved": 8,
+   "relations_no_args": 0
+  },
+  "https://dev.to/aiwithmohit/graphrag-beats-vector-search-by-86-but-92-of-teams-are-building-it-wrong-mno": {
+   "manifest_ids": [
+    "doc-066"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 15,
+   "assertions": 17,
+   "relations": 10,
+   "contradictions": 1,
+   "edges_resolved": 9,
+   "relations_unresolved": 1,
+   "relations_no_args": 0
+  },
+  "https://dev.to/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o": {
+   "manifest_ids": [
+    "doc-014"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 15,
+   "assertions": 19,
+   "relations": 10,
+   "contradictions": 1,
+   "edges_resolved": 10,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://dev.to/rerere_l_f165d08cdc06148/state-of-the-art-graphrag-rust-implementation-with-modular-ai-architecture-16bg": {
+   "manifest_ids": [
+    "doc-053"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 11,
+   "assertions": 19,
+   "relations": 8,
+   "contradictions": 1,
+   "edges_resolved": 6,
+   "relations_unresolved": 2,
+   "relations_no_args": 0
+  },
+  "https://dev.to/schiffer_kate_18420bf9766/the-practical-tradeoffs-of-extreme-vector-compression-testing-rabitq-at-scale-10h8": {
+   "manifest_ids": [
+    "doc-040"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 11,
+   "assertions": 16,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 0,
+   "relations_unresolved": 8,
+   "relations_no_args": 0
+  },
+  "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-ingestion-scaling-guide/latest/summary.html": {
+   "manifest_ids": [
+    "doc-010"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 28,
+   "assertions": 31,
+   "relations": 12,
+   "contradictions": 1,
+   "edges_resolved": 1,
+   "relations_unresolved": 11,
+   "relations_no_args": 0
+  },
+  "https://docs.nvidia.com/rag/latest/continuous-ingestion-object-storage.html": {
+   "manifest_ids": [
+    "doc-011",
+    "doc-082"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 29,
+   "assertions": 30,
+   "relations": 18,
+   "contradictions": 0,
+   "edges_resolved": 12,
+   "relations_unresolved": 6,
+   "relations_no_args": 0
+  },
+  "https://docs.nvidia.com/vss/latest/content/context_aware_rag.html": {
+   "manifest_ids": [
+    "doc-012"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 26,
+   "assertions": 17,
+   "relations": 14,
+   "contradictions": 0,
+   "edges_resolved": 11,
+   "relations_unresolved": 3,
+   "relations_no_args": 0
+  },
+  "https://doi.org/10.1016/0004-3702(89)90077-5": {
+   "manifest_ids": [
+    "doc-089"
+   ],
+   "status": "full-alternate-version-1986",
+   "slice": 5,
+   "entities": 33,
+   "assertions": 49,
+   "relations": 14,
+   "contradictions": 0,
+   "edges_resolved": 7,
+   "relations_unresolved": 7,
+   "relations_no_args": 0
+  },
+  "https://doi.org/10.1016/S0364-0213(83)80009-3": {
+   "manifest_ids": [
+    "doc-087"
+   ],
+   "status": "failed",
+   "slice": 3,
+   "entities": 0,
+   "assertions": 0,
+   "relations": 0,
+   "contradictions": 0,
+   "edges_resolved": 0,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://doi.org/10.1016/j.inffus.2026.104250": {
+   "manifest_ids": [
+    "doc-091"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 17,
+   "assertions": 15,
+   "relations": 6,
+   "contradictions": 1,
+   "edges_resolved": 4,
+   "relations_unresolved": 2,
+   "relations_no_args": 0
+  },
+  "https://doi.org/10.1016/j.knosys.2026.115772": {
+   "manifest_ids": [
+    "doc-090"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 33,
+   "assertions": 31,
+   "relations": 17,
+   "contradictions": 1,
+   "edges_resolved": 17,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://doi.org/10.1038/s41467-026-70873-7": {
+   "manifest_ids": [
+    "doc-098"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 14,
+   "assertions": 17,
+   "relations": 8,
+   "contradictions": 1,
+   "edges_resolved": 8,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://dreaming.press/posts/2026-06-22-graphrag-vs-lightrag-vs-graphiti.html": {
+   "manifest_ids": [
+    "doc-005"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 11,
+   "assertions": 13,
+   "relations": 11,
+   "contradictions": 0,
+   "edges_resolved": 5,
+   "relations_unresolved": 6,
+   "relations_no_args": 0
+  },
+  "https://dreaming.press/posts/what-graphrag-actually-costs-indexing-bill-query-bill-cap-each.html": {
+   "manifest_ids": [
+    "doc-001"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 13,
+   "assertions": 11,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 5,
+   "relations_unresolved": 3,
+   "relations_no_args": 0
+  },
+  "https://eprints.whiterose.ac.uk/id/eprint/110335/": {
+   "manifest_ids": [
+    "doc-095"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 38,
+   "assertions": 62,
+   "relations": 16,
+   "contradictions": 2,
+   "edges_resolved": 10,
+   "relations_unresolved": 6,
+   "relations_no_args": 0
+  },
+  "https://europe.kioxia.com/en-europe/business/news/2026/20260316-1.html": {
+   "manifest_ids": [
+    "doc-043"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 10,
+   "assertions": 10,
+   "relations": 6,
+   "contradictions": 0,
+   "edges_resolved": 1,
+   "relations_unresolved": 5,
+   "relations_no_args": 0
+  },
+  "https://github.com/topoteretes/cognee": {
+   "manifest_ids": [
+    "doc-016"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 30,
+   "assertions": 23,
+   "relations": 13,
+   "contradictions": 1,
+   "edges_resolved": 5,
+   "relations_unresolved": 8,
+   "relations_no_args": 0
+  },
+  "https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf": {
+   "manifest_ids": [
+    "doc-088"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 20,
+   "assertions": 40,
+   "relations": 9,
+   "contradictions": 1,
+   "edges_resolved": 0,
+   "relations_unresolved": 9,
+   "relations_no_args": 0
+  },
+  "https://hackernoon.com/from-exact-knn-to-diskann-the-evolution-of-high-performance-vector-search": {
+   "manifest_ids": [
+    "doc-075"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 25,
+   "assertions": 23,
+   "relations": 7,
+   "contradictions": 0,
+   "edges_resolved": 7,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://hal.science/hal-05245956v1/preview/Entity%20Resolution%20for%20Streaming%20Data%20with%20Embeddings_AAM.pdf": {
+   "manifest_ids": [
+    "doc-024"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 22,
+   "assertions": 20,
+   "relations": 14,
+   "contradictions": 0,
+   "edges_resolved": 11,
+   "relations_unresolved": 3,
+   "relations_no_args": 0
+  },
+  "https://inmotioncloud.com/blog/surging-rag-technical-report": {
+   "manifest_ids": [
+    "doc-067",
+    "doc-086"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 32,
+   "assertions": 33,
+   "relations": 16,
+   "contradictions": 1,
+   "edges_resolved": 11,
+   "relations_unresolved": 5,
+   "relations_no_args": 0
+  },
+  "https://llmbook.icsgen-ai.org/part-7-retrieval-information-extraction-with-llms/module-35-advanced-rag/section-35.4.html": {
+   "manifest_ids": [
+    "doc-002"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 18,
+   "assertions": 16,
+   "relations": 12,
+   "contradictions": 1,
+   "edges_resolved": 12,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://llmbook.icsgen-ai.org/part-8-conversational-ai-with-llms/module-37-conversational-ai/section-37.5.html": {
+   "manifest_ids": [
+    "doc-056"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 12,
+   "assertions": 15,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 8,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://maartengr.github.io/BERTopic/getting_started/online/online.html": {
+   "manifest_ids": [
+    "doc-018"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 18,
+   "assertions": 17,
+   "relations": 13,
+   "contradictions": 0,
+   "edges_resolved": 12,
+   "relations_unresolved": 1,
+   "relations_no_args": 0
+  },
+  "https://medium.com/@nejc.fosnaric/how-we-cut-vector-search-from-22-seconds-to-under-3-seconds-25m-vectors-on-30gb-ram-ed9cf7738c40": {
+   "manifest_ids": [
+    "doc-036"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 14,
+   "assertions": 16,
+   "relations": 9,
+   "contradictions": 0,
+   "edges_resolved": 9,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://medium.com/@sahu.anjaneya/vector-quantization-in-vector-databases-how-qdrant-fits-1-billion-vectors-in-your-ram-5e8789be97b1": {
+   "manifest_ids": [
+    "doc-035"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 14,
+   "assertions": 17,
+   "relations": 9,
+   "contradictions": 1,
+   "edges_resolved": 3,
+   "relations_unresolved": 6,
+   "relations_no_args": 0
+  },
+  "https://medium.com/vector-search-from-first-principles/deep-dive-diskann-taking-graph-based-ann-beyond-memory-2f0b641255b2": {
+   "manifest_ids": [
+    "doc-033"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 20,
+   "assertions": 25,
+   "relations": 9,
+   "contradictions": 0,
+   "edges_resolved": 9,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://microsoft.github.io/graphrag/index/methods/": {
+   "manifest_ids": [
+    "doc-008"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 8,
+   "assertions": 8,
+   "relations": 6,
+   "contradictions": 0,
+   "edges_resolved": 5,
+   "relations_unresolved": 1,
+   "relations_no_args": 0
+  },
+  "https://microsoft.github.io/graphrag/query/drift_search/": {
+   "manifest_ids": [
+    "doc-050"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 7,
+   "assertions": 8,
+   "relations": 5,
+   "contradictions": 0,
+   "edges_resolved": 5,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://milvus.io/docs/ja/v2.4.x/mmap.md": {
+   "manifest_ids": [
+    "doc-041"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 19,
+   "assertions": 17,
+   "relations": 10,
+   "contradictions": 0,
+   "edges_resolved": 4,
+   "relations_unresolved": 6,
+   "relations_no_args": 0
+  },
+  "https://news.ycombinator.com/item?id=40801583": {
+   "manifest_ids": [
+    "doc-073"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 12,
+   "assertions": 12,
+   "relations": 6,
+   "contradictions": 1,
+   "edges_resolved": 1,
+   "relations_unresolved": 5,
+   "relations_no_args": 0
+  },
+  "https://news.ycombinator.com/item?id=49953780": {
+   "manifest_ids": [
+    "doc-068"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 10,
+   "assertions": 14,
+   "relations": 7,
+   "contradictions": 1,
+   "edges_resolved": 7,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://news.ycombinator.com/item?id=49955377": {
+   "manifest_ids": [
+    "doc-069"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 13,
+   "assertions": 13,
+   "relations": 6,
+   "contradictions": 1,
+   "edges_resolved": 6,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://proceedings.mlr.press/v306/berdoz26b.html": {
+   "manifest_ids": [
+    "doc-093"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 31,
+   "assertions": 39,
+   "relations": 22,
+   "contradictions": 0,
+   "edges_resolved": 22,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://proceedings.mlr.press/v306/minegishi26a.html": {
+   "manifest_ids": [
+    "doc-092"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 62,
+   "assertions": 68,
+   "relations": 40,
+   "contradictions": 3,
+   "edges_resolved": 40,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://proofs.tlapl.us/": {
+   "manifest_ids": [
+    "doc-097"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 5,
+   "assertions": 9,
+   "relations": 3,
+   "contradictions": 0,
+   "edges_resolved": 1,
+   "relations_unresolved": 2,
+   "relations_no_args": 0
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/12399590/": {
+   "manifest_ids": [
+    "doc-094"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 12,
+   "assertions": 12,
+   "relations": 6,
+   "contradictions": 0,
+   "edges_resolved": 0,
+   "relations_unresolved": 6,
+   "relations_no_args": 0
+  },
+  "https://pure.tudelft.nl/ws/portalfiles/portal/151525408/Streaming_Graph_Embeddings_via_Incremental_Neighborhood_Sketching.pdf": {
+   "manifest_ids": [
+    "doc-021"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 29,
+   "assertions": 23,
+   "relations": 7,
+   "contradictions": 1,
+   "edges_resolved": 7,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://qdrant.tech/documentation/capacity-planning/": {
+   "manifest_ids": [
+    "doc-037"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 16,
+   "assertions": 15,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 0,
+   "relations_unresolved": 8,
+   "relations_no_args": 0
+  },
+  "https://railway.com/deploy/lightrag-open-source-knowledge-graph-rag-on-railway--light-rag": {
+   "manifest_ids": [
+    "doc-004"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 23,
+   "assertions": 19,
+   "relations": 12,
+   "contradictions": 0,
+   "edges_resolved": 6,
+   "relations_unresolved": 6,
+   "relations_no_args": 0
+  },
+  "https://resolve.cambridge.org/core/journals/ai-edam/article/knowledge-graphassisted-designbyanalogy-promoting-product-innovation-through-structured-analogical-knowledge-retrieval/9A6F1AFD04B956722EAFB62DEDC9ECFD": {
+   "manifest_ids": [
+    "doc-055"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 22,
+   "assertions": 16,
+   "relations": 10,
+   "contradictions": 1,
+   "edges_resolved": 5,
+   "relations_unresolved": 5,
+   "relations_no_args": 0
+  },
+  "https://scrapingant.com/blog/data-deduplication-and-canonicalization-in-scraped": {
+   "manifest_ids": [
+    "doc-064"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 20,
+   "assertions": 38,
+   "relations": 9,
+   "contradictions": 1,
+   "edges_resolved": 0,
+   "relations_unresolved": 9,
+   "relations_no_args": 0
+  },
+  "https://sider.ai/blog/ai-tools/is-graphrag-worth-it-a-hands-on-review-of-the-graph-powered-rag-paradigm": {
+   "manifest_ids": [
+    "doc-071"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 14,
+   "assertions": 20,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 0,
+   "relations_unresolved": 8,
+   "relations_no_args": 0
+  },
+  "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030": {
+   "manifest_ids": [
+    "doc-052",
+    "doc-085"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 34,
+   "assertions": 45,
+   "relations": 14,
+   "contradictions": 2,
+   "edges_resolved": 6,
+   "relations_unresolved": 8,
+   "relations_no_args": 0
+  },
+  "https://theneuralmaze.substack.com/p/building-agent-memory-with-knowledge": {
+   "manifest_ids": [
+    "doc-060"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 16,
+   "assertions": 18,
+   "relations": 8,
+   "contradictions": 1,
+   "edges_resolved": 7,
+   "relations_unresolved": 1,
+   "relations_no_args": 0
+  },
+  "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/": {
+   "manifest_ids": [
+    "doc-031"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 18,
+   "assertions": 13,
+   "relations": 8,
+   "contradictions": 1,
+   "edges_resolved": 1,
+   "relations_unresolved": 7,
+   "relations_no_args": 0
+  },
+  "https://venturebeat.com/orchestration/architectural-patterns-for-graph-enhanced-rag-moving-beyond-vector-search-in-production": {
+   "manifest_ids": [
+    "doc-072"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 14,
+   "assertions": 15,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 4,
+   "relations_unresolved": 4,
+   "relations_no_args": 0
+  },
+  "https://venturebeat.com/orchestration/stop-graphing-everything-when-graphrag-actually-beats-vector-rag": {
+   "manifest_ids": [
+    "doc-070"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 17,
+   "assertions": 26,
+   "relations": 8,
+   "contradictions": 1,
+   "edges_resolved": 0,
+   "relations_unresolved": 8,
+   "relations_no_args": 0
+  },
+  "https://voidrane.substack.com/p/the-missing-piece-every-obsidian": {
+   "manifest_ids": [
+    "doc-078"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 15,
+   "assertions": 26,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 8,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://www.aicassindra.com/blogs/algorithms/algo_diskann.html": {
+   "manifest_ids": [
+    "doc-032"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 10,
+   "assertions": 12,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 8,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://www.alphaxiv.org/abs/2105.09613v1": {
+   "manifest_ids": [
+    "doc-034"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 19,
+   "assertions": 24,
+   "relations": 10,
+   "contradictions": 0,
+   "edges_resolved": 3,
+   "relations_unresolved": 7,
+   "relations_no_args": 0
+  },
+  "https://www.cuvs.ai/": {
+   "manifest_ids": [
+    "doc-042"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 20,
+   "assertions": 18,
+   "relations": 12,
+   "contradictions": 0,
+   "edges_resolved": 12,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://www.decodingai.com/p/keep-knowledge-graph-clean": {
+   "manifest_ids": [
+    "doc-062"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 12,
+   "assertions": 15,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 8,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://www.docs.tlapl.us/": {
+   "manifest_ids": [
+    "doc-096"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 7,
+   "assertions": 8,
+   "relations": 5,
+   "contradictions": 0,
+   "edges_resolved": 4,
+   "relations_unresolved": 1,
+   "relations_no_args": 0
+  },
+  "https://www.hostinger.com/applications/lightrag": {
+   "manifest_ids": [
+    "doc-003"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 19,
+   "assertions": 15,
+   "relations": 4,
+   "contradictions": 0,
+   "edges_resolved": 0,
+   "relations_unresolved": 4,
+   "relations_no_args": 0
+  },
+  "https://www.lancedb.com/blog/feature-rabitq-quantization": {
+   "manifest_ids": [
+    "doc-038"
+   ],
+   "status": "full",
+   "slice": 2,
+   "entities": 12,
+   "assertions": 14,
+   "relations": 8,
+   "contradictions": 1,
+   "edges_resolved": 8,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://www.lancedb.com/blog/rabitq-gets-faster-higher-recall-lower-latency-query-time-control": {
+   "manifest_ids": [
+    "doc-039"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 8,
+   "assertions": 20,
+   "relations": 4,
+   "contradictions": 1,
+   "edges_resolved": 4,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://www.mdpi.com/1999-5903/18/6/326": {
+   "manifest_ids": [
+    "doc-013"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 20,
+   "assertions": 14,
+   "relations": 10,
+   "contradictions": 2,
+   "edges_resolved": 2,
+   "relations_unresolved": 8,
+   "relations_no_args": 0
+  },
+  "https://www.memoryplugin.com/wiki/hierarchical-memory.html": {
+   "manifest_ids": [
+    "doc-051"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 13,
+   "assertions": 20,
+   "relations": 8,
+   "contradictions": 1,
+   "edges_resolved": 8,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://www.memoryplugin.com/wiki/knowledge-graphs.html": {
+   "manifest_ids": [
+    "doc-048"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 15,
+   "assertions": 21,
+   "relations": 8,
+   "contradictions": 1,
+   "edges_resolved": 6,
+   "relations_unresolved": 2,
+   "relations_no_args": 0
+  },
+  "https://www.microsoft.com/en-us/research/blog/introducing-drift-search-combining-global-and-local-search-methods-to-improve-quality-and-efficiency/?locale=fr-ca": {
+   "manifest_ids": [
+    "doc-049"
+   ],
+   "status": "full",
+   "slice": 1,
+   "entities": 11,
+   "assertions": 11,
+   "relations": 7,
+   "contradictions": 0,
+   "edges_resolved": 4,
+   "relations_unresolved": 3,
+   "relations_no_args": 0
+  },
+  "https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost?utm_source=synaptiks.ai": {
+   "manifest_ids": [
+    "doc-006"
+   ],
+   "status": "full",
+   "slice": 6,
+   "entities": 19,
+   "assertions": 12,
+   "relations": 12,
+   "contradictions": 1,
+   "edges_resolved": 7,
+   "relations_unresolved": 5,
+   "relations_no_args": 0
+  },
+  "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html": {
+   "manifest_ids": [
+    "doc-059"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 25,
+   "assertions": 24,
+   "relations": 10,
+   "contradictions": 1,
+   "edges_resolved": 0,
+   "relations_unresolved": 10,
+   "relations_no_args": 0
+  },
+  "https://www.thoughtWorks.com/en-us/radar/platforms/graphiti": {
+   "manifest_ids": [
+    "doc-029"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 8,
+   "assertions": 8,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 4,
+   "relations_unresolved": 4,
+   "relations_no_args": 0
+  },
+  "https://www.thoughtWorks.com/radar/languages-and-frameworks/fastgraphrag": {
+   "manifest_ids": [
+    "doc-009",
+    "doc-081"
+   ],
+   "status": "full",
+   "slice": 3,
+   "entities": 4,
+   "assertions": 8,
+   "relations": 3,
+   "contradictions": 0,
+   "edges_resolved": 3,
+   "relations_unresolved": 0,
+   "relations_no_args": 0
+  },
+  "https://www.xda-developers.com/paired-local-llm-with-obsidian-on-phone-productivity-boost-i-didnt-expect/": {
+   "manifest_ids": [
+    "doc-077"
+   ],
+   "status": "full",
+   "slice": 5,
+   "entities": 15,
+   "assertions": 14,
+   "relations": 8,
+   "contradictions": 0,
+   "edges_resolved": 0,
+   "relations_unresolved": 8,
+   "relations_no_args": 0
+  },
+  "https://www.xda-developers.com/self-hosted-llm-with-logseq-personal-knowledge-management-system/": {
+   "manifest_ids": [
+    "doc-076"
+   ],
+   "status": "full",
+   "slice": 4,
+   "entities": 20,
+   "assertions": 26,
+   "relations": 8,
+   "contradictions": 1,
+   "edges_resolved": 1,
+   "relations_unresolved": 7,
+   "relations_no_args": 0
+  }
+ },
+ "logic_totals": {
+  "relation_nodes": 899,
+  "edges_resolved": 580,
+  "relations_unresolved_args": 319,
+  "relations_no_args": 0,
+  "docs_with_zero_edges": 14,
+  "docs_with_zero_contradictions": 47,
+  "contradiction_nodes_total": 52
+ },
+ "contradictions": [
+  {
+   "doc_url": "https://arxiv.org/html/2310.06684v2",
+   "node_id": "https://arxiv.org/html/2310.06684v2:403ad88c35327ee9",
+   "payload": {
+    "a": "Metag outperforms baselines significantly and consistently across tasks",
+    "b": "Vanilla FT performs on par with MTDNN and Metag on e-commerce graphs",
+    "note": "Paper scopes the headline claim itself: e-commerce relations are semantically closer, so single representations suffice there; not a refutation, a domain qualifier",
+    "span": "Section 5.3"
+   }
+  },
+  {
+   "doc_url": "https://arxiv.org/html/2603.06976",
+   "node_id": "https://arxiv.org/html/2603.06976:b3f6676243d74489",
+   "payload": {
+    "claim": "Table 3 is described as sorted by chunking-phase RAM, but the presented order is not sorted: LSTC at 5672 MB is followed by LCTS at 929 MB and then LBDC at 5417 MB",
+    "polarity": "support",
+    "span": "Effectiveness-Efficiency Trade-offs",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://arxiv.org/html/2603.06976",
+   "node_id": "https://arxiv.org/html/2603.06976:1f764056f58dc34c",
+   "payload": {
+    "claim": "Efficiency correlation text claims a moderate positive correlation between index size and latency metrics but reports negative r values of approximately minus 0.4 and minus 0.35",
+    "polarity": "support",
+    "span": "Metric Validation and Correlation Structure",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://arxiv.org/html/2603.20622v1",
+   "node_id": "https://arxiv.org/html/2603.20622v1:14fae17da9a75721",
+   "payload": {
+    "a": "Incremental RTEC generally outperforms sampling-based RTEC",
+    "b": "On Reddit, incremental RTEC is 0.3x-0.7x slower than neighborhood sampling because high degree and a small vertex set let sampled subgraphs cover most vertices",
+    "span": "Section VI-B"
+   }
+  },
+  {
+   "doc_url": "https://arxiv.org/html/2608.31139",
+   "node_id": "https://arxiv.org/html/2608.31139:74b77992be70b7e5",
+   "payload": {
+    "a": "Semantic chunking improves biomedical extraction over fixed chunking",
+    "b": "Fixed chunking beats semantic chunking on ChemProt by 0.8 F1 and on ADE by 1.5 F1, so the advantage holds only for explicit-cue extraction with moderate entity density, not uniformly",
+    "span": "Abstract / 4.3 Main Results"
+   }
+  },
+  {
+   "doc_url": "https://arxiv.org/pdf/1804.10363",
+   "node_id": "https://arxiv.org/pdf/1804.10363:377930974bfb44ef",
+   "payload": {
+    "claim": "Section 6 introduction claims the proposed algorithms outperform all state-of-the-art approaches across tasks, but Section 6.3 tables show AE beating SaC2Vec on Flickr and TADW beating SaC2Vec on Citeseer Macro-F1 at 40 to 50 percent training size; the detailed results soften the blanket claim",
+    "polarity": "support",
+    "span": "Section 6",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://arxiv.org/pdf/2006.09610",
+   "node_id": "https://arxiv.org/pdf/2006.09610:ba874f05684fad81",
+   "payload": {
+    "a": "Pure semantic similarity is not as trustworthy as meta-graph structure, giving high recall but low precision",
+    "b": "Semantic similarity plays the most significant role: removing the intra-layer loss term L2 degrades performance more than removing any other term",
+    "span": "3.5 Hybrid Loss / 4.2 Results"
+   }
+  },
+  {
+   "doc_url": "https://arxiv.org/pdf/2402.16823",
+   "node_id": "https://arxiv.org/pdf/2402.16823:5ef10eb34903e65a",
+   "payload": {
+    "claim": "Paper emphasizes GPTSwarm advantages, yet Appendix D.1 shows DyLAN with higher MMLU adversarial accuracy (0.8366 vs 0.8301 inference); the paper attributes DyLAN's edge to its debate scheme and prompts and notes its much larger cost",
+    "polarity": "support",
+    "span": "Appendix D.1",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://arxiv.org/pdf/2402.16823",
+   "node_id": "https://arxiv.org/pdf/2402.16823:1dd10e25e67f1956",
+   "payload": {
+    "a": "The approach is said to successfully safeguard a swarm against harmful adversaries in the MMLU adversarial setting",
+    "b": "In the same adversarial setting there is no score improvement over the single-agent baseline, attributed to all IO agents being prompted identically",
+    "note": "Safeguard reading (preventing degradation under attack) versus no-improvement result sit in tension; the text gives no no-defense baseline, so the safeguard claim is under-evidenced rather than established",
+    "span": "MMLU section"
+   }
+  },
+  {
+   "doc_url": "https://arxiv.org/pdf/2604.14489",
+   "node_id": "https://arxiv.org/pdf/2604.14489:c7cbe49c51464585",
+   "payload": {
+    "a": "CobwebTM shows strong temporal stability with near-perfect ARI on Stack Overflow and Spatiotemporal News",
+    "b": "MiniBatchKMeans scores slightly higher ARI on TweetNER than CobwebTM",
+    "note": "Paper attributes the TweetNER exception to fixed cluster constraints rather than adaptive evolution; not a refutation of the stability claim",
+    "span": "Section 4.2"
+   }
+  },
+  {
+   "doc_url": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e",
+   "node_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:68aa47a8da7c4c4e",
+   "payload": {
+    "a": "Memory layers claim large token savings vs full-context",
+    "b": "For low-volume agents extract-plus-update LLM calls can cost more than the avoided context tokens",
+    "note": "The post states the savings claim and its own cost-accounting caveat; per-successful-outcome cost is the honest metric.",
+    "span": "Section 13"
+   }
+  },
+  {
+   "doc_url": "https://datapace.ai/blog/ai-agent-memory-tools-2026",
+   "node_id": "https://datapace.ai/blog/ai-agent-memory-tools-2026:a32b7c46cee7b3e8",
+   "payload": {
+    "a": "Mem0 memory operations page describes ingestion as add-only, with expiry or explicit delete instead of in-place update",
+    "b": "Mem0's older concepts page describes an extraction pass that updates and deletes facts",
+    "note": "In-article documentation contradiction; behavior depends on installed version, check before relying on either",
+    "span": "Mem0 section"
+   }
+  },
+  {
+   "doc_url": "https://datapace.ai/blog/ai-agent-memory-tools-2026",
+   "node_id": "https://datapace.ai/blog/ai-agent-memory-tools-2026:d63662736e5d94e5",
+   "payload": {
+    "a": "Mem0's constant-setup LOCOMO run ranks full context above every tool",
+    "b": "2026 vendor rows report 92.5 (Mem0 platform) and 94.7 (Zep, gpt-5.4 reader and judge) above the near-80 plateau",
+    "note": "Not a logical contradiction: different models, judges, integrations and baselines; numbers do not compose across rows",
+    "span": "Rationale section"
+   }
+  },
+  {
+   "doc_url": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/",
+   "node_id": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/:228bb362c3305e1e",
+   "payload": {
+    "span": "Create Documents from Wikipedia Articles",
+    "text": "In the data-loading code, the comment above prepare_batch says batches are prepared using GLiNER to extract entities, but the transformer actually used is SpacyNERTransformer; the two statements disagree about which extractor runs.",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa",
+   "node_id": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa:b52ab1984b704b2e",
+   "payload": {
+    "a": "Cognee is recommended as best for enterprise knowledge bases and complex multi-document reasoning",
+    "b": "The same article rates Cognee's production scale as warning, the weakest of the four",
+    "note": "Different dimensions (reasoning fit versus scale readiness), but the pairing needs a scale caveat for enterprise use",
+    "span": "Comparison Matrix; Decision Framework"
+   }
+  },
+  {
+   "doc_url": "https://dev.to/aiwithmohit/graphrag-beats-vector-search-by-86-but-92-of-teams-are-building-it-wrong-mno",
+   "node_id": "https://dev.to/aiwithmohit/graphrag-beats-vector-search-by-86-but-92-of-teams-are-building-it-wrong-mno:2bb2e5584b653c1e",
+   "payload": {
+    "a": "GraphRAG beats vector search by 86 percent",
+    "b": "Naive GraphRAG barely beats tuned HNSW while costing 3-5x more",
+    "note": "Both true under different scopes: the headline figure requires full GraphRAG with all three components; the naive variant lacks them",
+    "span": "Conclusion"
+   }
+  },
+  {
+   "doc_url": "https://dev.to/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o",
+   "node_id": "https://dev.to/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o:065aa07e0daef78e",
+   "payload": {
+    "span": "The typed-state complaint",
+    "text": "A quoted Hacker News account claims LangGraph state is a minimally typed JSON blob with runtime type errors, while the author documents that StateGraph accepts TypedDict, dataclass, and Pydantic schemas and attributes the pain to the create_agent factory path.",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://dev.to/rerere_l_f165d08cdc06148/state-of-the-art-graphrag-rust-implementation-with-modular-ai-architecture-16bg",
+   "node_id": "https://dev.to/rerere_l_f165d08cdc06148/state-of-the-art-graphrag-rust-implementation-with-modular-ai-architecture-16bg:2a1e8315384cfafb",
+   "payload": {
+    "a": "GraphRAG-RS is described as an open-source project now in alpha",
+    "b": "The same article says it is ready for production deployment today",
+    "note": "Alpha status conflicts with the production-ready claim; treat the production claim as aspirational rather than established",
+    "span": "About the Project; Conclusion"
+   }
+  },
+  {
+   "doc_url": "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-ingestion-scaling-guide/latest/summary.html",
+   "node_id": "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-ingestion-scaling-guide/latest/summary.html:fd56720836a767c3",
+   "payload": {
+    "a": "Chunk sizes 512 or above benefit ingestion rate and accuracy",
+    "b": "Large chunk sizes significantly hurt retrieval latency, throughput, and TCO cost",
+    "span": "Text Chunking Strategy"
+   }
+  },
+  {
+   "doc_url": "https://doi.org/10.1016/j.inffus.2026.104250",
+   "node_id": "https://doi.org/10.1016/j.inffus.2026.104250:50f7cb4907ca1d87",
+   "payload": {
+    "a": "LAG with all five features is presented as the best visual-metaphor configuration",
+    "b": "A 3-feature ablation without blending heuristics scores higher (68.6%) than the 5-feature LAG (65%) on visual metaphors",
+    "note": "The paper reports both and attributes the inversion to cross-modal interference and shortcut cues; the full configuration is not uniformly best.",
+    "span": "Sections 5.6.3 and 5.6.5"
+   }
+  },
+  {
+   "doc_url": "https://doi.org/10.1016/j.knosys.2026.115772",
+   "node_id": "https://doi.org/10.1016/j.knosys.2026.115772:76c00b4d16befe47",
+   "payload": {
+    "a": "Analogy2KG maintains analogical structure better than all baselines",
+    "b": "ChatIE and Code4UIE surpass Analogy2KG on graph density",
+    "note": "Both true on different metrics: baselines score higher density by generating very few nodes connected by multiple edges, while Analogy2KG generates far more triples",
+    "span": "Section 6.3"
+   }
+  },
+  {
+   "doc_url": "https://doi.org/10.1038/s41467-026-70873-7",
+   "node_id": "https://doi.org/10.1038/s41467-026-70873-7:bcacc5262f00784c",
+   "payload": {
+    "span": "Results versus Methods multi-model comparison",
+    "text": "Apparent tension: Findings 2 and 3 report Layer 18 steering at alpha 4.5 gives 0 percent FCC success and 0 percent coherent responses, while the Methods multi-model paragraph says Qwen-2.5-7B maintained the integrity of the FCC technical concept in 66.6 percent of trials at Layer 18. The multi-model paragraph does not state its alpha value or success metric, so this may reflect a different condition rather than a direct contradiction, but the text does not reconcile the two figures.",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://eprints.whiterose.ac.uk/id/eprint/110335/",
+   "node_id": "https://eprints.whiterose.ac.uk/id/eprint/110335/:833449a010a22d22",
+   "payload": {
+    "a": "Chen et al. [27]: theoretical knowledge of the problem domain is not adequate for distinguishing good metamorphic relations; good relations should be selected white-box with regard to the algorithm under test",
+    "b": "Mayer and Guderlei [38]: equality or linear-equation relations and implementation-close relations have limited effectiveness; good relations are usually strongly inspired by the semantics of the program under test",
+    "note": "The survey itself flags these as complementary or even contradictory in Challenge 1; both findings are reported, neither is resolved",
+    "span": "4.1 Properties of good metamorphic relations; 7 Challenges"
+   }
+  },
+  {
+   "doc_url": "https://eprints.whiterose.ac.uk/id/eprint/110335/",
+   "node_id": "https://eprints.whiterose.ac.uk/id/eprint/110335/:fd0f887aef05e817",
+   "payload": {
+    "a": "Numerical programs are the dominant domain used to illustrate metamorphic testing in the literature",
+    "b": "Only 4% of application papers report results in numerical programs",
+    "note": "Illustration dominance versus application share, stated in the same section",
+    "span": "5.1 Application domains"
+   }
+  },
+  {
+   "doc_url": "https://github.com/topoteretes/cognee",
+   "node_id": "https://github.com/topoteretes/cognee:6e28269077802d41",
+   "payload": {
+    "a": "Cognee runs locally for free with no API key and no paid tiers implied by the open-source framing",
+    "b": "The bundled GLiNER extractor is a demo and the production-ready Postgres graph store is a licensed product, with production versions reached by contacting the team",
+    "span": "Run locally without an LLM / Run the Whole Memory Layer on Postgres"
+   }
+  },
+  {
+   "doc_url": "https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf",
+   "node_id": "https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf:cdaa22fdc5fbf84b",
+   "payload": {
+    "a": "Analogy interpretation rules depend only on syntactic properties of the representation, not on domain content",
+    "b": "Ultimate acceptance of an analogy depends on whether its candidate predicates are plausible, a content-based criterion kept separate from candidate generation",
+    "span": "Abstract / Higher-order predicates and systematicity"
+   }
+  },
+  {
+   "doc_url": "https://inmotioncloud.com/blog/surging-rag-technical-report",
+   "node_id": "https://inmotioncloud.com/blog/surging-rag-technical-report:b9769ef4a4f917ac",
+   "payload": {
+    "a": "Central showed $432.03 at peak while the project feed showed $430.56 for the same allocation",
+    "b": "Both figures are presented as valuing the same allocation",
+    "note": "The report states the gap is untraced, not resolved; both figures are recorded as reported.",
+    "span": "Section 6.7"
+   }
+  },
+  {
+   "doc_url": "https://llmbook.icsgen-ai.org/part-7-retrieval-information-extraction-with-llms/module-35-advanced-rag/section-35.4.html",
+   "node_id": "https://llmbook.icsgen-ai.org/part-7-retrieval-information-extraction-with-llms/module-35-advanced-rag/section-35.4.html:4452ec6606b9ac91",
+   "payload": {
+    "span": "35.4.2 Tip / Key Insight",
+    "text": "Tip estimates 10,000-chunk indexing at $50-$200, while the Key Insight box estimates $50-$500 for a 10,000-document corpus.",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://medium.com/@sahu.anjaneya/vector-quantization-in-vector-databases-how-qdrant-fits-1-billion-vectors-in-your-ram-5e8789be97b1",
+   "node_id": "https://medium.com/@sahu.anjaneya/vector-quantization-in-vector-databases-how-qdrant-fits-1-billion-vectors-in-your-ram-5e8789be97b1:98381b3ae668ac7c",
+   "payload": {
+    "a": "PQ is described as 8-64x reduction, tunable",
+    "b": "The PQ worked example compresses a 1536-dim float32 vector from 6144 bytes to 64 bytes, which is 96x",
+    "note": "In-article numeric tension: the example exceeds the stated range; possibly different dimension assumptions or the range refers to Qdrant's compression-ratio settings rather than raw storage math",
+    "span": "Breakthrough section; PQ section"
+   }
+  },
+  {
+   "doc_url": "https://news.ycombinator.com/item?id=40801583",
+   "node_id": "https://news.ycombinator.com/item?id=40801583:1efbaf34e6800a6c",
+   "payload": {
+    "a": "Chunking is named the most difficult part of the pipeline",
+    "b": "Ingestion/extraction is named the key challenge for RAG systems",
+    "note": "Two commenters rank different stages first; both agree the pre-retrieval stages, not retrieval itself, dominate the difficulty.",
+    "span": "Comments (LifeIsBio) and (hubraumhugo)"
+   }
+  },
+  {
+   "doc_url": "https://news.ycombinator.com/item?id=49953780",
+   "node_id": "https://news.ycombinator.com/item?id=49953780:b7349b3ce86d329a",
+   "payload": {
+    "span": "athrowaway3z and yesb comments",
+    "text": "athrowaway3z: RAG should be considered harmful and markdown retrieval is a different, better approach; yesb: the markdown system is RAG as well, just retrieval customized to the problem.",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://news.ycombinator.com/item?id=49955377",
+   "node_id": "https://news.ycombinator.com/item?id=49955377:d77a0519bc356642",
+   "payload": {
+    "claim": "athrowaway3z presents markdown files as the good alternative to RAG, while yesb reframes that same markdown system as RAG itself and panarky argues Markdown should be considered harmful in the Operator Memory implementation; the thread disputes the definition, not just the merits",
+    "polarity": "support",
+    "span": "Comments",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://proceedings.mlr.press/v306/minegishi26a.html",
+   "node_id": "https://proceedings.mlr.press/v306/minegishi26a.html:9ad87a7c3915198b",
+   "payload": {
+    "span": "Section 3.3 / Appendix H",
+    "text": "Deeper and larger models achieve low training loss yet underperform on analogical reasoning, against the expectation that greater capacity improves generalization.",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://proceedings.mlr.press/v306/minegishi26a.html",
+   "node_id": "https://proceedings.mlr.press/v306/minegishi26a.html:edc54ee2deaefa44",
+   "payload": {
+    "span": "Appendix C",
+    "text": "Analogical reasoning is acquired during training and then gradually lost as training continues, with Dirichlet Energy rising again.",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://proceedings.mlr.press/v306/minegishi26a.html",
+   "node_id": "https://proceedings.mlr.press/v306/minegishi26a.html:400f2f032b7edf61",
+   "payload": {
+    "span": "Appendix S",
+    "text": "Dirichlet energy can increase slightly while task performance stays stable, because embedding norms keep growing after saturation.",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://pure.tudelft.nl/ws/portalfiles/portal/151525408/Streaming_Graph_Embeddings_via_Incremental_Neighborhood_Sketching.pdf",
+   "node_id": "https://pure.tudelft.nl/ws/portalfiles/portal/151525408/Streaming_Graph_Embeddings_via_Incremental_Neighborhood_Sketching.pdf:e083319c2e4c595c",
+   "payload": {
+    "claim": "Paper claims superior performance overall, yet Section 4.4.1 states SGSketch may not capture complex evolution patterns as well as neural-network methods; authors present this as a scoped efficiency-versus-expressiveness tradeoff, not a retraction",
+    "polarity": "support",
+    "span": "Section 4.4.1",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://resolve.cambridge.org/core/journals/ai-edam/article/knowledge-graphassisted-designbyanalogy-promoting-product-innovation-through-structured-analogical-knowledge-retrieval/9A6F1AFD04B956722EAFB62DEDC9ECFD",
+   "node_id": "https://resolve.cambridge.org/core/journals/ai-edam/article/knowledge-graphassisted-designbyanalogy-promoting-product-innovation-through-structured-analogical-knowledge-retrieval/9A6F1AFD04B956722EAFB62DEDC9ECFD:41010a475905e81a",
+   "payload": {
+    "a": "Novelty ranking places CS8 above CS7",
+    "b": "Feasibility ranking places CS7 above CS8",
+    "note": "The two rankings disagree on the top scheme; the paper resolves this by AV as a combined index, not by either single ranking.",
+    "span": "Comparison: novelty/feasibility evaluation"
+   }
+  },
+  {
+   "doc_url": "https://scrapingant.com/blog/data-deduplication-and-canonicalization-in-scraped",
+   "node_id": "https://scrapingant.com/blog/data-deduplication-and-canonicalization-in-scraped:337d7dba5f70c2de",
+   "payload": {
+    "a": "The report is written in an objective tone drawing on academic and industry sources",
+    "b": "The report repeatedly centers ScrapingAnt as the primary scraping solution across the pipeline, examples, and conclusion, functioning as vendor content",
+    "span": "Intro / Role of Scraping / Opinionated Conclusion"
+   }
+  },
+  {
+   "doc_url": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030",
+   "node_id": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030:f92bfe38ff91ce6d",
+   "payload": {
+    "a": "KV-RAPTOR quality on NarrativeQA is slightly below original RAPTOR",
+    "b": "KV-RAPTOR quality on Pir\u00e1 is above original RAPTOR on all metrics",
+    "note": "Direction of the quality effect differs by dataset; the paper attributes the Pir\u00e1 gain to cache reuse in a morphologically rich language and notes the narrow Naive-vs-RAPTOR gap there may reflect summarization quality.",
+    "span": "Section 5 Tables 1 and 3"
+   }
+  },
+  {
+   "doc_url": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030",
+   "node_id": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030:cbc67b4c1f63926b",
+   "payload": {
+    "a": "KV-RAPTOR reduces latency without sacrificing answer quality",
+    "b": "On NarrativeQA, KV-RAPTOR scores below original RAPTOR on every quality metric (ROUGE-L 43.89 versus 46.82, METEOR 33.31 versus 34.88), a small but real quality cost",
+    "span": "Abstract / 5 Results and Discussion"
+   }
+  },
+  {
+   "doc_url": "https://theneuralmaze.substack.com/p/building-agent-memory-with-knowledge",
+   "node_id": "https://theneuralmaze.substack.com/p/building-agent-memory-with-knowledge:b97220c82943b9d0",
+   "payload": {
+    "a": "RAG is hard to beat for static corpora",
+    "b": "RAG fails as agent memory",
+    "note": "Not a true contradiction: the issue explicitly scopes each claim to a different task, static retrieval versus evolving memory",
+    "span": "Building Agent Memory with Knowledge Graphs"
+   }
+  },
+  {
+   "doc_url": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/",
+   "node_id": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/:55c1b211279ddf41",
+   "payload": {
+    "a": "SPANN paper: about 1ms at billion scale",
+    "b": "Turbopuffer benchmark: close to 874ms cold on a 10M index",
+    "note": "Article explains the gap itself: warm local-SSD mean vs cold object-storage fetch; cache state and storage move latency by 10x or more, not conflicting measurements",
+    "span": "The trade-off"
+   }
+  },
+  {
+   "doc_url": "https://venturebeat.com/orchestration/stop-graphing-everything-when-graphrag-actually-beats-vector-rag",
+   "node_id": "https://venturebeat.com/orchestration/stop-graphing-everything-when-graphrag-actually-beats-vector-rag:5bb880dbcb032cb8",
+   "payload": {
+    "a": "GraphRAG wins two out of three times or better on global questions, with headline win rates up to 83 percent",
+    "b": "The controlled unified-protocol head-to-head finds no single winner and plain RAG wins single-hop factual lookup, so the advantage is scoped by question type rather than universal",
+    "span": "Global sense making / Controlled head-to-head"
+   }
+  },
+  {
+   "doc_url": "https://www.lancedb.com/blog/feature-rabitq-quantization",
+   "node_id": "https://www.lancedb.com/blog/feature-rabitq-quantization:8dda3ed48f2bdea0",
+   "payload": {
+    "span": "Search in practice / Benchmarks",
+    "text": "Search in practice claims recall above 95 percent with lower latency, while the GIST1M benchmark table shows RaBitQ recall@10 of 94 percent (DBpedia meets the claim at 96 percent or more).",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://www.lancedb.com/blog/rabitq-gets-faster-higher-recall-lower-latency-query-time-control",
+   "node_id": "https://www.lancedb.com/blog/rabitq-gets-faster-higher-recall-lower-latency-query-time-control:c3c8e169c3827443",
+   "payload": {
+    "claim": "Metadata lists Updated 2026-07-14T19:23:00Z, which precedes Published 2026-07-14T21:12:35Z on the same day; likely an ingest or timezone artifact, not a content claim",
+    "polarity": "support",
+    "span": "Title",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://www.mdpi.com/1999-5903/18/6/326",
+   "node_id": "https://www.mdpi.com/1999-5903/18/6/326:6df3222686c75b7d",
+   "payload": {
+    "a": "GitHub Copilot speeds developers +55.8 percent on an HTTP-server task (Peng RCT)",
+    "b": "AI assistance increases completion time by 19 percent for experienced developers (Becker/METR RCT)",
+    "note": "Both recorded as RCT evidence with different tasks and populations; unresolved in the survey",
+    "span": "Section 7.6"
+   }
+  },
+  {
+   "doc_url": "https://www.mdpi.com/1999-5903/18/6/326",
+   "node_id": "https://www.mdpi.com/1999-5903/18/6/326:34151884b8eed79b",
+   "payload": {
+    "a": "Microsoft 365 Copilot UK pilot: small time savings observed across most use cases",
+    "b": "Same evaluation found no evidence time savings led to improved productivity",
+    "note": "Time savings vs productivity outcome distinguished by the evaluator",
+    "span": "Section 7.6"
+   }
+  },
+  {
+   "doc_url": "https://www.memoryplugin.com/wiki/hierarchical-memory.html",
+   "node_id": "https://www.memoryplugin.com/wiki/hierarchical-memory.html:0ba420376ee4373b",
+   "payload": {
+    "claim": "RAPTOR gains roughly 20 percent absolute accuracy on QuALITY yet scores only 48.8 average F1 against HippoRAG 2 at 59.8 on a mixed task mix; the guide frames this as summaries helping global questions while hurting local factual ones",
+    "polarity": "support",
+    "span": "RAPTOR: a tree of summaries over a corpus",
+    "type": "contradiction"
+   }
+  },
+  {
+   "doc_url": "https://www.memoryplugin.com/wiki/knowledge-graphs.html",
+   "node_id": "https://www.memoryplugin.com/wiki/knowledge-graphs.html:2e5c83ef81444dbb",
+   "payload": {
+    "a": "GraphRAG community summarisation unlocks global sensemaking",
+    "b": "The same summarisation dilutes precision and hurts simple factual recall",
+    "note": "Paper presents both as true simultaneously: summarisation is double-edged, not a contradiction to resolve",
+    "span": "GraphRAG: communities and global questions"
+   }
+  },
+  {
+   "doc_url": "https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost?utm_source=synaptiks.ai",
+   "node_id": "https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost?utm_source=synaptiks.ai:127d04c399205956",
+   "payload": {
+    "a": "LazyGraphRAG outperforms all competing methods",
+    "b": "Metrics are LLM-judged, not independent ground truth",
+    "note": "win-rate claims rest on LLM judges; treat as vendor evidence, not independent proof",
+    "span": "LazyGraphRAG answer quality is state-of-the-art"
+   }
+  },
+  {
+   "doc_url": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html",
+   "node_id": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html:297e988eaf9af2af",
+   "payload": {
+    "a": "The instinct when an answer comes back wrong is to retrieve more",
+    "b": "RAGUARD 2025 measured going from one to five retrieved documents raising misleading-content recall from 21.3 to 44.8 percent",
+    "note": "Instinct versus measured evidence; the article sides with the evidence: fewer, better chunks beat more chunks",
+    "span": "Hallucinations section"
+   }
+  },
+  {
+   "doc_url": "https://www.xda-developers.com/self-hosted-llm-with-logseq-personal-knowledge-management-system/",
+   "node_id": "https://www.xda-developers.com/self-hosted-llm-with-logseq-personal-knowledge-management-system/:bd52e62a621ff1cb",
+   "payload": {
+    "a": "The article presents Logseq as the key of the author's knowledge management system and the vehicle for AI-enhanced PKM",
+    "b": "The embedded quiz names Obsidian, not Logseq, as the most commonly cited top choice for building an AI-enhanced PKM system",
+    "span": "Logseq is the key / Trivia Challenge Q1"
+   }
+  }
+ ],
+ "join_test_proxy": {
+  "distinct_entity_names": 1333,
+  "entity_names_in_2plus_docs": 148,
+  "entity_names_in_5plus_docs": 24,
+  "most_shared_entities": [
+   [
+    "graphrag",
+    15
+   ],
+   [
+    "hnsw",
+    11
+   ],
+   [
+    "neo4j",
+    9
+   ],
+   [
+    "qdrant",
+    7
+   ],
+   [
+    "diskann",
+    7
+   ],
+   [
+    "letta",
+    7
+   ],
+   [
+    "zep",
+    7
+   ],
+   [
+    "graphiti",
+    7
+   ],
+   [
+    "cognee",
+    7
+   ],
+   [
+    "ollama",
+    7
+   ],
+   [
+    "lightrag",
+    7
+   ],
+   [
+    "faiss",
+    7
+   ],
+   [
+    "milvus",
+    7
+   ],
+   [
+    "raptor",
+    6
+   ],
+   [
+    "lazygraphrag",
+    6
+   ],
+   [
+    "bm25",
+    5
+   ],
+   [
+    "umap",
+    5
+   ],
+   [
+    "product quantization",
+    5
+   ],
+   [
+    "gpt-4o",
+    5
+   ],
+   [
+    "mem0",
+    5
+   ],
+   [
+    "knowledge graph",
+    5
+   ],
+   [
+    "docker",
+    5
+   ],
+   [
+    "rag",
+    5
+   ],
+   [
+    "opensearch",
+    5
+   ],
+   [
+    "graphsage",
+    4
+   ],
+   [
+    "bert",
+    4
+   ],
+   [
+    "hipporag",
+    4
+   ],
+   [
+    "bertopic",
+    4
+   ],
+   [
+    "langchain",
+    4
+   ],
+   [
+    "langgraph",
+    4
+   ]
+  ],
+  "doc_pairs_linked_by_shared_entity": 794,
+  "doc_components_via_shared_entities": 8,
+  "largest_component_docs": 81,
+  "isolated_docs_no_shared_entity": [
+   "https://doi.org/10.1016/S0364-0213(83)80009-3",
+   "https://doi.org/10.1016/j.inffus.2026.104250",
+   "https://doi.org/10.1038/s41467-026-70873-7",
+   "https://eprints.whiterose.ac.uk/id/eprint/110335/",
+   "https://pubmed.ncbi.nlm.nih.gov/12399590/"
+  ]
+ },
+ "gentner_lineage": {
+  "docs_mentioning_gentner": [
+   "https://doi.org/10.1016/0004-3702(89)90077-5",
+   "https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf",
+   "https://proceedings.mlr.press/v306/minegishi26a.html"
+  ],
+  "docs_mentioning_structure_mapping": [
+   "https://doi.org/10.1016/0004-3702(89)90077-5",
+   "https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf",
+   "https://proceedings.mlr.press/v306/minegishi26a.html"
+  ],
+  "doc_087_present_as_node": true,
+  "note": "doc-087 itself contributes 0 nodes; lineage survives via doc-088 (Northwestern transcription, slice-4) and doc-089 (1986 alternate, slice-5), not via the 1983 DOI text."
+ },
+ "scope_caveats_from_receipt_notes": [
+  {
+   "slice": "slice-1",
+   "claim_id": "https://www.mdpi.com/1999-5903/18/6/326",
+   "status": "established",
+   "note": "CAVEAT CARRIED FORWARD, NOT UPGRADED: saved file is section-complete verbatim passages from a full browser read (2458/2458 browser lines viewed), NOT a byte-identical transcription; reference-list entries beyond cited ones, table bodies, and figure graphics are not reproduced line-for-line, and no .orig bytes file exists (MDPI direct download denied). read_status full here means full browser read plus section-complete passages, exactly as the entry's coverage note defines it. Appendices yielded nodes only via the Study A/B and bundle descriptions; full reference list yielded no nodes: citation list only."
+  },
+  {
+   "slice": "slice-1",
+   "claim_id": "https://www.microsoft.com/en-us/research/blog/introducing-drift-search-combining-global-an",
+   "status": "established",
+   "note": "CAVEAT CARRIED FORWARD: saved .txt is a verbatim transcription of the browser rendering (138 browser lines read in full), NOT mechanical HTML bytes; curl to the same URL returned only a 148-byte 502 error page, retained as doc-009.orig, which is NOT the article. read_status full means the full browser-rendering transcription. Additional Details yielded no nodes: publication metadata and image URLs only. Contradictions empty: vendor research blog with a single voice and no competing claims."
+  },
+  {
+   "slice": "slice-1",
+   "claim_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e",
+   "status": "established",
+   "note": "CAVEAT CARRIED FORWARD: saved .txt is a verbatim transcription of the browser rendering (786 browser lines read in full), NOT mechanical HTML bytes; curl returned only a Cloudflare bot-block page, retained as doc-011.orig, which is NOT the article. Entry lines_read 786 is browser lines; exhaustive lines_read 448 is wc -l of the saved file. Bytes match the entry exactly. No nodes from image-viewer chrome lines, the Connect/Tags footer, or the coverage note itself (author contact, tag list, provenance note only). Benchmark and vendor figures are the post's cited claims, not independently verified; the post itself warns vendors benchmark on flattering configurations."
+  },
+  {
+   "slice": "slice-1",
+   "claim_id": "https://proofs.tlapl.us/",
+   "status": "established",
+   "note": "All 12 saved-file lines read in full; bytes and sha256 match the entry exactly (entry lines_read 57 vs wc 12 is the usual browser-vs-file difference; the saved file is the complete short landing page). No nodes from the page footer notice: it is a request about a search string the page asks readers not to reproduce in web documents, so the string itself is deliberately omitted from this extraction and receipt, and the notice yields no factual claim about TLAPS. Contradictions empty: single-voice project page with no competing claims."
+  },
+  {
+   "slice": "slice-2",
+   "claim_id": "http://arxiv.org/abs/2206.13223",
+   "status": "established",
+   "note": "SCOPE HONESTY: the manifest URL is the arXiv abstract page, not the paper PDF; all 186 render lines of the abstract page were read in full, so read_status full applies to the abstract page as saved. The full paper body was NOT read under this item and must not be cited from it. Render: HTML visible-text extraction (main/article), doc-005.render.txt; original sha/bytes verified. No contradictions found. Navigation, bookmark, and tool-list sections are site boilerplate with no article claims."
+  },
+  {
+   "slice": "slice-2",
+   "claim_id": "https://proceedings.mlr.press/v306/minegishi26a.html",
+   "status": "established",
+   "note": "SCOPE HONESTY: the manifest URL is the PMLR abstract page, not the paper PDF; all 46 render lines of the abstract page were read, so full applies to the abstract page as saved. The full paper body was NOT read under this item and must not be cited from it. The three citation formats repeat identical metadata and are covered once. Copy-to-Clipboard, Download, and edit controls are page chrome with no claims."
+  },
+  {
+   "slice": "slice-2",
+   "claim_id": "https://proceedings.mlr.press/v306/minegishi26a.html",
+   "status": "established",
+   "note": "SUPPLEMENT superseding abstract-only doc-016.json (PMLR abstract page), which stays in the chain append-only. Full paper body read: 3386 viewer lines L0..L3385 from the raw GitHub PDF text, saved verbatim with viewer L-prefixes. Transcription repairs: initial L220 loop truncated to L219 and re-fetched; blank lines blank-filled only (18 in L614..L1083; singles at L1377, L1753, L2899); final file verified sequential L0..L3385. Figure/table regions from two-column viewer output may interleave labels vs PDF layout; prose read in order. Viewer total displayed 3385 but numbered lines run L0..L3385, so lines_read is the file actual 3386. References yields load-bearing cited works only, not all 81 entries; figure/table cells covered by captions and prose."
+  },
+  {
+   "slice": "slice-3",
+   "claim_id": "https://pure.tudelft.nl/ws/portalfiles/portal/151525408/Streaming_Graph_Embeddings_via_Incremental_Neighborhood_Sketching.pdf",
+   "status": "established",
+   "note": "Exhaustive read of all 181 lines. One author-acknowledged scope tension recorded as contradiction (Section 4.4.1 expressiveness vs efficiency)."
+  },
+  {
+   "slice": "slice-3",
+   "claim_id": "https://www.memoryplugin.com/wiki/hierarchical-memory.html",
+   "status": "established",
+   "note": "Exhaustive read of all 67 lines. One scoped tension recorded as contradiction (RAPTOR global gains vs local factual losses). Two relations corrected before sealing (MemGPT tiers are Core/Recall/Archival; Smart Memory shares the pattern with RAPTOR rather than using it)."
+  },
+  {
+   "slice": "slice-3",
+   "claim_id": "https://proceedings.mlr.press/v306/berdoz26b.html",
+   "status": "established",
+   "note": "Exhaustive read of all 44 lines of the fetched original. SCOPE LIMIT, stated in the file itself: this original is the PMLR abstract page only, NOT the full paper PDF (different URL in the BibTeX, not in the slice manifest, not fetched or read). Contradictions: none found. Receipt re-sealed after chain-order repair (doc-015 claimed inserted before doc-016)."
+  },
+  {
+   "slice": "slice-4",
+   "claim_id": "https://arxiv.org/html/2603.20622v1",
+   "status": "established",
+   "note": "Exhaustive extraction of the arXiv HTML paper as saved (495 lines). All 28 headed sections covered. References section yielded no new nodes with reason: citation list only; cited works are captured as entities where discussed in text. One scoped exception recorded as a contradiction: Reddit sampling speed versus the general incremental advantage."
+  },
+  {
+   "slice": "slice-4",
+   "claim_id": "https://arxiv.org/pdf/2006.09610",
+   "status": "established",
+   "note": "Exhaustive extraction of the arXiv PDF text as saved (414 lines). All 15 headed sections covered. References section yielded no new nodes with reason: citation list only; cited works captured where discussed. One genuine in-paper tension recorded as a contradiction: semantic similarity distrusted yet most important in ablation."
+  },
+  {
+   "slice": "slice-4",
+   "claim_id": "https://www.alphaxiv.org/abs/2105.09613v1",
+   "status": "established",
+   "note": "Exhaustive extraction of the saved alphaXiv page as saved (192 lines). SCOPE CAVEAT: the saved content is an alphaXiv overview/summary of the FreshDiskANN paper, not the paper PDF itself; read_status full means the saved overview page read in full. All 11 headed sections yielded nodes. Contradictions empty with reason: the overview states tradeoffs (e.g. alpha density versus memory) but no competing claims. Relevant Citations section yielded citation entities already covered in text."
+  },
+  {
+   "slice": "slice-4",
+   "claim_id": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030",
+   "status": "established",
+   "note": "Exhaustive extraction of the SBBD paper text as saved (216 lines). All 15 headed sections covered. References section yielded no new nodes with reason: citation list only; cited works captured where discussed. One genuine tension recorded as a contradiction: the no-quality-sacrifice framing versus the small NarrativeQA quality dip. Manifest URL appears twice (doc-052, doc-085); both ids listed."
+  },
+  {
+   "slice": "slice-4",
+   "claim_id": "https://arxiv.org/html/2608.31139",
+   "status": "established",
+   "note": "Exhaustive extraction of the arXiv HTML paper as saved (450 lines). All 27 headed sections covered. References section yielded no new nodes with reason: citation list only; cited works captured where discussed. One scoped tension recorded as a contradiction: the headline improvement claim versus fixed-chunking wins on ChemProt and ADE."
+  },
+  {
+   "slice": "slice-4",
+   "claim_id": "https://venturebeat.com/orchestration/stop-graphing-everything-when-graphrag-actually-beats-vector-rag",
+   "status": "established",
+   "note": "Exhaustive extraction of the VentureBeat article as saved (92 lines). All 12 headed sections yielded nodes. One scoped tension recorded as a contradiction: headline GraphRAG wins versus the controlled head-to-head finding no single winner."
+  },
+  {
+   "slice": "slice-4",
+   "claim_id": "https://www.xda-developers.com/self-hosted-llm-with-logseq-personal-knowledge-management-system/",
+   "status": "established",
+   "note": "Exhaustive extraction of the XDA Developers article as saved (71 lines). All 13 headed sections yielded nodes, including all 8 embedded quiz questions. One scoped tension recorded as a contradiction: the article centers Logseq while its quiz names Obsidian the most commonly cited top AI-PKM choice."
+  },
+  {
+   "slice": "slice-4",
+   "claim_id": "https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf",
+   "status": "established",
+   "note": "Exhaustive extraction of the Northwestern author PDF as saved (233 lines). All 12 headed sections yielded nodes; References yielded author-year entries captured where cited, with no new claims. SCOPE CAVEAT: the saved original is itself a cleaned transcription reconstructed from garbled two-column OCR, with wording normalized where OCR was unreadable; nodes are attested in the readable transcription as saved, not verified against the PDF's exact wording. DISTINCT FROM manifest doc-087: doc-087 is the Gentner 1983 DOI URL, which failed in the parent track and is NOT this file; do not conflate them. One scoped tension recorded as a contradiction: purely syntactic interpretation rules versus plausibility-based acceptance, distinguished by the paper itself as generation versus acceptance."
+  },
+  {
+   "slice": "slice-4",
+   "claim_id": "https://pubmed.ncbi.nlm.nih.gov/12399590/",
+   "status": "established",
+   "note": "Exhaustive extraction of the PubMed page as saved (19 lines). All 3 sections yielded nodes. SCOPE CAVEAT: the saved original is the PubMed abstract/metadata page only, not the full paper text; read_status full is scoped to the manifest URL content as saved, like doc-006. Contradictions empty with reason: a single abstract with no competing claims."
+  },
+  {
+   "slice": "slice-5",
+   "claim_id": "https://milvus.io/docs/ja/v2.4.x/mmap.md",
+   "status": "established",
+   "note": "All 119 file lines read. Slice entry claimed 1743 viewer lines; file has 119 lines. Despite the /ja/ URL the saved body is English; the file header states navigation, i18n strings and footer chrome were excluded by the slice agent, so exhaustive coverage is over the saved body, not the full served page. No contradictions: FAQ answers are consistent with the configuration sections."
+  },
+  {
+   "slice": "slice-5",
+   "claim_id": "https://sider.ai/blog/ai-tools/is-graphrag-worth-it-a-hands-on-review-of-the-graph-powered-rag-paradigm",
+   "status": "established",
+   "note": "All 35 file lines read. Slice entry claimed 239 viewer lines; file has 35 long lines. FAQ restates body claims, no new nodes. No contradictions: the conditional verdict (yes for complex domains, overkill for FAQs) is a scoped recommendation, not a contradictory claim."
+  },
+  {
+   "slice": "slice-5",
+   "claim_id": "https://doi.org/10.1016/0004-3702(89)90077-5",
+   "status": "established",
+   "note": "Read in full from the render of the author-hosted 1986 AAAI version (alternate/doc-089-falkenhainer86.render.txt, 501 splitlines, OCR scan via OmniPage 12; some tokens garbled, e.g. SME rendered as SHE and 3.2/3.3 as 8.2/8.8, resolved from context; figure interiors summarized only where the text layer supports them). This is NOT the 1989 Artificial Intelligence text: the 1989 DOI text remains unread (ScienceDirect bot wall, no OA PDF found) and must never be presented as read. No in-text contradictions found; competing Gmaps are alternative interpretations, not contradictions."
+  },
+  {
+   "slice": "slice-5",
+   "claim_id": "https://eprints.whiterose.ac.uk/id/eprint/110335/",
+   "status": "established",
+   "note": "All 1486 render splitlines read in full (doc-095.render.txt, two-column pdftotext layout). Note: prior session recorded 1466 lines; the actual file has 1486 splitlines and 1486 is used here. Manifest URL is the White Rose landing page; readable original is the author PDF at personal.us.es/sergiosegura/files/papers/segura16-tse.pdf, saved as doc-095.pdf. This exhaustive extraction replaces the sampled counts (E21/A10/R12/C1) with E38/A62/R16/C2. Two genuine in-text tensions recorded as contradictions: Chen [27] white-box selection versus Mayer/Guderlei [38] semantics-inspired selection (flagged contradictory by the survey itself in Challenge 1), and numerical-program illustration dominance versus 4% application share."
+  },
+  {
+   "slice": "slice-6",
+   "claim_id": "https://docs.nvidia.com/vss/latest/content/context_aware_rag.html",
+   "status": "established",
+   "note": "All sections yielded nodes. Contradictions intentionally empty with reason: the doc is a product architecture description with no competing claims to record. Captured text is the VSS introduction page, not RAG-specific content despite the URL slug. Spans are section locators."
+  },
+  {
+   "slice": "slice-6",
+   "claim_id": "https://theneuralmaze.substack.com/p/building-agent-memory-with-knowledge",
+   "status": "established",
+   "note": "The captured post is a single continuous essay plus a details footer, so sections_covered lists the essay and footer rather than invented subheads. All essay content yielded nodes. One scoped tension recorded as a contradiction with its scoping note. Spans are section locators."
+  },
+  {
+   "slice": "slice-6",
+   "claim_id": "https://dev.to/aiwithmohit/graphrag-beats-vector-search-by-86-but-92-of-teams-are-building-it-wrong-mno",
+   "status": "established",
+   "note": "All sections yielded nodes. Benchmark figures are the author's internal evaluation, explicitly not peer-reviewed, recorded as claims. One scoped tension recorded as a contradiction with its scoping note. Code read as part of its section. Spans are section locators."
+  },
+  {
+   "slice": "slice-6",
+   "claim_id": "https://doi.org/10.1016/j.knosys.2026.115772",
+   "status": "established",
+   "note": "Exhaustive re-extraction from doc-015.render.txt (770 lines, full paper already read: abstract, sections 1-7, appendices A-C, references 1-81). Original PDF verified by sha. One scoped metric tension recorded as a contradiction with its note. Spans are section locators."
+  },
+  {
+   "slice": "slice-6",
+   "claim_id": "https://www.docs.tlapl.us/",
+   "status": "established",
+   "note": "All 44 saved lines read. Tools section header present with no body text in the saved capture; whether the live landing page continues past it was not re-verified, caveat recorded in the extraction note. Contradictions intentionally empty with reason: the landing page makes no competing claims. The manifest URL is the wiki home page, so full refers to the landing-page capture, not the whole wiki. Spans are section locators."
+  }
+ ]
+}

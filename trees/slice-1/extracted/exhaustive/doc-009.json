@@ -1,0 +1,198 @@
+{
+ "doc": "doc-009",
+ "url": "https://www.microsoft.com/en-us/research/blog/introducing-drift-search-combining-global-an",
+ "original_file": "doc-009.txt",
+ "sha256": "8e032302f22238cdc35dd803cc0d0a234361bdfb932e7fc302f8369a0867bc8c",
+ "bytes": 11274,
+ "lines_read": 79,
+ "read_status": "full",
+ "nodes": {
+  "entities": [
+   {
+    "name": "DRIFT search",
+    "type": "method",
+    "span": "Introducing DRIFT Search"
+   },
+   {
+    "name": "GraphRAG",
+    "type": "technique",
+    "span": "How GraphRAG works"
+   },
+   {
+    "name": "Local search",
+    "type": "mode",
+    "span": "How GraphRAG works"
+   },
+   {
+    "name": "Global search",
+    "type": "mode",
+    "span": "How GraphRAG works"
+   },
+   {
+    "name": "Community report",
+    "type": "artifact",
+    "span": "How GraphRAG works"
+   },
+   {
+    "name": "HyDE",
+    "type": "method",
+    "span": "DRIFT Search: A step-by-step process"
+   },
+   {
+    "name": "Uncharted",
+    "type": "org",
+    "span": "Intro"
+   },
+   {
+    "name": "Microsoft",
+    "type": "org",
+    "span": "Intro"
+   },
+   {
+    "name": "AP News dataset",
+    "type": "dataset",
+    "span": "Benchmarking DRIFT search"
+   },
+   {
+    "name": "LLM judge",
+    "type": "method",
+    "span": "Benchmarking DRIFT search"
+   },
+   {
+    "name": "Output hierarchy",
+    "type": "artifact",
+    "span": "DRIFT Search: A step-by-step process"
+   }
+  ],
+  "assertions": [
+   {
+    "claim": "GraphRAG has two components: an indexing engine that chunks documents into a knowledge graph with communities and community reports, and a query engine with global and local modes",
+    "polarity": "support",
+    "span": "How GraphRAG works"
+   },
+   {
+    "claim": "Global search synthesizes information across the whole corpus for broad questions but is resource intensive; local search targets answers within a small number of text units",
+    "polarity": "support",
+    "span": "How GraphRAG works"
+   },
+   {
+    "claim": "DRIFT (Dynamic Reasoning and Inference with Flexible Traversal) adds community information to local search, expanding the breadth of the query starting point",
+    "polarity": "support",
+    "span": "Introducing DRIFT Search"
+   },
+   {
+    "claim": "DRIFT primer: expand the query with HyDE, embed it, retrieve top-K semantically relevant community reports, and generate an initial answer plus follow-up questions",
+    "polarity": "support",
+    "span": "DRIFT Search: A step-by-step process"
+   },
+   {
+    "claim": "DRIFT follow-up: execute each follow-up with a local-search variant in a refinement loop, currently configured for two iterations, with reward-function termination left to future research",
+    "polarity": "support",
+    "span": "DRIFT Search: A step-by-step process"
+   },
+   {
+    "claim": "DRIFT output is a hierarchy of questions and answers ranked by relevance to the original query; benchmark aggregation used a naive equal-weight map-reduce",
+    "polarity": "support",
+    "span": "DRIFT Search: A step-by-step process"
+   },
+   {
+    "claim": "Worked example on AP News lead-contamination questions shows DRIFT surfacing supply-chain origin, contamination levels, and actions beyond local search's answers",
+    "polarity": "support",
+    "span": "Introducing DRIFT Search"
+   },
+   {
+    "claim": "Benchmark: 5K-plus AP articles ingested via GraphRAG, 50 local questions, LLM judge scoring; DRIFT beat local search 78 percent of the time on comprehensiveness and 81 percent on diversity",
+    "polarity": "support",
+    "span": "Benchmarking DRIFT search"
+   },
+   {
+    "claim": "DRIFT is effective when queries need both breadth and depth, including queries diverging from the indexing persona, because community-guided follow-ups recover granular detail",
+    "polarity": "support",
+    "span": "Why DRIFT search is effective"
+   },
+   {
+    "claim": "DRIFT search is available on the GraphRAG GitHub; post published 2024-10-31",
+    "polarity": "support",
+    "span": "Availability"
+   },
+   {
+    "claim": "Future directions: improved global search inside DRIFT, a single query interface for local and global questions, reward-model termination, query router, and a lite-global variant using fewer reports and tokens",
+    "polarity": "support",
+    "span": "Future research directions"
+   }
+  ],
+  "relations": [
+   {
+    "args": [
+     "DRIFT search",
+     "Global search"
+    ],
+    "predicate": "COMBINES_WITH_LOCAL",
+    "span": "Introducing DRIFT Search"
+   },
+   {
+    "args": [
+     "DRIFT search",
+     "Local search"
+    ],
+    "predicate": "COMBINES_WITH_GLOBAL",
+    "span": "Introducing DRIFT Search"
+   },
+   {
+    "args": [
+     "DRIFT search",
+     "GraphRAG"
+    ],
+    "predicate": "BUILDS_ON",
+    "span": "Intro"
+   },
+   {
+    "args": [
+     "DRIFT primer",
+     "HyDE"
+    ],
+    "predicate": "EXPANDS_QUERY_WITH",
+    "span": "DRIFT Search: A step-by-step process"
+   },
+   {
+    "args": [
+     "DRIFT primer",
+     "follow-up questions"
+    ],
+    "predicate": "GENERATES",
+    "span": "DRIFT Search: A step-by-step process"
+   },
+   {
+    "args": [
+     "DRIFT follow-up",
+     "Local search"
+    ],
+    "predicate": "REFINES_WITH",
+    "span": "DRIFT Search: A step-by-step process"
+   },
+   {
+    "args": [
+     "DRIFT search",
+     "Output hierarchy"
+    ],
+    "predicate": "PRODUCES",
+    "span": "DRIFT Search: A step-by-step process"
+   }
+  ],
+  "contradictions": []
+ },
+ "sections_covered": [
+  "Intro",
+  "How GraphRAG works",
+  "Introducing DRIFT Search",
+  "DRIFT Search: A step-by-step process",
+  "Why DRIFT search is effective",
+  "Benchmarking DRIFT search",
+  "Availability",
+  "Future research directions",
+  "Additional Details",
+  "Coverage Note"
+ ],
+ "note": "CAVEAT CARRIED FORWARD: saved .txt is a verbatim transcription of the browser rendering (138 browser lines read in full), NOT mechanical HTML bytes; curl to the same URL returned only a 148-byte 502 error page, retained as doc-009.orig, which is NOT the article. read_status full means the full browser-rendering transcription. Additional Details yielded no nodes: publication metadata and image URLs only. Contradictions empty: vendor research blog with a single voice and no competing claims.",
+ "byte_verbatim": false
+}

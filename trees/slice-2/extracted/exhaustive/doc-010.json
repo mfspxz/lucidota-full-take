@@ -1,0 +1,260 @@
+{
+ "doc": "doc-010",
+ "url": "https://llmbook.icsgen-ai.org/part-8-conversational-ai-with-llms/module-37-conversational-ai/section-37.5.html",
+ "original_file": "doc-010.txt",
+ "sha256": "5a9a695d835651d2b57640dda924e52b981695b87dc15ffbf537da66b40fe755",
+ "bytes": 70398,
+ "lines_read": 244,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "Long-term memory",
+   "entity_type": "concept",
+   "span": "Big Picture"
+  },
+  {
+   "type": "entity",
+   "name": "Short-term memory",
+   "entity_type": "concept",
+   "span": "Big Picture"
+  },
+  {
+   "type": "entity",
+   "name": "Vector store memory",
+   "entity_type": "method",
+   "span": "37.5.1"
+  },
+  {
+   "type": "entity",
+   "name": "MemGPT",
+   "entity_type": "architecture",
+   "span": "37.5.2"
+  },
+  {
+   "type": "entity",
+   "name": "Letta",
+   "entity_type": "platform",
+   "span": "37.5.2"
+  },
+  {
+   "type": "entity",
+   "name": "User profile",
+   "entity_type": "component",
+   "span": "37.5.3"
+  },
+  {
+   "type": "entity",
+   "name": "Mem0",
+   "entity_type": "platform",
+   "span": "37.5.5.1"
+  },
+  {
+   "type": "entity",
+   "name": "Zep",
+   "entity_type": "platform",
+   "span": "37.5.5.1"
+  },
+  {
+   "type": "entity",
+   "name": "FAISS",
+   "entity_type": "library",
+   "span": "37.5.1"
+  },
+  {
+   "type": "entity",
+   "name": "Echo",
+   "entity_type": "agent",
+   "span": "Big Picture"
+  },
+  {
+   "type": "entity",
+   "name": "Packer et al. 2023",
+   "entity_type": "paper",
+   "span": "Further Reading"
+  },
+  {
+   "type": "entity",
+   "name": "Park et al. 2023",
+   "entity_type": "paper",
+   "span": "Further Reading"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Big Picture",
+   "text": "Short-term memory keeps the current conversation coherent; long-term memory carries knowledge across sessions via vector stores, user profiles, self-managing MemGPT/Letta architectures, and memory-as-a-service platforms."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.1",
+   "text": "Vector store memory retrieves past exchanges by semantic relevance rather than recency alone, which matters when a user references something from weeks ago."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.1",
+   "text": "The example VectorMemoryStore blends cosine similarity with a recency score (1/(1+age_hours*0.01), recency weight 0.1) and stores entries typed as turn, summary, or fact."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.1",
+   "text": "At production scale the linear scan should be swapped for a FAISS index; scikit-learn batch cosine similarity is the intermediate shortcut."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.1",
+   "text": "Microsoft Bing Sydney in February 2023 had no long-term memory, and Microsoft's fix for persona spirals was resetting conversations after a handful of messages."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.2",
+   "text": "MemGPT/Letta lets the LLM itself decide what to save, retrieve, and forget, borrowing OS virtual memory paging across working context, archival memory, and recall memory tiers."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.2",
+   "text": "The hard constraint is working block plus rolling history plus prompt overhead must not exceed context size; violations trigger archival_insert page-outs, and archival search is top-k cosine over the archival store."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.2",
+   "text": "Worked page-out example: GPT-4o with 128,000 tokens pages out 40,000 history tokens into a 600-token summary, freeing about 43,000 tokens, then pages back only the top archival hit for a later database question."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.2",
+   "text": "MemGPT works best with GPT-4-class models; smaller models save too much noise or too little context, and careful memory-management prompting is essential."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.3",
+   "text": "User profiles accumulate stable preferences, biographical facts, and interaction patterns across sessions via LLM extraction of new preferences, facts, and corrections, with session counts and context strings for prompts."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.3",
+   "text": "Privacy warning: profile systems fall under GDPR and CCPA, needing retention policies, user view and delete rights, data minimization, encryption at rest, and no sensitive data without explicit consent and justification."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.4",
+   "text": "Comparison: sliding window is fixed recency-only; summarization extends via recent summaries; vector store is unlimited semantic; entity extraction gives compact key-value facts; MemGPT/Letta is unlimited plus managed but high complexity; hybrid tiered recency-plus-semantic is recommended for production."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.5.1",
+   "text": "Mem0 offers graph plus vector hybrid memory with automatic extraction and user, session, and agent-level memories; Zep offers temporal knowledge graphs with entity tracking, timestamps, decay, summarization, and LangChain/LlamaIndex integration."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "37.5.5",
+   "text": "Key insight: DIY memory gives full control over storage, retrieval, and decay, while managed platforms trade control for speed and battle-tested edge cases; starting managed and migrating only if needed is the pragmatic path."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Exercises",
+   "text": "Exercise 37.5.1 tests cross-session vector memory with a peanut-allergy declaration surfaced in session 3; exercise 37.5.2 assigns structured profiles to typed tracking, vector stores to open-domain recall, and MemGPT to long multi-day sessions."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "MemGPT",
+    "Letta"
+   ],
+   "predicate": "renamed-to",
+   "span": "37.5.2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Long-term memory",
+    "Vector store memory"
+   ],
+   "predicate": "implemented-via",
+   "span": "Big Picture"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Long-term memory",
+    "User profile"
+   ],
+   "predicate": "implemented-via",
+   "span": "37.5.3"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Long-term memory",
+    "MemGPT"
+   ],
+   "predicate": "implemented-via",
+   "span": "37.5.2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Vector store memory",
+    "FAISS"
+   ],
+   "predicate": "scales-with",
+   "span": "37.5.1"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Zep",
+    "Mem0"
+   ],
+   "predicate": "alternative-to",
+   "span": "37.5.5.1"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Short-term memory",
+    "Long-term memory"
+   ],
+   "predicate": "complemented-by",
+   "span": "Big Picture"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Letta",
+    "MemGPT"
+   ],
+   "predicate": "ships-as-package",
+   "span": "37.5.2"
+  }
+ ],
+ "sections_covered": [
+  "Big Picture",
+  "Prerequisites",
+  "37.5.1 Vector Store Memory",
+  "37.5.2 MemGPT / Letta Architecture",
+  "37.5.3 Session Persistence and User Profiles",
+  "37.5.4 Comparing Memory Approaches",
+  "37.5.5 Memory-as-a-Service Platforms",
+  "37.5.5.1 Platform Comparison",
+  "Exercise 37.5.1",
+  "Exercise 37.5.2",
+  "What's Next?",
+  "Further Reading"
+ ],
+ "note": "Render: HTML visible-text extraction (main/article), doc-010.render.txt, 244 lines read in full; original sha/bytes verified. No contradictions found. Prerequisites and What's Next are pointer-only sections with no new claims."
+}

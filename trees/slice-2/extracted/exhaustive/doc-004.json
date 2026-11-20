@@ -1,0 +1,328 @@
+{
+ "doc": "doc-004",
+ "url": "https://arxiv.org/html/2603.03056v1",
+ "original_file": "doc-004.txt",
+ "sha256": "f1ee8e96a139f839549804f5ad9c8c887a8ed0d2725694305b73b55361922328",
+ "bytes": 275002,
+ "lines_read": 1334,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "Incremental kk-NN graph construction",
+   "entity_type": "method",
+   "span": "Section 4"
+  },
+  {
+   "type": "entity",
+   "name": "Standard kk-NN graph",
+   "entity_type": "method",
+   "span": "Section 3.2"
+  },
+  {
+   "type": "entity",
+   "name": "Epsilon-neighborhood graph",
+   "entity_type": "method",
+   "span": "Section 3.1"
+  },
+  {
+   "type": "entity",
+   "name": "Laplacian eigenmaps",
+   "entity_type": "method",
+   "span": "Section 5"
+  },
+  {
+   "type": "entity",
+   "name": "SentenceTransformer all-MiniLM-L12-v2",
+   "entity_type": "model",
+   "span": "Section 5.2"
+  },
+  {
+   "type": "entity",
+   "name": "20Newsgroups",
+   "entity_type": "dataset",
+   "span": "Section 3"
+  },
+  {
+   "type": "entity",
+   "name": "Massive Text Embedding Benchmark",
+   "entity_type": "benchmark",
+   "span": "Section 5.1"
+  },
+  {
+   "type": "entity",
+   "name": "V-measure",
+   "entity_type": "metric",
+   "span": "Section 5.3"
+  },
+  {
+   "type": "entity",
+   "name": "Minimum spanning tree",
+   "entity_type": "method",
+   "span": "Section 6.1.2"
+  },
+  {
+   "type": "entity",
+   "name": "Continuous kk-NN",
+   "entity_type": "method",
+   "span": "Section 2"
+  },
+  {
+   "type": "entity",
+   "name": "kNN-MST",
+   "entity_type": "method",
+   "span": "Section 2"
+  },
+  {
+   "type": "entity",
+   "name": "HDBSCAN",
+   "entity_type": "method",
+   "span": "Section 6"
+  },
+  {
+   "type": "entity",
+   "name": "Marko Pranjic",
+   "entity_type": "person",
+   "span": "Title"
+  },
+  {
+   "type": "entity",
+   "name": "Boshko Koloski",
+   "entity_type": "person",
+   "span": "Title"
+  },
+  {
+   "type": "entity",
+   "name": "Nada Lavrac",
+   "entity_type": "person",
+   "span": "Title"
+  },
+  {
+   "type": "entity",
+   "name": "Senja Pollak",
+   "entity_type": "person",
+   "span": "Title"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Incremental kk-NN construction preserves connectivity by design: each new node links to its k nearest previously inserted nodes, guaranteeing a connected graph for any k, with an inductive proof."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 1",
+   "text": "Standard kk-NN is asymptotically connected with high probability only when k is at least 5.1774 times log N, which already exceeds k=30 for N=300, well above values used in practice."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 1",
+   "text": "In spectral clustering each connected component can only be assigned to a single cluster, so when components equal or exceed desired clusters the clustering becomes trivial."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 2",
+   "text": "Cosine distance is not a proper metric since the triangle inequality fails, and Euclidean distance loses geometric interpretation in high dimensions, making epsilon selection unstable."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 2",
+   "text": "Continuous kk-NN requires a proper distance metric, while kNN-MST resolves disconnected components without assuming a metric space or low-dimensional features."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 3.1",
+   "text": "On 7,532 20Newsgroups test documents, the minimal epsilon for connectedness is 0.7694 (cosine similarity 0.2306), requiring about 1 million graph edges; epsilon 5 percent larger raises edges by over 60 percent."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 3.2",
+   "text": "On the same data, the fully connected directed kk-NN graph needs k=5 and over 57,000 edges, under 3 percent of the epsilon graph's edges."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 4",
+   "text": "Algorithm 1 initializes with k vertices and no edges, then iteratively adds each remaining vertex linked to its k nearest neighbors among already-added vertices, yielding k(N-k) edges."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 4",
+   "text": "Incremental graphs expand efficiently because a new node changes only its own row and column of the adjacency matrix, unlike standard kk-NN which may reconfigure broadly."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 4",
+   "text": "Affinity options are connection-based (1 for neighbors, 0 otherwise, symmetrized by averaging with the transpose) and Gaussian-kernel-based, which is inherently symmetric."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 5",
+   "text": "Evaluation covers six MTEB sources in S2S and P2P variants, 182 clustering problems, using all-MiniLM-L12-v2 embeddings (384 dimensions, 256 tokens) and V-measure (harmonic mean of homogeneity and completeness)."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 6",
+   "text": "Incremental spectral clustering converges much faster, near top score already at k=3, and beats standard kk-NN at all k on four of nine datasets and at small k elsewhere; the largest gap is on TwentyNewsgroups."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 6",
+   "text": "Disconnected components occurred on every dataset at k=5, in some TwentyNewsgroups partitions at k=15, and in Reddit S2S even at k=20."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 6",
+   "text": "Ordering stability: over ten randomized orderings, standard deviation of clustering performance is rarely above 1 percent and often below 0.5 percent, shrinking with larger k."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 6.1.1",
+   "text": "Larger embedding models (bge-base-en-v1.5, gte-large, all-mpnet-base-v2) significantly outperform smaller MiniLM variants; Friedman test p below 0.01 with critical distance 0.65."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 6.1.2",
+   "text": "Adding MST does not help the incremental approach: Bayesian ROPE analysis shows most differences practically insignificant, and on TwentyNewsgroups base beats base+mst with probability 0.951."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 6.1.3",
+   "text": "Graph-property correlations with V-measure: homophily 0.66, edges 0.58, assortativity 0.51, transitivity 0.44, local clustering 0.39, nodes 0.38, base construction 0.21, PageRank -0.29, document length negative."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Section 7",
+   "text": "Early-processed nodes may connect to many weakly related nodes and disproportionately influence the graph; future work includes early-step strategies, streaming extension, and approximate kk-NN search."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Incremental kk-NN graph construction",
+    "Standard kk-NN graph"
+   ],
+   "predicate": "improves-connectivity-over",
+   "span": "Section 4"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Incremental kk-NN graph construction",
+    "Laplacian eigenmaps"
+   ],
+   "predicate": "feeds",
+   "span": "Section 5"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Laplacian eigenmaps",
+    "SentenceTransformer all-MiniLM-L12-v2"
+   ],
+   "predicate": "embeds-with",
+   "span": "Section 5.2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "V-measure",
+    "Laplacian eigenmaps"
+   ],
+   "predicate": "evaluates",
+   "span": "Section 5.3"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Minimum spanning tree",
+    "Incremental kk-NN graph construction"
+   ],
+   "predicate": "does-not-improve",
+   "span": "Section 6.1.2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Epsilon-neighborhood graph",
+    "Incremental kk-NN graph construction"
+   ],
+   "predicate": "needs-more-edges-than",
+   "span": "Section 3.1"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Standard kk-NN graph",
+    "20Newsgroups"
+   ],
+   "predicate": "disconnects-on",
+   "span": "Section 3.2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Continuous kk-NN",
+    "Epsilon-neighborhood graph"
+   ],
+   "predicate": "requires-metric-unlike",
+   "span": "Section 2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "kNN-MST",
+    "Standard kk-NN graph"
+   ],
+   "predicate": "extends-with-MST",
+   "span": "Section 2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "HDBSCAN",
+    "Laplacian eigenmaps"
+   ],
+   "predicate": "excluded-for-low-quality",
+   "span": "Section 6"
+  }
+ ],
+ "sections_covered": [
+  "Abstract",
+  "1 Introduction",
+  "2 Background and Related work",
+  "3 Demonstrating disconnected components on realistic data",
+  "3.1 Cosine distance epsilon-neighborhood graph",
+  "3.2 Cosine-distance based kk-nearest neighbor graph",
+  "4 Incremental kk-NN neighborhood graph",
+  "5 Experimental setting",
+  "5.1 Datasets",
+  "5.2 Document representation",
+  "5.3 Metrics",
+  "6 Results",
+  "6.1 Ablation study",
+  "6.1.1 The text embedding model",
+  "6.1.2 Adding MST to the incrementally built graph",
+  "6.1.3 Comparing graph properties",
+  "7 Conclusion and further work",
+  "Acknowledgments",
+  "References",
+  "8 Graph statistics used"
+ ],
+ "note": "Render: HTML visible-text extraction (main/article), doc-004.render.txt, 1334 lines read in full including Tables 1-7 and Appendix 8 definitions; original sha/bytes verified against slice entry. No internal contradictions found; dataset-dependent connectivity differences are explained in text, not contradictions. Numeric table cells were read but are summarized, not enumerated cell by cell, in assertions."
+}

@@ -1,0 +1,258 @@
+{
+ "doc": "doc-006",
+ "url": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-w",
+ "original_file": "doc-006.txt",
+ "sha256": "d9536bde1807acb701d441d300df1259b349997b40a2b7b6418dd190bf813154",
+ "bytes": 16783,
+ "lines_read": 340,
+ "read_status": "full",
+ "nodes": {
+  "entities": [
+   {
+    "name": "HNSW",
+    "type": "algorithm",
+    "span": "In-memory ANN"
+   },
+   {
+    "name": "SPANN",
+    "type": "algorithm",
+    "span": "On-Disk ANN"
+   },
+   {
+    "name": "DiskANN",
+    "type": "algorithm",
+    "span": "On-Disk ANN"
+   },
+   {
+    "name": "Vamana",
+    "type": "graph",
+    "span": "DiskANN"
+   },
+   {
+    "name": "Exact search",
+    "type": "method",
+    "span": "Deep dive into vector DB"
+   },
+   {
+    "name": "Approximate nearest neighbor",
+    "type": "method",
+    "span": "Deep dive into vector DB"
+   },
+   {
+    "name": "Vector database",
+    "type": "system",
+    "span": "Deep dive into vector DB"
+   },
+   {
+    "name": "Qdrant",
+    "type": "system",
+    "span": "In-memory ANN"
+   },
+   {
+    "name": "Milvus",
+    "type": "system",
+    "span": "In-memory ANN"
+   },
+   {
+    "name": "pgvector",
+    "type": "system",
+    "span": "In-memory ANN"
+   },
+   {
+    "name": "OpenSearch",
+    "type": "system",
+    "span": "In-memory ANN"
+   },
+   {
+    "name": "Weaviate",
+    "type": "system",
+    "span": "In-memory ANN"
+   },
+   {
+    "name": "Redis",
+    "type": "system",
+    "span": "In-memory ANN"
+   },
+   {
+    "name": "Turbopuffer",
+    "type": "system",
+    "span": "SPANN"
+   },
+   {
+    "name": "SPFresh",
+    "type": "system",
+    "span": "SPANN"
+   },
+   {
+    "name": "Chroma DB",
+    "type": "system",
+    "span": "SPANN"
+   },
+   {
+    "name": "pg_diskann",
+    "type": "extension",
+    "span": "DiskANN"
+   },
+   {
+    "name": "Scalar quantization",
+    "type": "technique",
+    "span": "Economics"
+   }
+  ],
+  "assertions": [
+   {
+    "claim": "Vector databases have three components: embeddings, search algorithm and index structure, and storage (in memory vs on disk)",
+    "polarity": "support",
+    "span": "Deep dive into vector DB"
+   },
+   {
+    "claim": "Exact search has the best retrieval metrics but loops over all entries and does not scale in latency; suitable only for tiny indexes or experimentation",
+    "polarity": "support",
+    "span": "Deep dive into vector DB"
+   },
+   {
+    "claim": "HNSW layered graph gives extremely fast retrieval in RAM, often sub-10ms, fitting roughly 1M-100M vectors in RAM; on disk it suffers random I/O and latency can rise from milliseconds to hundreds of milliseconds",
+    "polarity": "support",
+    "span": "In-memory ANN"
+   },
+   {
+    "claim": "SPANN groups vectors into clusters with centroids; centroids and routing layer stay in RAM while same-centroid vectors sit sequentially on disk for block loads, scaling to billion-vector plus indexes",
+    "polarity": "support",
+    "span": "SPANN"
+   },
+   {
+    "claim": "DiskANN uses a single-layer Vamana graph with longer-range links to cut hop count and random disk accesses; quantized vectors plus graph stay in RAM, full-precision vectors are read from disk per visited point",
+    "polarity": "support",
+    "span": "DiskANN"
+   },
+   {
+    "claim": "Unlike SPANN's centroids-only residency, DiskANN's graph is built over every point so it scales with dataset size, a real memory consideration at billion scale",
+    "polarity": "support",
+    "span": "DiskANN"
+   },
+   {
+    "claim": "Cloud price anchors at writing: RAM about $5/GB, EBS about $0.08-0.10/GB (about 50x cheaper), local NVMe SSD about $0.20-0.25/GB; figures flagged illustrative, not exact quotes",
+    "polarity": "support",
+    "span": "Economics"
+   },
+   {
+    "claim": "100M vectors at 1024 dims float32 with 3x replication need 1.2 TB; monthly cost about $6,000 in RAM, $1,500 scalar-quantized in RAM, $120 remote disk, $300 local disk",
+    "polarity": "support",
+    "span": "Economics"
+   },
+   {
+    "claim": "At 1B vectors the monthly gap widens to about $60,000 RAM, $15,000 quantized RAM, $1,200 remote disk, $3,000 local disk",
+    "polarity": "support",
+    "span": "Economics"
+   },
+   {
+    "claim": "SPANN paper reports 90 percent recall around 1ms at billion scale, as mean latency on a single machine with local SSD",
+    "polarity": "support",
+    "span": "The trade-off"
+   },
+   {
+    "claim": "Turbopuffer benchmark on a 10M index shows about 14ms at p50 warm on fast storage but close to 874ms cold from object storage, about a 60x difference from cache state alone",
+    "polarity": "support",
+    "span": "The trade-off"
+   },
+   {
+    "claim": "On-disk latency is often acceptable for RAG where reranker plus LLM dominate, but may matter for agentic memory with multiple calls per request",
+    "polarity": "support",
+    "span": "The trade-off"
+   },
+   {
+    "claim": "Decision guide: exact search under about 10k, HNSW when latency-critical and index fits RAM budget, DiskANN for large cost-sensitive, SPANN when even PQ-in-RAM is too expensive",
+    "polarity": "support",
+    "span": "Choose wisely"
+   }
+  ],
+  "relations": [
+   {
+    "args": [
+     "HNSW",
+     "whole index"
+    ],
+    "predicate": "STORES_IN_RAM",
+    "span": "In-memory ANN"
+   },
+   {
+    "args": [
+     "HNSW",
+     "disk"
+    ],
+    "predicate": "SUFFERS_RANDOM_IO_ON",
+    "span": "In-memory ANN"
+   },
+   {
+    "args": [
+     "SPANN",
+     "centroids"
+    ],
+    "predicate": "KEEPS_IN_RAM",
+    "span": "SPANN"
+   },
+   {
+    "args": [
+     "SPANN",
+     "vectors"
+    ],
+    "predicate": "STORES_SEQUENTIALLY_ON_DISK",
+    "span": "SPANN"
+   },
+   {
+    "args": [
+     "DiskANN",
+     "quantized vectors"
+    ],
+    "predicate": "KEEPS_IN_RAM",
+    "span": "DiskANN"
+   },
+   {
+    "args": [
+     "DiskANN",
+     "full-precision vectors"
+    ],
+    "predicate": "READS_FROM_DISK",
+    "span": "DiskANN"
+   },
+   {
+    "args": [
+     "DiskANN",
+     "Vamana"
+    ],
+    "predicate": "USES_GRAPH",
+    "span": "DiskANN"
+   },
+   {
+    "args": [
+     "Scalar quantization",
+     "storage"
+    ],
+    "predicate": "REDUCES_TO_25_PERCENT",
+    "span": "Economics"
+   }
+  ],
+  "contradictions": [
+   {
+    "a": "SPANN paper: about 1ms at billion scale",
+    "b": "Turbopuffer benchmark: close to 874ms cold on a 10M index",
+    "span": "The trade-off",
+    "note": "Article explains the gap itself: warm local-SSD mean vs cold object-storage fetch; cache state and storage move latency by 10x or more, not conflicting measurements"
+   }
+  ]
+ },
+ "sections_covered": [
+  "Intro",
+  "Deep dive into vector DB",
+  "Approximate nearest neighbor algorithms",
+  "In-memory ANN",
+  "On-Disk ANN",
+  "SPANN",
+  "DiskANN",
+  "Economics",
+  "The trade-off",
+  "Choose wisely",
+  "References"
+ ],
+ "note": "Exhaustive read of all 341 render lines. Site header navigation, author footer, and Related Articles footer yielded no nodes: site chrome and unrelated article teasers only. Economics figures are the author's approximate cloud prices at writing, flagged illustrative in the source, not exact quotes."
+}

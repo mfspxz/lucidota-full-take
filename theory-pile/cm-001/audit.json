@@ -1,0 +1,37 @@
+{
+  "analogy_a_status": "STRUCTURAL_MATCH",
+  "analogy_b_status": "STRUCTURAL_MATCH",
+  "benchmark_systems": 4,
+  "chain_head": "61fe2da6cf0071a8265e6ec6af0bf06dbca2e3d3fdb1fb258ee32f645c8b17ef",
+  "claim_ceiling": "Certify no stronger claim than the scoped evidence supports (RFC section 11).",
+  "exceptions": [
+    "Cambridge design-by-analogy paper: full text unread; no content asserted (RFC section 8, explicit).",
+    "Live rs-router branch spend-after-attempt pattern: archived implementation only; live branch NOT verified.",
+    "Matcher enforces role/type/polarity; temporal order is enforced at executor + certificate assumptions, not yet inside the matcher.",
+    "Formal verification in this demo is a bounded toy certificate (STRUCTURAL_MATCH), not a production proof.",
+    "No live model call was made in this proof run; routes are the router policy with receipts, not call logs.",
+    "Organelle statuses marked 'recorded 2026-10-12' were not re-run this turn; only presence + file counts re-checked."
+  ],
+  "executor_provider_calls": {
+    "op-1": 1,
+    "op-2": 0,
+    "op-3": 0
+  },
+  "first_bad_seq": null,
+  "graph_records": 8,
+  "modes_diversity": 8,
+  "modes_independence": 1,
+  "negative_controls": 50,
+  "prove_certificate": "STRUCTURAL_MATCH",
+  "receipt_chain_ok": true,
+  "receipts": 8,
+  "rfc": {
+    "bytes": 40507,
+    "drive_id": "1ooY4iJsveyNajvP_ptTRxi1HU_KhgRyc",
+    "drive_modified": "2026-10-25T22:39:11-07:00",
+    "file": "RFC-LUCIDOTA-CM-001-2026-10-25.md",
+    "references": 10,
+    "sha256": "e63283ec1cfc4b43d7c68574205b5efec6afdc0f11be12373c549e3003462b97",
+    "work_orders": 12
+  }
+}

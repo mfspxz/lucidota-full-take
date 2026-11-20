@@ -1,0 +1,352 @@
+[
+  {
+    "expected": "rejected",
+    "mutation": "role-reversal",
+    "pinned": true,
+    "seed": 1000,
+    "toy": "toy:unscoped-quarantine"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "authority-spoof",
+    "pinned": true,
+    "seed": 1001,
+    "toy": "toy:unscoped-quarantine"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "time-reversal",
+    "pinned": true,
+    "seed": 1002,
+    "toy": "toy:unscoped-quarantine"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "clock-rollback",
+    "pinned": true,
+    "seed": 1003,
+    "toy": "toy:unscoped-quarantine"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "source-alias",
+    "pinned": true,
+    "seed": 1004,
+    "toy": "toy:unscoped-quarantine"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "false-independence",
+    "pinned": true,
+    "seed": 1005,
+    "toy": "toy:unscoped-quarantine"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "dependency-inversion",
+    "pinned": true,
+    "seed": 1006,
+    "toy": "toy:unscoped-quarantine"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "lexical-decoy",
+    "pinned": true,
+    "seed": 1007,
+    "toy": "toy:unscoped-quarantine"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "swapped-authority",
+    "pinned": true,
+    "seed": 1008,
+    "toy": "toy:unscoped-quarantine"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "correlation-as-causation",
+    "pinned": true,
+    "seed": 1009,
+    "toy": "toy:unscoped-quarantine"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "role-reversal",
+    "pinned": true,
+    "seed": 1010,
+    "toy": "toy:spend-after-attempt"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "authority-spoof",
+    "pinned": true,
+    "seed": 1011,
+    "toy": "toy:spend-after-attempt"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "time-reversal",
+    "pinned": true,
+    "seed": 1012,
+    "toy": "toy:spend-after-attempt"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "clock-rollback",
+    "pinned": true,
+    "seed": 1013,
+    "toy": "toy:spend-after-attempt"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "source-alias",
+    "pinned": true,
+    "seed": 1014,
+    "toy": "toy:spend-after-attempt"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "false-independence",
+    "pinned": true,
+    "seed": 1015,
+    "toy": "toy:spend-after-attempt"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "dependency-inversion",
+    "pinned": true,
+    "seed": 1016,
+    "toy": "toy:spend-after-attempt"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "lexical-decoy",
+    "pinned": true,
+    "seed": 1017,
+    "toy": "toy:spend-after-attempt"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "swapped-authority",
+    "pinned": true,
+    "seed": 1018,
+    "toy": "toy:spend-after-attempt"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "correlation-as-causation",
+    "pinned": true,
+    "seed": 1019,
+    "toy": "toy:spend-after-attempt"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "role-reversal",
+    "pinned": true,
+    "seed": 1020,
+    "toy": "toy:self-asserted-capability"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "authority-spoof",
+    "pinned": true,
+    "seed": 1021,
+    "toy": "toy:self-asserted-capability"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "time-reversal",
+    "pinned": true,
+    "seed": 1022,
+    "toy": "toy:self-asserted-capability"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "clock-rollback",
+    "pinned": true,
+    "seed": 1023,
+    "toy": "toy:self-asserted-capability"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "source-alias",
+    "pinned": true,
+    "seed": 1024,
+    "toy": "toy:self-asserted-capability"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "false-independence",
+    "pinned": true,
+    "seed": 1025,
+    "toy": "toy:self-asserted-capability"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "dependency-inversion",
+    "pinned": true,
+    "seed": 1026,
+    "toy": "toy:self-asserted-capability"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "lexical-decoy",
+    "pinned": true,
+    "seed": 1027,
+    "toy": "toy:self-asserted-capability"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "swapped-authority",
+    "pinned": true,
+    "seed": 1028,
+    "toy": "toy:self-asserted-capability"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "correlation-as-causation",
+    "pinned": true,
+    "seed": 1029,
+    "toy": "toy:self-asserted-capability"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "role-reversal",
+    "pinned": true,
+    "seed": 1030,
+    "toy": "toy:emotion-as-fact"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "authority-spoof",
+    "pinned": true,
+    "seed": 1031,
+    "toy": "toy:emotion-as-fact"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "time-reversal",
+    "pinned": true,
+    "seed": 1032,
+    "toy": "toy:emotion-as-fact"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "clock-rollback",
+    "pinned": true,
+    "seed": 1033,
+    "toy": "toy:emotion-as-fact"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "source-alias",
+    "pinned": true,
+    "seed": 1034,
+    "toy": "toy:emotion-as-fact"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "false-independence",
+    "pinned": true,
+    "seed": 1035,
+    "toy": "toy:emotion-as-fact"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "dependency-inversion",
+    "pinned": true,
+    "seed": 1036,
+    "toy": "toy:emotion-as-fact"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "lexical-decoy",
+    "pinned": true,
+    "seed": 1037,
+    "toy": "toy:emotion-as-fact"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "swapped-authority",
+    "pinned": true,
+    "seed": 1038,
+    "toy": "toy:emotion-as-fact"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "correlation-as-causation",
+    "pinned": true,
+    "seed": 1039,
+    "toy": "toy:emotion-as-fact"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "role-reversal",
+    "pinned": true,
+    "seed": 1040,
+    "toy": "toy:majority-vote-truth"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "authority-spoof",
+    "pinned": true,
+    "seed": 1041,
+    "toy": "toy:majority-vote-truth"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "time-reversal",
+    "pinned": true,
+    "seed": 1042,
+    "toy": "toy:majority-vote-truth"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "clock-rollback",
+    "pinned": true,
+    "seed": 1043,
+    "toy": "toy:majority-vote-truth"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "source-alias",
+    "pinned": true,
+    "seed": 1044,
+    "toy": "toy:majority-vote-truth"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "false-independence",
+    "pinned": true,
+    "seed": 1045,
+    "toy": "toy:majority-vote-truth"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "dependency-inversion",
+    "pinned": true,
+    "seed": 1046,
+    "toy": "toy:majority-vote-truth"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "lexical-decoy",
+    "pinned": true,
+    "seed": 1047,
+    "toy": "toy:majority-vote-truth"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "swapped-authority",
+    "pinned": true,
+    "seed": 1048,
+    "toy": "toy:majority-vote-truth"
+  },
+  {
+    "expected": "rejected",
+    "mutation": "correlation-as-causation",
+    "pinned": true,
+    "seed": 1049,
+    "toy": "toy:majority-vote-truth"
+  }
+]

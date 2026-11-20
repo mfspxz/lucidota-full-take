@@ -1,0 +1,910 @@
+{
+ "v4_base": {
+  "docs": 91,
+  "nodes": 4612,
+  "edges_v4": 580,
+  "merge_seal": "223fefe281fb83b9cc7181736dc20f5ee96c97cfced1d864fd23a4eb7bf451fe"
+ },
+ "v5_nodes": 4612,
+ "v5_edges": 583,
+ "edge_kinds": {
+  "exact": 580,
+  "normalized": 0,
+  "nvidia_linked": 3
+ },
+ "v4_edges": 580,
+ "edges_delta_vs_v4": 3,
+ "unresolved_relations": 316,
+ "unresolved_by_reason": {
+  "arg2_concept_not_in_doc": 46,
+  "arg2_not_an_entity": 132,
+  "concept_not_in_doc": 71,
+  "not_an_entity": 64,
+  "unresolved_by_name_match": 3
+ },
+ "prims": {
+  "uuid_assigned": 4612,
+  "source_receipt_ts_present": 4612,
+  "truth_unknown": 4612,
+  "truth_contested_doc": 2606
+ },
+ "docs_with_source_receipt_ts": 91,
+ "docs_total": 91,
+ "vocab": {
+  "entity_types_raw": 156,
+  "entity_types_folded": 124,
+  "entity_kinds_raw": 45,
+  "entity_kinds_folded": 45,
+  "predicates_raw": 578,
+  "predicates_folded": 555
+ },
+ "nvidia": {
+  "calls": 83,
+  "link_judgments": 316,
+  "arg2_link_judgments": 181,
+  "arg2_calls": 69,
+  "vocab_judgments": {
+   "entity_kinds": 20
+  },
+  "models": [
+   "openai/gpt-oss-20b"
+  ]
+ },
+ "unresolved_sample": [
+  {
+   "rel_id": "https://arxiv.org/html/2310.06684v2:18ac3c786bc6644b",
+   "doc_url": "https://arxiv.org/html/2310.06684v2",
+   "args": [
+    "Metag",
+    "language-model encoder"
+   ],
+   "predicate": "SHARES_ONE",
+   "reason": "arg2_not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2310.06684v2:18ac3c786bc6644b",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/html/2310.06684v2:ef1c71a05c7fd77e",
+    "target_name": "Metag"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/html/2310.06684v2:18ac3c786bc6644b",
+    "verdict": "not_an_entity"
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2310.06684v2:36b6d6574c4bab29",
+   "doc_url": "https://arxiv.org/html/2310.06684v2",
+   "args": [
+    "Relation prior token",
+    "relation-specific signals"
+   ],
+   "predicate": "CAPTURES",
+   "reason": "arg2_not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2310.06684v2:36b6d6574c4bab29",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/html/2310.06684v2:2a350a260dd5302f",
+    "target_name": "Relation prior token"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/html/2310.06684v2:36b6d6574c4bab29",
+    "verdict": "not_an_entity"
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2310.06684v2:a9dd987f49a5516d",
+   "doc_url": "https://arxiv.org/html/2310.06684v2",
+   "args": [
+    "language-model encoder",
+    "shared knowledge"
+   ],
+   "predicate": "LEARNS",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2310.06684v2:a9dd987f49a5516d",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2310.06684v2:70a98bf621ce9f9e",
+   "doc_url": "https://arxiv.org/html/2310.06684v2",
+   "args": [
+    "same-author",
+    "author identification"
+   ],
+   "predicate": "SUPPORTS",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2310.06684v2:70a98bf621ce9f9e",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2310.06684v2:e385957516e712dd",
+   "doc_url": "https://arxiv.org/html/2310.06684v2",
+   "args": [
+    "same-venue",
+    "venue recommendation"
+   ],
+   "predicate": "SUPPORTS",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2310.06684v2:e385957516e712dd",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2310.06684v2:6044045925eddeee",
+   "doc_url": "https://arxiv.org/html/2310.06684v2",
+   "args": [
+    "co-viewed",
+    "item classification"
+   ],
+   "predicate": "DOMINATES_FOR",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2310.06684v2:6044045925eddeee",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:93328e6cb51200e3",
+   "doc_url": "https://arxiv.org/html/2405.14831v1",
+   "args": [
+    "HippoRAG",
+    "schemaless knowledge graph"
+   ],
+   "predicate": "BUILDS",
+   "reason": "arg2_concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:93328e6cb51200e3",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/html/2405.14831v1:dbffb13fa4c43fdd",
+    "target_name": "HippoRAG"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:93328e6cb51200e3",
+    "verdict": "concept_not_in_doc"
+   },
+   "cross_doc_candidates": {
+    "HippoRAG": [
+     "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030",
+     "https://venturebeat.com/orchestration/stop-graphing-everything-when-graphrag-actually-beats-vector-rag",
+     "https://www.memoryplugin.com/wiki/knowledge-graphs.html"
+    ]
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:d2fc51be677eea01",
+   "doc_url": "https://arxiv.org/html/2405.14831v1",
+   "args": [
+    "Personalized PageRank (PPR)",
+    "passages"
+   ],
+   "predicate": "RANKS",
+   "reason": "arg2_not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:d2fc51be677eea01",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/html/2405.14831v1:cd20143ebf8a214f",
+    "target_name": "Personalized PageRank (PPR)"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:d2fc51be677eea01",
+    "verdict": "not_an_entity"
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:65ddf0a9d5d0a216",
+   "doc_url": "https://arxiv.org/html/2405.14831v1",
+   "args": [
+    "Query nodes",
+    "Personalized PageRank (PPR)"
+   ],
+   "predicate": "SEED",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:65ddf0a9d5d0a216",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:b8fc7432cb37f463",
+   "doc_url": "https://arxiv.org/html/2405.14831v1",
+   "args": [
+    "Synonymy edges",
+    "similar noun phrases"
+   ],
+   "predicate": "CONNECT",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:b8fc7432cb37f463",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:ce6e4f4eefdfa04b",
+   "doc_url": "https://arxiv.org/html/2405.14831v1",
+   "args": [
+    "Neocortex",
+    "memory representations"
+   ],
+   "predicate": "STORES",
+   "reason": "arg2_concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:ce6e4f4eefdfa04b",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/html/2405.14831v1:d8ae7f730170fc33",
+    "target_name": "Neocortex"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:ce6e4f4eefdfa04b",
+    "verdict": "concept_not_in_doc"
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:af2237c8af4b3499",
+   "doc_url": "https://arxiv.org/html/2405.14831v1",
+   "args": [
+    "Hippocampus",
+    "hippocampal index"
+   ],
+   "predicate": "HOLDS",
+   "reason": "arg2_concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:af2237c8af4b3499",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/html/2405.14831v1:b1f26ec90aa175d3",
+    "target_name": "Hippocampus"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:af2237c8af4b3499",
+    "verdict": "concept_not_in_doc"
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:d62c16f507fdbbc9",
+   "doc_url": "https://arxiv.org/html/2405.14831v1",
+   "args": [
+    "HippoRAG",
+    "KG edges"
+   ],
+   "predicate": "INTEGRATES_VIA",
+   "reason": "arg2_not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:d62c16f507fdbbc9",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/html/2405.14831v1:dbffb13fa4c43fdd",
+    "target_name": "HippoRAG"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/html/2405.14831v1:d62c16f507fdbbc9",
+    "verdict": "not_an_entity"
+   },
+   "cross_doc_candidates": {
+    "HippoRAG": [
+     "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030",
+     "https://venturebeat.com/orchestration/stop-graphing-everything-when-graphrag-actually-beats-vector-rag",
+     "https://www.memoryplugin.com/wiki/knowledge-graphs.html"
+    ]
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2509.01051v1:2e05bc0f76eb4067",
+   "doc_url": "https://arxiv.org/html/2509.01051v1",
+   "args": [
+    "Time projection",
+    "Z-axis"
+   ],
+   "predicate": "MAPS_TO",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2509.01051v1:2e05bc0f76eb4067",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2509.01051v1:ab160d9c5c757831",
+   "doc_url": "https://arxiv.org/html/2509.01051v1",
+   "args": [
+    "Parent cluster",
+    "child clusters"
+   ],
+   "predicate": "SPLITS_INTO",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2509.01051v1:ab160d9c5c757831",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2603.20622v1:75f3663ebf36bfab",
+   "doc_url": "https://arxiv.org/html/2603.20622v1",
+   "args": [
+    "RTEC",
+    "affected vertices"
+   ],
+   "predicate": "RECOMPUTES_ONLY",
+   "reason": "arg2_not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2603.20622v1:75f3663ebf36bfab",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/html/2603.20622v1:d4bc6be399edc679",
+    "target_name": "RTEC"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/html/2603.20622v1:75f3663ebf36bfab",
+    "verdict": "not_an_entity"
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2603.20622v1:60ec4bb9dd4e19c9",
+   "doc_url": "https://arxiv.org/html/2603.20622v1",
+   "args": [
+    "Neighbor explosion",
+    "full-neighbor recomputation cost"
+   ],
+   "predicate": "INFLATES",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2603.20622v1:60ec4bb9dd4e19c9",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2603.20622v1:eafe61d3203e18f0",
+   "doc_url": "https://arxiv.org/html/2603.20622v1",
+   "args": [
+    "Framework",
+    "full-neighbor computation"
+   ],
+   "predicate": "TRANSFORMS_INTO",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2603.20622v1:eafe61d3203e18f0",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2603.20622v1:4afbdda35735a090",
+   "doc_url": "https://arxiv.org/html/2603.20622v1",
+   "args": [
+    "NeutronRT",
+    "embeddings"
+   ],
+   "predicate": "OFFLOADS_TO",
+   "reason": "arg2_not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2603.20622v1:4afbdda35735a090",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/html/2603.20622v1:ebbbec23050bc8ef",
+    "target_name": "NeutronRT"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/html/2603.20622v1:4afbdda35735a090",
+    "verdict": "not_an_entity"
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2603.20622v1:02b116e537e83947",
+   "doc_url": "https://arxiv.org/html/2603.20622v1",
+   "args": [
+    "msg_local",
+    "nbr_ctx"
+   ],
+   "predicate": "DECOUPLES_INTO",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2603.20622v1:02b116e537e83947",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2603.20622v1:213becdf255671b2",
+   "doc_url": "https://arxiv.org/html/2603.20622v1",
+   "args": [
+    "Theorem 1",
+    "incremental RTEC"
+   ],
+   "predicate": "PROVES_EQUIVALENT",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2603.20622v1:213becdf255671b2",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2603.20622v1:b861658e9adfbf3a",
+   "doc_url": "https://arxiv.org/html/2603.20622v1",
+   "args": [
+    "High-degree vertices",
+    "access reduction"
+   ],
+   "predicate": "DOMINATE",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2603.20622v1:b861658e9adfbf3a",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2603.20622v1:52d00dc2ea6469af",
+   "doc_url": "https://arxiv.org/html/2603.20622v1",
+   "args": [
+    "Chunked scheduling",
+    "GPU memory limits"
+   ],
+   "predicate": "FITS_WITHIN",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2603.20622v1:52d00dc2ea6469af",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2603.20622v1:31074c42aa686826",
+   "doc_url": "https://arxiv.org/html/2603.20622v1",
+   "args": [
+    "Incremental RTEC",
+    "sampling RTEC"
+   ],
+   "predicate": "BEATS_ON_ACCURACY",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2603.20622v1:31074c42aa686826",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2608.31139:210aae289ae56be7",
+   "doc_url": "https://arxiv.org/html/2608.31139",
+   "args": [
+    "Semantic chunking",
+    "BioMedRAG chunk construction"
+   ],
+   "predicate": "REPLACES_ONLY",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2608.31139:210aae289ae56be7",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2608.31139:65c13bb754d1487c",
+   "doc_url": "https://arxiv.org/html/2608.31139",
+   "args": [
+    "Entity-aware windows",
+    "entity boundaries"
+   ],
+   "predicate": "PRESERVE",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2608.31139:65c13bb754d1487c",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2608.31139:f80fbcd2e5f44a45",
+   "doc_url": "https://arxiv.org/html/2608.31139",
+   "args": [
+    "Proposition-first extraction",
+    "subject-trigger-object spans"
+   ],
+   "predicate": "ISOLATES",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2608.31139:f80fbcd2e5f44a45",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2608.31139:e6c10d5d72759ff9",
+   "doc_url": "https://arxiv.org/html/2608.31139",
+   "args": [
+    "Tiered triggers",
+    "relation hierarchy"
+   ],
+   "predicate": "RANK_WITH",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2608.31139:e6c10d5d72759ff9",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2608.31139:bc7a12771d89e8f2",
+   "doc_url": "https://arxiv.org/html/2608.31139",
+   "args": [
+    "Proposition bias",
+    "top-k selection"
+   ],
+   "predicate": "PROMOTES_INTO",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2608.31139:bc7a12771d89e8f2",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2608.31139:3787966302ac0d62",
+   "doc_url": "https://arxiv.org/html/2608.31139",
+   "args": [
+    "Semantic chunking",
+    "GM-CIHT"
+   ],
+   "predicate": "IMPROVES_BY_8_4_F1",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2608.31139:3787966302ac0d62",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2608.31139:938eadaeddb53526",
+   "doc_url": "https://arxiv.org/html/2608.31139",
+   "args": [
+    "Fixed chunking",
+    "ChemProt"
+   ],
+   "predicate": "BEATS_SEMANTIC_ON",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2608.31139:938eadaeddb53526",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2608.31139:af4adcdc016a9554",
+   "doc_url": "https://arxiv.org/html/2608.31139",
+   "args": [
+    "Hierarchy resolution",
+    "GM-CIHT F1"
+   ],
+   "predicate": "CONTRIBUTES_LARGEST_GAIN",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/html/2608.31139:af4adcdc016a9554",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2006.09610:a6e6efa8a0564ec6",
+   "doc_url": "https://arxiv.org/pdf/2006.09610",
+   "args": [
+    "MGNN",
+    "structural information"
+   ],
+   "predicate": "INTEGRATES",
+   "reason": "arg2_not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2006.09610:a6e6efa8a0564ec6",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/pdf/2006.09610:c694afdbf7163c69",
+    "target_name": "MGNN"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/pdf/2006.09610:a6e6efa8a0564ec6",
+    "verdict": "not_an_entity"
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2006.09610:9bc77b1ee40e0713",
+   "doc_url": "https://arxiv.org/pdf/2006.09610",
+   "args": [
+    "Multi-layered graph",
+    "NP layer"
+   ],
+   "predicate": "HAS_LAYERS",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2006.09610:9bc77b1ee40e0713",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2006.09610:11db086046a00dc1",
+   "doc_url": "https://arxiv.org/pdf/2006.09610",
+   "args": [
+    "Inter-layer links",
+    "NPs"
+   ],
+   "predicate": "CONNECT",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2006.09610:11db086046a00dc1",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2006.09610:197da5b1c3aebbfd",
+   "doc_url": "https://arxiv.org/pdf/2006.09610",
+   "args": [
+    "Intra-layer links",
+    "semantic similarity"
+   ],
+   "predicate": "WEIGHTED_BY",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2006.09610:197da5b1c3aebbfd",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2006.09610:6b87bc9c986a58d1",
+   "doc_url": "https://arxiv.org/pdf/2006.09610",
+   "args": [
+    "Meta-graph",
+    "similar nodes"
+   ],
+   "predicate": "SAMPLES",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2006.09610:6b87bc9c986a58d1",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2006.09610:33d07579c20d69ef",
+   "doc_url": "https://arxiv.org/pdf/2006.09610",
+   "args": [
+    "Canonical weight",
+    "sentence sets"
+   ],
+   "predicate": "AVERAGES_OVER",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2006.09610:33d07579c20d69ef",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2006.09610:7723a95fd90470dd",
+   "doc_url": "https://arxiv.org/pdf/2006.09610",
+   "args": [
+    "Hybrid loss",
+    "meta-positive"
+   ],
+   "predicate": "COMBINES_TERMS_OVER",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2006.09610:7723a95fd90470dd",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2006.09610:47db99e78e24c3c1",
+   "doc_url": "https://arxiv.org/pdf/2006.09610",
+   "args": [
+    "MGNN with side information",
+    "CESI"
+   ],
+   "predicate": "OUTPERFORMS",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2006.09610:47db99e78e24c3c1",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2006.09610:c3618ecf8db6f15e",
+   "doc_url": "https://arxiv.org/pdf/2006.09610",
+   "args": [
+    "HAC",
+    "canonical embeddings"
+   ],
+   "predicate": "CLUSTERS",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2006.09610:c3618ecf8db6f15e",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2402.16823:cb7e9e3c285d1d28",
+   "doc_url": "https://arxiv.org/pdf/2402.16823",
+   "args": [
+    "GPTSwarm",
+    "prompt engineering techniques"
+   ],
+   "predicate": "UNIFIES",
+   "reason": "arg2_concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2402.16823:cb7e9e3c285d1d28",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/pdf/2402.16823:c357b24f892f1d0e",
+    "target_name": "GPTSwarm"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/pdf/2402.16823:cb7e9e3c285d1d28",
+    "verdict": "concept_not_in_doc"
+   },
+   "cross_doc_candidates": {
+    "GPTSwarm": [
+     "https://www.mdpi.com/1999-5903/18/6/326"
+    ]
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2402.16823:495da00a4c3c0d9e",
+   "doc_url": "https://arxiv.org/pdf/2402.16823",
+   "args": [
+    "Swarm",
+    "language agents"
+   ],
+   "predicate": "COMPOSES",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2402.16823:495da00a4c3c0d9e",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2402.16823:bbfe05e803bb7d90",
+   "doc_url": "https://arxiv.org/pdf/2402.16823",
+   "args": [
+    "Edge optimization",
+    "REINFORCE"
+   ],
+   "predicate": "USES",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2402.16823:bbfe05e803bb7d90",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2402.16823:e0d2b9e71bf30dd3",
+   "doc_url": "https://arxiv.org/pdf/2402.16823",
+   "args": [
+    "Node optimization",
+    "OPRO-style improver"
+   ],
+   "predicate": "USES",
+   "reason": "not_an_entity",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2402.16823:e0d2b9e71bf30dd3",
+    "verdict": "not_an_entity"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2402.16823:1bc3d67a143dbe9c",
+   "doc_url": "https://arxiv.org/pdf/2402.16823",
+   "args": [
+    "GPTSwarm",
+    "TOT on Mini Crosswords"
+   ],
+   "predicate": "OUTPERFORMS",
+   "reason": "arg2_concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2402.16823:1bc3d67a143dbe9c",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://arxiv.org/pdf/2402.16823:c357b24f892f1d0e",
+    "target_name": "GPTSwarm"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://arxiv.org/pdf/2402.16823:1bc3d67a143dbe9c",
+    "verdict": "concept_not_in_doc"
+   },
+   "cross_doc_candidates": {
+    "GPTSwarm": [
+     "https://www.mdpi.com/1999-5903/18/6/326"
+    ]
+   }
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2604.14489:edf6df18660bd55e",
+   "doc_url": "https://arxiv.org/pdf/2604.14489",
+   "args": [
+    "Topic extraction",
+    "c-TF-IDF"
+   ],
+   "predicate": "USES",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2604.14489:edf6df18660bd55e",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2604.14489:23b20711298492a1",
+   "doc_url": "https://arxiv.org/pdf/2604.14489",
+   "args": [
+    "Hierarchy",
+    "flat topic set"
+   ],
+   "predicate": "CUT_INTO",
+   "reason": "concept_not_in_doc",
+   "judgment": {
+    "rel_id": "https://arxiv.org/pdf/2604.14489:23b20711298492a1",
+    "verdict": "concept_not_in_doc"
+   },
+   "arg2_judgment": null
+  },
+  {
+   "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:e26be45a608706dd",
+   "doc_url": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e",
+   "args": [
+    "Mem0 v3",
+    "vector store plus entity hub-and-spoke"
+   ],
+   "predicate": "uses_substrate",
+   "reason": "arg2_not_an_entity",
+   "judgment": {
+    "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:e26be45a608706dd",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:16c445929a143b7b",
+    "target_name": "Mem0 v3"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:e26be45a608706dd",
+    "verdict": "not_an_entity"
+   }
+  },
+  {
+   "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:ef87c6a025aad04a",
+   "doc_url": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e",
+   "args": [
+    "Letta",
+    "context window as RAM"
+   ],
+   "predicate": "treats_as",
+   "reason": "arg2_not_an_entity",
+   "judgment": {
+    "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:ef87c6a025aad04a",
+    "verdict": "same_as_entity",
+    "target_entity_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:16207b7893c170c8",
+    "target_name": "Letta"
+   },
+   "arg2_judgment": {
+    "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:ef87c6a025aad04a",
+    "verdict": "not_an_entity"
+   },
+   "cross_doc_candidates": {
+    "Letta": [
+     "https://datapace.ai/blog/ai-agent-memory-tools-2026",
+     "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa",
+     "https://github.com/topoteretes/cognee",
+     "https://llmbook.icsgen-ai.org/part-8-conversational-ai-with-llms/module-37-conversational-ai/section-37.5.html",
+     "https://www.memoryplugin.com/wiki/hierarchical-memory.html"
+    ]
+   }
+  }
+ ],
+ "unresolved_full_path": "graph/v5-unresolved.json",
+ "v2_receipt_seal": "c6b60bdc97e7effd869a9d3d8798ba20b4174c97a24674cc0901ebb8e118032d"
+}

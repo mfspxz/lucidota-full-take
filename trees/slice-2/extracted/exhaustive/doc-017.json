@@ -1,0 +1,307 @@
+{
+ "doc": "doc-017",
+ "url": "https://doi.org/10.1038/s41467-026-70873-7",
+ "original_file": "doc-017.txt",
+ "sha256": "5e7fc284a4ed677de899bc41fbb94c3d02f8e5171e9744637a6c99420ac66573",
+ "bytes": 322716,
+ "lines_read": 534,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "Fluid Catalytic Cracking",
+   "entity_type": "innovation",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "Qwen-2.5-7B",
+   "entity_type": "model",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "Layer 18",
+   "entity_type": "layer",
+   "span": "Abstract"
+  },
+  {
+   "type": "entity",
+   "name": "Steering vector",
+   "entity_type": "method",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "Grain silo analogy",
+   "entity_type": "guidance",
+   "span": "Results"
+  },
+  {
+   "type": "entity",
+   "name": "Stokes' Law",
+   "entity_type": "principle",
+   "span": "Abstract"
+  },
+  {
+   "type": "entity",
+   "name": "RAG temporal constraint",
+   "entity_type": "method",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "Houdry process",
+   "entity_type": "process",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "Mistral-7B-v0.2",
+   "entity_type": "model",
+   "span": "Methods"
+  },
+  {
+   "type": "entity",
+   "name": "Zephyr-7B-Beta",
+   "entity_type": "model",
+   "span": "Methods"
+  },
+  {
+   "type": "entity",
+   "name": "R. Larraz",
+   "entity_type": "person",
+   "span": "Author information"
+  },
+  {
+   "type": "entity",
+   "name": "A. Corma",
+   "entity_type": "person",
+   "span": "Author information"
+  },
+  {
+   "type": "entity",
+   "name": "Winkler fluidized-bed combustor",
+   "entity_type": "precedent",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "Odell powder fluidization",
+   "entity_type": "precedent",
+   "span": "Introduction"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Study: across 250 trials with Qwen-2.5-7B constrained to pre-1936 literature via RAG, human analogical guidance and Layer 18 activation steering were manipulated to find necessary conditions for guided reasoning, using Fluid Catalytic Cracking (1942) as testbed."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Finding 1: human analogical guidance amplifies performance 10-fold, from 10 percent baseline to 100 percent scaffolded, because a fixed semantic query gives identical RAG context in all conditions, so guidance redirects attention rather than changing documents received."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Attention shift: heat management utilization falls from 90 percent baseline to 5 percent scaffolded, while Stokes' Law rises from 0 to 90 percent and particle suspension from 0 to 100 percent, showing guidance activates latent knowledge the model possesses but fails to use autonomously."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Finding 2: steering Layer 18, the mid-depth semantic layer in the 28-layer transformer, completely suppresses FCC synthesis despite unchanged context, proving steering disrupts internal semantic processing for analogical mapping rather than blocking knowledge access."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Finding 3: four guidance variants (explicit analogies, detailed chain-of-thought, generic CoT, minimal prompts) fail uniformly under steering at 0 of 80, establishing guidance requires intact semantic substrates."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Threshold: steering strength alpha 2.0 gives 80 percent success while alpha 4.5 gives 0 percent, indicating architectural brittleness where intervention strength exceeds representational resilience; zero anachronistic terminology appeared in 0 of 250 responses, validating temporal constraints."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Introduction",
+   "text": "Testbed rationale: Houdry fixed-bed cracking (1935, 70-80 RON vs 60-65 thermal) was limited by 10-15 minute batch cycles, 70-85 percent service factors, plus-minus 50-100 degree Fahrenheit gradients causing sintering, and 1,000-5,000 barrels per day versus 10,000-50,000 needed, while FCC (Baton Rouge, May 1942) used 20-80 micrometer silica-alumina particles in upward gas flow with continuous riser-regenerator circulation and plus-minus 5 degree Fahrenheit uniformity."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Introduction",
+   "text": "Cross-domain precedents: Winkler's fluidized-bed coal combustor (German Patent 437,970, 1922) and Odell's powder fluidization patents (US 1,984,380, 1931-1932) existed before 1936 but were outside petroleum engineers' domain literature."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Introduction",
+   "text": "Layer stratification in Qwen-2.5-7B: early layers 1-8 handle surface features, mid-depth layers 12-18 encode semantic concepts enabling analogical reasoning, and late layers 24-28 format outputs."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Results",
+   "text": "Corpus: 600,000-word pre-1936 corpus in three 200k-word subcorpora (petroleum engineering, petroleum research, multidisciplinary), from 1,261 patents condensed into summaries chunked at paragraph boundaries into 653 chunks averaging 38 words, embedded with all-MiniLM-L6-v2 and indexed in ChromaDB with a fixed top-10 query."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Results",
+   "text": "Steering construction: vectors computed as mean activation difference between 6 FCC-positive and 6 FCC-negative exemplars at the final token position, Layer 18 vector magnitude 61.34, subtracted as h prime equals h minus alpha times v, with alpha in 0, 2.0, 4.5, 7.0, 9.0."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Results",
+   "text": "Steering at alpha 4.5 and above also destroys response validity, from 100 percent coherent at alpha up to 2.0 to 0 percent coherent at alpha 4.5 and above, with fragmentary incoherent outputs, showing the concept is deeply integrated rather than an isolated node."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Results",
+   "text": "Trial structure: 250 trials total, baseline 20, steering gradient 100 (5 alpha levels times 20), guidance variants 80 (4 types times 20), layer comparison 50 (5 layers times 10); dual coding by two raters with Cohen's kappa 0.89 and 11 of 250 disagreements resolved by discussion."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Discussion",
+   "text": "Three necessary components together: RAG access to distributed cross-domain knowledge, analogical guidance directing attention, and intact Layer 18 representations; RAG alone gives 10 percent, guidance without representations gives 0 percent, all three together give 100 percent."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Discussion",
+   "text": "Practical implication: 10-fold gains apply to conceptual generation, but validation and implementation phases dominate innovation timelines, so realistic end-to-end acceleration is only 20-30 percent, not 10 times."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Methods",
+   "text": "Multi-model comparison: Mistral-7B-v0.2 and Zephyr-7B-Beta showed total semantic collapse under alpha 4.5 at their mid-depth Layer 10, while Qwen-2.5-7B is described as more resilient with denser chemical engineering encoding."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "About this article",
+   "text": "Bibliographic record: Larraz and Corma, Human analogical guidance amplifies LLM performance through cross-domain knowledge activation, Nature Communications 17, 4822 (2026), DOI 10.1038/s41467-026-70873-7, received 17 November 2025, accepted 6 March 2026, published 3 April 2026, open access CC BY-NC-ND 4.0."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Grain silo analogy",
+    "Fluid Catalytic Cracking"
+   ],
+   "predicate": "bridges-to",
+   "span": "Results"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Steering vector",
+    "Layer 18"
+   ],
+   "predicate": "ablates",
+   "span": "Abstract"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "RAG temporal constraint",
+    "Qwen-2.5-7B"
+   ],
+   "predicate": "constrains",
+   "span": "Introduction"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Winkler fluidized-bed combustor",
+    "Fluid Catalytic Cracking"
+   ],
+   "predicate": "precedent-for",
+   "span": "Introduction"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Odell powder fluidization",
+    "Fluid Catalytic Cracking"
+   ],
+   "predicate": "precedent-for",
+   "span": "Introduction"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Stokes' Law",
+    "Grain silo analogy"
+   ],
+   "predicate": "quantifies",
+   "span": "Results"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "R. Larraz",
+    "A. Corma"
+   ],
+   "predicate": "co-authored-with",
+   "span": "Author information"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Mistral-7B-v0.2",
+    "Qwen-2.5-7B"
+   ],
+   "predicate": "compared-against",
+   "span": "Methods"
+  },
+  {
+   "type": "contradiction",
+   "text": "Apparent tension: Findings 2 and 3 report Layer 18 steering at alpha 4.5 gives 0 percent FCC success and 0 percent coherent responses, while the Methods multi-model paragraph says Qwen-2.5-7B maintained the integrity of the FCC technical concept in 66.6 percent of trials at Layer 18. The multi-model paragraph does not state its alpha value or success metric, so this may reflect a different condition rather than a direct contradiction, but the text does not reconcile the two figures.",
+   "span": "Results versus Methods multi-model comparison"
+  }
+ ],
+ "sections_covered": [
+  "Title",
+  "Abstract",
+  "Similar content",
+  "Introduction",
+  "Results: Experimental design",
+  "Finding 1",
+  "Finding 2",
+  "Finding 3",
+  "Discussion",
+  "Research study limitations",
+  "Methods: Model architecture and RAG implementation",
+  "Methods: Multi-model comparison",
+  "Methods: Pre-1936 corpus construction",
+  "Methods: Temporal validation",
+  "Methods: RAG implementation",
+  "Methods: Steering vector construction and calibration",
+  "Methods: Experimental procedures and classification",
+  "Methods: Statistical analysis",
+  "Data availability",
+  "Code availability",
+  "References",
+  "Acknowledgements",
+  "Author information",
+  "Contributions",
+  "Ethics declarations",
+  "Peer review",
+  "Publisher's note",
+  "Supplementary information",
+  "Rights and permissions",
+  "About this article"
+ ],
+ "note": "Render: HTML visible-text extraction (main/article), doc-017.render.txt, 534 lines read in full; original sha/bytes verified. Figure and table contents are covered by their captions and the surrounding prose; numeric table cells are summarized, not enumerated cell by cell. Similar-content cards list other articles and carry no claims about this paper. One apparent tension recorded between the Layer 18 alpha 4.5 zero-success findings and the multi-model paragraph's 66.6 percent figure, with the missing alpha detail noted."
+}

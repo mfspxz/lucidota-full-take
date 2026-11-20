@@ -1,0 +1,194 @@
+[
+  {
+    "name": "city-infra-build-notes",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city-infra-build-notes",
+    "recorded_status": "Positive (recorded 2026-10-12; not re-run this turn)",
+    "rs_files": 7
+  },
+  {
+    "name": "city-infra-merkle-sign",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city-infra-merkle-sign",
+    "recorded_status": "Positive (recorded 2026-10-12; not re-run this turn)",
+    "rs_files": 7
+  },
+  {
+    "name": "city-infra-post-office",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city-infra-post-office",
+    "recorded_status": "Positive (recorded 2026-10-12; not re-run this turn)",
+    "rs_files": 7
+  },
+  {
+    "name": "city2-build-notes-demo",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city2-build-notes-demo",
+    "recorded_status": "Positive (recorded 2026-10-12; not re-run this turn)",
+    "rs_files": 3
+  },
+  {
+    "name": "city2-merkle-hook",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city2-merkle-hook",
+    "recorded_status": "Positive (recorded 2026-10-12; not re-run this turn)",
+    "rs_files": 7
+  },
+  {
+    "name": "city2-notes-hook",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city2-notes-hook",
+    "recorded_status": "Positive (recorded 2026-10-12; not re-run this turn)",
+    "rs_files": 7
+  },
+  {
+    "name": "city2-office-daemon",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city2-office-daemon",
+    "recorded_status": "Positive (recorded 2026-10-12; not re-run this turn)",
+    "rs_files": 7
+  },
+  {
+    "name": "city2-trust-audit",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city2-trust-audit",
+    "recorded_status": "Positive (recorded 2026-10-12; not re-run this turn)",
+    "rs_files": 7
+  },
+  {
+    "name": "city3-memory-conflict",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city3-memory-conflict",
+    "recorded_status": "Positive (recorded 2026-10-12; not re-run this turn)",
+    "rs_files": 7
+  },
+  {
+    "name": "city3-memory-filter",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city3-memory-filter",
+    "recorded_status": "Positive (recorded 2026-10-12; not re-run this turn)",
+    "rs_files": 7
+  },
+  {
+    "name": "city3-memory-folders",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city3-memory-folders",
+    "recorded_status": "NEGATIVE (recorded 2026-10-12: E0765 unterminated string; still stuck)",
+    "rs_files": 7
+  },
+  {
+    "name": "city3-memory-verify",
+    "path": "/home/hatch/workspace/organelle/factory/worktrees/city3-memory-verify",
+    "recorded_status": "Positive (recorded 2026-10-12; not re-run this turn)",
+    "rs_files": 7
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "claim-reconciler",
+    "path": "/home/hatch/workspace/organelles/crates/claim-reconciler",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "organelle-equivalence",
+    "path": "/home/hatch/workspace/organelles/crates/organelle-equivalence",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "organelle-host",
+    "path": "/home/hatch/workspace/organelles/crates/organelle-host",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "organelle-manifest",
+    "path": "/home/hatch/workspace/organelles/crates/organelle-manifest",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-common",
+    "path": "/home/hatch/workspace/organelles/crates/ref-common",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-file-cas",
+    "path": "/home/hatch/workspace/organelles/crates/ref-file-cas",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-geo-point",
+    "path": "/home/hatch/workspace/organelles/crates/ref-geo-point",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-hash-seal",
+    "path": "/home/hatch/workspace/organelles/crates/ref-hash-seal",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-http-fetch",
+    "path": "/home/hatch/workspace/organelles/crates/ref-http-fetch",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-json-validate",
+    "path": "/home/hatch/workspace/organelles/crates/ref-json-validate",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-kv-store",
+    "path": "/home/hatch/workspace/organelles/crates/ref-kv-store",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-ledger-append",
+    "path": "/home/hatch/workspace/organelles/crates/ref-ledger-append",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-model-call",
+    "path": "/home/hatch/workspace/organelles/crates/ref-model-call",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-notify",
+    "path": "/home/hatch/workspace/organelles/crates/ref-notify",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-scrape-extract",
+    "path": "/home/hatch/workspace/organelles/crates/ref-scrape-extract",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-text-transform",
+    "path": "/home/hatch/workspace/organelles/crates/ref-text-transform",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "ref-time-oracle",
+    "path": "/home/hatch/workspace/organelles/crates/ref-time-oracle",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "surface-mcp",
+    "path": "/home/hatch/workspace/organelles/crates/surface-mcp",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "surface-rest",
+    "path": "/home/hatch/workspace/organelles/crates/surface-rest",
+    "recorded_status": "present; tests not re-run this turn"
+  },
+  {
+    "kind": "organelle-crate-library",
+    "name": "surface-unix",
+    "path": "/home/hatch/workspace/organelles/crates/surface-unix",
+    "recorded_status": "present; tests not re-run this turn"
+  }
+]

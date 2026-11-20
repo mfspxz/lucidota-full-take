@@ -1,0 +1,283 @@
+{
+ "doc": "doc-013",
+ "url": "https://arxiv.org/pdf/2506.03989",
+ "original_file": "doc-013.txt",
+ "sha256": "24e5672f670ca8c35ce46e490f012fa558ff98ae8230dd2f7d98d3d1b17263f7",
+ "bytes": 355163,
+ "lines_read": 666,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "DOS RAG",
+   "entity_type": "method",
+   "span": "Abstract"
+  },
+  {
+   "type": "entity",
+   "name": "Vanilla RAG",
+   "entity_type": "method",
+   "span": "2.3"
+  },
+  {
+   "type": "entity",
+   "name": "RAPTOR",
+   "entity_type": "method",
+   "span": "2.2"
+  },
+  {
+   "type": "entity",
+   "name": "ReadAgent",
+   "entity_type": "method",
+   "span": "2.2"
+  },
+  {
+   "type": "entity",
+   "name": "Full-document baseline",
+   "entity_type": "method",
+   "span": "2.3"
+  },
+  {
+   "type": "entity",
+   "name": "GPT-4o",
+   "entity_type": "model",
+   "span": "2"
+  },
+  {
+   "type": "entity",
+   "name": "GPT-4o-mini",
+   "entity_type": "model",
+   "span": "2"
+  },
+  {
+   "type": "entity",
+   "name": "Snowflake Arctic-embed-m 1.5",
+   "entity_type": "model",
+   "span": "A.1"
+  },
+  {
+   "type": "entity",
+   "name": "∞Bench En.MC",
+   "entity_type": "benchmark",
+   "span": "2.1"
+  },
+  {
+   "type": "entity",
+   "name": "QuALITY",
+   "entity_type": "benchmark",
+   "span": "2.1"
+  },
+  {
+   "type": "entity",
+   "name": "NarrativeQA",
+   "entity_type": "benchmark",
+   "span": "2.1"
+  },
+  {
+   "type": "entity",
+   "name": "Alex Laitenberger",
+   "entity_type": "person",
+   "span": "Title"
+  },
+  {
+   "type": "entity",
+   "name": "Christopher D. Manning",
+   "entity_type": "person",
+   "span": "Title"
+  },
+  {
+   "type": "entity",
+   "name": "Nelson F. Liu",
+   "entity_type": "person",
+   "span": "Title"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Question: with long-context LMs processing tens of thousands of tokens, do multi-stage RAG pipelines still beat simpler single-stage approaches? Answer: DOS RAG, a simple retrieve-then-read method preserving original passage order, consistently matches or outperforms ReadAgent and RAPTOR on multiple long-context QA benchmarks."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Recommendation: establish DOS RAG as a simple yet strong baseline for future RAG evaluations, paired with state-of-the-art embedding and language models and benchmarked under matched token budgets, so added complexity must justify itself with clear gains."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "2.1",
+   "text": "Benchmarks: ∞Bench English multiple-choice subset, 229 questions over 58 documents averaging 184K tokens; QuALITY development set, 115 documents and 2,086 questions over 2K-8K token passages; NarrativeQA test set, 355 stories averaging 57K tokens up to 404K with 10,557 questions."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "2.2",
+   "text": "ReadAgent mimics human reading in three LM steps: episode pagination into pages at natural breakpoints, memory gisting compressing each page, and interactive look-up re-reading pages chosen via gists."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "2.2",
+   "text": "RAPTOR recursively organizes text into a tree of hierarchical summaries by partitioning into sentence-level passages, clustering related passages, and LM-summarizing each cluster, retrieving from multiple tree levels at inference."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "2.3",
+   "text": "Vanilla RAG splits documents into passages capped at 100 tokens preserving sentence boundaries, embeds query and passages with Arctic-embed-m 1.5, ranks by cosine similarity, and concatenates top passages in similarity order until the token budget is reached."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "2.3",
+   "text": "DOS RAG differs from Vanilla RAG in exactly one step: retrieved passages are reordered to their original document positions instead of similarity rank, serving original order like the full-document baseline while still filtering irrelevant content."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "3",
+   "text": "∞Bench with GPT-4o: at 30K tokens DOS RAG reaches 93.1 percent, beating Vanilla RAG at 87.8 percent and both multi-stage methods by 2-8 points, while ReadAgent averages 86K tokens yet underperforms DOS RAG at 20K; DOS RAG plateaus beyond 30K."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "3",
+   "text": "QuALITY with GPT-4o: the full-document baseline reaches 91.2 percent and beats all retrieval methods, while DOS RAG is the best retrieval method at budgets up to 8K."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "3",
+   "text": "NarrativeQA with GPT-4o-mini: DOS RAG outperforms multi-stage systems and Vanilla RAG at every token budget from 1.5K to 40K, achieving superior results with only one third of the tokens ReadAgent requires."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "4",
+   "text": "Four factors explain DOS RAG: retrieving original passages rather than generated summaries preserves source fidelity; prioritizing recall over precision within the effective context window; reordering to maintain narrative and argument continuity; and favoring simple over complex pipelines."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "4",
+   "text": "RAPTOR's original superiority used UnifiedQA-3B with a 400-token input, a constrained setting that does not generalize to stronger long-context LMs; with GPT-4o, direct original-passage retrieval is more robust."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "5",
+   "text": "Related work shows conclusions shift with reader capability: a 4K-context Llama2-70B with retrieval matched a 16K full-document model, while GPT-4 at 32K prompted with full documents beat retrieval methods at much higher token cost, and preserving original order improves retrieval prompting."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Limitations",
+   "text": "Limitations: multiple-choice and short-answer reading comprehension over single long documents only, GPT-4o and GPT-4o-mini readers with Arctic-Embed retrieval only, no end-to-end embedding and preprocessing cost measurement, and unclear generalization to open-ended generation, multi-document reasoning, or specialized domains."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "A",
+   "text": "Appendix: Arctic-embed-m 1.5 has 109M parameters, readers are gpt-4o-2024-11-20 and gpt-4o-mini-2024-07-18 with greedy decoding, total compute about 2 billion API tokens plus 12 CPU hours of local retrieval preparation on a MacBook, and ChatGPT assisted coding, debugging, and editing with all technical content authored by the authors."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "C",
+   "text": "Appendix C tables confirm the headline numbers across readers and metrics, including NarrativeQA where DOS RAG at 20-40K budgets leads all methods on F1, BLEU-1, BLEU-4, ROUGE-L, and METEOR, and NarrativeQA results cover 352 of 355 stories after three empty document files were dropped."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DOS RAG",
+    "Vanilla RAG"
+   ],
+   "predicate": "differs-by-reordering-only",
+   "span": "2.3"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DOS RAG",
+    "RAPTOR"
+   ],
+   "predicate": "outperforms",
+   "span": "3"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DOS RAG",
+    "ReadAgent"
+   ],
+   "predicate": "outperforms",
+   "span": "3"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Vanilla RAG",
+    "RAPTOR"
+   ],
+   "predicate": "ablation-of-without-summaries",
+   "span": "4"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "ReadAgent",
+    "RAPTOR"
+   ],
+   "predicate": "alternative-multi-stage-to",
+   "span": "2.2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "GPT-4o",
+    "DOS RAG"
+   ],
+   "predicate": "reader-for",
+   "span": "3"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Snowflake Arctic-embed-m 1.5",
+    "DOS RAG"
+   ],
+   "predicate": "embedding-for",
+   "span": "2.3"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Full-document baseline",
+    "DOS RAG"
+   ],
+   "predicate": "beats-on-QUALITY",
+   "span": "3"
+  }
+ ],
+ "sections_covered": [
+  "Title and authors",
+  "Abstract",
+  "1 Introduction",
+  "2 Experimental Setup",
+  "2.1 Benchmarks",
+  "2.2 Multi-Stage RAG Pipelines",
+  "2.3 Baselines",
+  "3 Results",
+  "4 Analysis",
+  "5 Related Work",
+  "6 Conclusion",
+  "Limitations",
+  "Acknowledgments",
+  "References",
+  "Appendix A Experimental Setup Details",
+  "Appendix B Comparing GPT-4o-mini to GPT-4o",
+  "Appendix C Full Results"
+ ],
+ "note": "Render: pdftotext -layout, doc-013.render.txt, 666 lines read in full; original sha/bytes verified. Two-column PDF layout interleaves columns in the text layer; section claims were read across both columns. Figure and table values are summarized in assertions, not enumerated cell by cell. No internal contradictions found; the RAPTOR-vs-original-paper difference is explained in the text by reader and capacity differences."
+}

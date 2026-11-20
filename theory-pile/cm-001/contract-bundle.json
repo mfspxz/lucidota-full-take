@@ -1,0 +1,14 @@
+{
+  "analogy_mapping_id": "AnalogyMapping:8128c366bc134a85",
+  "graph_claim_id": "SH-AUTH-BEFORE-EFFECT-v1",
+  "capability_contract_id": "contract:capability-verifier:v1",
+  "rejected_counterexample_id": "nc-boundary-spoof",
+  "executable_test_id": "test:cm-demo",
+  "cross_links": [
+    "AnalogyMapping:8128c366bc134a85 -> SH-AUTH-BEFORE-EFFECT-v1",
+    "SH-AUTH-BEFORE-EFFECT-v1 -> contract:capability-verifier:v1",
+    "SH-AUTH-BEFORE-EFFECT-v1 -> nc-boundary-spoof",
+    "SH-AUTH-BEFORE-EFFECT-v1 -> test:cm-demo"
+  ],
+  "complete": true
+}

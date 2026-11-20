@@ -1,0 +1,221 @@
+{
+ "doc": "doc-006",
+ "url": "https://www.aicassindra.com/blogs/algorithms/algo_diskann.html",
+ "original_file": "doc-006.txt",
+ "sha256": "6011d5fb42b7825db4d9ce7032d7f8b2c61f38c1c22b03020c4e11529cf24280",
+ "bytes": 32988,
+ "lines_read": 32,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "DiskANN",
+   "entity_type": "system",
+   "span": "Why architecture matters here"
+  },
+  {
+   "type": "entity",
+   "name": "Vamana graph",
+   "entity_type": "algorithm",
+   "span": "Why architecture matters here"
+  },
+  {
+   "type": "entity",
+   "name": "Product quantization",
+   "entity_type": "method",
+   "span": "Why architecture matters here"
+  },
+  {
+   "type": "entity",
+   "name": "Beam search",
+   "entity_type": "method",
+   "span": "The architecture: every piece explained"
+  },
+  {
+   "type": "entity",
+   "name": "Medoid entry point",
+   "entity_type": "component",
+   "span": "The architecture: every piece explained"
+  },
+  {
+   "type": "entity",
+   "name": "PQ table",
+   "entity_type": "component",
+   "span": "The architecture: every piece explained"
+  },
+  {
+   "type": "entity",
+   "name": "Re-rank",
+   "entity_type": "stage",
+   "span": "The architecture: every piece explained"
+  },
+  {
+   "type": "entity",
+   "name": "Node cache",
+   "entity_type": "component",
+   "span": "The architecture: every piece explained"
+  },
+  {
+   "type": "entity",
+   "name": "Robust-prune rule",
+   "entity_type": "method",
+   "span": "The architecture: every piece explained"
+  },
+  {
+   "type": "entity",
+   "name": "NVMe SSD",
+   "entity_type": "hardware",
+   "span": "Why architecture matters here"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Why architecture matters here",
+   "text": "DiskANN exists to keep most RAM savings while keeping SSD reads per query in single or low double digits so NVMe latency stays in budget; all-RAM costs terabytes per replica, naive disk costs hundreds of random reads per query."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Why architecture matters here",
+   "text": "SSD reads per query are a function of graph diameter and search width, both engineerable at build time; Vamana adds long-range shortcut edges alongside local ones to keep greedy walks short."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Why architecture matters here",
+   "text": "Neighbor expansion needs only relative distance estimates, so product quantization steers the search in RAM at often 32x smaller size than raw vectors; exact distances are paid only for the final candidate set."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Why architecture matters here",
+   "text": "Every tuning lever (beam width, PQ code length, node cache size) is a knob on SSD reads per query or in-memory guidance accuracy; latency and recall are the outputs."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Why architecture matters here",
+   "text": "DiskANN turns a fleet-sized memory bill into a single-node disk bill: RAM grows only with the compressed PQ footprint while SSD capacity, far cheaper per gigabyte, dominates cost."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "The architecture: every piece explained",
+   "text": "The PQ table holds every database vector as sub-vector centroid ids, so approximate query-to-node distance is a few table lookups with no SSD read."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "The architecture: every piece explained",
+   "text": "Vamana out-degree is capped so a neighbor list plus full vector fits in a single disk page, so one read fetches both."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "The architecture: every piece explained",
+   "text": "Re-rank corrects PQ approximation error with exact distances, so recall is not hostage to lossy compression; PQ only needs to get the right candidates into the beam."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "The architecture: every piece explained",
+   "text": "Vamana robust-prune alpha slightly above 1 retains longer diversifying edges that shrink diameter at the cost of a denser graph; cache keeps the entry neighborhood and traversed hubs resident."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "End-to-end flow",
+   "text": "A k=10 query over a billion-vector index on one NVMe machine converges after visiting on the order of a hundred nodes but issues only low tens of SSD reads, each sub-100-microsecond and pipelined."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "End-to-end flow",
+   "text": "The beam over-collects about 40 PQ-closest candidates, then re-ranks with full-precision vectors to return the true top-10."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "End-to-end flow",
+   "text": "Stress cases: sparse-region queries wander, issuing more reads with lower recall, fixed by rebuilding with higher degree or alpha; concurrency spikes exhaust drive IOPS system-wide, fixed by capacity planning, not code."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DiskANN",
+    "Vamana graph"
+   ],
+   "predicate": "searches-over",
+   "span": "The architecture: every piece explained"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DiskANN",
+    "Product quantization"
+   ],
+   "predicate": "steers-with",
+   "span": "Why architecture matters here"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Beam search",
+    "PQ table"
+   ],
+   "predicate": "ranks-with",
+   "span": "The architecture: every piece explained"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Beam search",
+    "Medoid entry point"
+   ],
+   "predicate": "starts-at",
+   "span": "End-to-end flow"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Re-rank",
+    "Beam search"
+   ],
+   "predicate": "corrects",
+   "span": "The architecture: every piece explained"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Vamana graph",
+    "Robust-prune rule"
+   ],
+   "predicate": "built-with",
+   "span": "The architecture: every piece explained"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Node cache",
+    "Vamana graph"
+   ],
+   "predicate": "caches-hot-nodes-of",
+   "span": "The architecture: every piece explained"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DiskANN",
+    "NVMe SSD"
+   ],
+   "predicate": "reads-from",
+   "span": "Why architecture matters here"
+  }
+ ],
+ "sections_covered": [
+  "Why architecture matters here",
+  "The architecture: every piece explained",
+  "End-to-end flow"
+ ],
+ "note": "Render: HTML visible-text extraction (main/article), doc-006.render.txt, 32 long lines read in full; original sha/bytes verified against slice entry. No contradictions found. All sections yielded nodes."
+}

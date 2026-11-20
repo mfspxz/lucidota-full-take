@@ -1,0 +1,1467 @@
+                 This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                        The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                1
+
+
+
+
+                        A Survey on Metamorphic Testing
+                         Sergio Segura, Gordon Fraser, Ana B. Sanchez, and Antonio Ruiz-Cortés
+
+     Abstract—A test oracle determines whether a test execution reveals a fault, often by comparing the observed program output to the
+     expected output. This is not always practical, for example when a program’s input-output relation is complex and difficult to capture
+     formally. Metamorphic testing provides an alternative, where correctness is not determined by checking an individual concrete output,
+     but by applying a transformation to a test input and observing how the program output “morphs” into a different one as a result. Since
+     the introduction of such metamorphic relations in 1998, many contributions on metamorphic testing have been made, and the
+     technique has seen successful applications in a variety of domains, ranging from web services to computer graphics. This article
+     provides a comprehensive survey on metamorphic testing: It summarises the research results and application areas, and analyses
+     common practice in empirical studies of metamorphic testing as well as the main open challenges.
+
+     Index Terms—Metamorphic testing, oracle problem, survey.
+
+                                                                                             F
+
+
+
+1    I NTRODUCTION                                                                                   The introduction of metamorphic testing can be traced
+                                                                                                 back to a technical report by Chen et al. [5] published
+Software testing is an essential but costly activity applied                                     in 1998. However, the use of identity relations to check
+during software development to detect faults in programs.                                        program outputs can be found in earlier articles on test-
+Testing consists of executing a program with test inputs,                                        ing of numerical programs [6], [7] and fault tolerance [8].
+and to detect faults there needs to be some procedure by                                         Since its introduction, the literature on metamorphic test-
+which testers can decide whether the output of the program                                       ing has flourished with numerous techniques, applications
+is correct or not, a so–called test oracle [1]. Often, the test                                  and assessment studies that have not been fully reviewed
+oracle consists of comparing an expected output value with                                       until now. Although some papers present overviews of
+the observed output, but this may not always be feasible. For                                    metamorphic testing, they are usually the result of the
+example, consider programs that produce complex output,                                          authors’ own experience [9], [10], [11], [12], [13], review of
+like complicated numerical simulations, or code generated                                        selected articles [14], [15], [16] or surveys on related testing
+by a compiler — predicting the correct output for a given                                        topics [3]. At the time of writing this article, the only known
+input and then comparing it with the observed output may                                         survey on metamorphic testing is written in Chinese and
+be non-trivial and error-prone. This problem is referred to                                      was published in 20091 [17]. As a result, publications on
+as the oracle problem and it is recognised as one of the                                         metamorphic testing remain scattered in the literature, and
+fundamental challenges of software testing [1], [2], [3], [4].                                   this hinders the analysis of the state of the art and the
+    Metamorphic testing [5] is a technique conceived to alle-                                    identification of new research directions.
+viate the oracle problem. It is based on the idea that often                                         In this article, we present an exhaustive survey on meta-
+it is simpler to reason about relations between outputs of                                       morphic testing, covering 119 papers published between
+a program, than it is to fully understand or formalise its                                       1998 and 2015. To provide researchers and practitioners
+input-output behaviour. The prototypical example is that                                         with an entry point, Section 2 contains an introduction to
+of a program that computes the sine function: What is the                                        metamorphic testing. All papers were carefully reviewed
+exact value of sin(12)? Is an observed output of −0.5365                                         and classified, and the review methodology followed in
+correct? A mathematical property of the sine function states                                     our survey as well as a brief summary and analysis of the
+that sin(x) = sin(π − x), and we can use this to test whether                                    selected papers are detailed in Section 3. We summarise the
+sin(12) = sin(π − 12) without knowing the concrete values                                        state of the art by capturing the main advances on meta-
+of either sine calculation. This is an example of a metamorphic                                  morphic testing in Section 4. Across all surveyed papers, we
+relation: an input transformation that can be used to gener-                                     identified more than 12 different application areas, ranging
+ate new test cases from existing test data, and an output                                        from web services through simulation and modelling to
+relation, that compares the outputs produced by a pair of                                        computer graphics (Section 5). Of particular interest for
+test cases. Metamorphic testing does not only alleviate the                                      researchers is a detailed analysis of experimental studies
+oracle problem, but it can also be highly automated.                                             and evaluation metrics (Section 6). As a result of our survey,
+                                                                                                 a number of research challenges emerge, providing avenues
+                                                                                                 for future research (Section 7); in particular, there are open
+•   S. Segura, Ana. B. Sánchez and A. Ruiz-Cortés are with the Dept. of
+                                                                                                 questions on how to derive effective metamorphic relations,
+    Computer Languages and Systems, Universidad de Sevilla, Spain. E-mail:
+    sergiosegura@us.es                                                                           as well as how to reduce the costs of testing with them.
+
+•   G. Fraser is with the Dept. of Computer Science, the University of
+                                                                                                   1. Note that 86 out of the 119 papers reviewed in our survey were
+    Sheffield, Sheffield, UK.
+                                                                                                 published in 2009 or later.
+
+
+
+
+             Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                 This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                        The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                2
+
+
+
+
+                             (a) Source test case.                                                                               (b) Follow-up test case.
+
+Figure 1. Metamorphic test on the Google search engine checking the relation Count(q) ≥ Count(q + k).
+
+
+2    M ETAMORPHIC TESTING                                                                             may be associated with preconditions that restrict the
+                                                                                                      source test cases to which they can be applied.
+Identity relations are a well-known concept in testing, and                                        2) Generation of source test cases. Generate or select a set of
+have been used even before the introduction of meta-                                                  source test cases for the program under test using any
+morphic relations. For example, Blum et al. [7] checked                                               traditional testing technique (e.g., random testing).
+whether numerical programs satisfy identity relations such                                         3) Execution of metamorphic test cases. Use the metamorphic
+as P (x) = P (x1 ) + P (x2 ) for random values of x1 and                                              relations to generate follow–up test cases, execute
+x2 . In the context of fault tolerance, the technique of data                                         source and follow–up test cases, and check the relations.
+diversity [8] runs the program on re-expressed forms of                                               If the outputs of a source test case and its follow–up test
+the original input; e.g., sin(x) = sin(a) × sin(π/2 − b) +                                            case violate the metamorphic relation, the metamorphic
+sin(π/2 − a) × sin(b) where a + b = x. The concept of meta-                                           test case is said to have failed, indicating that the
+morphic testing, introduced by Chen [5] in 1998, generalises                                          program under test contains a bug.
+these ideas from identity relations to any type of relation,
+                                                                                                     As an illustrative example, consider a program that
+such as equalities, inequalities, periodicity properties, con-
+                                                                                                 computes the shortest path between a source vertex s and
+vergence constraints, subsumption relationships and many
+                                                                                                 destination vertex d in a graph G, SP (G, s, d). A meta-
+others. In general, a metamorphic relation for a function f
+                                                                                                 morphic relation of the program is that if the source and
+is expressed as a relation among a series of function inputs
+                                                                                                 destination vertices are swapped, the length of the shortest
+x1 , x2 , . . . , xn (with n > 1), and their corresponding output
+                                                                                                 path should be equal: |SP (G, s, d)| = |SP (G, d, s)|. Sup-
+values f (x1 ), f (x2 ), . . . , f (xn ) [18]. For instance, for the sine
+                                                                                                 pose that a source test case (G, a, b) is selected according
+example from the introduction the relation between x1 and
+                                                                                                 to some testing method (e.g., randomly). Based on the
+x2 would be π − x1 = x2 , and the relation between f (x1 )
+                                                                                                 metamorphic relation, we can now easily generate a new
+and f (x2 ) would be equality, i.e.:
+                                                                                                 follow–up test case by swapping the source and destination
+R = {(x1 , x2 , sin x1 , sin x2 ) | π−x1 = x2 → sin x1 = sin x2 }                                vertices (G, b, a). After executing the program with both
+                                                                                                 test cases, their outputs can be checked against the relation
+This resembles the traditional concept of program invari-                                        to confirm whether it is satisfied or not, i.e., whether the
+ants, which are properties (for example expressed as assert                                      outputs are equal. If the metamorphic relation is violated, it
+statements) that hold at certain points in programs [19].                                        can be concluded that the metamorphic test has failed and
+However, the key difference is that an invariant has to                                          the program is faulty.
+hold for every possible program execution, whereas a meta-                                           As a further example, consider testing an online search
+morphic relation is a relation between different executions.                                     engine such as Google or Yahoo [20]. Let Count(q) be the
+A relation between two executions implicitly defines how,                                        number of results returned for a search query q . Intuitively,
+given an existing source test case (x1 ), one has to transform                                   the number of returned results for q should be greater or
+this into a follow-up test case (x2 ), such that an abstract                                     equal than that obtained when refining the search with
+relation R (e.g., sin x1 = sin x2 ) can be checked on the                                        another keyword k . This can be expressed as the following
+inputs represented by x1 and x2 , as well as the outputs                                         metamorphic relation: Count(q) ≥ Count(q + k), where +
+produced by executing x1 and x2 . The term metamorphic                                           denotes the concatenation of two keywords. Fig. 1 illustrates
+relation presumably refers to this “metamorphosis” of test                                       the application of this metamorphic relation on Google.
+inputs and outputs. If the relation R does not hold on a pair                                    Consider a source test case consisting in a search for the
+of source and follow–up test cases x1 and x2 , then a fault has                                  keyword “metamorphic”, resulting in “About” 4.2M results.
+been detected. In this article, we use the term metamorphic                                      Suppose that a follow–up test case is constructed by search-
+test case to refer to a pair of a source test case and its follow–                               ing for the keywords “metamorphic testing”: This leads to
+up test case.                                                                                    8,380 results which is less than the result for “metamorphic”,
+    The basic process for the application of metamorphic                                         and thus satisfies the relation. If more results were found,
+testing can be summarised as follows:                                                            then that would violate the metamorphic relation, revealing
+  1) Construction of metamorphic relations. Identify necessary                                   a bug in the system.
+      properties of the program under test and represent                                             If source test cases are generated automatically, then
+      them as metamorphic relations among multiple test                                          metamorphic testing enables full test automation, i.e., in-
+      case inputs and their expected outputs, together with                                      put generation and output checking. In the sine example
+      some method to generate a follow–up test case based                                        presented in Section 1, for instance, metamorphic testing
+      on a source test case. Note that metamorphic relations                                     could be used together with random testing to automatically
+
+
+
+             Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                       The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                            3
+
+generate random source test cases (x) and their respective                                                                         Table 1
+follow–up test cases (π − x), until a pair is found that                                                         Search engines and number of primary studies
+violates the metamorphic relation, or a maximum time out                                          Search engine                                                           Primary studies
+is reached. Similarly, in the search engine example, meta-
+                                                                                                  ACM digital library                                                           15
+morphic testing could also be used together with a random                                         Elsevier ScienceDirect                                                         6
+word generator to automatically construct source test cases                                       IEEEXplore digital library                                                    65
+(e.g., “algorithm”) and their respective follow–up test cases                                     Springer online library                                                       13
+                                                                                                  Wiley InterScience                                                             4
+(e.g., “algorithm colour”) until a pair that reveals a bug is                                     Google Scholar (+5 citations)                                                 16
+found, if any such pairs exists.
+                                                                                                  Total                                                                        119
+
+
+3     R EVIEW METHOD
+                                                                                                3.3      Source material and search strategy
+To perform a survey on metamorphic testing we fol-                                              The search for relevant papers was carried out in the on-
+lowed a systematic and structured method inspired by the                                        line repositories of the main technical publishers, including
+guidelines of Kitchenham [21] and Webster et al. [22]. A                                        ACM, Elsevier, IEEE, Springer and Wiley. We collected
+similar approach was followed by some of the authors in                                         computer science papers published between January 1st
+the context of software product lines [23]. To report the                                       1998 (when Chen’s report was published) and November
+results, we also took inspiration from recent surveys on                                        30th 2015 which have either “metamorphic test”, “meta-
+related topics such as the oracle problem [3], search–based                                     morphic testing”, “metamorphic relation” or “metamorphic
+testing [24], automated test case generation [2] and mutation                                   relations” in their title, abstract or keywords. We refer the
+analysis [25]. Below, we detail the main data regarding the                                     reader to the technical report [26] which contains all data
+review process and its results.                                                                 forms and query details. After a quick review of the res-
+                                                                                                ults, we noticed that some articles on metamorphic testing
+                                                                                                with many citations were not among the candidate papers,
+3.1    Research questions
+                                                                                                including the technical report of Chen et al. [5] where the
+The aim of this survey is to answer the following research                                      technique was introduced. To include those papers, we
+questions on metamorphic testing:                                                               performed the search in the Google Scholar database, and
+    • RQ1: What improvements to the technique have been made?
+                                                                                                additionally selected all papers with 5 or more citations
+    • RQ2: What are its known application domains?
+                                                                                                published outside our target publication sources2 . These
+    • RQ3: How are experimental evaluations performed?
+                                                                                                were merged with our previous results, resulting in a final
+    • RQ4: What are the future research challenges?
+                                                                                                set of 362 candidate papers.
+                                                                                                    Next, we examined the abstracts of the papers identified
+    We propose RQ1 to obtain an in–depth view on meta-                                          in the previous step and filtered them according to our
+morphic testing outlining the state of the art in terms                                         inclusion and exclusion criteria, checking the content of
+of the main advances in the application of the technique                                        the papers when unsure. This step was performed by two
+since its original introduction. RQ2 is proposed to give                                        different authors who agreed on the results. The set of
+an insight into the scope of metamorphic testing and its                                        candidate papers was filtered to 116 publications within the
+applicability to different domains including its integration                                    scope of our survey. Then, we contacted the corresponding
+with other testing techniques. We also want to know how                                         authors of the 116 selected papers and asked them to inform
+different approaches of performing metamorphic testing are                                      us about any missing papers within the scope of our search.
+evaluated including the subject programs used, types of                                         Based on the feedback received, we included 3 new papers
+detected faults, evaluation metrics, and empirical studies                                      meeting our search criteria, except for the inclusion of the
+involving humans. Finally, based on the answer to the pre-                                      search terms in their title, abstract or keywords. As a result,
+vious questions, we expect to identify unresolved problems                                      the search was finally narrowed to 119 publications that
+and research opportunities in response to RQ4.                                                  were in the scope of this survey. These papers are referred
+                                                                                                to as the primary studies [21]. Table 1 presents the number of
+                                                                                                primary studies retrieved from each source.
+3.2    Inclusion and exclusion criteria
+                                                                                                    It is possible that our search has failed to find all papers
+We scrutinised the existing literature, looking for papers                                      since we focused on a subset of reputed publishers. How-
+addressing any topic related to metamorphic testing, includ-                                    ever, we remain confident that the overall trends we report
+ing methods, tools or guidelines for the application of the                                     are accurate and provide a fair picture of the state of the art
+technique, applications to specific testing problems, empir-                                    on metamorphic testing.
+ical evaluations, and surveys. Articles of the same authors
+but with very similar content were intentionally classified
+and evaluated as separate contributions for a more rigorous                                     3.4      Data collection
+analysis. Later, in the presentation of results, we grouped                                     All 119 primary studies were carefully analysed to answer
+those articles with no major differences. We excluded PhD                                       our research questions. For each study, we extracted the
+theses as well as those papers not related to the computer                                      following information: full reference, brief summary, type of
+sciences field, not written in English, or not accessible on the
+Web.                                                                                               2. The search was performed on December 30th, 2015.
+
+
+
+
+            Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                       The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                        4
+
+
+
+
+                  (a) Number of publications per year.                                                          (b) Cumulative number of publications per year.
+
+Figure 2. Metamorphic testing papers published between January 1st 1998 and November 30th 2015.
+
+
+contribution (e.g., case study), application domains, integra-                                                                       Table 2
+tion with other testing techniques, number of metamorphic                                                           Top 10 co-authors on metamorphic testing
+relations proposed, evaluation details, lessons learned and                                           Author               Institution                                         Papers
+suggested challenges. To facilitate the process, we filled in a
+                                                                                                      T. Y. Chen           Swinburne University of Technology                    44
+data extraction form for each primary study. All data forms                                           T. H. Tse            The University of Hong Kong                           20
+were collected and published in a technical report [26].                                              F.-C. Kuo            Swinburne University of Technology                    17
+    Primary studies were read at least twice by two different                                         Z. Q. Zhou           University of Wollongong                              14
+                                                                                                      W. K. Chan           City University of Hong Kong                          11
+authors to reduce misunderstandings or missing informa-                                               H. Liu               RMIT University                                        9
+tion. As a sanity check, we contacted the corresponding                                               C. Murphy            Columbia University                                    9
+author of each primary study and sent them the technical                                              G. Kaiser            Columbia University                                    8
+                                                                                                      X. Xie               Swinburne University of Technology                     7
+report to confirm that the information collected from their                                           B. Xu                Nanjing University                                     7
+papers was correct. Some minor changes were proposed
+and corrected. We also asked them to inform us about any
+missing paper within the scope of our search as described                                                                            Table 3
+                                                                                                                     Geographical distribution of publications
+in the previous section.
+                                                                                                      Country                                                                  Papers
+                                                                                                      Australia                                                                  36
+3.5     Summary of results                                                                            China                                                                      25
+                                                                                                      United States                                                              17
+                                                                                                      Hong Kong                                                                  12
+The following sections summarise the primary studies in                                               Germany                                                                     8
+terms of publication trends, authors, venues, and research                                            Spain                                                                       7
+topics on metamorphic testing.                                                                        India                                                                       5
+                                                                                                      United Kingdom                                                              3
+                                                                                                      Switzerland                                                                 3
+                                                                                                      Malaysia                                                                    2
+3.5.1    Publication trends                                                                           France                                                                      1
+Fig. 2a illustrates the number of publications on meta-
+morphic testing published between January 1st 1998 and
+November 30th 2015. The graph shows a constant flow of                                          3.5.3 Geographical distribution of publications
+papers on the topic since 2001, in particular from 2010 on-                                     We related the geographical origin of each primary study
+wards. The cumulative number of publications is illustrated                                     to the affiliation country of its first co–author. Interestingly,
+in Fig. 2b. We found a close fit to a quadratic function with                                   we found that all 119 primary studies originated from only
+a high determination coefficient (R2 = 0.997), indicating a                                     11 different countries with Australia and China ahead, as
+strong polynomial growth, a sign of continued health and                                        presented in Table 3. By continents, 37% of the papers
+interest in the subject. If the trend continues, there will be                                  originated from Asia, 30% from Oceania, 19% from Europe
+more than 170 metamorphic testing papers by 2018, two                                           and 14% from America. This suggests that the metamorphic
+decades after the introduction of the technique.                                                testing community is formed by a modest number of coun-
+                                                                                                tries but fairly distributed around the world.
+3.5.2    Researchers and organisations                                                          3.5.4 Publication venues
+We identified 183 distinct co-authors from 74 different or-                                     The 119 primary studies under review were published in
+ganisations in the 119 primary studies under review. Table 2                                    72 distinct venues. This means that the metamorphic testing
+presents the top authors on metamorphic testing and their                                       literature is very dispersed, probably due to its applicability
+most recent affiliation. Unsurprisingly, Prof. T. Y. Chen, with                                 to multiple testing domains. Regarding the type of venue,
+44 papers, is the most prolific author on the topic.                                            most papers were presented at conferences and symposia
+
+
+
+            Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                   This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                          The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                  5
+
+
+
+
+                           (a) Type of contribution.                                                                                    (b) Research topic.
+
+Figure 3. Classification of primary studies by publication type and research topic.
+
+
+                                 Table 4                                                           metamorphic relations. Then, approaches are classified ac-
+                    Top venues on metamorphic testing.                                             cording to the step they contribute to in the metamorphic
+    Venue                                                                         Papers           testing process presented in Section 2, namely, construction
+                                                                                                   of metamorphic relations, generation of source test cases,
+    Int Conference on Quality Software                                                9
+    Int Computer Software & Applications Conference                                   8            and execution of metamorphic test cases.
+    Int Workshop on Automation of Software Test                                       4
+    Int Conference on Software Engineering                                            4
+    IEEE Transactions on Software Engineering                                         4
+    Software Testing, Verification and Reliability                                    4            4.1      Properties of good metamorphic relations
+    Int Conf on Software Testing, Verification and Validation                         3
+    Information and Software Technology                                               3            The effectiveness of metamorphic testing is highly
+                                                                                                   dependent on the specific metamorphic relations that
+                                                                                                   are used, and designing effective metamorphic relations is
+(58%), followed by journals (23%), workshops (16%) and                                             thus a critical step when applying metamorphic testing.
+technical reports (3%). Table 4 lists the venues where at least                                    For most problems, a variety of metamorphic relations
+three metamorphic testing papers have been presented.                                              with different fault–detection capability can be identified
+                                                                                                   [9], [16], [18], [27], [28], [29], [30], [31], [32], [33], [34],
+3.5.5 Types of contributions and research topics                                                   [35]. Therefore, it is advisable to use a variety of diverse
+Fig. 3a classifies the primary studies according to the type of                                    metamorphic relations to effectively test a given program.
+contribution. We found that half of the papers present case                                        Several authors even suggest using as many metamorphic
+studies (50%), followed by new techniques and methodo-                                             relations as possible during testing [28], [29], [36], [37].
+logies (31%), and assessments and empirical studies (10%).                                         However, because defining metamorphic relations can be
+We also found a miscellany of papers (7%) including related                                        difficult, it is important to know how to select the most
+surveys, tutorial synopsis, and guidelines. Only two of the                                        effective ones. In this section, we review papers studying
+papers (2%) presented a tool as their main contribution.                                           the properties that make metamorphic relations good at
+    A similar classification based on the main research topic                                      detecting faults.
+is presented in Fig. 3b. Interestingly, we found that 49%
+of the papers report applications of metamorphic testing                                           Defining good metamorphic relations requires knowledge
+to different problem domains. The rest of papers address                                           of the problem domain. Chen et al. [27] compared the
+the construction of metamorphic relations (19%), integration                                       effectiveness of metamorphic relations solely based on the
+with other testing techniques (10%), assessment of meta-                                           theoretical knowledge of the problem (black–box) versus
+morphic testing (6%), execution of metamorphic test cases                                          those derived from the program structure (white–box)
+(5%) and generation of source test cases (4%). Finally, a few                                      using two case studies. They concluded that theoretical
+papers (7%) present brief overviews on the technique, its                                          knowledge of the problem domain is not adequate for
+applications and research directions.                                                              distinguishing good metamorphic relations. Instead, good
+                                                                                                   metamorphic relations should be preferably selected with
+                                                                                                   regard to the algorithm under test following a white–box
+4      S TATE OF THE ART IN METAMORPHIC TESTING                                                    approach. However, this was later disputed by Mayer
+In this section, we address RQ1 by summarising the main                                            and Guderlei [38], who studied six subject programs
+contributions to metamorphic testing in the literature. First,                                     for matrix determinant computation with seeded faults.
+we review the papers studying the properties of effective                                          They concluded that metamorphic relations in the form
+
+
+
+               Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                 This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                        The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                6
+
+of equalities or linear equations3 as well as those close to                                     natural language, which makes them easily misunderstood,
+the implementation strategy have limited effectiveness.                                          ambiguous and hard to reuse. The authors suggested that
+Conversely, they reported that good metamorphic relations                                        good metamorphic relations should be formally described
+are usually strongly inspired by the semantics of the                                            and proposed a formal model for the rigorous description
+program under test. Other studies have also emphasised                                           of metamorphic relations using predicate logic, inspired by
+the knowledge of the problem domain as a requirement for                                         the work of Chan et al. [52]. In particular, they proposed
+the application of metamorphic testing [30], [39], [40].                                         representing a metamorphic relation as a 3–tuple composed
+                                                                                                 of i) relation between the inputs of source and follow–up
+Metamorphic relations should make execution of the                                               test cases, ii) relation between the outputs of source and
+follow–up test case as different as possible from the                                            follow-up test cases, and iii) program function.
+source test case. Chen et al. [27] reported that good
+metamorphic relations are those that can make the
+                                                                                                 4.2      Construction of metamorphic relations
+execution of the source–test case as different as possible to
+its follow–up test case. They defined the “difference among                                      Constructing metamorphic relations is typically a manual
+executions” as any aspects of program runs (e.g., paths                                          task that demands thorough knowledge of the program
+traversed). This observation has been confirmed by several                                       under test. In this section, we review proposed alternative
+later studies [9], [41], [42], [43], [44], [45]. In particular,                                  ways to create metamorphic relations, either by combining
+Asrafi et al. [46] hypothesised that the higher the combined                                     existing relations, or by generating them automatically.
+code coverage of the source and follow-up test cases, the                                            Liu et al. [54] proposed a method named Composition of
+more different are the executions, and the more effective                                        Metamorphic Relations (CMR) to construct new metamorphic
+is the metamorphic relation. Their study on two subject                                          relations by combining several existing relations. A similar
+programs showed a strong correlation between coverage                                            idea had been superficially explored previously by Dong
+and fault–detection effectiveness in one of the two. In a                                        et al. [55]. The rationale behind this method is that the
+similar study, Cao et al. [47] assessed the relation between                                     resulting relations should embed all properties of the ori-
+fault–detection effectiveness of metamorphic relations                                           ginal metamorphic relations, and thus they should provide
+and test case dissimilarity. An extensive experiment with                                        similar effectiveness with a fewer number of metamorphic
+83 faulty programs and 7 distance metrics between the                                            relations and test executions. Intuitively, Liu et al. defined
+execution profiles of source and follow–up test cases                                            two metamorphic relations as “compositable” if the follow–
+revealed a strong and statistically significant correlation                                      up test cases of one of the relations can always be used as
+between the fault–detection capability of metamorphic                                            source test case of the other. The composition is sensitive to
+relations and the distance among test cases, in particular                                       the order of metamorphic relations and generalisable to any
+when using branch coverage Manhattan distance [48].                                              number of them. Determining whether two metamorphic re-
+                                                                                                 lations are composable is a manual task. The results of a case
+Metamorphic relations derived from specific parts of                                             study with a bioinformatics program processing an input
+the system are more effective than those targeting                                               matrix show that the composition of a set of metamorphic
+the whole system. Several authors have explored the                                              relations usually produces a composite relation with higher
+applicability of metamorphic testing for integration testing                                     (or at least similar) fault–detection effectiveness than the ori-
+with some helpful conclusions for the construction of                                            ginal metamorphic relations, provided that all component
+good metamorphic relations. Just and Schweiggert [49],                                           relations have similar “tightness”. The tightness of a relation
+[50] assessed the applicability of metamorphic testing for                                       determines how hard it is to satisfy it by mere chance — the
+system and integration testing in the context of an image                                        tighter a relation is, the more difficult it is to satisfy it with
+encoder. Among other results, they concluded that the                                            some random outputs; e.g., sin(x) = sin(π − x) is tighter
+metamorphic relations derived from the components of                                             than sin(x) 6= sin(π − x/2). They also concluded that the
+a system are usually better at detecting faults than those                                       CMR method delivers higher cost–effectiveness than classic
+metamorphic relations derived from the whole system.                                             metamorphic testing since it involves fewer test executions.
+This finding was later confirmed by Xie et al. [51], who                                             Kanewala and Bieman [56], [57] proposed a method that
+reported that metamorphic relations targeting specific parts                                     determines, given a predefined set of relations that they
+of the program under test are easier to construct, more                                          believe to hold for many numerical programs, which of
+constrained, and therefore more effective in detecting faults                                    these are exhibited by a given numerical program. Their
+than metamorphic relations at the system level.                                                  method works by extracting a function’s control flow graph
+                                                                                                 and building a predictive model using machine learning
+Metamorphic relations should be formally described.                                              techniques; i.e., it is a white-box method that requires static
+Chan et al. [52] formally described metamorphic relations                                        access to the source code. The approach was evaluated
+and metamorphic testing for a precise definition of the                                          by constructing a prediction model using a code corpus
+technique. Their formalisation was reused by several au-                                         of 48 mathematical functions with numerical inputs and
+thors [29], [36] and later revised by Chan and Tse [12].                                         outputs. The model was designed to predict three specific
+Hui and Huang [53] pointed out that most metamorphic                                             types of metamorphic relations: permutative, additive and
+relations in the literature are informally described using                                       inclusive [58]. In addition, they checked the fault–detection
+                                                                                                 effectiveness of the predictive metamorphic relations using
+  3. The authors literally refer to “equations with linear combinations                          seeded faults. The results revealed that 66% of the faults (655
+on each side (with at least two terms on one of the sides)”                                      out of 988) were detected by the predicted metamorphic
+
+
+
+             Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+               This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                      The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                              7
+
+relations. In later work [59], the authors extended their                                      two sample programs. As a result, KABU found more likely
+method using graph kernels, which provide various ways                                         metamorphic relations than a group of 23 students trained
+of measuring similarity among graphs. The intuition be-                                        in the task. Authors also proposed a method, Metamorphic
+hind their approach was that functions that have similar                                       Differential Testing (MDT), built upon KABU, to compare
+control flow and data dependency graphs may have similar                                       the metamorphic relations between different versions of the
+metamorphic relations. Empirical results on the prediction                                     same program reporting the differences as potential bugs.
+of six different types of metamorphic relations on a corpus                                    Experimental results on different versions of two classifica-
+of 100 numerical programs revealed that graph kernels lead                                     tion algorithms showed that MDT successfully detected the
+to higher prediction accuracy.                                                                 changes reported in the logs of the Weka library.
+    Zhang et al. [60] proposed a search–based approach for                                         Chen et al. [65] presented a specification–based meth-
+the inference of polynomial metamorphic relations. More                                        odology and associated tool called METRIC for the identi-
+specifically, the algorithm searches for metamorphic rela-                                     fication of metamorphic relations based on the category–
+tions in the form of linear or quadratic equations (e.g.,                                      choice framework [66]. In this framework, the program
+cos(2x) = 2cos2 (x) − 1). Relations are inferred by running                                    specification is used to partition the input domain in terms
+the program under test repeatedly, searching for relations                                     of categories, choices and complete test frames. Roughly
+among the inputs and outputs. It is therefore a black–box                                      speaking, a complete test frame is an abstract test case de-
+approach which requires no access to the source code. Since                                    fining possible combinations of inputs, e.g., {type of vehicle,
+running the program with all the possible input values is                                      weekday, parking hours}. Given a set of complete test frames,
+rarely possible, the relations identified are strictly referred                                METRIC guides testers on the identification of metamorphic
+to as likely metamorphic relations, until they are confirmed                                   relations and related source and follow-up test cases. The
+by a domain expert. Their work was evaluated inferring                                         results of an empirical study with 19 participants suggest
+hundreds of likely metamorphic relations for 189 functions                                     that METRIC is effective and efficient at identifying meta-
+of 4 commercial and open source mathematical libraries. The                                    morphic relations.
+results showed that the generated metamorphic relations
+are effective in detecting mutants. Notice that in contrast to
+                                                                                               4.3      Generation of source test cases
+the work of Kanewala and Bieman [56], [57], this approach
+does not predict whether the program exhibits a previously                                     As mentioned in Section 6.2, most contributions on meta-
+defined metamorphic relation, but rather infers the meta-                                      morphic testing use either random test data or existing test
+morphic relation from scratch.                                                                 suites for the creation of source test cases. In this section,
+    Carzinaga et al. [61] proposed to generate oracles by                                      we review the papers proposing alternative methods for the
+exploiting the redundancy contained in programs. Given a                                       generation of source test cases.
+source test case, they generate a test with the same code in                                       Gotlieb and Botella [67] presented a framework named
+which some operations are replaced with redundant ones.                                        Automated Metamorphic Testing (AMT) to automatically gen-
+For instance, in the AbstractMultimap<K,V> class of                                            erate test data for metamorphic relations. Given the source
+the Google Guava library4 , the methods put(k,v) and                                           code of a program written in a subset of C and a meta-
+putAll(k,c) are equivalent when c is a collection con-                                         morphic relation, AMT tries to find test cases that violate the
+taining a single element v. If the outputs of both test cases                                  relation. The underlying method is based on the translation
+are not equal, the code must contain a bug. The author                                         of the code into an equivalent constraint logic program over
+presented an implementation of their approach using as-                                        finite domains. The solving process is executed until a solu-
+pects. The identification of redundant methods is a manual                                     tion is found or a timeout is reached. The supported types
+task. Although the core of their contribution was not related                                  of metamorphic relations are limited to numeric expressions
+to metamorphic testing, their approach can be considered                                       over integers. The framework was evaluated using three
+a specific application of the technique. In a related article,                                 laboratory programs with seeded faults.
+Goffi et al. [62], [63] presented a search–based algorithm                                         Chen et al. [28] compared the effectiveness of “special
+for the automated synthesis of likely–equivalent method se-                                    values” and random testing as source test cases for meta-
+quences in object–oriented programs. The authors suggest                                       morphic testing. Special values are test inputs for which the
+that such likely–equivalent sequences could be used as                                         expected output is well known (e.g., sin(π/2) = 1). Since
+metamorphic relations during testing. The approach was                                         test cases with special values must be manually constructed
+evaluated using 47 methods of 7 classes taken from the Stack                                   we consider them as manual testing. The authors found
+Java Standard Library and the Graphstream library. The                                         that manual and metamorphic testing are complementary
+algorithm automatically synthesised 87% (123 out of 141)                                       techniques, but they also note that random testing has the
+of the equivalent method sequences manually identified.                                        advantage of being able to provide much larger test data
+    Su et al. [64] presented an approach named KABU for                                        sets. In a closely related study, Wu et al. [68] concluded
+the dynamic inference of likely metamorphic relations in-                                      that random source test cases result in more effective meta-
+spired by previous work on the inference of program invari-                                    morphic test cases than those derived from manual test
+ants [19]. The inference process is constrained by searching                                   cases (special values). Segura et al. [69] compared the ef-
+for a set of predefined metamorphic relations [58]. A Java                                     fectiveness of random testing and a manually designed test
+tool implementing the approach was presented and eval-                                         suite as the source test cases for metamorphic testing, and
+uated on the inference of likely metamorphic relations in                                      their results also showed that random source test cases are
+                                                                                               more effective at detecting faults than manually designed
+ 4. https://github.com/google/guava                                                            source test cases in all the subject programs. Even though
+
+
+
+           Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+               This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                      The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                              8
+
+this suggests that random testing is more effective, there are                                 a metamorphic testing approach for the detection of faults
+also indications that combining random testing with manual                                     in variability analysis tools. Their method is based on the
+tests may be even better: Chen et al [28] concluded that                                       iterative application of a small set of metamorphic rela-
+random testing is an efficient mechanism to augment the                                        tions. Each relation relates two input variability models and
+number of source test cases; Segura et al. [69] observed that                                  their corresponding set of configurations, (i.e., output). In
+combining manual tests with random tests leads to faster                                       practice, the process can generate an unlimited number of
+fault detection compared to using random tests only.                                           random test cases of any size. In certain domains, it was
+    Batra and Sengupta [41] presented a genetic algorithm                                      necessary to apply the metamorphic relations in a certain
+for the selection of source test cases maximising the paths                                    order. Their approach was proven effective in detecting 19
+traversed in the program under test. The goal is to generate                                   real bugs in 7 different tools.
+a small but highly effective set of source test cases. Their                                        Guderlei and Mayer [74] proposed Statistical Meta-
+algorithm was evaluated by generating source test cases                                        morphic Testing (SMT) for the application of metamorphic
+for several metamorphic relations in a small C program,                                        testing to non–deterministic programs. SMT does not con-
+which determines the type of a triangle, where 4 mutants                                       sider a single execution, but is based on studying the
+were generated and killed. In related work, Chen et al. [42]                                   statistical properties of multiple invocations to the program
+addressed the same problem from a black–box perspect-                                          under test. The method works by generating two or more
+ive. They proposed partitioning the input domain of the                                        sequences of outputs by executing source and follow–up test
+program under test into equivalence classes, in which the                                      cases. Then, the sequences of outputs are compared accord-
+program is expected to process the inputs in a similar way.                                    ing to their statistical properties using statistical hypothesis
+Then, they proposed an algorithm to select test cases that                                     tests. The applicability of the approach was illustrated with
+cover those equivalence classes. Evaluation on the triangle                                    a single metamorphic relation on a subject program with
+program suggests that their algorithm can generate a small                                     seeded faults. In later work, Murphy et al. [75], [76] success-
+set of test cases with high detection rate.                                                    fully applied SMT to the detection of faults in a health care
+    Dong and Zhang [44] presented a method for the con-                                        simulation program with non–deterministic time events.
+struction of metamorphic relations and their corresponding                                          Murphy et al. [77], [78] presented an extension of the
+source test cases using symbolic execution. The method first                                   Java Modelling Language (JML) [79] for the specification
+analyses the source code of the program to determine the                                       and runtime checking of metamorphic relations. Their ap-
+symbolic inputs that cause the execution of each path. Then,                                   proach extends the JML syntax to enable the specification
+the symbolic inputs are manually inspected and used to                                         of metamorphic properties, which are included in the Java
+guide the construction of metamorphic relations that can                                       source code as annotations. The extension was designed so
+exercise all the paths of the program. Finally, source test                                    it could express the typical metamorphic relations observed
+cases are generated by replacing the symbolic inputs by real                                   by the authors in the domain of machine learning [80].
+values. As in previous work, the approach was evaluated                                        Additionally, they presented a tool, named Corduroy, that
+using a small C program with seeded faults.                                                    pre–processes the specification of metamorphic relations
+                                                                                               and generates test code that can be executed using JML
+                                                                                               runtime assertion checking, ensuring that the relations hold
+4.4   Execution of metamorphic test cases                                                      during program execution. For the evaluation, they spe-
+The execution of a metamorphic test case is typically per-                                     cified 25 metamorphic relations on several machine learning
+formed in two steps. First, a follow–up test case is generated                                 applications uncovering a few defects.
+by applying a transformation to the inputs of a source test                                         Murphy et al. [81] presented a framework named Ams-
+case. Second, source and follow–up test cases are executed,                                    terdam for the automated application of metamorphic test-
+checking whether their outputs violate the metamorphic                                         ing. The tool takes as inputs the program under test and a
+relation. In this section, we present those articles that either                               set of metamorphic relations, defined in an XML file. Then,
+propose a different approach for the execution of meta-                                        Amsterdam automatically runs the program, applies the
+morphic test cases, or to automate part of the process.                                        metamorphic relations and checks the results. The authors
+    Several papers have contributed to the execution and                                       argue that in certain cases slight variations in the outputs
+assessment of metamorphic test cases. Wu [70] presented                                        are not actually indicative of errors, e.g., floating point
+a method named Iterative Metamorphic Testing (IMT) to                                          calculations. To address this issue, the authors propose the
+systematically exploit more information from metamorphic                                       concept of heuristic test oracles, by defining a function that
+tests, by applying metamorphic relations iteratively. In                                       determines whether the outputs are “close enough” to be
+IMT, a sequence of metamorphic relations are applied in                                        considered equals. This idea was also used in a later empir-
+a chain style, by reusing the follow–up test case of each                                      ical study [75] comparing the effectiveness of three different
+metamorphic relation as the source test case of the next                                       techniques to test programs without oracles: “niche oracle”
+metamorphic relation. A case study was presented with a                                        (i.e. inputs with known expected outputs), metamorphic
+program for sparse matrix multiplication and more than                                         testing and assertion checking. The study revealed that
+1300 mutants. The results revealed that IMT detects more                                       metamorphic testing outperforms the other techniques, also
+faults than classic metamorphic testing and special value                                      when testing non–deterministic programs.
+testing. Dong et al. [71] presented an algorithm integrat-                                          Ding et al. [43] proposed a method named Self-Checked
+ing IMT and program path analysis. The algorithm runs                                          Metamorphic Testing (SCMT) combining metamorphic testing
+metamorphic tests iteratively until a certain path coverage                                    and structural testing. SCMT checks the code coverage of
+criterion is satisfied. Segura et al. [69], [72], [73] presented                               source and follow-up test cases during test execution to
+
+
+
+           Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+               This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                      The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                              9
+
+evaluate the quality of metamorphic relations. It is assumed
+that the higher the coverage, the more effective the meta-
+morphic relation. The test coverage data obtained may be
+used to refine test cases by creating, replacing or updating
+metamorphic relations and their test data. It is also sugges-
+ted that unexpected coverage outcomes could help detect
+false–positive results, which they define as a metamorphic
+relation that holds despite the program being faulty. The
+approach was evaluated using a cellular image processing
+program with one seeded bug.
+     Zhu [82] presented JFuzz, a Java unit testing tool us-
+ing metamorphic testing. In JFuzz, tests are specified in
+three parts, namely i) source test case inputs (x), ii) pos-
+sible transformations on the test inputs (y = π − x), and
+iii) metamorphic relations implemented as code assertions
+(sin(x) = sin(π − x)). Once these elements are defined, the
+tool automatically generates follow-up test cases by apply-
+ing the transformations to the source test inputs, it executes
+source and follow-up test cases, and checks whether the
+metamorphic relations are violated.                                                            Figure 4. Metamorphic testing application domains
+
+
+
+5     T HE APPLICATION OF METAMORPHIC TESTING
+In this section, we answer RQ2 by investigating the scope                                      to encapsulate the services under test, execute source and
+of metamorphic testing and its applications. In particular,                                    follow–up test cases and check their results. Similarly, Sun
+we review applications of metamorphic testing to specific                                      et al. [34], [85] proposed to manually derive metamorphic
+problem domains, and summarise approaches that use                                             relations from the WSDL description of web services. Their
+metamorphic testing to enhance other testing techniques.                                       technique automatically generates random source test cases
+                                                                                               from the WSDL specification and applies the metamorphic
+                                                                                               relations. They presented a tool to partially automate the
+5.1   Application domains                                                                      process, and evaluated it with three subject web services and
+In this section, we review those papers where the main                                         mutation analysis. In a related project, Castro–Cabrera and
+contribution is a case study on the application of meta-                                       Medina–Bulo [86], [87] presented a metamorphic testing–
+morphic testing to specific testing problems (58 out of 119).                                  based approach for web service compositions using the
+Fig. 4 classifies these papers according to their application                                  Web Service Business Process Execution Language (WS–
+domain. In total, we identified more than 12 different applic-                                 BPEL) [88]. To this end, they proposed to analyse the XML
+ation areas. The most popular domains are web services and                                     description of the service composition to select adequate
+applications (16%) followed by computer graphics (12%),                                        metamorphic relations. Test cases were defined in terms of
+simulation and modelling (12%) and embedded systems                                            the inputs and outputs of the participant services.
+(10%). We also found a variety of applications to other fields                                     In a related set of papers, Zhou et al. [20], [89] used meta-
+(21%) such as financial software, optimisation programs or                                     morphic testing for the detection of inconsistencies in on-
+encryption programs. Each of the other domains is explored                                     line web search applications. Several metamorphic relations
+in no more than four papers, to date. Interestingly, we found                                  were proposed and used in a number of experiments with
+that only 4% of the papers reported results in numerical pro-                                  the web search engines Google, Yahoo! and Live Search.
+grams, even though this seems to be the dominant domain                                        Their results showed that metamorphic testing effectively
+used to illustrate metamorphic testing in the literature.                                      detected inconsistencies in the searches in terms of both
+    Fig. 5 shows the domains where metamorphic testing                                         returned content and ranking quality. In later work [90], the
+applications have been reported in chronological order. Do-                                    authors performed an extensive empirical study on the web
+mains marked with (T) were only explored theoretically. As                                     search engines Google, Bing, Chinese Bing and Baidu. As
+illustrated, the first application of metamorphic testing was                                  a novel contribution, metamorphic relations were defined
+reported in the domain of numerical programs back in 2002.                                     from the user perspective, representing the properties that a
+While in the subsequent years the potential applications of                                    user expects from a “good” search engine, regardless of how
+metamorphic testing were mainly explored at a theoretical                                      the engine is designed. In practice, as previously noticed
+level, there are applications in multiple domains from 2007                                    by Xie et al. [31], this means that metamorphic relations
+onwards. The rest of this section introduces the papers                                        are not only suitable to detect faults in the software under
+reporting results in each application domain.                                                  test (verification) but also to check whether the program
+                                                                                               behaves as the user expects (validation). The authors also
+5.1.1 Web services and applications                                                            proposed using metamorphic testing to assess quality re-
+Chan et al. [83], [84] presented a metamorphic testing meth-                                   lated properties such as reliability, usability or performance.
+odology for Service–Oriented Applications (SOA). Their                                         Experimental results revealed a number of failures in the
+method relies on the use of so-called metamorphic services                                     search engines under test.
+
+
+
+           Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                 This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                        The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                10
+
+
+
+
+Figure 5. Timeline of metamorphic testing applications. Domains marked with (T) were only explored theoretically.
+
+
+5.1.2 Computer graphics                                                                          and used to test the meter reading function of a commercial
+Mayer and Guderlei [91], [92] compared several random                                            device from the electric industry in which two real defects
+image generation techniques for testing image processing                                         were uncovered. Finally, Jiang et al. [101] presented several
+programs. The study was performed on the implementa-                                             metamorphic relations for the detection of faults in Central
+tion of several image operators as the Euclidean distance                                        Processing Unit (CPU) scheduling algorithms. Two real bugs
+transform. Several metamorphic relations were used for the                                       were detected in one of the simulators under test.
+generation of follow–up test cases and the assessment of test
+results. Chan et al. [93], [94] presented a testing approach                                     5.1.4       Simulation and modelling
+for mesh simplification programs using pattern classifica-
+                                                                                                 Sim et al. [102] presented an application of metamorphic
+tion and metamorphic testing. Metamorphic relations were
+                                                                                                 testing for casting simulation, exploiting the properties of
+used to detect test cases erroneously labelled as passed
+                                                                                                 the Medial Axis geometry function. Several metamorphic
+by a trained pattern classifier. Just and Schweiggert [95]
+                                                                                                 relations were introduced but no empirical results were
+used mutation analysis to evaluate the effectiveness of test
+                                                                                                 presented. Chen et al. [103] proposed the application of
+data generation techniques and metamorphic relations for
+                                                                                                 metamorphic testing to check the conformance between
+a jpeg2000 image encoder. Kuo et al. [33] presented a
+                                                                                                 network protocols and network simulators. A case study
+metamorphic testing approach for programs dealing with
+                                                                                                 was presented testing the OMNeT++ simulator [104] for
+the surface visibility problem. A real bug was revealed in
+                                                                                                 conformance with the ad–hoc on–demand distance vector
+a binary space partitioning tree program. Finally, Jameel
+                                                                                                 protocol. In a related project, Chen et al. [37] proposed
+et al. [96] presented a case study on the application of
+                                                                                                 using metamorphic testing for the detection of faults in open
+metamorphic testing to detect faults in morphological image
+                                                                                                 queuing network modelling, a technique for planning the
+operations such as dilation and erosion. Eight metamorphic
+                                                                                                 capacity of computer and communication systems. Ding et
+relations were reported and assessed on the detection of
+                                                                                                 al. [105] presented a case study on the detection of faults
+seeded faults in a binary image dilation program.
+                                                                                                 in a Monte Carlo modelling program for the simulation of
+                                                                                                 photon propagation. Based on their previous work [43], the
+5.1.3 Embedded systems
+                                                                                                 authors used code coverage criteria to guide the selection
+Tse et al. [97] proposed the application of metamorphic test-                                    of effective metamorphic relations and the creation of test
+ing to context–sensitive middleware–based software pro-                                          cases. Murphy et al. [76] proposed using metamorphic
+grams. Context–based applications adapt their behaviour                                          relations to systematically test health care simulation pro-
+according to the information from its environment referred                                       grams, and presented a case study with two real–world
+to as context. The process of updating the context inform-                                       simulators and mutation testing. More recently, Núñez and
+ation typically relies on a middleware. Intuitively, their ap-                                   Hierons [106] proposed using metamorphic relations to
+proach generates different context situations and checks                                         detect unexpected behaviour when simulating cloud pro-
+whether the outcomes of the programs under test satisfy                                          visioning and usage. A case study using two cloud models
+certain relations. This work was extended to deal with                                           on the iCanCloud simulator [107] was reported. Cañizares
+changes in the context during test execution [52], [98]. Chan                                    et al. [108] presented some preliminary ideas on the use
+et al. [99] applied metamorphic testing to wireless sensor                                       of simulation and metamorphic testing for the detection of
+networks. As a novel contribution, they proposed to check                                        bugs related to energy consumption in distributed systems
+not only the functional output of source and follow–up                                           as cloud environments.
+test cases but also the energy consumed during the exe-
+cution, thus targeting both functional and non–functional
+bugs. Kuo et al. [100] reported a case study on the use of                                       5.1.5       Machine learning
+metamorphic testing for the detection of faults in a wireless                                    Murphy et al. [58] identified six metamorphic relations that
+metering system. A metamorphic relation was identified                                           they believe exist in most machine learning applications,
+
+
+
+             Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                 This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                        The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                11
+
+namely: additive, multiplicative, permutative, invertive, in-                                    5.1.8 Components
+clusive, and exclusive relations. The effectiveness of the                                       Beydeda [114] proposed a self–testing method for commer-
+relations was assessed on three specific machine learning                                        cial off–the–shelf components using metamorphic testing. In
+tools in which some real bugs were detected. In a related                                        this method, components are augmented with self–testing
+project, Xie et al. [31], [109] proposed using metamorphic                                       functionality including test case generation, execution and
+testing for the detection of faults in supervised classifiers.                                   evaluation. In practice, this method allows users of a com-
+It was argued that metamorphic relations may represent                                           ponent to test it even without access to its source code. Lu
+both necessary and expected properties of the algorithm                                          et al. [115] presented a metamorphic testing methodology
+under test. Violations of necessary properties are caused                                        for component–based software applications, both at the unit
+by faults in the algorithm and therefore are helpful for the                                     and integration level. The underlying idea is to run test cases
+purpose of verification. Violations of expected properties                                       against the interfaces of the components under test, using
+indicate divergences between what the algorithm does and                                         metamorphic relations to construct follow–up test cases and
+what the user expects, and thus are helpful for the purpose                                      to check their results.
+of validation. Two specific algorithms were studied: K-
+Nearest neighbours and Naı̈ve Bayes classifier. The results                                      5.1.9 Numerical programs
+revealed that both algorithms violated some of the necessary
+                                                                                                 Chen et al. [116] presented a case study on the applic-
+properties identified as metamorphic relations indicating
+                                                                                                 ation of metamorphic testing to programs implementing
+faults or unexpected behaviours. Also, some real faults were
+                                                                                                 partial differential equations. The case study focused on
+detected in the open–source machine learning tool Weka
+                                                                                                 a practical problem in thermodynamics, namely the dis-
+[110]. Finally, Jing et al. [111] presented a set of metamorphic
+                                                                                                 tribution of temperatures in a square plate. They injected
+relations for association rule algorithms and evaluated them
+                                                                                                 a seeded fault in the program under test and compared
+using a contact–lenses data set and the Weka tool.
+                                                                                                 the effectiveness of “special” test cases and metamorphic
+                                                                                                 testing in detecting the fault. Special test cases were unable
+5.1.6 Variability and decision support
+                                                                                                 to detect the fault, while metamorphic testing was effective
+Segura et al. [69], [72] presented a test data generator for                                     at revealing it using a single metamorphic relation. Aruna
+feature model analysis tools. Test cases are automatically                                       and Prasad [117] presented several metamorphic relations
+generated from scratch using step–wise transformations that                                      for multiplication and division of multi–precision arithmetic
+ensure that certain constraints (metamorphic relations) hold                                     software applications. The work was evaluated with four
+at each step. In later work [73], the authors generalised their                                  real–time mathematical projects and mutation analysis.
+approach to other variability domains, namely CUDF doc-
+uments and Boolean formulas. An extensive evaluation of                                          5.1.10 Compilers
+effectiveness showed, among other results, fully automatic
+                                                                                                 Tao et al. [118] presented a so–called “equivalence preserva-
+detection of 19 real bugs in 7 tools. In a related domain5 ,
+                                                                                                 tion” metamorphic relation to test compilers. Given an input
+Kuo et al. [45] presented a metamorphic testing approach
+                                                                                                 program, the relation is used to generate an equivalent vari-
+for the automated detection of faults in decision support
+                                                                                                 ant of it, checking whether the behaviours of the resulting
+systems. In particular, they focused on the so–called multi–
+                                                                                                 executables are the same for a random set of inputs. The
+criteria group decision making, in which decision problems
+                                                                                                 authors proposed three different strategies for the genera-
+are modelled as a three–dimensional matrix representing
+                                                                                                 tion of equivalent source programs, such as replacing an
+alternatives, criteria and experts. Several metamorphic re-
+                                                                                                 expression with an equivalent one (e.g., e × 2 ≡ e + e). The
+lations were presented and used to test the research tool
+                                                                                                 evaluation of their approach revealed two real bugs in two
+Decider [45], where a bug was uncovered.
+                                                                                                 C compilers. A closely related idea was presented by Le et
+                                                                                                 al. [119]. Given a program and a set of input values, the au-
+5.1.7 Bioinformatics
+                                                                                                 thors proposed to create equivalent versions of the program
+Chen et al. [40] presented several metamorphic relations for                                     by profiling its execution and pruning unexecuted code.
+the detection of faults in two open–source bioinformatics                                        Once a program and its equivalent variant are constructed,
+programs for gene regulatory networks simulations and                                            both are used as input of the compiler under test, checking
+short sequence mapping. Also, the authors discussed how                                          for inconsistencies in their results. So far, this method has
+metamorphic testing could be used to address the oracle                                          been used to detect 147 confirmed bugs in two open source
+problem in other bioinformatics domains such as phylogen-                                        C compilers, GCC and LLVM.
+etic, microarray analysis and biological database retrieval.
+Pullum and Ozmen [112] proposed using metamorphic                                                5.1.11 Other domains
+testing for the detection of faults in predictive models for
+                                                                                                 Zhou et al. [39] presented several illustrative applications of
+disease spread. A case study on the detection of faults in two
+                                                                                                 metamorphic testing in the context of numerical programs,
+disease–spread models of the 1918 Spanish flu was presen-
+                                                                                                 graph theory, computer graphics, compilers and interactive
+ted, revealing no bugs. In a related project, Ramanathan et
+                                                                                                 software. Chen et al. [120] claimed that metamorphic testing
+al. [113] proposed using metamorphic testing, data visual-
+                                                                                                 is both practical and effective for end–user programmers.
+isation, and model checking techniques to formally verify
+                                                                                                 To support their claim, the authors briefly suggested how
+and validate compartmental epidemiological models.
+                                                                                                 metamorphic relations could be used to detect bugs in
+  5. Note that variability models can be used as decision models during                          spreadsheet, database and web applications. Sim et al. [121]
+software configuration.                                                                          presented a metamorphic testing approach for financial
+
+
+
+             Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+               This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                      The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                              12
+
+software. Several metamorphic relations were integrated                                             Xie et al. [136], [137] proposed the combination of
+into the commercial tool MetaTrader [122] following a self–                                    metamorphic testing and Spectrum-Based Fault Localisation
+testing strategy. Source and follow-up test cases were de-                                     (SBFL) for debugging programs without an oracle. SBFL
+rived from the real–time input price data received at differ-                                  uses the results of test cases and the corresponding coverage
+ent time periods. Metamorphic testing has also been applied                                    information to estimate the risk of each program entity
+to optimisation programs using both stochastic [123] and                                       (e.g., statements) of being faulty. Rather than a regular test
+heuristic algorithms [32]. Yao et al. [124], [125], [126] presen-                              oracle, the authors proposed to use the violation or non-
+ted preliminary results on the use of metamorphic testing                                      violation information from metamorphic relations rather
+to detect integer overflows. Batra and Singh [127] proposed                                    than the actual output of test cases. Among other results,
+using UML diagrams to guide the selection of metamorphic                                       their approach was used to uncover two real bugs in the
+relations and presented a small case study using a banking                                     Siemens Suite [138]. In a related project, Lei et al. [139]
+application. Sun et al. [128] reported several metamorphic                                     applied the same idea to address the oracle problem in
+relations for encryption programs. Aruna and Prasad [129]                                      a variant of SBFL named Backward-Slice Statistical Fault
+presented a small case study on the application of meta-                                       Localisation (BSSFL) [140]. Rao et al. [141] investigated
+morphic testing to two popular graph theory algorithms.                                        the ratio between non-violated and violated metamorphic
+Finally, Lindvall et al. [130] presented an experience report                                  relations in SBFL. They concluded that the higher the ratio
+on the use of metamorphic testing to address acceptance                                        of non–violated metamorphic relations to violated meta-
+testing of NASA’s Data Access Toolkit (DAT). DAT is a                                          morphic relations, the less effective the technique. Aruna et
+huge database of telemetry data collected from different                                       al. [142] proposed integrating metamorphic testing with the
+NASA missions, and an advance query interface to search                                        Ochiai algorithm [143] for fault localisation in dynamic web
+and mine the available data. Due to the massive amount                                         applications. Five metamorphic relations for a classification
+of data contained in the database, checking the correctness                                    algorithm were presented as well as some experimental
+of the query results is challenging. To address this issue,                                    results.
+metamorphic testing was used by formulating the same                                                Liu et al. [144] presented a theoretical description of a
+query in different equivalent ways, and asserting that the                                     new method called Metamorphic Fault Tolerance (MFT). In
+resulting datasets are the same. Several issues were detected                                  MFT, the trustworthiness of test inputs is determined in
+with this approach.                                                                            terms of the number of violated and non–violated meta-
+                                                                                               morphic relations. The more relations are satisfied and the
+                                                                                               fewer relations are violated, the more trustworthy the input
+5.2   Other testing applications
+                                                                                               is. Also, if an output is judged as untrustworthy, the outputs
+Besides direct application as a testing technique, meta-                                       provided by metamorphic relations can be used to provide
+morphic testing has been integrated into other testing tech-                                   a more accurate output.
+niques, in order to improve their applicability and effective-                                      Jin et al. [145] presented an approach called Concolic
+ness. In this section, we review these approaches.                                             Metamorphic Debugging, which integrates concolic testing,
+    Chen et al. [18], [131] proposed using metamorphic                                         metamorphic testing, and branch switching debugging, in
+testing with fault–based testing. Fault–based testing uses                                     order to localise potential bugs. Concolic testing is a tech-
+symbolic evaluation [132], [133] and constraint solving [133]                                  nique that executes the program under test with both, sym-
+techniques to prove the absence of certain types of faults                                     bolic and concrete inputs, and then uses symbolic path con-
+in the program under test. The authors used several nu-                                        ditions to derive new test inputs for paths not yet explored.
+merical programs to illustrate how real and symbolic inputs                                    Based on a failure-inducing test input, the proposed method
+can be used to discard certain types of faults even in the                                     explores all possible program paths in depth-first-order,
+absence of an oracle. In a related project [30], [134], the                                    searching for the first one that passes the metamorphic
+authors presented a method called semi–proving integrating                                     relation. The final goal is to isolate a minimum amount of
+global symbolic execution and constraint solving for pro-                                      code to obtain a passing input, and use that isolation point
+gram proving, testing and debugging. Their method uses                                         to localise the fault. The approach, implemented in a tool
+symbolic execution to prove whether the program satisfies                                      called Comedy, was evaluated on 21 small programs with
+certain metamorphic relations or identify the inputs that                                      seeded faults. Comedy successfully generated debugging
+violate them. It also supports debugging by identifying                                        reports in 88% of the faulty programs and precisely located
+violated constraint expressions that reveal failures.                                          the fault in 36% of them.
+    Dong et al. [135] proposed improving the efficiency of
+Structural Evolutionary Testing (SET) using metamorphic
+relations. In SET, evolutionary algorithms are used to gen-
+erate test data that satisfy a certain coverage criteria (e.g.,
+condition coverage). This is often achieved by minimising                                      6      E XPERIMENTAL EVALUATIONS
+the distance of the test input to execute the program con-
+ditions in the desired way. To improve the efficiency of the                                   In this section, we address RQ3 by reviewing the exper-
+process, the authors proposed to use metamorphic relations                                     imental evaluations of the surveyed papers. In particular,
+during the search to consider both source and follow–up                                        we summarise their main characteristics in terms of subject
+test cases as candidate solutions, accelerating the chances of                                 programs, source test cases, types of faults, number of meta-
+reaching the coverage target. Their approach was evaluated                                     morphic relations and evaluation metrics. Additionally, we
+with two numerical programs.                                                                   review the results of empirical studies involving humans.
+
+
+
+           Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                       The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                               13
+
+
+
+
+Figure 6. Research vs real world subject programs
+
+
+6.1   Subject programs                                                                          Figure 7. Source test case generation techniques
+
+As a part of the review process, we collected information
+about the subject programs used for the evaluation of
+metamorphic testing contributions. The table provided as                                        Source test cases can be generated using any traditional
+supplemental material shows the name, language, size, de-                                       testing techniques. We studied the different techniques used
+scription and the references of the papers reporting results                                    in the literature and counted the number of papers using
+for each program. In the cases where the information was                                        each of them; the results are presented in Fig. 7. As illus-
+unavailable in the literature, it is indicated with “NR” (Not                                   trated, a majority of studies used random testing for the
+Reported). The table is ordered by the number of papers                                         generation of source test cases (57%), followed by those
+that use the subject programs. Thus, the programs at the                                        using an existing test suite (34%). Also, several papers (6%)
+top of the list are the most studied subject programs in the                                    use tool–based techniques such as constraint programming,
+metamorphic testing literature. Overall, we identified 145                                      search–based testing or symbolic execution. This diversity
+different subject programs. Most of them are written in Java                                    of usable sources supports the applicability of metamorphic
+(46.2%) and C/C++ (35.5%), with reported sizes ranging                                          testing. It also supports the use of random testing as a cost–
+between 12 and 12,795 lines of code.                                                            effective and straightforward approach for the generation of
+    In experimentation, the use of real world programs,                                         the initial test suite (cf. Section 4.3).
+rather than research programs, is commonly recognised as
+an indicator of the maturity of a discipline [25]. To assess
+this maturity, we studied the relationship between the use
+of research and real world programs in metamorphic testing                                      6.3      Types of faults
+experiments. Similarly to previous surveys [25], we consider
+a program to be a “real world” program if it is either a com-                                   The effectiveness of metamorphic testing approaches is as-
+mercial or an open–source program, otherwise we consider                                        sessed according to their ability to detect failures caused
+it as a “research program”. As an exception to this rule,                                       by faults in the programs under test. Uncovering real bugs
+we consider all open source projects that are designed as                                       is the primary goal, but they are not always available for
+benchmarks rather than applications as research programs                                        evaluation. Thus, most authors introduce artificial faults
+(e.g., the Siemens suite). Fig. 6 presents the cumulative                                       (a.k.a. mutants) in the subject programs either manually or
+view of the number of each type of program, research                                            automatically, using mutation testing tools [25]. To study the
+and real world, by year. As illustrated, research programs                                      relationship between real bugs and mutants in metamorphic
+are used since 2002, while real world programs were not                                         testing evaluations, we calculated the cumulative number of
+introduced in metamorphic testing experiments until 2006.                                       papers reporting results with artificial and real bugs by year,
+Since then, the use of both types of programs has increased                                     depicted in Fig. 8. We consider a real bug to be a latent,
+with similar trends. It is noteworthy that the number of real                                   initially unknown, fault in the subject program. As illus-
+world programs in 2010 was higher than the number of                                            trated in Fig. 8, the first experimental results with mutants
+research programs. The cumulative number in 2015 shows                                          were presented back in 2002, while the first real bugs were
+a significant advantage of research programs (83) over real                                     reported in 2007. Since then, the number of papers reporting
+world programs (62). The overall trend, however, suggests                                       results with both types of faults has increased, although
+that metamorphic testing is maturing.                                                           artificial faults show a steeper angle representing a stronger
+                                                                                                trend. Besides this, we also counted the number of faults
+                                                                                                used in each paper. To date, metamorphic testing has been
+6.2   Source test cases                                                                         used to detect about 295 distinct real faults in 36 different
+Metamorphic testing requires the use of source test cases                                       tools, 23 of which are real world programs, suggesting that
+that serve as seed for the generation of follow–up test cases.                                  metamorphic testing is effective at detecting real bugs.
+
+
+
+            Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                  This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                         The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                  14
+
+                                                                                                  surveyed papers, such that they could be considered as a
+                                                                                                  de–facto standard in the metamorphic testing literature.
+
+                                                                                                  6.5.1 Mutation score
+                                                                                                  This metric is based on mutation analysis, where muta-
+                                                                                                  tion operators are applied to systematically produce ver-
+                                                                                                  sions of the program under test containing artificial faults
+                                                                                                  (“mutants”) [25]. The mutation score is the ratio of de-
+                                                                                                  tected (“killed”) mutants to the total number of mutants.
+                                                                                                  Mutants that do not change the program’s semantics and
+                                                                                                  thus cannot be detected are referred to as equivalent [25].
+                                                                                                  In theory, equivalent mutants should be excluded from
+                                                                                                  the total number of mutants, but in practice this is not
+                                                                                                  always possible since program equivalence is undecidable.
+Figure 8. Artificial vs real faults                                                               Suppose a metamorphic test suite t composed of a set of
+                                                                                                  metamorphic tests, i.e., pairs of source and follow–up test
+                                                                                                  cases. The Mutation Score (MS) of t is calculated as follows:
+                                                                                                                                                      Mk
+                                                                                                                                   M S(t) =                                      (1)
+                                                                                                                                                    Mt − Me
+                                                                                                  where Mk is the number of killed mutants by the meta-
+                                                                                                  morphic tests in t, Mt is the total number of mutants and
+                                                                                                  Me is the number of equivalent mutants. A variant of this
+                                                                                                  metric [71], [91], [121] is often used to calculate the ratio
+                                                                                                  of mutants detected by a given metamorphic relation r as
+                                                                                                  follows:
+                                                                                                                                     Mkr
+                                                                                                                      M S(t, r) =                           (2)
+                                                                                                                                   Mt − Me
+                                                                                                  where Mkr is the number of mutants killed by the
+                                                                                                  metamorphic tests in t derived from r. This metric is also
+                                                                                                  called mutation detection ratio [36].
+
+
+                                                                                                  6.5.2 Fault detection ratio
+Figure 9. Number of metamorphic relations
+                                                                                                  This metric calculates the ratio of test cases that detect a
+                                                                                                  given fault [41], [55], [68], [70], [71], [101], [124], [126]. The
+6.4    Metamorphic relations                                                                      Fault Detection Ratio (FDR) of a metamorphic test suite t
+                                                                                                  and a fault f is calculated as follows:
+The number of metamorphic relations used in experiment-
+ation may be a good indicator of the effort required to                                                                                                      Tf
+                                                                                                                                     F DR(t, f ) =                               (3)
+apply metamorphic testing. As a part of the data col-                                                                                                        Tt
+lection process, we counted the number of metamorphic                                             where Tf is the number of tests that detect f and Tt is the
+relations presented in each paper containing experimental                                         total number of tests in t. A variant of this metric [27], [32],
+results. Fig. 9 classifies the papers based on the number of                                      [33], [37], [45], [54], [71] calculates the ratio of test cases that
+metamorphic relations reported. As illustrated, the largest                                       detect a fault f using a given metamorphic relation r as
+portion of studies report between 5 and 9 metamorphic                                             follows:
+relations (39%), followed by those presenting between 1 and                                                                                 Tf r
+                                                                                                                          F DR(t, f, r) =                          (4)
+4 metamorphic relations (24%) and those reporting between                                                                                   Tr
+10 and 14 metamorphic relations (12%). Interestingly, only
+                                                                                                  where Mf r is the number of tests in t derived from the
+9 studies (13%) presented more than 25 metamorphic re-
+                                                                                                  relation r that detect the fault f , and Tr is the total number
+lations. We took a closer look at those 9 papers and ob-
+                                                                                                  of metamorphic tests derived from r. This metric is also
+served that all of them reported results for several subject
+                                                                                                  called fault discovery rate [34], [85], [128].
+programs. These findings suggest that a modest number of
+metamorphic relations (less than 10) is usually sufficient to
+apply metamorphic testing with positive results.
+                                                                                                  6.6      Empirical studies with humans
+                                                                                                  Hu et al. [29], [36] reported on a controlled experiment
+6.5    Evaluation metrics
+                                                                                                  to investigate the cost–effectiveness of using metamorphic
+Numerous metrics to evaluate the effectiveness of meta-                                           testing by 38 testers on three open–source programs. The
+morphic testing approaches have been proposed. Among                                              experiment participants were either asked to write meta-
+them, we identified two metrics intensively used in the                                           morphic relations, or tests with assertions to check whether
+
+
+
+              Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+               This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                      The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                              15
+
+the final or intermediate state of the program under test is                                   metamorphic relations is an open problem where research is
+correct. The experiment revealed a trade–off between both                                      needed. It is worth mentioning that test case minimisation
+techniques, with metamorphic testing being less efficient but                                  is a NP–hard problem and therefore heuristic techniques
+more effective at detecting faults than tests with assertions.                                 should be explored.
+    Liu et al. [146] reported on a 3–year experience in
+teaching metamorphic testing to various groups of students                                     Challenge 3: Generation of likely metamorphic relations.
+at Swinburne University of Technology (Australia). The                                         The generation of metamorphic relations is probably the
+authors explained the teaching approach followed and the                                       most challenging problem to be addressed. Although
+lesson learned, concluding that metamorphic testing is a                                       some promising results have been reported, those are
+suitable technique for end–user testing. In a later paper,                                     mainly restricted to the scope of numerical programs. The
+Liu et al. [4] presented an empirical study to investigate                                     generation of metamorphic relations in other domains as
+the effectiveness of metamorphic testing addressing the                                        well as the use of different techniques for rule inference are
+oracle problem compared with random testing. For the                                           topics where contributions are expected. We also foresee
+study, several groups of undergraduate and postgraduate                                        a fruitful line of research exploring the synergies between
+students from two different universities were recruited to                                     the problem of generating metamorphic relations and the
+identify metamorphic relations in five subject programs of                                     detection of program invariants [64], [148].
+algorithmic type. Metamorphic testing was compared to
+random testing with and without oracle. Their experiment                                       Challenge 4: Combination of metamorphic relations. As
+showed that metamorphic testing was able to find more                                          presented in Section 4.2, several authors have explored
+faults than random testing with and without oracle in most                                     the benefits of combining metamorphic relations following
+subject programs. Furthermore, it was concluded that a                                         two different strategies, namely applying metamorphic
+small number of diverse metamorphic relations (between                                         relations in a chain style (IMT) and composing metamorphic
+3 and 6), even those identified in an ad–hoc manner, had                                       relations to construct new relations (CMR). It remains an
+a similar fault-detection capability to a test oracle, i.e.,                                   open problem, however, to compare both approaches and
+comparing the program output with the expected one.                                            to provide heuristics to decide when to use one or the other.
+                                                                                               Also, these techniques raise new research problems such us
+                                                                                               determining whether a given set of metamorphic relations
+7   C HALLENGES                                                                                can be combined and in which order.
+A number of open research challenges emerge from
+this survey, based on problems repeatedly encountered                                          Challenge 5: Automated generation of source test cases. As
+throughout the reviewed papers, or gaps in the literature.                                     described in Section 4.3, most papers use either randomly
+These challenges answer RQ4.                                                                   generated or existing test suites as source tests when
+                                                                                               applying metamorphic testing. However, there is evidence
+Challenge 1: Guidelines for the construction of good                                           that the source test cases influence the effectiveness of
+metamorphic relations. For most problems, a variety                                            metamorphic relations [28], [68], [69]. Promising initial
+of metamorphic relations with different fault–detection                                        results in generating source test cases specifically for given
+capability can be identified. It is therefore key to know the                                  metamorphic relations have been achieved, but many open
+properties of effective metamorphic relations and to provide                                   questions remain about what constitutes the best possible
+systematic methods for their construction. Although several                                    source test cases and how to generate them.
+authors have reported lessons learned on the properties
+of good metamorphic relations (cf. Section 4.1), these are                                     Challenge 6: Metamorphic testing tools. Only two out of all
+often complementary or even contradictory (e.g., [27],                                         119 presented a tool as main contribution [78], [82], and very
+[38]). Therefore, there is a lack of reliable guidelines for                                   few of the papers on metamorphic testing mentioned a tool
+the construction of effective metamorphic relations. Such                                      implementing the presented techniques [64], [65], [67], [73],
+guidelines should provide a step–by–step process to guide                                      [81], [89], [118], [145]. Indeed, if practitioners want to apply
+testers, both experts and beginners, in the construction of                                    metamorphic testing today, they would have to implement
+good metamorphic relations.                                                                    their own tool, as there are no publicly available and main-
+                                                                                               tained tools. This is a significant obstacle for a wide-spread
+Challenge 2: Prioritisation and minimisation of                                                use of metamorphic testing in empirical research as well as
+metamorphic relations. In certain cases using all the                                          in practice.
+available metamorphic relations may be too expensive and
+a subset of them must be selected. It is therefore important
+to know how to prioritise the most effective metamorphic                                       8      C ONCLUSIONS
+relations. To this end, several authors have proposed using
+code coverage [43], [46] or test case similarity [47] with                                     In this article, we presented a survey on metamorphic test-
+promising results. However, the applicability of those                                         ing covering 119 papers published between 1998 and 2015.
+approaches as domain–independent prioritisation criteria                                       We analysed ratios and trends indicating the main advances
+still needs to be explored. Furthermore, analogously to                                        on the technique, its application domains and the character-
+the concept of test suite minimisation, where redundant                                        istics of experimental evaluations. The results of the survey
+test cases are removed from a suite as it evolves [147],                                       show that metamorphic testing is a thriving topic with an
+the use of minimisation techniques to remove redundant                                         increasing trend of contributions on the subject. We also
+
+
+
+           Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                  This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                         The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                 16
+
+found evidence of the applicability of the technique to mul-                                      [11]    T. Y. Chen, “Metamorphic testing: A simple approach to alleviate
+tiple domains far beyond numerical programs, as well as                                                   the oracle problem,” in Fifth IEEE International Symposium on
+                                                                                                          Service Oriented System Engineering (SOSE), 2010, June 2010, pp.
+its integration with other testing techniques. Furthermore,                                               1–2.
+we identified an increasing number of papers reporting the                                        [12]    W. K. Chan and T. H. Tse, “Oracles are hardly attain’d, and hardly
+detection of faults in real world programs. All these findings                                            understood: Confessions of software testing researchers,” in 13th
+suggest that metamorphic testing is gaining maturity as an                                                International Conference on Quality Software (QSIC), 2013, July 2013,
+                                                                                                          pp. 245–252.
+effective testing technique, not only to alleviate the oracle                                     [13]    T. Y. Chen, “Metamorphic testing: A simple method for
+problem, but also for the automated generation of test data.                                              alleviating the test oracle problem,” in Proceedings of the 10th
+Finally, despite the advances on metamorphic testing, our                                                 International Workshop on Automation of Software Test, ser. AST
+                                                                                                          ’15. Piscataway, NJ, USA: IEEE Press, 2015, pp. 53–54. [Online].
+survey points to areas where research is needed. We trust                                                 Available: http://dl.acm.org/citation.cfm?id=2819261.2819278
+that this work may become a helpful reference for future                                          [14]    T. Y. Chen, F.-C. Kuo, D. Towey, and Z. Q. Zhou, “Metamorphic
+development on metamorphic testing as well as to introduce                                                testing: Applications and integration with other methods: Tu-
+newcomers in this promising testing technique.                                                            torial synopsis,” in 12th International Conference on Quality Soft-
+                                                                                                          ware (QSIC), 2012, Aug 2012, pp. 285–288.
+                                                                                                  [15]    Z. Hui and S. Huang, “Achievements and challenges of meta-
+ACKNOWLEDGEMENTS                                                                                          morphic testing,” in ourth World Congress on Software Engineering
+                                                                                                          (WCSE), 2013, Dec 2013, pp. 73–77.
+We would like to thank T. Y. Chen, Robert M. Hierons,                                             [16]    U. Kanewala and J. M. Bieman, “Techniques for testing scientific
+Phil McMinn, Amador Durán, Zhi Quan Zhou, Christian                                                      programs without an oracle,” in 5th International Workshop on
+Murphy, Huai Liu, Xiaoyuan Xie, Alberto Goffi, Gagandeep,                                                 Software Engineering for Computational Science and Engineering (SE-
+                                                                                                          CSE), 2013, May 2013, pp. 48–57.
+Carmen Castro-Cabrera, Yan Lei and Peng Wu for their                                              [17]    G. Dong, B. Xu, L. Chen, C. Nie, and L. Wang, “Survey of
+helpful comments in an earlier version of this article. We are                                            metamorphic testing,” Journal of Frontiers of Computer Science and
+also grateful to the members of the SSE research group led                                                Technology, vol. 3, no. 2, pp. 130–143, 2009.
+by Mark Harman for the insightful and inspiring discussion                                        [18]    T. Y. Chen, T. H. Tse, and Z. Q. Zhou, “Fault-based
+                                                                                                          testing without the need of oracles,” Information & Software
+during our visit at the University College London.                                                        Technology, vol. 45, no. 1, pp. 1–9, 2003. [Online]. Available:
+    This work has been partially supported by the European                                                http://dx.doi.org/10.1016/S0950-5849(02)00129-5
+Commission (FEDER) and Spanish Government under                                                   [19]    M. D. Ernst, J. H. Perkins, P. J. Guo, S. McCamant, C. Pacheco,
+                                                                                                          M. S. Tschantz, and C. Xiao, “The daikon system for
+CICYT project TAPAS (TIN2012-32273) and the Andalusian                                                    dynamic detection of likely invariants,” Sci. Comput. Program.,
+Government projects THEOS (TIC-5906) and COPAS (P12-                                                      vol. 69, no. 1-3, pp. 35–45, Dec. 2007. [Online]. Available:
+TIC-1867).                                                                                                http://dx.doi.org/10.1016/j.scico.2007.01.015
+                                                                                                  [20]    Z. Q. Zhou, S. Zhang, M. Hagenbuchner, T. H. Tse, F.-C. Kuo,
+                                                                                                          and T. Y. Chen, “Automated functional testing of online search
+R EFERENCES                                                                                               services,” Software Testing, Verification and Reliability Journal,
+[1]    E. J. Weyuker, “On testing non-testable programs,” The Computer                                    vol. 22, no. 4, pp. 221–243, Jun. 2012. [Online]. Available:
+       Journal, vol. 25, no. 4, pp. 465–470, 1982.                                                        http://dx.doi.org/10.1002/stvr.437
+[2]    S. Anand, E. K. Burke, T. Y. Chen, J. Clark, M. B. Cohen,                                  [21]    B. Kitchenham, “Procedures for performing systematic reviews,”
+       W. Grieskamp, M. Harman, M. J. Harrold, and P. Mcminn,                                             Keele University and NICTA, Tech. Rep., 2004.
+       “An orchestrated survey of methodologies for automated                                     [22]    J. Webster and R. Watson, “Analyzing the past to prepare
+       software test case generation,” Journal of Systems and Software,                                   for the future: Writing a literature review,” MIS Quarterly,
+       vol. 86, no. 8, pp. 1978–2001, Aug. 2013. [Online]. Available:                                     vol. 26, no. 2, pp. xiii–xxiii, 2002. [Online]. Available:
+       http://dx.doi.org/10.1016/j.jss.2013.02.061                                                        http://www.misq.org/archivist/vol/no26/issue2/GuestEd.pdf
+[3]    E. T. Barr, M. Harman, P. McMinn, M. Shahbaz, and S. Yoo,                                  [23]    D. Benavides, S. Segura, and A. Ruiz-Cortés, “Automated ana-
+       “The oracle problem in software testing: A survey,” Software                                       lysis of feature models 20 years later: A literature review,”
+       Engineering, IEEE Transactions on, vol. 41, no. 5, pp. 507–525, May                                Information Systems, vol. 35, no. 6, pp. 615 – 636, 2010.
+       2015.                                                                                      [24]    Y. J. M. Harman and Y. Zhang, “Achievements, open problems
+[4]    H. Liu, F.-C. Kuo, D. Towey, and T. Y. Chen, “How effectively                                      and challenges for search based software testing,” in 8th IEEE
+       does metamorphic testing alleviate the oracle problem?” Software                                   International Conference on Software Testing, Verification and Valida-
+       Engineering, IEEE Transactions on, vol. 40, no. 1, pp. 4–22, Jan 2014.                             tion, Graz, Austria, April 2015, keynote.
+[5]    T. Y. Chen, S. C. Cheung, and S. M. Yiu, “Metamorphic testing:                             [25]    Y. Jia and M. Harman, “An analysis and survey of the
+       A new approach for generating next test cases,” Technical Report                                   development of mutation testing,” IEEE Trans. Softw. Eng.,
+       HKUST-CS98-01, Department of Computer Science, The Hong                                            vol. 37, no. 5, pp. 649–678, Sep. 2011. [Online]. Available:
+       Kong University of Science and Technology, Tech. Rep., 1998.                                       http://dx.doi.org/10.1109/TSE.2010.62
+[6]    W. J. Cody, Software Manual for the Elementary Functions. Upper                            [26]    S. Segura, G. Fraser, A. B. Sánchez, and A. Ruiz-Cortés,
+       Saddle River, NJ, USA: Prentice-Hall, Inc., 1980.                                                  “Metamorphic testing: A literature review,” Applied Software
+[7]    M. Blum, M. Luby, and R. Rubinfeld, “Self-testing/correcting                                       Engineering Research Group, University of Seville, Seville,
+       with applications to numerical problems,” Journal of Computer                                      Spain, Tech. Rep. ISA-16-TR-02, February 2016, version 1.3.
+       and System Sciences, vol. 47, no. 3, pp. 549 – 595, 1993.                                          [Online]. Available: http://www.isa.us.es/sites/default/files/
+       [Online]. Available: http://www.sciencedirect.com/science/                                         isa-16-tr-02 0.pdf
+       article/pii/002200009390044W                                                               [27]    T. Y. Chen, D. H. Huang, T. H. Tse, and Z. Q. Zhou, “Case studies
+[8]    P. E. Ammann and J. C. Knight, “Data diversity: An approach                                        on the selection of useful relations in metamorphic testing,”
+       to software fault tolerance,” IEEE Transactions on Computers,                                      in Proceedings of the 4th Ibero-American Symposium on Software
+       vol. 37, no. 4, pp. 418–425, Apr. 1988. [Online]. Available:                                       Engineering and Knowledge Engineering (JIISIC 2004), 2004, pp.
+       http://dx.doi.org/10.1109/12.2185                                                                  569–583.
+[9]    T. Y. Chen, F.-C. Kuo, T. H. Tse, and Z. Q. Zhou, “Metamorphic                             [28]    T. Y. Chen, F.-C. Kuo, Y. Liu, and A. Tang, “Metamorphic testing
+       testing and beyond,” in Eleventh Annual International Workshop on                                  and testing with special values,” in 5th ACIS International Confer-
+       Software Technology and Engineering Practice, 2003., Sept 2003, pp.                                ence on Software Engineering, Artificial Intelligence, Networking and
+       94–100.                                                                                            Parallel/Distributed Computing, 2004, pp. 128–134.
+[10]   T. H. Tse, “Research directions on model-based metamorphic                                 [29]    Z. Zhang, W. K. Chan, T. H. Tse, and P. Hu, “Experimental
+       testing and verification,” in 29th Annual International Computer                                   study to compare the use of metamorphic testing and assertion
+       Software and Applications Conference, 2005. COMPSAC 2005., vol. 1,                                 checking,” Journal of Software, vol. 20, no. 10, pp. 2637–2654, 2009.
+       July 2005, pp. 332 Vol. 2–.
+
+
+
+
+              Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                  This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                         The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                 17
+
+[30]   T. Y. Chen, T. H. Tse, and Z. Q. Zhou, “Semi-proving: An in-                                       ference on Secure Software Integration and Reliability Improvement
+       tegrated method for program proving, testing, and debugging,”                                      (SSIRI), 2011, June 2011, pp. 147–156.
+       IEEE Transactions on Software Engineering, vol. 37, no. 1, pp. 109–                        [47]    Y. Cao, Z. Q. Zhou, and T. Y. Chen, “On the correlation between
+       125, Jan 2011.                                                                                     the effectiveness of metamorphic relations and dissimilarities of
+[31]   X. Xie, J. W. K. Ho, C. Murphy, G. Kaiser, B. Xu, and                                              test case executions,” in 13th International Conference on Quality
+       T. Y. Chen, “Testing and validating machine learning classifiers                                   Software (QSIC), 2013, July 2013, pp. 153–162.
+       by metamorphic testing,” The Journal of Systems and Software,                              [48]    Z. Q. Zhou, “Using coverage information to guide test case
+       vol. 84, no. 4, pp. 544–558, Apr. 2011. [Online]. Available:                                       selection in adaptive random testing,” in Computer Software and
+       http://dx.doi.org/10.1016/j.jss.2010.11.920                                                        Applications Conference Workshops, July 2010, pp. 208–213.
+[32]   A. C. Barus, T. Y. Chen, D. Grant, F.-C. Kuo, and                                          [49]    R. Just and F. Schweiggert, “Automating software tests with
+       M. F. Lau, “Testing of heuristic methods: A case study                                             partial oracles in integrated environments,” in Proceedings of
+       of greedy algorithm,” in Software Engineering Techniques, ser.                                     the 5th Workshop on Automation of Software Test, ser. AST ’10.
+       Lecture Notes in Computer Science, Z. Huzar, R. Koci,                                              New York, NY, USA: ACM, 2010, pp. 91–94. [Online]. Available:
+       B. Meyer, B. Walter, and J. Zendulka, Eds. Springer Berlin                                         http://doi.acm.org/10.1145/1808266.1808280
+       Heidelberg, 2011, vol. 4980, pp. 246–260. [Online]. Available:                             [50]    ——, “Automating unit and integration testing with partial
+       http://dx.doi.org/10.1007/978-3-642-22386-0 19                                                     oracles,” Software Quality Journal, vol. 19, no. 4, pp. 753–
+[33]   F.-C. Kuo, S. Liu, and T. Y. Chen, “Testing a binary space                                         769, 2011. [Online]. Available: http://dx.doi.org/10.1007/
+       partitioning algorithm with metamorphic testing,” in Proceedings                                   s11219-011-9151-x
+       of the 2011 ACM Symposium on Applied Computing, ser. SAC                                   [51]    X. Xie, J. Tu, T. Y. Chen, and B. Xu, “Bottom-up integration testing
+       ’11. New York, NY, USA: ACM, 2011, pp. 1482–1489. [Online].                                        with the technique of metamorphic testing,” in 14th International
+       Available: http://doi.acm.org/10.1145/1982185.1982502                                              Conference on Quality Software (QSIC), 2014, Oct 2014, pp. 73–78.
+[34]   C. Sun, G. Wang, B. Mu, H. Liu, Z. Wang, and T. Y. Chen,                                   [52]    W. K. Chan, T. Y. Chen, H. Lu, T. H. Tse, and S. S.
+       “Metamorphic testing for web services: Framework and a case                                        Yau, “Integration testing of context-sensitive middleware-based
+       study,” in IEEE International Conference on Web Services (ICWS),                                   applications: a metamorphic approach.” International Journal of
+       2011, July 2011, pp. 283–290.                                                                      Software Engineering and Knowledge Engineering, vol. 16, no. 5, pp.
+[35]   Z.-W. Hui, S. Huang, H. Li, J.-H. Liu, and L.-P. Rao, “Measurable                                  677–704, 2006. [Online]. Available: http://dblp.uni-trier.de/db/
+       metrics for qualitative guidelines of metamorphic relation,” in                                    journals/ijseke/ijseke16.html#ChanCLTY06
+       Computer Software and Applications Conference (COMPSAC), 2015                              [53]    Z. Hui and S. Huang, “A formal model for metamorphic relation
+       IEEE 39th Annual, vol. 3, July 2015, pp. 417–422.                                                  decomposition,” in Fourth World Congress on Software Engineering
+[36]   P. Hu, Z. Zhang, W. K. Chan, and T. H. Tse, “An                                                    (WCSE), 2013, Dec 2013, pp. 64–68.
+       empirical comparison between direct and indirect test result                               [54]    H. Liu, X. Liu, and T. Y. Chen, “A new method for constructing
+       checking approaches,” in Proceedings of the 3rd International                                      metamorphic relations,” in 12th International Conference on Quality
+       Workshop on Software Quality Assurance, ser. SOQUA ’06. New                                        Software (QSIC), 2012, Aug 2012, pp. 59–68.
+       York, NY, USA: ACM, 2006, pp. 6–13. [Online]. Available:                                   [55]    G. Dong, B. Xu, L. Chen, C. Nie, and L. Wang, “Case studies
+       http://doi.acm.org/10.1145/1188895.1188901                                                         on testing with compositional metamorphic relations,” Journal of
+[37]   T. Y. Chen, F.-C. Kuo, R. Merkel, and W. K. Tam, “Testing an open                                  Southeast University (English Edition), vol. 24, no. 4, pp. 437–443,
+       source suite for open queuing network modelling using meta-                                        2008.
+       morphic testing technique,” in 14th IEEE International Conference                          [56]    U. Kanewala and J. M. Bieman, “Using machine learning tech-
+       on Engineering of Complex Computer Systems, June 2009, pp. 23–29.                                  niques to detect metamorphic relations for programs without
+[38]   J. Mayer and R. Guderlei, “An empirical study on the selection                                     test oracles,” in IEEE 24th International Symposium on Software
+       of good metamorphic relations,” in 30th Annual International                                       Reliability Engineering (ISSRE), 2013, Nov 2013, pp. 1–10.
+       Computer Software and Applications Conference, vol. 1, Sept 2006,                          [57]    U. Kanewala, “Techniques for automatic detection of meta-
+       pp. 475–484.                                                                                       morphic relations,” in IEEE Seventh International Conference on
+[39]   Z. Q. Zhou, D. H. Huang, T. H. Tse, Z. Yang, H. Huang, and T. Y.                                   Software Testing, Verification and Validation Workshops (ICSTW),
+       Chen, “Metamorphic testing and its applications,” in Proceedings                                   2014, March 2014, pp. 237–238.
+       of the 8th International Symposium on Future Software Technology                           [58]    C. Murphy, G. Kaiser, and L. Hu, “Properties of machine learning
+       (ISFST 2004). Software Engineers Association, 2004.                                                applications for use in metamorphic testing,” Department of
+[40]   T. Y. Chen, J. W. K. Ho, H. Liu, and X. Xie, “An                                                   Computer Science, Columbia University, New York NY, Tech.
+       innovative approach for testing bioinformatics programs                                            Rep., 2008.
+       using metamorphic testing,” BioMed Central Bioinformatics                                  [59]    U. Kanewala, J. M. Bieman, and A. Ben-Hur, “Predicting
+       Journal, vol. 10, no. 1, p. 24, 2009. [Online]. Available:                                         metamorphic relations for testing scientific software: a machine
+       http://www.biomedcentral.com/1471-2105/10/24                                                       learning approach using graph kernels,” Software Testing,
+[41]   G. Batra and J. Sengupta, “An efficient metamorphic testing                                        Verification and Reliability, 2015. [Online]. Available: http:
+       technique using genetic algorithm,” in Information Intelligence,                                   //dx.doi.org/10.1002/stvr.1594
+       Systems, Technology and Management, ser. Communications in                                 [60]    J. Zhang, J. Chen, D. Hao, Y. Xiong, B. Xie, L. Zhang, and
+       Computer and Information Science, S. Dua, S. Sahni, and                                            H. Mei, “Search-based inference of polynomial metamorphic
+       D. Goyal, Eds. Springer Berlin Heidelberg, 2011, vol. 141,                                         relations,” in Proceedings of the 29th ACM/IEEE International
+       pp. 180–188. [Online]. Available: http://dx.doi.org/10.1007/                                       Conference on Automated Software Engineering, ser. ASE ’14. New
+       978-3-642-19423-8 19                                                                               York, NY, USA: ACM, 2014, pp. 701–712. [Online]. Available:
+[42]   L. Chen, L. Cai, J. Liu, Z. Liu, S. Wei, and P. Liu, “An optimized                                 http://doi.acm.org/10.1145/2642937.2642994
+       method for generating cases of metamorphic testing,” in 6th                                [61]    A. Carzaniga, A. Goffi, A. Gorla, A. Mattavelli, and
+       International Conference on New Trends in Information Science and                                  M. Pezzè, “Cross-checking oracles from intrinsic software
+       Service Science and Data Mining (ISSDM), 2012, Oct 2012, pp. 439–                                  redundancy,” in Proceedings of the 36th International Conference
+       443.                                                                                               on Software Engineering, ser. ICSE 2014. New York, NY,
+[43]   J. Ding, T. Wu, J. Q. Lu, and X. Hu, “Self-checked metamorphic                                     USA: ACM, 2014, pp. 931–942. [Online]. Available: http:
+       testing of an image processing program,” in 2010 Fourth Inter-                                     //doi.acm.org/10.1145/2568225.2568287
+       national Conference on Secure Software Integration and Reliability                         [62]    A. Goffi, A. Gorla, A. Mattavelli, M. Pezze, and P. Tonella,
+       Improvement (SSIRI), June 2010, pp. 190–197.                                                       “Search-based synthesis of equivalent method sequences,” in
+[44]   G. Dong, T. Guo, and P. Zhang, “Security assurance with program                                    Proceedings of the 22Nd ACM SIGSOFT International Symposium
+       path analysis and metamorphic testing,” in 4th IEEE International                                  on Foundations of Software Engineering, ser. FSE 2014. New
+       Conference on Software Engineering and Service Science (ICSESS),                                   York, NY, USA: ACM, 2014, pp. 366–376. [Online]. Available:
+       2013, May 2013, pp. 193–197.                                                                       http://doi.acm.org/10.1145/2635868.2635888
+[45]   F.-C. Kuo, Z. Q. Zhou, J. Ma, and G. Zhang, “Metamorphic testing                           [63]    A. Goffi, “Automatic generation of cost-effective test oracles,”
+       of decision support systems: a case study,” Software, IET, vol. 4,                                 in Companion Proceedings of the 36th International Conference
+       no. 4, pp. 294–301, August 2010.                                                                   on Software Engineering, ser. ICSE Companion 2014. New
+[46]   M. Asrafi, H. Liu, and F.-C. Kuo, “On testing effectiveness of                                     York, NY, USA: ACM, 2014, pp. 678–681. [Online]. Available:
+       metamorphic relations: A case study,” in Fifth International Con-                                  http://doi.acm.org/10.1145/2591062.2591078
+
+
+
+
+              Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                  This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                         The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                 18
+
+[64]   F. Su, J. Bell, C. Murphy, and G. Kaiser, “Dynamic inference                               [81]    C. Murphy, K. Shen, and G. Kaiser, “Automatic system
+       of likely metamorphic properties to support differential                                           testing of programs without test oracles,” in Proceedings of
+       testing,” in Proceedings of the 10th International Workshop                                        the Eighteenth International Symposium on Software Testing and
+       on Automation of Software Test, ser. AST ’15. Piscataway,                                          Analysis, ser. ISSTA ’09. New York, NY, USA: ACM, 2009,
+       NJ, USA: IEEE Press, 2015, pp. 55–59. [Online]. Available:                                         pp. 189–200. [Online]. Available: http://doi.acm.org/10.1145/
+       http://dl.acm.org/citation.cfm?id=2819261.2819279                                                  1572272.1572295
+[65]   T. Y. Chen, P. Poon, and X. Xie, “METRIC: METamorphic Relation                             [82]    H. Zhu, “Jfuzz: A tool for automated java unit testing based on
+       Identification based on the Category-choice framework,” Journal                                    data mutation and metamorphic testing methods,” in Trustworthy
+       of Systems and Software, 2015. [Online]. Available: http://www.                                    Systems and Their Applications (TSA), 2015 Second International
+       sciencedirect.com/science/article/pii/S0164121215001624                                            Conference on, July 2015, pp. 8–15.
+[66]   T. Y. Chen, P.-L. Poon, S.-F. Tang, and T. H. Tse, “Dessert:                               [83]    W. K. Chan, S. C. Cheung, and K. R. P. Leung, “Towards a
+       a divide-and-conquer methodology for identifying categories,                                       metamorphic testing methodology for service-oriented software
+       choices, and choice relations for test case generation,” Software                                  applications,” in Fifth International Conference on Quality Software,
+       Engineering, IEEE Transactions on, vol. 38, no. 4, pp. 794–809, July                               2005. (QSIC 2005), Sept 2005, pp. 470–476.
+       2012.                                                                                      [84]    W. K. Chan, S. C. Cheung, and K. R. P. H. Leung, “A metamorphic
+[67]   A. Gotlieb and B. Botella, “Automated metamorphic testing,” in                                     testing approach for online testing of service-oriented software
+       Proceedings of the 27th Annual International Conference on Computer                                applications.” International Journal of Web Services Research,
+       Software and Applications, ser. COMPSAC ’03. Washington, DC,                                       vol. 4, no. 2, pp. 61–81, 2007. [Online]. Available: http:
+       USA: IEEE Computer Society, 2003, pp. 34–. [Online]. Available:                                    //dblp.uni-trier.de/db/journals/jwsr/jwsr4.html#ChanCL07
+       http://dl.acm.org/citation.cfm?id=950785.950794                                            [85]    C. Sun, G. Wang, B. Mu, H. Liu, Z. Wang, and T. Y.
+[68]   P. Wu, X. Shi, J. Tang, H. Lin, and T. Y. Chen, “Metamorphic                                       Chen, “A metamorphic relation-based approach to testing web
+       testing and special case testing: A case study,” Journal of Software,                              services without oracles,” International Journal of Web Services
+       vol. 16, pp. 1210–1220, 2005.                                                                      Research, vol. 9, no. 1, pp. 51–73, Jan. 2012. [Online]. Available:
+[69]   S. Segura, R. M. Hierons, D. Benavides, and A. Ruiz-Cortés,                                       http://dx.doi.org/10.4018/jwsr.2012010103
+       “Automated metamorphic testing on the analyses of feature                                  [86]    C. Castro-Cabrera and I. Medina-Bulo, “An approach to meta-
+       models,” Information and Software Technology, vol. 53, no. 3, pp.                                  morphic testing for ws-bpel compositions,” in Proceedings of the
+       245 – 258, 2011. [Online]. Available: http://www.sciencedirect.                                    International Conference on e-Business (ICE-B), 2011, July 2011, pp.
+       com/science/article/pii/S0950584910001904                                                          1–6.
+[70]   P. Wu, “Iterative metamorphic testing,” in 29th Annual In-                                 [87]    ——, “Application of metamorphic testing to a case study in web
+       ternational Computer Software and Applications Conference, 2005.                                   services compositions,” in E-Business and Telecommunications,
+       COMPSAC 2005, vol. 1, July 2005, pp. 19–24.                                                        ser. Communications in Computer and Information Science,
+[71]   G. Dong, C. Nie, B. Xu, and L. Wang, “An effective iterative                                       M. Obaidat, J. Sevillano, and J. Filipe, Eds. Springer Berlin
+       metamorphic testing algorithm based on program path analysis,”                                     Heidelberg, 2012, vol. 314, pp. 168–181. [Online]. Available:
+       in eventh International Conference on Quality Software, 2007. QSIC                                 http://dx.doi.org/10.1007/978-3-642-35755-8 13
+       ’07, Oct 2007, pp. 292–297.                                                                [88]    “OASIS: Web Services Business Process Execution Language 2.0.
+[72]   S. Segura, R. M. Hierons, D. Benavides, and A. Ruiz-Cortes,                                        http://docs.oasis-open.org/wsbpel/2.0/OS/wsbpel-v2.0-OS.
+       “Automated test data generation on the analyses of feature                                         html,” accessed on May 2015.
+       models: A metamorphic testing approach,” in Third International                            [89]    Z. Q. Zhou, T. H. Tse, F.-C. Kuo, and T. Y. Chen, “Automated
+       Conference on Software Testing, Verification and Validation (ICST),                                functional testing of web search engines in the absence of an
+       2010, April 2010, pp. 35–44.                                                                       oracle,” Department of Computer Science, The University of
+[73]   S. Segura, A. Durán, A. B. Sánchez, D. L. Berre, E. Lonca,                                       Hong Kong, Tech. Rep. TR-2007-06, 2007.
+       and A. Ruiz-Cortés, “Automated metamorphic testing of                                     [90]    Z. Q. Zhou, S. Xiang, and T. Y. Chen, “Metamorphic testing for
+       variability analysis tools,” Software Testing, Verification and                                    software quality assessment: A study of search engines,” Software
+       Reliability, vol. 25, no. 2, pp. 138–163, 2015. [Online]. Available:                               Engineering, IEEE Transactions on, vol. PP, no. 99, pp. 1–1, 2015.
+       http://dx.doi.org/10.1002/stvr.1566                                                        [91]    J. Mayer and R. Guderlei, “On random testing of image pro-
+[74]   R. Guderlei and J. Mayer, “Statistical metamorphic testing: Test-                                  cessing applications,” in Sixth International Conference on Quality
+       ing programs with random output by means of statistical hy-                                        Software, 2006. QSIC 2006, Oct 2006, pp. 85–92.
+       pothesis tests and metamorphic testing,” in Seventh International                          [92]    R. Guderlei and J. Mayer, “Towards automatic testing of
+       Conference on Quality Software, 2007. QSIC ’07, Oct 2007, pp. 404–                                 imaging software by means of random and metamorphic
+       409.                                                                                               testing,” International Journal of Software Engineering and
+[75]   C. Murphy and G. Kaiser, “Empirical evaluation of approaches to                                    Knowledge Engineering, vol. 17, no. 06, pp. 757–781, 2007.
+       testing applications without test oracles,” Columbia University                                    [Online]. Available: http://www.worldscientific.com/doi/abs/
+       Computer Science Technical Reports, Tech. Rep. CUCS-039-10,                                        10.1142/S0218194007003471
+       2010. [Online]. Available: http://hdl.handle.net/10022/AC:P:                               [93]    W. K. Chan, J. C. F. Ho, and T. H. Tse, “Piping classification to
+       10525                                                                                              metamorphic testing: An empirical study towards better effect-
+[76]   C. Murphy, M. S. Raunak, A. King, S. Chen, C. Imbriano,                                            iveness for the identification of failures in mesh simplification
+       G. Kaiser, I. Lee, O. Sokolsky, L. Clarke, and L. Osterweil,                                       programs,” in 31st Annual International Computer Software and
+       “On effective testing of health care simulation software,” in                                      Applications Conference, 2007. COMPSAC 2007, vol. 1, July 2007,
+       Proceedings of the 3rd Workshop on Software Engineering in Health                                  pp. 397–404.
+       Care, ser. SEHC ’11. New York, NY, USA: ACM, 2011, pp.                                     [94]    ——, “Finding failures from passed test cases: Improving
+       40–47. [Online]. Available: http://doi.acm.org/10.1145/1987993.                                    the pattern classification approach to the testing of mesh
+       1988003                                                                                            simplification programs,” Software Testing, Verification and
+[77]   C. Murphy, “Using runtime testing to detect defects in                                             Reliability Journal, vol. 20, no. 2, pp. 89–120, Jun. 2010. [Online].
+       applications without test oracles,” in Proceedings of the                                          Available: http://dx.doi.org/10.1002/stvr.v20:2
+       2008 Foundations of Software Engineering Doctoral Symposium, ser.                          [95]    R. Just and F. Schweiggert, “Evaluating testing strategies for
+       FSEDS ’08. New York, NY, USA: ACM, 2008, pp. 21–24. [Online].                                      imaging software by means of mutation analysis,” in International
+       Available: http://doi.acm.org/10.1145/1496653.1496659                                              Conference on Software Testing, Verification and Validation Workshops,
+[78]   C. Murphy, K. Shen, and G. Kaiser, “Using JML runtime asser-                                       2009. ICSTW ’09, April 2009, pp. 205–209.
+       tion checking to automate metamorphic testing in applications                              [96]    T. Jameel, L. Mengxiang, and C. Liu, “Test oracles based on
+       without test oracles,” in Second International Conference on Software                              metamorphic relations for image processing applications,” in
+       Testing Verification and Validation, ICST 2009, 2009.                                              Software Engineering, Artificial Intelligence, Networking and Paral-
+[79]   “Java Modeling Language (JML). http://www.eecs.ucf.edu/                                            lel/Distributed Computing (SNPD), 2015 16th IEEE/ACIS Interna-
+       ∼leavens/JML//index.shtml,” accessed on May 2015.                                                  tional Conference on, June 2015, pp. 1–6.
+[80]   C. Murphy, G. Kaiser, L. Hu, and L. Wu, “Properties of machine                             [97]    T. H. Tse, S. S. Yau, W. K. Chan, H. Lu, and T. Y. Chen, “Testing
+       learning applications for use in metamorphic testing.” in Interna-                                 context-sensitive middleware-based software applications,” in
+       tional conference on software engineering and knowledge engineering,                               Computer Software and Applications Conference, 2004. COMPSAC
+       2008, pp. 867—-872.                                                                                2004. Proceedings of the 28th Annual International, Sept 2004, pp.
+                                                                                                          458–466 vol.1.
+
+
+
+
+              Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                 This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                        The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                19
+
+[98]  W. K. Chan, T. Y. Chen, H. Lu, T. H. Tse, and S. S. Yau, “A                                [115] X. Lu, Y. Dong, and C. Luo, “Testing of component-based
+      metamorphic approach to integration testing of context-sensitive                                 software: A metamorphic testing methodology,” in International
+      middleware-based applications,” in Fifth International Conference                                Conference on Ubiquitous Intelligence Computing and International
+      on Quality Software, 2005. (QSIC 2005), Sept 2005, pp. 241–249.                                  Conference on Autonomic Trusted Computing, Oct 2010, pp. 272–276.
+[99] W. K. Chan, T. Y. Chen, S. C. Cheung, T. H. Tse, and                                        [116] T. Y. Chen, J. Feng, and T. H. Tse, “Metamorphic testing
+      Z. Zhang, “Towards the testing of power-aware software                                           of programs on partial differential equations: A case study,”
+      applications for wireless sensor networks,” in Ada Europe 2007                                   in Proceedings of the 26th International Computer Software and
+      - Reliable Software Technologies, ser. Lecture Notes in Computer                                 Applications Conference on Prolonging Software Life: Development
+      Science, N. Abdennadher and F. Kordon, Eds. Springer Berlin                                      and Redevelopment, ser. COMPSAC ’02. Washington, DC, USA:
+      Heidelberg, 2007, vol. 4498, pp. 84–99. [Online]. Available:                                     IEEE Computer Society, 2002, pp. 327–333. [Online]. Available:
+      http://dx.doi.org/10.1007/978-3-540-73230-3 7                                                    http://dl.acm.org/citation.cfm?id=645984.675903
+[100] F.-C. Kuo, T. Y. Chen, and W. K. Tam, “Testing embedded soft-                              [117] C. Aruna and R. S. R. Prasad, “Metamorphic relations to im-
+      ware by metamorphic testing: A wireless metering system case                                     prove the test accuracy of multi precision arithmetic software
+      study,” in IEEE 36th Conference on Local Computer Networks (LCN),                                applications,” in International Conference on Advances in Comput-
+      2011, Oct 2011, pp. 291–294.                                                                     ing, Communications and Informatics (ICACCI, 2014, Sept 2014, pp.
+[101] M. Jiang, T. Y. Chen, F.-C. Kuo, and Z. Ding, “Testing central pro-                              2244–2248.
+      cessing unit scheduling algorithms using metamorphic testing,”                             [118] Q. Tao, W. Wu, C. Zhao, and W. Shen, “An automatic testing
+      in 4th IEEE International Conference on Software Engineering and                                 approach for compiler based on metamorphic testing technique,”
+      Service Science (ICSESS), 2013, May 2013, pp. 530–536.                                           in 17th Asia Pacific Software Engineering Conference (APSEC), 2010,
+[102] K. Y. Sim, W. K. S. Pao, and C. Lin, “Metamorphic testing                                        Nov 2010, pp. 270–279.
+      using geometric interrogation technique and its application,”                              [119] V. Le, M. Afshari, and Z. Su, “Compiler validation via
+      in Proceedings of the 2nd International Conference of Electrical En-                             equivalence modulo inputs,” in Proceedings of the 35th ACM
+      gineering/Electronics, Computer, Telecommunications, and Information                             SIGPLAN Conference on Programming Language Design and
+      Technology, 2005, pp. 91–95.                                                                     Implementation, ser. PLDI ’14. New York, NY, USA: ACM, 2014,
+[103] T. Y. Chen, F.-C. Kuo, H. Liu, and S. Wang, “Conformance                                         pp. 216–226. [Online]. Available: http://doi.acm.org/10.1145/
+      testing of network simulators based on metamorphic testing                                       2594291.2594334
+      technique,” in Formal Techniques for Distributed Systems, ser.                             [120] T. Y. Chen, F.-C. Kuo, and Z. Q. Zhou, “An effective testing
+      Lecture Notes in Computer Science, D. Lee, A. Lopes,                                             method for end-user programmers,” in Proceedings of the First
+      and A. Poetzsch-Heffter, Eds. Springer Berlin Heidelberg,                                        Workshop on End-user Software Engineering, ser. WEUSE I. New
+      2009, vol. 5522, pp. 243–248. [Online]. Available: http:                                         York, NY, USA: ACM, 2005, pp. 1–5. [Online]. Available:
+      //dx.doi.org/10.1007/978-3-642-02138-1 19                                                        http://doi.acm.org/10.1145/1082983.1083236
+[104] “OMNeT++ system. http://www.omnetpp.org,” accessed on                                      [121] K. Y. Sim, C. S. Low, and F.-C. Kuo, “Detecting faults in tech-
+      April 2015.                                                                                      nical indicator computations for financial market analysis,” in
+[105] J. Ding, T. Wu, D. Xu, J. Q. Lu, and X. Hu, “Metamorphic testing                                 2nd International Conference on Information Science and Engineering
+      of a monte carlo modeling program,” in Proceedings of the 6th                                    (ICISE), 2010, Dec 2010, pp. 2749–2754.
+      International Workshop on Automation of Software Test, ser. AST ’11.                       [122] “MetaTrader 4 Trading Terminal. http://www.metaquotes.net/
+      New York, NY, USA: ACM, 2011, pp. 1–7. [Online]. Available:                                      en/metatrader4/trading terminal,” accessed April 2015.
+      http://doi.acm.org/10.1145/1982595.1982597                                                 [123] S. Yoo, “Metamorphic testing of stochastic optimisation,” in
+[106] A. Nuñez and R. M. Hierons, “A methodology for validating                                       Third International Conference on Software Testing, Verification, and
+      cloud models using metamorphic testing,” annals of telecommu-                                    Validation Workshops (ICSTW), 2010, April 2010, pp. 192–201.
+      nications - annales des télécommunications, pp. 1–9, 2014. [Online].                     [124] Y. Yao, S. Huang, and M. Ji, “Research on metamorphic
+      Available: http://dx.doi.org/10.1007/s12243-014-0442-7                                           testing for oracle problem of integer bugs,” in Fourth
+[107] A. Nuñez, J. L. Vazquez-Poletti, A. C. Caminero, G. G.                                          International Conference on Advances in Computer Science and
+      Castañe, J. Carretero, and I. M. Llorente, “icancloud: A flexible                               Information Engineering, ser. Advances in Intelligent and
+      and scalable cloud infrastructure simulator,” Journal of Grid                                    Soft Computing, D. Jin and S. Lin, Eds. Springer Berlin
+      Computing, vol. 10, no. 1, pp. 185–209, 2012. [Online]. Available:                               Heidelberg, 2012, vol. 168, pp. 95–100. [Online]. Available:
+      http://dx.doi.org/10.1007/s10723-012-9208-5                                                      http://dx.doi.org/10.1007/978-3-642-30126-1 16
+[108] P. C. Cañizares, A. Núñez, M. Núñez, and J. J. Pardo,                                 [125] Y. Yao, C. Zheng, S. Huang, and Z. Ren, “Research on meta-
+      “A methodology for designing energy-aware systems for                                            morphic testing: A case study in integer bugs detection,” in
+      computational science,” Procedia Computer Science, vol. 51, pp.                                  Fourth International Conference on Intelligent Systems Design and
+      2804 – 2808, 2015, international Conference On Computational                                     Engineering Applications, 2013, Nov 2013, pp. 488–493.
+      Science, {ICCS} 2015Computational Science at the Gates                                     [126] Z. Hui, S. Huang, Z. Ren, and Y. Yao, “Metamorphic testing
+      of Nature. [Online]. Available: http://www.sciencedirect.com/                                    integer overflow faults of mission critical program: A case study,”
+      science/article/pii/S1877050915012466                                                            Mathematical Problems in Engineering, vol. 2013, 2013.
+[109] X. Xie, J. Ho, C. Murphy, G. Kaiser, B. Xu, and T. Y. Chen,                                [127] G. Batra and G. Singh, “An automated metamorphic testing
+      “Application of metamorphic testing to supervised classifiers,”                                  technique for designing effective metamorphic relations,” in
+      in 9th International Conference on Quality Software, 2009. QSIC ’09.,                            Contemporary Computing, ser. Communications in Computer
+      Aug 2009, pp. 135–144.                                                                           and Information Science, M. Parashar, D. Kaushik, O. Rana,
+[110] J. E. Gewehr, M. Szugat, and R. Zimmer, “Bioweka—extending                                       R. Samtaney, Y. Yang, and A. Zomaya, Eds. Springer Berlin
+      the weka framework for bioinformatics,” Bioinformatics, vol. 23,                                 Heidelberg, 2012, vol. 306, pp. 152–163. [Online]. Available:
+      no. 5, pp. 651–653, Feb. 2007. [Online]. Available: http:                                        http://dx.doi.org/10.1007/978-3-642-32129-0 20
+      //dx.doi.org/10.1093/bioinformatics/btl671                                                 [128] C. Sun, Z. Wang, and G. Wang, “A property-based testing
+[111] Z. Jing, H. Xuegang, and Z. Bin, “An evaluation approach for the                                 framework for encryption programs,” Frontiers of Computer
+      program of association rules algorithm based on metamorphic                                      Science, vol. 8, no. 3, pp. 478–489, 2014. [Online]. Available:
+      relations,” Journal of Electronics (China), vol. 28, no. 4-6, pp.                                http://dx.doi.org/10.1007/s11704-014-3040-y
+      623–631, 2011. [Online]. Available: http://dx.doi.org/10.1007/                             [129] C. Aruna and R. S. R. Prasad, “Adopting metamorphic relations
+      s11767-012-0743-9                                                                                to verify non-testable graph theory algorithms,” in Advances in
+[112] L. L. Pullum and O. Ozmen, “Early results from metamorphic                                       Computing and Communication Engineering (ICACCE), 2015 Second
+      testing of epidemiological models,” in ASE/IEEE International                                    International Conference on, May 2015, pp. 673–678.
+      Conference on BioMedical Computing (BioMedCom), 2012, Dec 2012,                            [130] M. Lindvall, D. Ganesan, R. Ardal, and R. Wiegand, “Meta-
+      pp. 62–67.                                                                                       morphic model-based testing applied on nasa dat – an experience
+[113] A. Ramanathan, C. A. Steed, and L. L. Pullum, “Verification                                      report,” in Software Engineering (ICSE), 2015 IEEE/ACM 37th IEEE
+      of compartmental epidemiological models using metamorphic                                        International Conference on, vol. 2, May 2015, pp. 129–138.
+      testing, model checking and visual analytics,” in ASE/IEEE In-                             [131] T. Y. Chen, T. H. Tse, and Z. Q. Zhou, “Fault-based testing in the
+      ternational Conference on BioMedical Computing (BioMedCom), 2012,                                absence of an oracle,” in Proceedings of the 25th Annual Interna-
+      Dec 2012, pp. 68–73.                                                                             tional Computer Software and Applications Conference (COMPSAC
+[114] S. Beydeda, “Self-metamorphic-testing components,” in 30th An-                                   2001). IEEE Computer Society Press, 2001, pp. 172–178.
+      nual International Computer Software and Applications Conference,
+      2006. COMPSAC ’06, vol. 2, Sept 2006, pp. 265–272.
+
+
+
+             Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+                 This is the author's version of an article that has been published in this journal. Changes were made to this version by the publisher prior to publication.
+                                                        The final version of record is available at           http://dx.doi.org/10.1109/TSE.2016.2532875
+                                                                                                                                                                                20
+
+[132] C. Cadar and K. Sen, “Symbolic execution for software                                      [142] C. Aruna and R. S. R. Prasad, “Testing approach for dynamic
+      testing: Three decades later,” Communications of the ACM,                                        web applications based on automated test strategies,” in ICT and
+      vol. 56, no. 2, pp. 82–90, Feb. 2013. [Online]. Available:                                       Critical Infrastructure: Proceedings of the 48th Annual Convention
+      http://doi.acm.org/10.1145/2408776.2408795                                                       of Computer Society of India- Vol II, ser. Advances in Intelligent
+[133] I. Erete and A. Orso, “Optimizing constraint solving to better                                   Systems and Computing, S. C. Satapathy, P. S. Avadhani, S. K.
+      support symbolic execution,” in Workshop on Constraints in Soft-                                 Udgata, and S. Lakshminarayana, Eds. Springer International
+      ware Testing, Verification, and Analysis, 2011.                                                  Publishing, 2014, vol. 249, pp. 399–410. [Online]. Available:
+[134] T. Y. Chen, T. H. Tse, and Z. Q. Zhou, “Semi-proving: An                                         http://dx.doi.org/10.1007/978-3-319-03095-1 43
+      integrated method based on global symbolic evaluation and                                  [143] S. Artzi, A. Kiezun, J. Dolby, F. Tip, D. Dig, A. Paradkar,
+      metamorphic testing,” in Proceedings of the 2002 ACM SIGSOFT                                     and M. D. Ernst, “Finding bugs in dynamic web applications,”
+      International Symposium on Software Testing and Analysis, ser.                                   in International Symposium on Software Testing and Analysis,
+      ISSTA ’02. New York, NY, USA: ACM, 2002, pp. 191–195.                                            ser. ISSTA ’08. New York, NY, USA: ACM, 2008, pp. 261–
+      [Online]. Available: http://doi.acm.org/10.1145/566172.566202                                    272. [Online]. Available: http://doi.acm.org/10.1145/1390630.
+[135] G. Dong, S. Wu, G. Wang, T. Guo, and Y. Huang, “Security                                         1390662
+      assurance with metamorphic testing and genetic algorithm,”                                 [144] H. Liu, I. I. Yusuf, H. W. Schmidt, and T. Y. Chen,
+      in IEEE/WIC/ACM International Conference onWeb Intelligence and                                  “Metamorphic fault tolerance: An automated and systematic
+      Intelligent Agent Technology (WI-IAT), 2010, vol. 3, Aug 2010, pp.                               methodology for fault tolerance in the absence of test oracle,”
+      397–401.                                                                                         in Companion Proceedings of the 36th International Conference
+[136] X. Xie, W. E. Wong, T. Y. Chen, and B. Xu, “Spectrum-based fault                                 on Software Engineering, ser. ICSE Companion 2014. New
+      localization: Testing oracles are no longer mandatory,” in 11th                                  York, NY, USA: ACM, 2014, pp. 420–423. [Online]. Available:
+      International Conference on Quality Software (QSIC), 2011, July 2011,                            http://doi.acm.org/10.1145/2591062.2591109
+      pp. 1–10.                                                                                  [145] H. Jin, Y. Jiang, N. Liu, C. Xu, X. Ma, and J. Lu, “Concolic
+[137] ——, “Metamorphic slice: An application in spectrum-based                                         metamorphic debugging,” in Computer Software and Applications
+      fault localization,” Information and Software Technology, vol. 55,                               Conference (COMPSAC), 2015 IEEE 39th Annual, vol. 2, July 2015,
+      no. 5, pp. 866 – 879, 2013. [Online]. Available: http://www.                                     pp. 232–241.
+      sciencedirect.com/science/article/pii/S0950584912001759                                    [146] H. Liu, F.-C. Kuo, and T. Y. Chen, “Teaching an end-user testing
+[138] “Siemens       Suite.     http://sir.unl.edu/portal/bios/tcas.php#                               methodology,” in 23rd IEEE Conference on Software Engineering
+      siemens,” accessed May 2015.                                                                     Education and Training (CSEE T), March 2010, pp. 81–88.
+[139] Y. Lei, X. Mao, and T. Y. Chen, “Backward-slice-based statistical                          [147] S. Yoo and M. Harman, “Regression testing minimization,
+      fault localization without test oracles,” in 13th International Con-                             selection and prioritization: a survey,” Software Testing,
+      ference on Quality Software (QSIC), 2013, July 2013, pp. 212–221.                                Verification and Reliability, vol. 22, no. 2, pp. 67–120, 2012.
+[140] Y. Lei, X. Mao, Z. Dai, and C. Wang, “Effective statistical fault                                [Online]. Available: http://dx.doi.org/10.1002/stvr.430
+      localization using program slices,” in Computer Software and Ap-                           [148] M. D. Ernst, J. Cockrell, W. G. Griswold, and D. Notkin,
+      plications Conference, July 2012, pp. 1–10.                                                      “Dynamically discovering likely program invariants to support
+[141] P. Rao, Z. Zheng, T. Y. Chen, N. Wang, and K. Cai, “Impacts of                                   program evolution,” in Proceedings of the 21st International
+      test suite’s class imbalance on spectrum-based fault localization                                Conference on Software Engineering, ser. ICSE ’99. New York,
+      techniques,” in 13th International Conference on Quality Software                                NY, USA: ACM, 1999, pp. 213–224. [Online]. Available:
+      (QSIC), 2013, July 2013, pp. 260–267.                                                            http://doi.acm.org/10.1145/302405.302467
+
+
+
+
+             Copyright (c) 2016 IEEE. Personal use is permitted. For any other purposes, permission must be obtained from the IEEE by emailing pubs-permissions@ieee.org.
+

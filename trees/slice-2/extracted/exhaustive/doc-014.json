@@ -1,0 +1,260 @@
+{
+ "doc": "doc-014",
+ "url": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/",
+ "original_file": "doc-014.txt",
+ "sha256": "f8be57df50f300ba3ac9a1f4ce21967f978b014f64993aecc16603cbabbc794e",
+ "bytes": 742519,
+ "lines_read": 222,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "LazyGraphRAG",
+   "entity_type": "method",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "Document graph",
+   "entity_type": "structure",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "Knowledge graph",
+   "entity_type": "structure",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "AstraDBVectorStore",
+   "entity_type": "software",
+   "span": "Create the AstraDBVectorStore"
+  },
+  {
+   "type": "entity",
+   "name": "GraphRetriever",
+   "entity_type": "software",
+   "span": "Using Lazy GraphRAG in LangChain"
+  },
+  {
+   "type": "entity",
+   "name": "langchain-graph-retriever",
+   "entity_type": "library",
+   "span": "Conclusion"
+  },
+  {
+   "type": "entity",
+   "name": "SpacyNERTransformer",
+   "entity_type": "software",
+   "span": "Create Documents from Wikipedia Articles"
+  },
+  {
+   "type": "entity",
+   "name": "KeyBERT",
+   "entity_type": "model",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "2wikimultihop",
+   "entity_type": "dataset",
+   "span": "Create Documents from Wikipedia Articles"
+  },
+  {
+   "type": "entity",
+   "name": "Claim",
+   "entity_type": "schema",
+   "span": "LangChain for Extracting Claims"
+  },
+  {
+   "type": "entity",
+   "name": "RankRAG",
+   "entity_type": "method",
+   "span": "LangChain for Ranking Claims"
+  },
+  {
+   "type": "entity",
+   "name": "Bermudan sloop",
+   "entity_type": "topic",
+   "span": "Using Lazy GraphRAG in LangChain"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Introduction",
+   "text": "LazyGraphRAG delays knowledge graph construction until after the query is known, so not all documents need analysis and irrelevant information can be ignored, giving cost and performance benefits over eager graph construction."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Introduction",
+   "text": "For the Wikipedia dataset used, building a full knowledge graph with the LangChain example was estimated at 70,000 dollars, while the document graph built from mentions and extracted keywords was basically free, with keyword extraction via a local KeyBERT model."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Part 1",
+   "text": "Wikipedia articles from 2wikimultihop are loaded into AstraDBVectorStore with metadata for mentions (other article IDs) and entities, using SpacyNERTransformer with limit 1000 and excluding CARDINAL, MONEY, QUANTITY, TIME, PERCENT, and ORDINAL labels."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Part 1",
+   "text": "Dataset scale: the full dataset is about 6 million documents taking hours to load, while the short dataset path loads 100 documents in the loader call; loading uses a resumable batch helper so failures can restart."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Part 2",
+   "text": "LazyGraphRAG steps: traversing retrieval of a good number of nodes, community identification in the retrieved subgraph, LLM claim extraction per community, ranking and top-claim selection, and answer generation from those claims."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "LangChain for Extracting Claims",
+   "text": "Claims are structured output with a claim string and source document ID, extracted per community in parallel by gpt-4o at temperature 0, with the prompt forbidding invented claims and requiring empty output when no document makes a relevant claim."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "LangChain for Ranking Claims",
+   "text": "Ranking follows RankRAG ideas: the model must output True or False for claim relevance, and the logprob of that token gives the relevance score, with True probability used directly and False converted as one minus its probability."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "LangChain for Ranking Claims",
+   "text": "An MMR-like extension is suggested, combining claim relevance with diversity against already selected claims."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "LazyGraphRAG in LangChain",
+   "text": "The combined chain retrieves with the traversing retriever, builds a document graph and groups communities, extracts and ranks claims, then returns the top claims up to a 1000-token limit as a markdown list with source IDs."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Using Lazy GraphRAG in LangChain",
+   "text": "Retriever configuration: edges from mentions to document ID and entities to entities, k 100, start_k 30, adjacent_k 20, max_depth 3."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Using Lazy GraphRAG in LangChain",
+   "text": "Worked question on why Bermudan sloop ships are widely prized: LazyGraphRAG answered with the Bermuda rig's small-crew and windward advantages and Bermuda cedar's durability and rot resistance, while the vector-only baseline said the documents do not explicitly state why they are valued."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Conclusion",
+   "text": "Any LangChain VectorStore can be used with LazyGraphRAG without changing or re-ingesting stored documents, and graph-based retrieval can be overlaid later; agents can switch between vector-only, mention-traversal, and citation-traversal retrieval per question."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Environment Setup",
+   "text": "Required Colab secrets are OPENAI_API_KEY, ASTRA_DB_API_ENDPOINT, and ASTRA_DB_APPLICATION_TOKEN, with optional LANGCHAIN_API_KEY for LangSmith tracing and ASTRA_DB_KEYSPACE for a non-default keyspace."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Part 1",
+   "text": "The populated metadata alone supports vector search filtered to articles mentioning a term or entity search, and langchain-graph-retriever adds traversal to mentioned, mentioning, and entity-related articles."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LazyGraphRAG",
+    "Document graph"
+   ],
+   "predicate": "built-on",
+   "span": "Introduction"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LazyGraphRAG",
+    "Knowledge graph"
+   ],
+   "predicate": "defers-construction-of",
+   "span": "Part 2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "GraphRetriever",
+    "AstraDBVectorStore"
+   ],
+   "predicate": "retrieves-from",
+   "span": "Using Lazy GraphRAG in LangChain"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Claim",
+    "RankRAG"
+   ],
+   "predicate": "ranked-by-idea-from",
+   "span": "LangChain for Ranking Claims"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "SpacyNERTransformer",
+    "Document graph"
+   ],
+   "predicate": "populates-metadata-for",
+   "span": "Part 1"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "KeyBERT",
+    "Document graph"
+   ],
+   "predicate": "extracts-keywords-for",
+   "span": "Introduction"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "langchain-graph-retriever",
+    "LazyGraphRAG"
+   ],
+   "predicate": "implements",
+   "span": "Conclusion"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "2wikimultihop",
+    "AstraDBVectorStore"
+   ],
+   "predicate": "loaded-into",
+   "span": "Part 1"
+  },
+  {
+   "type": "contradiction",
+   "text": "In the data-loading code, the comment above prepare_batch says batches are prepared using GLiNER to extract entities, but the transformer actually used is SpacyNERTransformer; the two statements disagree about which extractor runs.",
+   "span": "Create Documents from Wikipedia Articles"
+  }
+ ],
+ "sections_covered": [
+  "LazyGraphRAG in LangChain title",
+  "Introduction",
+  "Environment Setup",
+  "Part 1: Loading Data",
+  "Create Documents from Wikipedia Articles",
+  "Create the AstraDBVectorStore",
+  "Loading Data into the Store",
+  "Part 2: Lazy Graph RAG via Hierarchical Summarization",
+  "LangChain for Extracting Claims",
+  "LangChain for Ranking Claims",
+  "LazyGraphRAG in LangChain",
+  "Using Lazy GraphRAG in LangChain",
+  "Conclusion"
+ ],
+ "note": "Render: HTML visible-text extraction (main/article), doc-014.render.txt, 222 lines read in full; original sha/bytes verified. Code blocks appear twice in the render (source plus copied cell) with identical content and were read once each as the same code. Duplicate-group item: manifest doc-007 and doc-080 share this URL. One internal contradiction recorded: GLiNER comment versus SpacyNERTransformer code."
+}

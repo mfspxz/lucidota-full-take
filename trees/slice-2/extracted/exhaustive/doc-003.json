@@ -1,0 +1,330 @@
+{
+ "doc": "doc-003",
+ "url": "https://dev.to/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o",
+ "original_file": "doc-003.txt",
+ "sha256": "5d7e33e96e852e7499919b25f1727a9adfb5a2a9cb09d50796c8cb3048430c1f",
+ "bytes": 118326,
+ "lines_read": 538,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "LangGraph",
+   "entity_type": "framework",
+   "span": "The mental models"
+  },
+  {
+   "type": "entity",
+   "name": "CrewAI",
+   "entity_type": "framework",
+   "span": "The mental models"
+  },
+  {
+   "type": "entity",
+   "name": "AutoGen",
+   "entity_type": "framework",
+   "span": "The mental models"
+  },
+  {
+   "type": "entity",
+   "name": "Microsoft Agent Framework",
+   "entity_type": "framework",
+   "span": "Where AutoGen breaks"
+  },
+  {
+   "type": "entity",
+   "name": "AG2",
+   "entity_type": "framework",
+   "span": "Where AutoGen breaks"
+  },
+  {
+   "type": "entity",
+   "name": "LangGraph checkpointer",
+   "entity_type": "component",
+   "span": "Where LangGraph breaks in production"
+  },
+  {
+   "type": "entity",
+   "name": "DeltaChannel",
+   "entity_type": "component",
+   "span": "Where LangGraph breaks in production"
+  },
+  {
+   "type": "entity",
+   "name": "CrewAI manager agent",
+   "entity_type": "component",
+   "span": "Where CrewAI breaks in production"
+  },
+  {
+   "type": "entity",
+   "name": "TERMINATE token",
+   "entity_type": "mechanism",
+   "span": "Termination by string matching"
+  },
+  {
+   "type": "entity",
+   "name": "Semantic Kernel",
+   "entity_type": "framework",
+   "span": "Where AutoGen breaks"
+  },
+  {
+   "type": "entity",
+   "name": "Chi Wang",
+   "entity_type": "person",
+   "span": "Where AutoGen breaks"
+  },
+  {
+   "type": "entity",
+   "name": "Qingyun Wu",
+   "entity_type": "person",
+   "span": "Where AutoGen breaks"
+  },
+  {
+   "type": "entity",
+   "name": "Tadeo Donegana Braunschweig",
+   "entity_type": "person",
+   "span": "Where LangGraph breaks in production"
+  },
+  {
+   "type": "entity",
+   "name": "Partha Sarkar",
+   "entity_type": "person",
+   "span": "Where CrewAI breaks in production"
+  },
+  {
+   "type": "entity",
+   "name": "Kulkarni and Kulkarni benchmark",
+   "entity_type": "study",
+   "span": "What multi-agent orchestration actually costs"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Key Takeaways",
+   "text": "AutoGen is in maintenance mode per its README; its Python package had no stable release in about 320 days as of 2026-08-16; the successor is Microsoft Agent Framework, GA since 2026-04-03."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "The metric that should matter",
+   "text": "Monthly PyPI installs: LangGraph about 71.1M, CrewAI about 20.7M, Microsoft Agent Framework about 1.6M, AutoGen about 1.1M; LangGraph runs roughly 65x AutoGen despite fewer stars (about 40K vs 60K)."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "The metric that should matter",
+   "text": "Stars are a lagging, peak-hype indicator that never decreases; installs track present-tense production dependence; a high star-to-install ratio signals a project once exciting and now not load-bearing."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "The mental models",
+   "text": "LangGraph uses explicit developer-defined graph edges and checkpointed JSON-shaped state with a 1,000-superstep default ceiling; CrewAI uses a prompt-mediated manager agent with 20 iterations per agent; AutoGen uses group chat with LLM speaker selection."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "The mental models",
+   "text": "AutoGen's licence is ambiguous: GitHub detects CC-BY-4.0, the README describes a dual CC-BY-4.0/MIT arrangement, and PyPI reports MIT."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Where LangGraph breaks in production",
+   "text": "At over 120,000 conversations per week, checkpoint tables grew without bound; the open-source checkpointer ships no native TTL, and an average conversation produced roughly 93 rows across four tables after two messages and three tool calls."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Where LangGraph breaks in production",
+   "text": "DeltaChannel (LangGraph 1.2.0, 2026-05-12, beta, opt-in) cuts a 500-turn thread from 221 MB (default add_messages) to 10.53 MB with snapshots every 50 steps or 1.98 MB without snapshots; already-written bloat stays."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Where LangGraph breaks in production",
+   "text": "Checkpoint packages version separately from core; LangGraph issue #1138 on unbounded Postgres checkpointer growth has been open since April 2025; LangChain docs suggest a cron job for deletion."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "The typed-state complaint",
+   "text": "StateGraph accepts TypedDict, dataclass, or Pydantic schemas, but the higher-level create_agent factory does not support Pydantic state schemas; issues #5891 and #740 trace to state shape discovered at runtime."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Where CrewAI breaks in production",
+   "text": "In the documented 15,759-token incident, a hierarchical crew invoked all three agents for a purely technical query and billing overwrote the correct answer; 38 seconds and 15,759 tokens produced about 200 tokens of output."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Where CrewAI breaks in production",
+   "text": "Delegation bugs: issue #2606 (manager passes dicts, schema expects strings), #4783 (manager never delegates, closed as not_planned), #3925 (manager delegates for English task descriptions but answers alone for Japanese ones)."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Where CrewAI breaks in production",
+   "text": "CrewAI issue #5057, memory content injected into the system prompt without sanitization enabling indirect prompt injection, has been open since March 2026, rated Medium, citing the OWASP Agentic Security Index."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Where AutoGen breaks",
+   "text": "AutoGen's README maintenance banner states it will receive no new features and is community managed; last tagged release python-v0.7.5 was 2025-09-30 and last repo push 2026-04-15."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Where AutoGen breaks",
+   "text": "The AutoGen-to-MAF migration is a rewrite with silent inversions: AssistantAgent held conversation history and was single-turn by default, while Agent is stateless and multi-turn by default; local code execution is a current MAF gap."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Termination by string matching",
+   "text": "AutoGen terminates only on the exact token TERMINATE; variants like terminate or Task terminated do not match, so loops continue; speaker selection fails the same way, re-selecting one agent; issue #12 dates to July 2023."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "What multi-agent orchestration actually costs",
+   "text": "On SEC filings, reflexive loops reached F1 0.943 at 2.3x sequential cost, hierarchical supervisor-worker 0.921 at 1.4x, and a hybrid recovered 89 percent of reflexive gains at 1.15x."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "None of these three will stop a run on spend",
+   "text": "All available knobs bound structure, not money: CrewAI max_iter 20 per agent, LangGraph recursion_limit 1,000 supersteps, MAF max_iterations 100; CrewAI usage metrics are post-hoc only, so budgets must be enforced at the gateway or proxy."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "When to skip the framework entirely",
+   "text": "Gartner predicted over 40 percent of agentic AI projects canceled by end of 2027; Anthropic's guidance favors simple composable patterns, and a plain function with retries suffices until retries, branches, and shared state accumulate."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "The verdict",
+   "text": "Verdict: LangGraph for production reliability and overall new projects; CrewAI for fastest time to first crew; Microsoft Agent Framework for the enterprise support path; no framework for a few deterministic LLM calls; no framework wins on cost controls."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Microsoft Agent Framework",
+    "AutoGen"
+   ],
+   "predicate": "successor-of",
+   "span": "Where AutoGen breaks"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "AG2",
+    "AutoGen"
+   ],
+   "predicate": "fork-of",
+   "span": "Where AutoGen breaks"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DeltaChannel",
+    "LangGraph checkpointer"
+   ],
+   "predicate": "reduces-storage-of",
+   "span": "Where LangGraph breaks in production"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "CrewAI manager agent",
+    "CrewAI"
+   ],
+   "predicate": "mediates-delegation-for",
+   "span": "Where CrewAI breaks in production"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "AutoGen",
+    "TERMINATE token"
+   ],
+   "predicate": "terminates-on",
+   "span": "Termination by string matching"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Microsoft Agent Framework",
+    "Semantic Kernel"
+   ],
+   "predicate": "migration-target-for",
+   "span": "Where AutoGen breaks"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LangGraph",
+    "CrewAI"
+   ],
+   "predicate": "outranks-on-installs",
+   "span": "The metric that should matter"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Chi Wang",
+    "AG2"
+   ],
+   "predicate": "forked-to",
+   "span": "Where AutoGen breaks"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Qingyun Wu",
+    "AG2"
+   ],
+   "predicate": "forked-to",
+   "span": "Where AutoGen breaks"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Kulkarni and Kulkarni benchmark",
+    "CrewAI"
+   ],
+   "predicate": "maps-hierarchical-to",
+   "span": "What multi-agent orchestration actually costs"
+  },
+  {
+   "type": "contradiction",
+   "text": "A quoted Hacker News account claims LangGraph state is a minimally typed JSON blob with runtime type errors, while the author documents that StateGraph accepts TypedDict, dataclass, and Pydantic schemas and attributes the pain to the create_agent factory path.",
+   "span": "The typed-state complaint"
+  }
+ ],
+ "sections_covered": [
+  "Hook and Key Takeaways",
+  "Which agent framework should you use in 2026?",
+  "Why that answer isn't the usual one",
+  "The metric that should matter",
+  "The mental models",
+  "Where LangGraph breaks in production",
+  "The typed-state complaint",
+  "Where LangGraph is actually strong",
+  "Where CrewAI breaks in production",
+  "Where CrewAI is actually strong",
+  "Where AutoGen breaks",
+  "One honest caveat",
+  "What multi-agent orchestration actually costs",
+  "None of these three will stop a run on spend",
+  "When to skip the framework entirely",
+  "The verdict",
+  "Frequently Asked Questions"
+ ],
+ "note": "Render: HTML visible-text extraction (main/article), doc-003.render.txt, 538 lines read in full; original sha/bytes verified against slice entry. All figures verified as of 2026-08-16 per the post. Sections with no dedicated nodes, with reason: page footer and discussion-locked notice are site boilerplate, no article claims."
+}

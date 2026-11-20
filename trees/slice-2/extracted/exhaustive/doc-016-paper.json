@@ -1,0 +1,1213 @@
+{
+  "bytes": 134268,
+  "doc": "doc-016",
+  "lines_read": 3386,
+  "nodes": [
+    {
+      "entity_type": "paper",
+      "name": "Emergent Analogical Reasoning in Transformers",
+      "span": "Title and authors",
+      "type": "entity"
+    },
+    {
+      "entity_type": "author",
+      "name": "Gouki Minegishi",
+      "span": "Title and authors",
+      "type": "entity"
+    },
+    {
+      "entity_type": "affiliation",
+      "name": "University of Tokyo",
+      "span": "Title and authors",
+      "type": "entity"
+    },
+    {
+      "entity_type": "affiliation",
+      "name": "Google DeepMind",
+      "span": "Title and authors",
+      "type": "entity"
+    },
+    {
+      "entity_type": "venue",
+      "name": "ICML 2026",
+      "span": "Venue line",
+      "type": "entity"
+    },
+    {
+      "entity_type": "proceedings",
+      "name": "PMLR 306",
+      "span": "Venue line",
+      "type": "entity"
+    },
+    {
+      "entity_type": "concept",
+      "name": "Analogical reasoning",
+      "span": "Abstract",
+      "type": "entity"
+    },
+    {
+      "entity_type": "concept",
+      "name": "Compositional reasoning",
+      "span": "Section 2.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "concept",
+      "name": "Memorization",
+      "span": "Section 3",
+      "type": "entity"
+    },
+    {
+      "entity_type": "architecture",
+      "name": "Transformer",
+      "span": "Abstract",
+      "type": "entity"
+    },
+    {
+      "entity_type": "concept",
+      "name": "Functor",
+      "span": "Section 2.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "token",
+      "name": "Functor token",
+      "span": "Section 2.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "concept",
+      "name": "Category",
+      "span": "Section 2.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "concept",
+      "name": "Relational graph",
+      "span": "Section 2.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "role",
+      "name": "Source entity",
+      "span": "Section 4.2",
+      "type": "entity"
+    },
+    {
+      "entity_type": "role",
+      "name": "Target entity",
+      "span": "Section 4.2",
+      "type": "entity"
+    },
+    {
+      "entity_type": "metric",
+      "name": "Dirichlet Energy",
+      "span": "Section 4.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "concept",
+      "name": "Structural alignment",
+      "span": "Section 4.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "concept",
+      "name": "Embedding space",
+      "span": "Section 4.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "mechanism",
+      "name": "Attention",
+      "span": "Section 4.2",
+      "type": "entity"
+    },
+    {
+      "entity_type": "mechanism",
+      "name": "Residual stream",
+      "span": "Section 4.2",
+      "type": "entity"
+    },
+    {
+      "entity_type": "metric",
+      "name": "Parallelogram similarity",
+      "span": "Section 4.2",
+      "type": "entity"
+    },
+    {
+      "entity_type": "task",
+      "name": "Synthetic analogical-reasoning task",
+      "span": "Section 2",
+      "type": "entity"
+    },
+    {
+      "entity_type": "model",
+      "name": "GPT-2-like synthetic model",
+      "span": "Appendix A.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "method",
+      "name": "Rotary Position Embeddings (RoPE)",
+      "span": "Appendix A.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "method",
+      "name": "Adam optimizer",
+      "span": "Appendix A.2",
+      "type": "entity"
+    },
+    {
+      "entity_type": "hardware",
+      "name": "NVIDIA A100",
+      "span": "Appendix A",
+      "type": "entity"
+    },
+    {
+      "entity_type": "model",
+      "name": "GEMMA2-2B",
+      "span": "Section 5",
+      "type": "entity"
+    },
+    {
+      "entity_type": "model",
+      "name": "GEMMA2-9B",
+      "span": "Section 5",
+      "type": "entity"
+    },
+    {
+      "entity_type": "method",
+      "name": "Logit lens",
+      "span": "Section 5",
+      "type": "entity"
+    },
+    {
+      "entity_type": "method",
+      "name": "Linear probe",
+      "span": "Appendix R",
+      "type": "entity"
+    },
+    {
+      "entity_type": "method",
+      "name": "Bilinear probe",
+      "span": "Appendix T",
+      "type": "entity"
+    },
+    {
+      "entity_type": "metric",
+      "name": "Null-space ratio",
+      "span": "Appendix T",
+      "type": "entity"
+    },
+    {
+      "entity_type": "method",
+      "name": "Principal Component Analysis (PCA)",
+      "span": "Appendix F",
+      "type": "entity"
+    },
+    {
+      "entity_type": "phenomenon",
+      "name": "In-context learning (ICL)",
+      "span": "Section 6",
+      "type": "entity"
+    },
+    {
+      "entity_type": "phenomenon",
+      "name": "Grokking",
+      "span": "Section 3.2",
+      "type": "entity"
+    },
+    {
+      "entity_type": "theory",
+      "name": "Structure-mapping theory",
+      "span": "Section 1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "hypothesis",
+      "name": "Linear Representation Hypothesis",
+      "span": "Appendix M",
+      "type": "entity"
+    },
+    {
+      "entity_type": "benchmark",
+      "name": "E-KAR benchmark",
+      "span": "Appendix N",
+      "type": "entity"
+    },
+    {
+      "entity_type": "model",
+      "name": "LLaMA-3.1-8B",
+      "span": "Appendix K",
+      "type": "entity"
+    },
+    {
+      "entity_type": "parameter",
+      "name": "Graph sparsity",
+      "span": "Appendix D",
+      "type": "entity"
+    },
+    {
+      "entity_type": "parameter",
+      "name": "Functor noise ratio",
+      "span": "Appendix O",
+      "type": "entity"
+    },
+    {
+      "entity_type": "variant",
+      "name": "Implicit functor variant",
+      "span": "Appendix Q",
+      "type": "entity"
+    },
+    {
+      "entity_type": "variant",
+      "name": "Multiple functors/categories",
+      "span": "Appendix P",
+      "type": "entity"
+    },
+    {
+      "entity_type": "metric",
+      "name": "Embedding norm",
+      "span": "Appendix S",
+      "type": "entity"
+    },
+    {
+      "entity_type": "hyperparameter",
+      "name": "Learning rate",
+      "span": "Section 3.2",
+      "type": "entity"
+    },
+    {
+      "entity_type": "hyperparameter",
+      "name": "Model depth",
+      "span": "Section 3.3",
+      "type": "entity"
+    },
+    {
+      "entity_type": "parameter",
+      "name": "Number of entities",
+      "span": "Section 3.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "parameter",
+      "name": "Number of relations",
+      "span": "Section 3.1",
+      "type": "entity"
+    },
+    {
+      "entity_type": "task",
+      "name": "Natural-language analogy",
+      "span": "Section 5",
+      "type": "entity"
+    },
+    {
+      "entity_type": "token",
+      "name": "Entity markers",
+      "span": "Appendix I",
+      "type": "entity"
+    },
+    {
+      "entity_type": "method",
+      "name": "Prompt variants",
+      "span": "Appendix I",
+      "type": "entity"
+    },
+    {
+      "entity_type": "cited work",
+      "name": "Gentner 1983 structure-mapping paper",
+      "span": "References",
+      "type": "entity"
+    },
+    {
+      "entity_type": "cited work",
+      "name": "Webb et al. 2023 emergent analogy paper",
+      "span": "References",
+      "type": "entity"
+    },
+    {
+      "entity_type": "cited work",
+      "name": "Chan et al. 2022 distributional-properties paper",
+      "span": "References",
+      "type": "entity"
+    },
+    {
+      "entity_type": "cited work",
+      "name": "Vaswani et al. 2017 attention paper",
+      "span": "References",
+      "type": "entity"
+    },
+    {
+      "entity_type": "cited work",
+      "name": "Su et al. 2024 RoPE paper",
+      "span": "References",
+      "type": "entity"
+    },
+    {
+      "entity_type": "cited work",
+      "name": "Radford et al. 2019 GPT-2 paper",
+      "span": "References",
+      "type": "entity"
+    },
+    {
+      "entity_type": "acknowledged contributor",
+      "name": "Heiga Zen",
+      "span": "Acknowledgements",
+      "type": "entity"
+    },
+    {
+      "entity_type": "funder",
+      "name": "Google Japan",
+      "span": "Acknowledgements",
+      "type": "entity"
+    },
+    {
+      "entity_type": "funder",
+      "name": "UTokyo-Google AI Symbiotic Future Society Program",
+      "span": "Acknowledgements",
+      "type": "entity"
+    },
+    {
+      "entity_type": "concept",
+      "name": "Out-of-distribution generalization",
+      "span": "Section 3",
+      "type": "entity"
+    },
+    {
+      "polarity": "support",
+      "span": "Abstract",
+      "text": "Analogical reasoning is studied in Transformers through a controlled synthetic task inspired by category theory.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Abstract",
+      "text": "Analogical reasoning emerges later than memorization and compositional reasoning.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Abstract",
+      "text": "Analogical reasoning is substantially more sensitive to training conditions than memorization and compositional reasoning.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 1",
+      "text": "The paper motivates the synthetic study by the gap between observed emergent analogy in LLMs and understanding of its mechanism.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 2",
+      "text": "The synthetic task isolates analogical reasoning using categories linked by a functor mapping.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 2.1",
+      "text": "Compositional reasoning is defined as within-category inference from known relations.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 2.1",
+      "text": "Analogical reasoning is defined as cross-category transfer via the functor mapping.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 2.2",
+      "text": "Dataset configurations and model and training setup are varied systematically across experiments.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 3",
+      "text": "Across data, optimization, and scaling sweeps, analogical reasoning emerges later than memorization and compositional reasoning.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 3.1",
+      "text": "Data characteristics, including relation and entity counts, drive whether analogical reasoning emerges.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 3.2",
+      "text": "Optimization settings, including learning rate and training duration, determine whether analogical reasoning emerges.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 3.3",
+      "text": "Under a fixed learning rate, deeper models underperform on analogical reasoning.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 4",
+      "text": "Analogy decomposes into geometric alignment in the embedding space and functor application inside the Transformer.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 4.1",
+      "text": "Dirichlet Energy quantifies structural alignment of relational structure in the embedding space.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 4.1",
+      "text": "Dirichlet Energy decreases as analogical reasoning emerges, indicating increasing alignment.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 4.2",
+      "text": "Functor application is implemented via attention from the functor token to the source entity.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 4.2",
+      "text": "Functor application composes the functor representation with the source embedding through the residual stream.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 4.2",
+      "text": "The composed representation approximates the target entity, measured by parallelogram similarity.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 5",
+      "text": "Pretrained LLMs show closely related layer-wise signatures of analogical reasoning.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 5",
+      "text": "The LLM signatures are validated on a natural-language analogy benchmark.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 6",
+      "text": "Related work spans in-context learning, grokking, and mechanistic interpretability.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 6",
+      "text": "Analogy is argued to play a central role in creativity, with historical scientific discoveries described via analogy or metaphor.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 7",
+      "text": "The main task provides an explicit functor token, while real-world analogies rarely carry such a cue.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 7",
+      "text": "The basic construction assumes near-isomorphic relational structure, while real analogies are often partial and noisy.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 7",
+      "text": "The default construction uses complete relational graphs, unlike sparse real-world relational structure.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 7",
+      "text": "Findings are specific to a single toy mapping, extended to multiple categories and functors in the appendices.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 8",
+      "text": "Analogical reasoning emerges later and is more sensitive to training conditions than memorization and compositional reasoning.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Section 8",
+      "text": "Future work targets more naturalistic analogical settings and stronger causal tests of the mechanistic hypotheses.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Impact Statement",
+      "text": "The work is foundational interpretability research and raises no direct societal or safety concerns.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix A",
+      "text": "All synthetic experiments ran on a single NVIDIA A100 GPU.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix A.1",
+      "text": "The synthetic model is a 1-layer GPT-2-like causal Transformer with RoPE, hidden size 128, 1 head, MLP width 4x dmodel, dropout 0.0, max sequence length 64.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix A.2",
+      "text": "Default training uses Adam, learning rate 1e-4, weight decay 0.0, batch size 64, 100 epochs, linear warmup then constant schedule, AMP enabled.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix B",
+      "text": "With appropriate learning-rate choices, deeper models achieve high analogical accuracy, so the depth effect is optimization-dependent.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix C",
+      "text": "Analogical reasoning can be transient: correct-target probability declines as training continues while Dirichlet Energy rises.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix C",
+      "text": "Transience is not attributed to regularization, since weight decay is zero in these experiments.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix C",
+      "text": "Overfitting to training data disrupts the geometric alignment supporting analogical reasoning.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix D",
+      "text": "Compositional reasoning remains robust under substantial graph sparsity.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix D",
+      "text": "Analogical reasoning fails to emerge as the relational graph becomes increasingly sparse.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix D",
+      "text": "Analogical reasoning critically relies on sufficiently dense relational structure.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix E",
+      "text": "Too-high learning rates prevent reliable acquisition of analogical reasoning and impede compositional learning.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix E",
+      "text": "Smaller learning rates allow fitting training data first, then generalization, consistent with grokking literature.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix F",
+      "text": "Entity embeddings start largely unstructured and overlapping, then organize by relational role through training.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix F",
+      "text": "Structural alignment in representation space forms progressively during optimization, not a priori.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix G",
+      "text": "The multi-dimensional Dirichlet energy sums scalar Dirichlet energies over embedding dimensions and penalizes distances between adjacent nodes.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix H",
+      "text": "A 1-layer Transformer shows clear cross-category geometric alignment, while a 4-layer model largely lacks it.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix H",
+      "text": "Increased model capacity alone does not reliably induce the embedding structure needed for analogical reasoning.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix I",
+      "text": "Prompt 1, the main prompt, yields the correct target token 7 with probability 0.74 in GEMMA2-2B.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix I",
+      "text": "Prompt 2 introduces an explicit +3 arithmetic correspondence and is excluded from main experiments because it needs no genuine analogy.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix I",
+      "text": "Prompt 3 fails reliably, attributed to pretraining priors on symbols and sub-token splitting of relation tokens.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix I",
+      "text": "Prompt 4 fails, showing explicit entity markers help the model recognize and track entities.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix J",
+      "text": "The energy-performance relationship holds across entity counts, with the peak layer shifting later as entity count grows.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix J",
+      "text": "More complex analogical problems require deeper computation to align relational structure.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix K",
+      "text": "LLaMA-3.1-8B shows the same qualitative energy-performance relationship, so the mechanism generalizes across model families.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix L",
+      "text": "LLM hidden-state alignment across categories grows with depth and is pronounced in later layers.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix M",
+      "text": "Linear representation structure can be interpreted as functorial mappings enabling conceptual leaps across categories.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix M",
+      "text": "In category theory, objects and arrows lack intrinsic meaning and are defined purely by relationships, mirroring language-model token learning.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix M",
+      "text": "The functor maps between relational structures, not between individual symbols.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix N",
+      "text": "On E-KAR, an 868-example multiple-choice analogy dataset, Gemma-2-9B Dirichlet energy decreases across depth and p(target) rises in later layers.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix N",
+      "text": "The geometric alignment signature extends beyond the synthetic task to natural-language analogy.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix O",
+      "text": "Analogical reasoning degrades consistently as functor noise ratio increases, breaking exact structural correspondence.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix P",
+      "text": "With 100 entities total, analogical reasoning emerges across 2-, 4-, and 5-category settings with distinct functor tokens.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix P",
+      "text": "Emergence is fastest in the 5-category case, attributed to fewer entities per category.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix Q",
+      "text": "Without an explicit functor token, analogical reasoning still emerges but in a more challenging regime with lower saturation accuracy.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix R",
+      "text": "Both logit-lens and linear-probe readouts improve as Dirichlet energy decreases, with the linear probe typically rising earlier.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix R",
+      "text": "Layer-wise energy reduction reflects increasingly linearly decodable analogical structure.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix S",
+      "text": "Embedding norms can keep growing after loss and accuracy saturate, so energy can rise slightly despite stable performance.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix T",
+      "text": "A bilinear probe on learned embeddings reaches 81.1% accuracy on relation prediction.",
+      "type": "assertion"
+    },
+    {
+      "polarity": "support",
+      "span": "Appendix T",
+      "text": "The null-space ratio falls from 0.624 to 0.108 during training, indicating the functor direction gains minimal relational interaction.",
+      "type": "assertion"
+    },
+    {
+      "args": [
+        "Analogical reasoning",
+        "Compositional reasoning"
+      ],
+      "predicate": "emerges-later-than",
+      "span": "Section 3",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Dirichlet Energy",
+        "Analogical reasoning"
+      ],
+      "predicate": "decreases-as-emerges",
+      "span": "Section 4.1",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Functor",
+        "Relational graph"
+      ],
+      "predicate": "maps-between-categories",
+      "span": "Section 2.1",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Attention",
+        "Source entity"
+      ],
+      "predicate": "attends-from-functor-to",
+      "span": "Section 4.2",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Residual stream",
+        "Target entity"
+      ],
+      "predicate": "composes-toward",
+      "span": "Section 4.2",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "GEMMA2-2B",
+        "Analogical reasoning"
+      ],
+      "predicate": "exhibits-layer-wise-signature",
+      "span": "Section 5",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "GEMMA2-9B",
+        "Analogical reasoning"
+      ],
+      "predicate": "exhibits-layer-wise-signature",
+      "span": "Section 5",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "E-KAR benchmark",
+        "Analogical reasoning"
+      ],
+      "predicate": "validates-beyond-synthetic",
+      "span": "Appendix N",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Graph sparsity",
+        "Analogical reasoning"
+      ],
+      "predicate": "degrades",
+      "span": "Appendix D",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Learning rate",
+        "Analogical reasoning"
+      ],
+      "predicate": "modulates",
+      "span": "Section 3.2",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Model depth",
+        "Analogical reasoning"
+      ],
+      "predicate": "interacts-with-optimization",
+      "span": "Section 3.3",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Number of entities",
+        "Analogical reasoning"
+      ],
+      "predicate": "shifts-peak-layer",
+      "span": "Appendix J",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Functor noise ratio",
+        "Analogical reasoning"
+      ],
+      "predicate": "degrades",
+      "span": "Appendix O",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Embedding norm",
+        "Dirichlet Energy"
+      ],
+      "predicate": "inflates",
+      "span": "Appendix S",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Linear probe",
+        "Logit lens"
+      ],
+      "predicate": "rises-earlier-than",
+      "span": "Appendix R",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Bilinear probe",
+        "Functor"
+      ],
+      "predicate": "supports-direction-interpretation",
+      "span": "Appendix T",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Entity markers",
+        "Analogical reasoning"
+      ],
+      "predicate": "enable-in-LLMs",
+      "span": "Appendix I",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Category",
+        "Synthetic analogical-reasoning task"
+      ],
+      "predicate": "formalizes",
+      "span": "Section 2",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Structure-mapping theory",
+        "Analogical reasoning"
+      ],
+      "predicate": "grounds",
+      "span": "Section 1",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Grokking",
+        "Analogical reasoning"
+      ],
+      "predicate": "parallels-delayed-emergence",
+      "span": "Section 3.2",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "In-context learning (ICL)",
+        "Analogical reasoning"
+      ],
+      "predicate": "shares-transience-with",
+      "span": "Appendix C",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Linear Representation Hypothesis",
+        "Functor"
+      ],
+      "predicate": "aligns-with",
+      "span": "Appendix M",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "LLaMA-3.1-8B",
+        "Analogical reasoning"
+      ],
+      "predicate": "replicates-mechanism",
+      "span": "Appendix K",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Multiple functors/categories",
+        "Analogical reasoning"
+      ],
+      "predicate": "preserve-emergence",
+      "span": "Appendix P",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Implicit functor variant",
+        "Analogical reasoning"
+      ],
+      "predicate": "permits-weaker-emergence",
+      "span": "Appendix Q",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Principal Component Analysis (PCA)",
+        "Embedding space"
+      ],
+      "predicate": "visualizes-organization",
+      "span": "Appendix F",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Adam optimizer",
+        "GPT-2-like synthetic model"
+      ],
+      "predicate": "trains",
+      "span": "Appendix A.2",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Rotary Position Embeddings (RoPE)",
+        "GPT-2-like synthetic model"
+      ],
+      "predicate": "augments",
+      "span": "Appendix A.1",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Emergent Analogical Reasoning in Transformers",
+        "Gentner 1983 structure-mapping paper"
+      ],
+      "predicate": "cites",
+      "span": "References",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Emergent Analogical Reasoning in Transformers",
+        "Webb et al. 2023 emergent analogy paper"
+      ],
+      "predicate": "cites",
+      "span": "References",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Emergent Analogical Reasoning in Transformers",
+        "Chan et al. 2022 distributional-properties paper"
+      ],
+      "predicate": "cites",
+      "span": "References",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Emergent Analogical Reasoning in Transformers",
+        "Vaswani et al. 2017 attention paper"
+      ],
+      "predicate": "cites",
+      "span": "References",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Emergent Analogical Reasoning in Transformers",
+        "Su et al. 2024 RoPE paper"
+      ],
+      "predicate": "cites",
+      "span": "References",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Emergent Analogical Reasoning in Transformers",
+        "Radford et al. 2019 GPT-2 paper"
+      ],
+      "predicate": "cites",
+      "span": "References",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Number of relations",
+        "Analogical reasoning"
+      ],
+      "predicate": "drives-emergence",
+      "span": "Section 3.1",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Structural alignment",
+        "Analogical reasoning"
+      ],
+      "predicate": "underlies",
+      "span": "Section 4.1",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Parallelogram similarity",
+        "Target entity"
+      ],
+      "predicate": "measures-approximation",
+      "span": "Section 4.2",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "NVIDIA A100",
+        "GPT-2-like synthetic model"
+      ],
+      "predicate": "runs-experiments",
+      "span": "Appendix A",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Google Japan",
+        "Emergent Analogical Reasoning in Transformers"
+      ],
+      "predicate": "funds",
+      "span": "Acknowledgements",
+      "type": "relation"
+    },
+    {
+      "args": [
+        "Natural-language analogy",
+        "Analogical reasoning"
+      ],
+      "predicate": "extends-to",
+      "span": "Section 5",
+      "type": "relation"
+    },
+    {
+      "span": "Section 3.3 / Appendix H",
+      "text": "Deeper and larger models achieve low training loss yet underperform on analogical reasoning, against the expectation that greater capacity improves generalization.",
+      "type": "contradiction"
+    },
+    {
+      "span": "Appendix C",
+      "text": "Analogical reasoning is acquired during training and then gradually lost as training continues, with Dirichlet Energy rising again.",
+      "type": "contradiction"
+    },
+    {
+      "span": "Appendix S",
+      "text": "Dirichlet energy can increase slightly while task performance stays stable, because embedding norms keep growing after saturation.",
+      "type": "contradiction"
+    }
+  ],
+  "note": "SUPERSEDES abstract-only doc-016.json (PMLR abstract page only), which stays in the chain, append-only, never deleted. This supplement covers the full paper body: 3386 viewer lines L0..L3385 read in full from the raw GitHub PDF text, saved verbatim with viewer L-number prefixes in doc-016-paper.txt. Transcription provenance: the first append contained a loop from L220, truncated to L219 and re-fetched; blank lines dropped by transcription were blank-filled only (18 in L614..L1083, plus single blanks at L1377, L1753, L2899); final file verified sequential L0..L3385. Figure and table regions are transcribed from two-column viewer output, so interleaved figure labels may be reordered relative to PDF layout; prose sections read in order. Viewer displayed a total of 3385 but numbered lines run L0..L3385, so lines_read reports the file actual count 3386. References section yields the load-bearing cited works only, not all 81 entries enumerated; figure/table numeric cells are covered by captions and prose, not enumerated cell by cell.",
+  "original_file": "doc-016-paper.txt",
+  "paper_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/minegishi26a/minegishi26a.pdf",
+  "read_status": "full",
+  "sections_covered": [
+    "Title and authors",
+    "Venue line",
+    "Abstract",
+    "Section 1 (Introduction)",
+    "Section 2 (Synthetic Task for Analogical Reasoning)",
+    "Section 2.1 (Problem Formulation)",
+    "Section 2.2 (Experiment Setup)",
+    "Section 3 (Emergent Analogical Reasoning)",
+    "Section 3.1 (Data Characteristics Drive Analogical Reasoning)",
+    "Section 3.2 (Role of Optimization in Analogical Reasoning)",
+    "Section 3.3 (Scaling Behavior of Analogical Reasoning)",
+    "Section 4 (The Mechanism of Analogy in Transformer)",
+    "Section 4.1 (Structural Alignment in Embedding Layer)",
+    "Section 4.2 (Functor Application in Transformer)",
+    "Section 5 (The Mechanism of Analogy in LLMs)",
+    "Section 6 (Related Works and Discussion)",
+    "Section 7 (Limitations)",
+    "Section 8 (Conclusion)",
+    "Impact Statement",
+    "Acknowledgements",
+    "References",
+    "Appendix A (Experiment Details)",
+    "Appendix A.1 (Model Architecture)",
+    "Appendix A.2 (Optimization and Training)",
+    "Appendix B (Learning-rate sweeps for deeper models)",
+    "Appendix C (Transient Natures of Analogical Reasoning)",
+    "Appendix D (Effect of Graph Sparsity on Reasoning)",
+    "Appendix E (Effect of Learning Rate)",
+    "Appendix F (Dynamics of PCA visualizations)",
+    "Appendix G (Derivation of Multi-dimensional Dirichlet Energy)",
+    "Appendix H (Embedding Structure under Model Scaling)",
+    "Appendix I (Output Probability under the Alternative Prompt Designs)",
+    "Appendix J (Impact of the Number of Entities)",
+    "Appendix K (Dirichlet Energy in Llama)",
+    "Appendix L (PCA of LLM Hidden States in All Layers)",
+    "Appendix M (More Discussions)",
+    "Appendix N (E-KAR: Dirichlet energy and answer probability across layers)",
+    "Appendix O (Imperfect isomorphism: functor noise-ratio ablation)",
+    "Appendix P (Multiple functors/categories)",
+    "Appendix Q (Implicit functor variant, no explicit functor token)",
+    "Appendix R (Logit lens vs. linear probe)",
+    "Appendix S (Dirichlet energy and embedding norm during training)",
+    "Appendix T (Bilinear probe analysis: functor direction and relational interaction)"
+  ],
+  "sha256": "cd9ff0c0aee3bd34c0454275d1824cd794bb7983e933fbf9a073e512ba40e419",
+  "url": "https://proceedings.mlr.press/v306/minegishi26a.html"
+}

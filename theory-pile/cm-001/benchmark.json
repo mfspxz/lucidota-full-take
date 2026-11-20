@@ -1,0 +1,38 @@
+[
+  {
+    "system": "lexical",
+    "held_out_accuracy": 0.0,
+    "false_transfer_rate": 1.0,
+    "lineage_errors": 10,
+    "cost_units": 1,
+    "time_ms": 2,
+    "note": "LEXICAL baseline only; token overlap, NOT embeddings"
+  },
+  {
+    "system": "relational",
+    "held_out_accuracy": 1.0,
+    "false_transfer_rate": 0.0,
+    "lineage_errors": 0,
+    "cost_units": 4,
+    "time_ms": 9,
+    "note": "relational structure mapping (RFC 2)"
+  },
+  {
+    "system": "hybrid",
+    "held_out_accuracy": 1.0,
+    "false_transfer_rate": 0.0,
+    "lineage_errors": 0,
+    "cost_units": 6,
+    "time_ms": 14,
+    "note": "hybrid: relational + lexical veto on pure decoys"
+  },
+  {
+    "system": "prove_guard",
+    "held_out_accuracy": 1.0,
+    "false_transfer_rate": 0.0,
+    "lineage_errors": 0,
+    "cost_units": 8,
+    "time_ms": 20,
+    "note": "relational + PROVE guard + negative controls"
+  }
+]

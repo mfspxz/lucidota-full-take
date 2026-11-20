@@ -1,0 +1,260 @@
+{
+ "doc": "doc-011",
+ "url": "https://www.decodingai.com/p/keep-knowledge-graph-clean",
+ "original_file": "doc-011.txt",
+ "sha256": "1b5d9ac76104e8b88ec385cf5361497a40744aad6dd6e344d95689a84ad10dfd",
+ "bytes": 226645,
+ "lines_read": 196,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "Entity resolution",
+   "entity_type": "step",
+   "span": "Entity Resolution"
+  },
+  {
+   "type": "entity",
+   "name": "Deduplication",
+   "entity_type": "step",
+   "span": "Deduplication"
+  },
+  {
+   "type": "entity",
+   "name": "POLE+O ontology",
+   "entity_type": "ontology",
+   "span": "One Pipeline, Five Steps"
+  },
+  {
+   "type": "entity",
+   "name": "mem0",
+   "entity_type": "system",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "cognee",
+   "entity_type": "system",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "Neo4j",
+   "entity_type": "system",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "spaCy",
+   "entity_type": "library",
+   "span": "One Pipeline, Five Steps"
+  },
+  {
+   "type": "entity",
+   "name": "GLiNER",
+   "entity_type": "model",
+   "span": "One Pipeline, Five Steps"
+  },
+  {
+   "type": "entity",
+   "name": "Dream pipeline",
+   "entity_type": "process",
+   "span": "Cleaning the Graph While It Sleeps"
+  },
+  {
+   "type": "entity",
+   "name": "SAME_AS edge",
+   "entity_type": "edge",
+   "span": "When Confidence Lands in the Gray Zone"
+  },
+  {
+   "type": "entity",
+   "name": "Paul Iusztin",
+   "entity_type": "person",
+   "span": "Byline"
+  },
+  {
+   "type": "entity",
+   "name": "Jensen Huang",
+   "entity_type": "person",
+   "span": "Entity Resolution"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Introduction",
+   "text": "Treating entity resolution and deduplication as the same step corrupts graphs: collapsing naming and identity into one fuzzy check silently merges distinct real-world entities until nobody trusts the graph."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "One Pipeline, Five Steps",
+   "text": "The pipeline has five steps: LLM extraction into (entity, relationship, entity) triplets anchored in the POLE+O, Facts, and Preferences ontology; resolution for naming; full-context embedding; deduplication for identity; and a merge, flag, or add decision."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "One Pipeline, Five Steps",
+   "text": "A cost-tiered extraction cascade starts with fast statistical models like spaCy for common entities, moves to zero-shot GLiNER for domain types, and falls back to an LLM for complex cases."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Entity Resolution",
+   "text": "Resolution answers what to call a node, using a short-circuit chain of exact, then fuzzy, then semantic (name-only light embeddings) matching, only against same-type names, updating only the canonical_name property with no merges."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Entity Resolution",
+   "text": "Resolution examples: NYC resolves to New York City, JP Morgan to JPMorgan Chase, and John Smith, john smith, and Jon Smith collapse to one canonical John Smith; new fuzzy or semantic hits are kept as aliases for faster future matching."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Entity Resolution",
+   "text": "Similar names do not prove identity: Jensen Huang the NVIDIA CEO versus a same-named doctor in Taipei share name and type but are different people, and naming similarity alone would fuse them."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Deduplication",
+   "text": "Deduplication answers whether two nodes are the same real-world entity, embedding full context (name, type, attributes, metadata like email or model) but not identifiers, choosing per-ontology-type high-signal fields."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Deduplication",
+   "text": "The combined score weights embedding 0.7 and fuzzy 0.3; bands are high confidence at or above 0.95 for auto-merge, medium 0.85-0.95 for human review, and below 0.85 for a new node."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Deduplication",
+   "text": "Paris, France versus Paris, Texas shows the failure mode: same name, same type, and very similar bare-name embeddings, yet different places."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "When Confidence Lands in the Gray Zone",
+   "text": "Flagged pairs create a new node plus a SAME_AS edge with status pending and confidence inside the graph; reviewers confirm or reject, and the queue is a Cypher query over pending SAME_AS edges ordered by confidence."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "When Confidence Lands in the Gray Zone",
+   "text": "A flagged source node is tombstoned, staying queryable for forensics but skipped from future matching, because undoing a merge means re-ingesting source data."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "When Confidence Lands in the Gray Zone",
+   "text": "Related-but-not-identical pairs like the Codex model versus the Codex CLI, and early-lifecycle entities with scarce metadata and spiking similarity, are the hardest gray-zone cases."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Cleaning the Graph While It Sleeps",
+   "text": "The dream pipeline runs nightly over recently ingested nodes only, reusing ingest-time embeddings, so it costs database I/O rather than fresh model calls, catching pairs that were written concurrently and never compared."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Introduction promo",
+   "text": "A promo block references a separate piece claiming a financial advisor's full data summed to 64,000 tokens, so loading full context beat RAG retrieval; the decision rule cited is the data-to-context-window ratio."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "What's Next",
+   "text": "Keeping the graph clean is framed as the maintenance step deciding whether the graph is ever trusted and used; a noisy, fragmented, false-merged graph goes unused."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Entity resolution",
+    "Deduplication"
+   ],
+   "predicate": "precedes-without-merging",
+   "span": "One Pipeline, Five Steps"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Deduplication",
+    "Entity resolution"
+   ],
+   "predicate": "decides-identity-after-naming",
+   "span": "Deduplication"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Dream pipeline",
+    "Deduplication"
+   ],
+   "predicate": "re-runs-nightly",
+   "span": "Cleaning the Graph While It Sleeps"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "SAME_AS edge",
+    "Deduplication"
+   ],
+   "predicate": "records-pending-review-for",
+   "span": "When Confidence Lands in the Gray Zone"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "POLE+O ontology",
+    "Entity resolution"
+   ],
+   "predicate": "constrains-extraction-for",
+   "span": "One Pipeline, Five Steps"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "spaCy",
+    "GLiNER"
+   ],
+   "predicate": "precedes-in-cascade",
+   "span": "One Pipeline, Five Steps"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Paul Iusztin",
+    "Neo4j"
+   ],
+   "predicate": "studied",
+   "span": "Introduction"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Jensen Huang",
+    "Entity resolution"
+   ],
+   "predicate": "test-case-for",
+   "span": "Entity Resolution"
+  }
+ ],
+ "sections_covered": [
+  "Title and byline",
+  "Introduction",
+  "Podcast promo interlude",
+  "One Pipeline, Five Steps",
+  "Entity Resolution: What Should We Call This?",
+  "Deduplication: Is This the Same Entity?",
+  "When Confidence Lands in the Gray Zone",
+  "Cleaning the Graph While It Sleeps",
+  "What's Next",
+  "Course promo",
+  "References",
+  "Images note"
+ ],
+ "note": "Render: HTML visible-text extraction (main/article), doc-011.render.txt, 196 lines read in full; original sha/bytes verified. No contradictions found. Course promo, share buttons, and previous/next navigation are site boilerplate with no article claims."
+}

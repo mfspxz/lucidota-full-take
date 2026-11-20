@@ -1,0 +1,303 @@
+{
+ "doc": "doc-015",
+ "url": "https://inmotioncloud.com/blog/surging-rag-technical-report",
+ "original_file": "doc-015.txt",
+ "sha256": "b7c161019d5ae8f60a505bf44a58b59019218ee2681b494b5215bb2e8921ec23",
+ "bytes": 728081,
+ "lines_read": 972,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "Surging RAG",
+   "entity_type": "system",
+   "span": "1"
+  },
+  {
+   "type": "entity",
+   "name": "InMotion Cloud",
+   "entity_type": "platform",
+   "span": "1"
+  },
+  {
+   "type": "entity",
+   "name": "Fixed Cost Advantage",
+   "entity_type": "plan",
+   "span": "1"
+  },
+  {
+   "type": "entity",
+   "name": "Hermes Agent",
+   "entity_type": "agent",
+   "span": "5.5"
+  },
+  {
+   "type": "entity",
+   "name": "Postgres pgvector",
+   "entity_type": "database",
+   "span": "5.4"
+  },
+  {
+   "type": "entity",
+   "name": "k3s",
+   "entity_type": "platform",
+   "span": "5.3"
+  },
+  {
+   "type": "entity",
+   "name": "Tesseract OCR",
+   "entity_type": "software",
+   "span": "5.3"
+  },
+  {
+   "type": "entity",
+   "name": "bge-small-en-v1.5",
+   "entity_type": "model",
+   "span": "5.3"
+  },
+  {
+   "type": "entity",
+   "name": "claude-haiku-4-5",
+   "entity_type": "model",
+   "span": "5.5"
+  },
+  {
+   "type": "entity",
+   "name": "OpenStack Nova",
+   "entity_type": "service",
+   "span": "6.4"
+  },
+  {
+   "type": "entity",
+   "name": "Scaling watcher",
+   "entity_type": "component",
+   "span": "7"
+  },
+  {
+   "type": "entity",
+   "name": "PubMed Central",
+   "entity_type": "corpus",
+   "span": "5.1"
+  },
+  {
+   "type": "entity",
+   "name": "Suraj Bangade",
+   "entity_type": "person",
+   "span": "Byline"
+  },
+  {
+   "type": "entity",
+   "name": "Open WebUI",
+   "entity_type": "software",
+   "span": "5.6"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "1",
+   "text": "Headline result: a 17,001-page archive was fully indexed about one minute ahead of a 20-minute deadline, with autonomous scaling from 3 to 9 OCR workers, and the Fixed Cost usage metric rising from 169.53 dollars to 430.56 dollars while the monthly fee stayed flat at 399 dollars with zero overages."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "2",
+   "text": "Scenario: about 70 percent of the archive is scanned pages or images needing OCR; each worker reads about 2 pages per second at 85-90 percent CPU, so 3 workers would need about 47 minutes against the 20-minute promise."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "2",
+   "text": "Verification method: a control question whose answer exists only in the new archive, about serum asprosin in critically ill older patients starting enteral feeding, is refused before upload and answered correctly after ingestion with 96 percent and citation PMC10000515."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "3",
+   "text": "Ground rules: every number is measured on live infrastructure and traceable to a log or result file, the surge is simulated with no customer traffic, the archive is a public corpus rendered into scans, scan quality and file mix were declared up front and never tuned to manufacture machines, and the Fixed Cost figure is a usage value not a bill."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "4.1",
+   "text": "Fleet: five standing m7i.medium machines (bastion, k3s control, Postgres pgvector node, spare, assistant) plus up to nine m7i.2xlarge OCR workers (8 vCPU, 32 GB, 500 GB), with workers 1-3 always on and 4-9 added during the surge."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "5.1",
+   "text": "Archive: about 2,600 PubMed Central Open Access papers under commercial-use licences (CC BY, CC0, CC BY-ND), rendered into 17,001 pages and 14.8 GB in a declared mix of 55 percent scanned PDF, 15 percent scanned TIFF, 20 percent native PDF, 7 percent Word, and 3 percent plain text, with OCR recovering 97.7 percent of characters and 95.7 percent of words."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "5.2",
+   "text": "Upload and queue: pages go straight into Postgres with lz4-compressed binary columns, batches flush at 8 MB, upload runs about 35.8 MB per second and 41 pages per second taking about 7 minutes, and workers claim pages with skip-locked row locks and leases so crashed workers' pages return to the queue, with deterministic chunk IDs preventing duplicates."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "5.3",
+   "text": "Workers: one ingestion pod per worker via DaemonSet, Python 3.12 slim image with Tesseract OCR and Poppler plus baked-in bge-small-en-v1.5, 8 single-threaded OCR processes per pod, since unthread-limited processes ran 148 times slower; embedding needs only about 7 of 21 chunks per second, so OCR is the bottleneck."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "5.5",
+   "text": "Assistant: Nous Research Hermes Agent v0.21.5 as OpenAI-compatible model surge-support with all 17 built-in toolsets, memory, and session search disabled, a single MCP search_documents tool, local question embedding, up to two searches per question, TinyBERT then MiniLM-L-12 reranking, full passages rather than 400-character snippets, a relevance floor with a fixed refusal line, and a groundedness guard retrying answers containing numbers absent from passages or conversation."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "5.5",
+   "text": "Answer model: claude-haiku-4-5 made correct tool calls 10 times out of 10 in testing versus 9 out of 10 for the alternative tried; hosted single-fact answers took about 10 seconds and two-paper answers about 15 seconds."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "6.4",
+   "text": "Provisioning gates before any cloud write: hard caps of 9 workers, 14 instances, 84 vCPU, 312 GB RAM, 5,100 GB disk, and below the 478.80 dollar abort value; a typed PROVISION run-id confirmation; manifest validation; and a write-gated API client whose allowlist permits only create server."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "6.5",
+   "text": "Onboarding timing from decision to first page read is about 88 seconds: Nova create 9 seconds, SSH ready 28, image copy 4, k3s join 19, image import 17-23, pod start 4, with a service-reachability check that restarts the k3s agent once if the database is unreachable."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "7",
+   "text": "Watcher: deadline fixed at the oldest waiting page's enqueue time plus 20 minutes, projections count booting machines and arriving pages, creates spaced at least 15 seconds apart, caps enforced in code with the 10th worker refused hundreds of times, and no scale-down except a separate gated operator reset tool."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "8",
+   "text": "Fixed Cost mechanics: 399 dollar flat plan with allowances of 24 vCPU, 82 GB RAM, 2,000 GB NVMe; usage value counts allocated vCPU, RAM, and flavor disk with no utilisation or duration term; banners are Good up to 399 dollars, Bursting to 478.80 dollars, and Plan check-in above that, with no charging, capping, or throttling at any level."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "9",
+   "text": "Data locality: original files, page images, OCR text, and vectors never leave the project; only the question plus retrieved passages go to the hosted model, and that step can be replaced by a local OpenAI-compatible model via the adapter's generic driver, though CPU-only local models read a 2,000-token prompt in about 23 seconds for Gemma 3 4B and 70 seconds for 12B."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "9.6",
+   "text": "Rejected alternatives include graph-style indexing needing about 333,000 language-model calls per archive, per-node SQLite queues that left new machines idle, an unauthenticated internal registry that would weaken TLS, KEDA pod autoscaling since machines not pods were the limit, and automatic scale-down."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "10",
+   "text": "Results: 26 of 26 answerable parts correct with real citations, 12 of 12 trap questions correctly refused, zero confident wrong answers with the groundedness guard, peak drain about 19 pages per second at nine workers, and the reference run finishing at 18 minutes 53 seconds with backlog peaking at 11,706 pages."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "13",
+   "text": "Limitations: only about 60-90 seconds of margin at nine workers, bundled flavors charging for unneeded RAM and disk, no GPU-backed local-model measurement, and housekeeping items including removing the unused registry node and skipping duplicate chunks."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Scaling watcher",
+    "OpenStack Nova"
+   ],
+   "predicate": "provisions-through",
+   "span": "6.4"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Hermes Agent",
+    "Postgres pgvector"
+   ],
+   "predicate": "searches-via-MCP",
+   "span": "5.5"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Tesseract OCR",
+    "bge-small-en-v1.5"
+   ],
+   "predicate": "feeds-chunks-to",
+   "span": "5.3"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Fixed Cost Advantage",
+    "Surging RAG"
+   ],
+   "predicate": "absorbs-surge-cost-for",
+   "span": "1"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "claude-haiku-4-5",
+    "Hermes Agent"
+   ],
+   "predicate": "answers-for",
+   "span": "5.5"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "k3s",
+    "Scaling watcher"
+   ],
+   "predicate": "joins-nodes-for",
+   "span": "6.5"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "PubMed Central",
+    "Surging RAG"
+   ],
+   "predicate": "source-corpus-for",
+   "span": "5.1"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Open WebUI",
+    "Hermes Agent"
+   ],
+   "predicate": "front-end-for",
+   "span": "5.6"
+  }
+ ],
+ "sections_covered": [
+  "Title and byline",
+  "1 Executive Summary",
+  "2 The scenario",
+  "3 Goals and ground rules",
+  "4 Architecture at a glance",
+  "5 How we built it",
+  "5.1 The document archive",
+  "5.2 Upload and the shared work queue",
+  "5.3 OCR and embedding workers",
+  "5.4 The vector database",
+  "5.5 The assistant",
+  "5.6 The chat front end",
+  "5.7 Dashboards",
+  "6 Wiring InMotion Cloud (OpenStack) into the project",
+  "7 The scaling watcher",
+  "8 Fixed Cost mechanics",
+  "9 Keeping data local",
+  "10 Results",
+  "11 Lessons learned",
+  "12 Security posture",
+  "13 Limitations and future work",
+  "14 Conclusion",
+  "Appendix A Glossary",
+  "Author bio",
+  "Related resources"
+ ],
+ "note": "Render: HTML visible-text extraction (main/article), doc-015.render.txt, 972 lines read in full; original sha/bytes verified. Duplicate-group item: manifest doc-067 and doc-086 share this URL. No contradictions found; the small feed-versus-Central usage gap (430.56 vs 432.03 dollars) is acknowledged in the text as untraced, not a contradiction. Related-resources and sales call-to-action blocks are site boilerplate with no report claims. The section 8 ladder table's intermediate rows lack worker counts in the render and are summarized by the 3-worker and 9-worker endpoints only."
+}

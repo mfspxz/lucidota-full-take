@@ -1,0 +1,169 @@
+{
+ "doc": "doc-002",
+ "url": "https://microsoft.github.io/graphrag/index/methods/",
+ "original_file": "doc-002.txt",
+ "sha256": "cfd94d5c78185e2d01a93219b07ad2a344599b33064983769ae4a91fb16abddd",
+ "bytes": 40595,
+ "lines_read": 54,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "GraphRAG",
+   "entity_type": "platform",
+   "span": "Indexing Methods"
+  },
+  {
+   "type": "entity",
+   "name": "Standard GraphRAG",
+   "entity_type": "method",
+   "span": "Standard GraphRAG"
+  },
+  {
+   "type": "entity",
+   "name": "FastGraphRAG",
+   "entity_type": "method",
+   "span": "FastGraphRAG"
+  },
+  {
+   "type": "entity",
+   "name": "NLTK",
+   "entity_type": "library",
+   "span": "FastGraphRAG"
+  },
+  {
+   "type": "entity",
+   "name": "spaCy",
+   "entity_type": "library",
+   "span": "FastGraphRAG"
+  },
+  {
+   "type": "entity",
+   "name": "en_core_web_md",
+   "entity_type": "model",
+   "span": "FastGraphRAG"
+  },
+  {
+   "type": "entity",
+   "name": "Text unit",
+   "entity_type": "concept",
+   "span": "Standard GraphRAG"
+  },
+  {
+   "type": "entity",
+   "name": "Community report",
+   "entity_type": "artifact",
+   "span": "Standard GraphRAG"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Standard GraphRAG",
+   "text": "Standard GraphRAG uses an LLM for all reasoning tasks: entity extraction, relationship extraction, entity and relationship summarization, optional claim extraction, and community report generation."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Standard GraphRAG",
+   "text": "Standard is the default indexing method; the method parameter can be omitted on the command line."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "FastGraphRAG",
+   "text": "FastGraphRAG substitutes NLP methods for some LLM reasoning: entities are noun phrases via NLTK or spaCy with no descriptions, relationships are text-unit co-occurrence with no descriptions, summarization steps are unnecessary, and claim extraction is unused."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "FastGraphRAG",
+   "text": "FastGraphRAG default noun-phrase method is NLTK plus regular expressions, fast but primarily suitable for English; spaCy options are semantic parsing and CFG."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "FastGraphRAG",
+   "text": "FastGraphRAG uses much smaller text chunks of 50-100 tokens, producing a better co-occurrence graph."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "FastGraphRAG",
+   "text": "The spaCy model en_core_web_md is the default; a missing model is downloaded automatically on first use, or manually via python -m spacy download."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Choosing a Method",
+   "text": "Graph extraction is estimated at roughly 75 percent of indexing cost, so FastGraphRAG is much cheaper."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Choosing a Method",
+   "text": "FastGraphRAG's graph is noisier and less directly relevant outside GraphRAG; it is recommended for global-search summary questions, while Standard is recommended when high-fidelity entities and graph exploration matter."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "FastGraphRAG",
+    "Standard GraphRAG"
+   ],
+   "predicate": "cheaper-alternative-to",
+   "span": "Choosing a Method"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Standard GraphRAG",
+    "GraphRAG"
+   ],
+   "predicate": "default-method-of",
+   "span": "Standard GraphRAG"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "FastGraphRAG",
+    "NLTK"
+   ],
+   "predicate": "uses-by-default",
+   "span": "FastGraphRAG"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "FastGraphRAG",
+    "spaCy"
+   ],
+   "predicate": "uses-optionally",
+   "span": "FastGraphRAG"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "FastGraphRAG",
+    "Community report"
+   ],
+   "predicate": "still-generates",
+   "span": "FastGraphRAG"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Standard GraphRAG",
+    "Claim extraction"
+   ],
+   "predicate": "optionally-uses",
+   "span": "Standard GraphRAG"
+  }
+ ],
+ "sections_covered": [
+  "Indexing Methods",
+  "Standard GraphRAG",
+  "FastGraphRAG",
+  "Note on SpaCy models",
+  "Choosing a Method"
+ ],
+ "note": "Render: HTML visible-text extraction (main/article), doc-002.render.txt, 54 lines read in full; original sha/bytes verified against slice entry. No contradictions found in text. All sections yielded nodes."
+}

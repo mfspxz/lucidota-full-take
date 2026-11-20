@@ -1,0 +1,1519 @@
+{
+ "distinct_urls": 91,
+ "status_counts": {
+  "full-alternate-version-1986": 1,
+  "failed": 1,
+  "full": 89
+ },
+ "total_nodes": 1244,
+ "total_edges": 72,
+ "unresolved_relations": 172,
+ "mismatches": [],
+ "unknown": [],
+ "docs": [
+  {
+   "url": "http://arxiv.org/abs/2206.13223",
+   "manifest_ids": [
+    "doc-026"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 7,
+   "edges": 2,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-005.txt",
+   "lines_read": 232
+  },
+  {
+   "url": "http://www.lmdb.tech/media/20151118-BuildStuffLT.pdf",
+   "manifest_ids": [
+    "doc-044"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 19,
+   "edges": 1,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-008.txt",
+   "lines_read": 3218
+  },
+  {
+   "url": "https://arxiv.org/html/2306.16296v1",
+   "manifest_ids": [
+    "doc-054"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 15,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-009.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://arxiv.org/html/2310.06684v2",
+   "manifest_ids": [
+    "doc-025"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 16,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-005.txt",
+   "lines_read": 1542
+  },
+  {
+   "url": "https://arxiv.org/html/2405.14831v1",
+   "manifest_ids": [
+    "doc-047"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 20,
+   "edges": 3,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-008.txt",
+   "lines_read": 1731
+  },
+  {
+   "url": "https://arxiv.org/html/2509.01051v1",
+   "manifest_ids": [
+    "doc-023"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 10,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-004.txt",
+   "lines_read": 631
+  },
+  {
+   "url": "https://arxiv.org/html/2603.03056v1",
+   "manifest_ids": [
+    "doc-020"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 8,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-004.txt",
+   "lines_read": 961
+  },
+  {
+   "url": "https://arxiv.org/html/2603.06976",
+   "manifest_ids": [
+    "doc-057"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 23,
+   "edges": 1,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-010.txt",
+   "lines_read": 333
+  },
+  {
+   "url": "https://arxiv.org/html/2603.20622v1",
+   "manifest_ids": [
+    "doc-022"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 10,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-004.txt",
+   "lines_read": 1514
+  },
+  {
+   "url": "https://arxiv.org/html/2608.31139",
+   "manifest_ids": [
+    "doc-058"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 9,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-010.txt",
+   "lines_read": 1322
+  },
+  {
+   "url": "https://arxiv.org/pdf/1804.10363",
+   "manifest_ids": [
+    "doc-027"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 21,
+   "edges": 2,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-005.txt",
+   "lines_read": 133
+  },
+  {
+   "url": "https://arxiv.org/pdf/2006.09610",
+   "manifest_ids": [
+    "doc-028"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 9,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-005.txt",
+   "lines_read": 709
+  },
+  {
+   "url": "https://arxiv.org/pdf/2111.08566",
+   "manifest_ids": [
+    "doc-030"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 15,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-005.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://arxiv.org/pdf/2402.16823",
+   "manifest_ids": [
+    "doc-015",
+    "doc-083"
+   ],
+   "status": "full",
+   "slices": [
+    3,
+    5
+   ],
+   "nodes": 34,
+   "edges": 3,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-003.txt",
+   "lines_read": 566
+  },
+  {
+   "url": "https://arxiv.org/pdf/2506.03989",
+   "manifest_ids": [
+    "doc-074"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 9,
+   "edges": 1,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-013.txt",
+   "lines_read": 1313
+  },
+  {
+   "url": "https://arxiv.org/pdf/2604.14489",
+   "manifest_ids": [
+    "doc-019"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 16,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-004.txt",
+   "lines_read": 1152
+  },
+  {
+   "url": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e",
+   "manifest_ids": [
+    "doc-061"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 16,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-011.txt",
+   "lines_read": 786
+  },
+  {
+   "url": "https://community.obsidian.md/plugins/mini-rag",
+   "manifest_ids": [
+    "doc-079"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 11,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-014.txt",
+   "lines_read": 219
+  },
+  {
+   "url": "https://datapace.ai/blog/ai-agent-memory-tools-2026",
+   "manifest_ids": [
+    "doc-017"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 15,
+   "edges": 1,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-003.txt",
+   "lines_read": 665
+  },
+  {
+   "url": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/",
+   "manifest_ids": [
+    "doc-007",
+    "doc-080"
+   ],
+   "status": "full",
+   "slices": [
+    1,
+    2
+   ],
+   "nodes": 21,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-002.txt",
+   "lines_read": 1236
+  },
+  {
+   "url": "https://dbdb.io/db/lmdb",
+   "manifest_ids": [
+    "doc-045"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 18,
+   "edges": 2,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-008.txt",
+   "lines_read": 63
+  },
+  {
+   "url": "https://deepwiki.com/0fism/kenny-rag/2.4-knowledge-graph-management",
+   "manifest_ids": [
+    "doc-063"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 22,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-011.txt",
+   "lines_read": 140
+  },
+  {
+   "url": "https://deepwiki.com/shreychhedareal/MICROGRAVITY/4.1-persistence-layer:-lmdb-graph-and-vector-stores",
+   "manifest_ids": [
+    "doc-046",
+    "doc-084"
+   ],
+   "status": "full",
+   "slices": [
+    4,
+    6
+   ],
+   "nodes": 19,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-008.txt",
+   "lines_read": 121
+  },
+  {
+   "url": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa",
+   "manifest_ids": [
+    "doc-065"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 16,
+   "edges": 3,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-011.txt",
+   "lines_read": 288
+  },
+  {
+   "url": "https://dev.to/aiwithmohit/graphrag-beats-vector-search-by-86-but-92-of-teams-are-building-it-wrong-mno",
+   "manifest_ids": [
+    "doc-066"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 13,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-011.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://dev.to/avenotech/ai-agent-frameworks-compared-langgraph-vs-crewai-vs-autogen-2l2o",
+   "manifest_ids": [
+    "doc-014"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 10,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-003.txt",
+   "lines_read": 524
+  },
+  {
+   "url": "https://dev.to/rerere_l_f165d08cdc06148/state-of-the-art-graphrag-rust-implementation-with-modular-ai-architecture-16bg",
+   "manifest_ids": [
+    "doc-053"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 13,
+   "edges": 2,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-009.txt",
+   "lines_read": 216
+  },
+  {
+   "url": "https://dev.to/schiffer_kate_18420bf9766/the-practical-tradeoffs-of-extreme-vector-compression-testing-rabitq-at-scale-10h8",
+   "manifest_ids": [
+    "doc-040"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 7,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-007.txt",
+   "lines_read": 157
+  },
+  {
+   "url": "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-ingestion-scaling-guide/latest/summary.html",
+   "manifest_ids": [
+    "doc-010"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 10,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-002.txt",
+   "lines_read": 505
+  },
+  {
+   "url": "https://docs.nvidia.com/rag/latest/continuous-ingestion-object-storage.html",
+   "manifest_ids": [
+    "doc-011",
+    "doc-082"
+   ],
+   "status": "full",
+   "slices": [
+    4,
+    5
+   ],
+   "nodes": 18,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-014.txt",
+   "lines_read": 158
+  },
+  {
+   "url": "https://docs.nvidia.com/vss/latest/content/context_aware_rag.html",
+   "manifest_ids": [
+    "doc-012"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 12,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-002.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://doi.org/10.1016/0004-3702(89",
+   "manifest_ids": [],
+   "status": "failed",
+   "slices": [
+    5
+   ],
+   "nodes": 0,
+   "edges": 0,
+   "original_verified": false,
+   "original_path": null,
+   "lines_read": 0
+  },
+  {
+   "url": "https://doi.org/10.1016/0004-3702(89)90077-5",
+   "manifest_ids": [
+    "doc-089"
+   ],
+   "status": "full-alternate-version-1986",
+   "slices": [
+    5
+   ],
+   "nodes": 15,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/alternate/doc-089-falkenhainer86.pdf",
+   "lines_read": 1310
+  },
+  {
+   "url": "https://doi.org/10.1016/S0364-0213(83)80009-3",
+   "manifest_ids": [
+    "doc-087"
+   ],
+   "status": "failed",
+   "slices": [
+    3
+   ],
+   "nodes": 0,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-015.txt",
+   "lines_read": 0
+  },
+  {
+   "url": "https://doi.org/10.1016/j.inffus.2026.104250",
+   "manifest_ids": [
+    "doc-091"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 20,
+   "edges": 4,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-016.txt",
+   "lines_read": 1780
+  },
+  {
+   "url": "https://doi.org/10.1016/j.knosys.2026.115772",
+   "manifest_ids": [
+    "doc-090"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 35,
+   "edges": 11,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-015.pdf",
+   "lines_read": 770
+  },
+  {
+   "url": "https://doi.org/10.1038/s41467-026-70873-7",
+   "manifest_ids": [
+    "doc-098"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 8,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-017.txt",
+   "lines_read": 596
+  },
+  {
+   "url": "https://dreaming.press/posts/2026-06-22-graphrag-vs-lightrag-vs-graphiti.html",
+   "manifest_ids": [
+    "doc-005"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 11,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-001.txt",
+   "lines_read": 105
+  },
+  {
+   "url": "https://dreaming.press/posts/what-graphrag-actually-costs-indexing-bill-query-bill-cap-each.html",
+   "manifest_ids": [
+    "doc-001"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 18,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-001.txt",
+   "lines_read": 175
+  },
+  {
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/110335/",
+   "manifest_ids": [
+    "doc-095"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 44,
+   "edges": 12,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-095.pdf",
+   "lines_read": 1466
+  },
+  {
+   "url": "https://europe.kioxia.com/en-europe/business/news/2026/20260316-1.html",
+   "manifest_ids": [
+    "doc-043"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 10,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-008.txt",
+   "lines_read": 44
+  },
+  {
+   "url": "https://github.com/topoteretes/cognee",
+   "manifest_ids": [
+    "doc-016"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 10,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-003.txt",
+   "lines_read": 617
+  },
+  {
+   "url": "https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf",
+   "manifest_ids": [
+    "doc-088"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 9,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-015.txt",
+   "lines_read": 1178
+  },
+  {
+   "url": "https://hackernoon.com/from-exact-knn-to-diskann-the-evolution-of-high-performance-vector-search",
+   "manifest_ids": [
+    "doc-075"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 25,
+   "edges": 1,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-013.txt",
+   "lines_read": 167
+  },
+  {
+   "url": "https://hal.science/hal-05245956v1/preview/Entity%20Resolution%20for%20Streaming%20Data%20with%20Embeddings_AAM.pdf",
+   "manifest_ids": [
+    "doc-024"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 17,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-004.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://inmotioncloud.com/blog/surging-rag-technical-report",
+   "manifest_ids": [
+    "doc-067",
+    "doc-086"
+   ],
+   "status": "full",
+   "slices": [
+    1,
+    2
+   ],
+   "nodes": 21,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-012.txt",
+   "lines_read": 871
+  },
+  {
+   "url": "https://llmbook.icsgen-ai.org/part-7-retrieval-information-extraction-with-llms/module-35-advanced-rag/section-35.4.html",
+   "manifest_ids": [
+    "doc-002"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 10,
+   "edges": 1,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-001.txt",
+   "lines_read": 704
+  },
+  {
+   "url": "https://llmbook.icsgen-ai.org/part-8-conversational-ai-with-llms/module-37-conversational-ai/section-37.5.html",
+   "manifest_ids": [
+    "doc-056"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 8,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-010.txt",
+   "lines_read": 731
+  },
+  {
+   "url": "https://maartengr.github.io/BERTopic/getting_started/online/online.html",
+   "manifest_ids": [
+    "doc-018"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 13,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-003.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://medium.com/@nejc.fosnaric/how-we-cut-vector-search-from-22-seconds-to-under-3-seconds-25m-vectors-on-30gb-ram-ed9cf7738c40",
+   "manifest_ids": [
+    "doc-036"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 10,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-006.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://medium.com/@sahu.anjaneya/vector-quantization-in-vector-databases-how-qdrant-fits-1-billion-vectors-in-your-ram-5e8789be97b1",
+   "manifest_ids": [
+    "doc-035"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 13,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-006.txt",
+   "lines_read": 548
+  },
+  {
+   "url": "https://medium.com/vector-search-from-first-principles/deep-dive-diskann-taking-graph-based-ann-beyond-memory-2f0b641255b2",
+   "manifest_ids": [
+    "doc-033"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 23,
+   "edges": 2,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-006.txt",
+   "lines_read": 348
+  },
+  {
+   "url": "https://microsoft.github.io/graphrag/index/methods/",
+   "manifest_ids": [
+    "doc-008"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 6,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-002.txt",
+   "lines_read": 68
+  },
+  {
+   "url": "https://microsoft.github.io/graphrag/query/drift_search/",
+   "manifest_ids": [
+    "doc-050"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 4,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-009.txt",
+   "lines_read": 49
+  },
+  {
+   "url": "https://milvus.io/docs/ja/v2.4.x/mmap.md",
+   "manifest_ids": [
+    "doc-041"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 10,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-007.txt",
+   "lines_read": 1743
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=40801583",
+   "manifest_ids": [
+    "doc-073"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 11,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-013.txt",
+   "lines_read": 89
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=49953780",
+   "manifest_ids": [
+    "doc-068"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 7,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-012.txt",
+   "lines_read": 106
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=49955377",
+   "manifest_ids": [
+    "doc-069"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 15,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-012.txt",
+   "lines_read": 45
+  },
+  {
+   "url": "https://proceedings.mlr.press/v306/berdoz26b.html",
+   "manifest_ids": [
+    "doc-093"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 14,
+   "edges": 1,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-016.txt",
+   "lines_read": 44
+  },
+  {
+   "url": "https://proceedings.mlr.press/v306/minegishi26a.html",
+   "manifest_ids": [
+    "doc-092"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 5,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-016.txt",
+   "lines_read": 102
+  },
+  {
+   "url": "https://proofs.tlapl.us/",
+   "manifest_ids": [
+    "doc-097"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 10,
+   "edges": 2,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-017.txt",
+   "lines_read": 57
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12399590/",
+   "manifest_ids": [
+    "doc-094"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 7,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-016.txt",
+   "lines_read": 211
+  },
+  {
+   "url": "https://pure.tudelft.nl/ws/portalfiles/portal/151525408/Streaming_Graph_Embeddings_via_Incremental_Neighborhood_Sketching.pdf",
+   "manifest_ids": [
+    "doc-021"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 12,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-004.txt",
+   "lines_read": 181
+  },
+  {
+   "url": "https://qdrant.tech/documentation/capacity-planning/",
+   "manifest_ids": [
+    "doc-037"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 14,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-007.txt",
+   "lines_read": 362
+  },
+  {
+   "url": "https://railway.com/deploy/lightrag-open-source-knowledge-graph-rag-on-railway--light-rag",
+   "manifest_ids": [
+    "doc-004"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 9,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-001.txt",
+   "lines_read": 285
+  },
+  {
+   "url": "https://resolve.cambridge.org/core/journals/ai-edam/article/knowledge-graphassisted-designbyanalogy-promoting-product-innovation-through-structured-analogical-knowledge-retrieval/9A6F1AFD04B956722EAFB62DEDC9ECFD",
+   "manifest_ids": [
+    "doc-055"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 15,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-010.txt",
+   "lines_read": 1049
+  },
+  {
+   "url": "https://scrapingant.com/blog/data-deduplication-and-canonicalization-in-scraped",
+   "manifest_ids": [
+    "doc-064"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 9,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-011.txt",
+   "lines_read": 599
+  },
+  {
+   "url": "https://sider.ai/blog/ai-tools/is-graphrag-worth-it-a-hands-on-review-of-the-graph-powered-rag-paradigm",
+   "manifest_ids": [
+    "doc-071"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 11,
+   "edges": 2,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-012.txt",
+   "lines_read": 239
+  },
+  {
+   "url": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030",
+   "manifest_ids": [
+    "doc-052",
+    "doc-085"
+   ],
+   "status": "full",
+   "slices": [
+    1,
+    4
+   ],
+   "nodes": 24,
+   "edges": 5,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-015.txt",
+   "lines_read": 816
+  },
+  {
+   "url": "https://theneuralmaze.substack.com/p/building-agent-memory-with-knowledge",
+   "manifest_ids": [
+    "doc-060"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 13,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-010.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/",
+   "manifest_ids": [
+    "doc-031"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 13,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-006.txt",
+   "lines_read": 198
+  },
+  {
+   "url": "https://venturebeat.com/orchestration/architectural-patterns-for-graph-enhanced-rag-moving-beyond-vector-search-in-production",
+   "manifest_ids": [
+    "doc-072"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 13,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-012.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://venturebeat.com/orchestration/stop-graphing-everything-when-graphrag-actually-beats-vector-rag",
+   "manifest_ids": [
+    "doc-070"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 9,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-012.txt",
+   "lines_read": 140
+  },
+  {
+   "url": "https://voidrane.substack.com/p/the-missing-piece-every-obsidian",
+   "manifest_ids": [
+    "doc-078"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 12,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-013.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://www.aicassindra.com/blogs/algorithms/algo_diskann.html",
+   "manifest_ids": [
+    "doc-032"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 7,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-006.txt",
+   "lines_read": 89
+  },
+  {
+   "url": "https://www.alphaxiv.org/abs/2105.09613v1",
+   "manifest_ids": [
+    "doc-034"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 9,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-006.txt",
+   "lines_read": 260
+  },
+  {
+   "url": "https://www.cuvs.ai/",
+   "manifest_ids": [
+    "doc-042"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 10,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-007.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://www.decodingai.com/p/keep-knowledge-graph-clean",
+   "manifest_ids": [
+    "doc-062"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 8,
+   "edges": 1,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-011.txt",
+   "lines_read": 223
+  },
+  {
+   "url": "https://www.docs.tlapl.us/",
+   "manifest_ids": [
+    "doc-096"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 9,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-016.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://www.hostinger.com/applications/lightrag",
+   "manifest_ids": [
+    "doc-003"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 9,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-001.txt",
+   "lines_read": 167
+  },
+  {
+   "url": "https://www.lancedb.com/blog/feature-rabitq-quantization",
+   "manifest_ids": [
+    "doc-038"
+   ],
+   "status": "full",
+   "slices": [
+    2
+   ],
+   "nodes": 7,
+   "edges": 1,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-2/originals/doc-007.txt",
+   "lines_read": 218
+  },
+  {
+   "url": "https://www.lancedb.com/blog/rabitq-gets-faster-higher-recall-lower-latency-query-time-control",
+   "manifest_ids": [
+    "doc-039"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 17,
+   "edges": 2,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-007.txt",
+   "lines_read": 138
+  },
+  {
+   "url": "https://www.mdpi.com/1999-5903/18/6/326",
+   "manifest_ids": [
+    "doc-013"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 26,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-003.txt",
+   "lines_read": 2458
+  },
+  {
+   "url": "https://www.memoryplugin.com/wiki/hierarchical-memory.html",
+   "manifest_ids": [
+    "doc-051"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 20,
+   "edges": 1,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-009.txt",
+   "lines_read": 67
+  },
+  {
+   "url": "https://www.memoryplugin.com/wiki/knowledge-graphs.html",
+   "manifest_ids": [
+    "doc-048"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 14,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-008.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://www.microsoft.com/en-us/research/blog/introducing-drift-search-combining-global-and-local-search-methods-to-improve-quality-and-efficiency/?locale=fr-ca",
+   "manifest_ids": [
+    "doc-049"
+   ],
+   "status": "full",
+   "slices": [
+    1
+   ],
+   "nodes": 11,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-1/originals/doc-009.txt",
+   "lines_read": 138
+  },
+  {
+   "url": "https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost?utm_source=synaptiks.ai",
+   "manifest_ids": [
+    "doc-006"
+   ],
+   "status": "full",
+   "slices": [
+    6
+   ],
+   "nodes": 16,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-6/originals/doc-001.txt",
+   "lines_read": null
+  },
+  {
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html",
+   "manifest_ids": [
+    "doc-059"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 19,
+   "edges": 2,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-010.txt",
+   "lines_read": 255
+  },
+  {
+   "url": "https://www.thoughtWorks.com/en-us/radar/platforms/graphiti",
+   "manifest_ids": [
+    "doc-029"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 9,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-005.txt",
+   "lines_read": 29
+  },
+  {
+   "url": "https://www.thoughtWorks.com/radar/languages-and-frameworks/fastgraphrag",
+   "manifest_ids": [
+    "doc-009",
+    "doc-081"
+   ],
+   "status": "full",
+   "slices": [
+    3
+   ],
+   "nodes": 7,
+   "edges": 0,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-3/originals/doc-002.txt",
+   "lines_read": 13
+  },
+  {
+   "url": "https://www.xda-developers.com/paired-local-llm-with-obsidian-on-phone-productivity-boost-i-didnt-expect/",
+   "manifest_ids": [
+    "doc-077"
+   ],
+   "status": "full",
+   "slices": [
+    5
+   ],
+   "nodes": 12,
+   "edges": 2,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-5/originals/doc-013.txt",
+   "lines_read": 83
+  },
+  {
+   "url": "https://www.xda-developers.com/self-hosted-llm-with-logseq-personal-knowledge-management-system/",
+   "manifest_ids": [
+    "doc-076"
+   ],
+   "status": "full",
+   "slices": [
+    4
+   ],
+   "nodes": 9,
+   "edges": 1,
+   "original_verified": true,
+   "original_path": "/home/hatch/workspace/full-take/trees/slice-4/originals/doc-013.txt",
+   "lines_read": 306
+  }
+ ],
+ "artifacts": [
+  {
+   "url": "https://doi.org/10.1016/0004-3702(89",
+   "status": "failed",
+   "slices": [
+    5
+   ],
+   "nodes": 0,
+   "note": "slice artifact, not a manifest target"
+  }
+ ],
+ "unresolved_sample": [
+  {
+   "doc": "http://www.lmdb.tech/media/20151118-BuildStuffLT.pdf",
+   "rel": "http://www.lmdb.tech/media/20151118-BuildStuffLT.pdf:aa43813398a5315b",
+   "why": "unresolved args 'LMDB' -> 'single-level store'"
+  },
+  {
+   "doc": "http://www.lmdb.tech/media/20151118-BuildStuffLT.pdf",
+   "rel": "http://www.lmdb.tech/media/20151118-BuildStuffLT.pdf:7eeae027fcd31d1a",
+   "why": "no-2-args"
+  },
+  {
+   "doc": "https://arxiv.org/html/2306.16296v1",
+   "rel": "https://arxiv.org/html/2306.16296v1:485893f267cc1216",
+   "why": "unresolved args 'seed entity' -> 'P31 instance-of and P279 subclass-of edges, up and down the ontology hierarchy'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2306.16296v1",
+   "rel": "https://arxiv.org/html/2306.16296v1:2f19045984b6b7dc",
+   "why": "unresolved args 'analogy classifier' -> 'labeled keep/prune pairs to unseen seed entities (zero-shot)'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2306.16296v1",
+   "rel": "https://arxiv.org/html/2306.16296v1:4c6c4b89e064eb83",
+   "why": "unresolved args 'path analogy' -> 'expansion paths in the quadruple, not just seed and reached entities'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2310.06684v2",
+   "rel": "https://arxiv.org/html/2310.06684v2:65f2ea1adb917089",
+   "why": "unresolved args 'Metag' -> 'relation prior tokens'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2310.06684v2",
+   "rel": "https://arxiv.org/html/2310.06684v2:e87fdf0c74385c09",
+   "why": "unresolved args 'shared encoder' -> 'relation-specific signals'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2310.06684v2",
+   "rel": "https://arxiv.org/html/2310.06684v2:acd7837cc6ea4a39",
+   "why": "unresolved args 'Metag' -> 'direct inference / learn-to-select'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2310.06684v2",
+   "rel": "https://arxiv.org/html/2310.06684v2:9441257152000a27",
+   "why": "unresolved args 'single embedding' -> 'relation semantics'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2509.01051v1",
+   "rel": "https://arxiv.org/html/2509.01051v1:97576c22f81333d9",
+   "why": "unresolved args 'Chronotome' -> 'Z-axis'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2509.01051v1",
+   "rel": "https://arxiv.org/html/2509.01051v1:92ed95ce708d0e74",
+   "why": "unresolved args 'Chronotome' -> 'parent cluster'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2509.01051v1",
+   "rel": "https://arxiv.org/html/2509.01051v1:bc0f6f21b0aa0ebc",
+   "why": "unresolved args 'spring force model' -> 'semantic distance'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2603.03056v1",
+   "rel": "https://arxiv.org/html/2603.03056v1:3cb2d22c04460b76",
+   "why": "unresolved args 'incremental k-NN' -> 'connectivity'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2603.03056v1",
+   "rel": "https://arxiv.org/html/2603.03056v1:5a17f87fe4632296",
+   "why": "unresolved args 'incremental k-NN' -> 'MTEB clustering datasets'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2603.20622v1",
+   "rel": "https://arxiv.org/html/2603.20622v1:893cc67d82e3d508",
+   "why": "unresolved args 'incremental RTEC framework' -> 'neighbor-wise computation, aggregation, edge-level message computation'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2603.20622v1",
+   "rel": "https://arxiv.org/html/2603.20622v1:8507fffd570b8616",
+   "why": "unresolved args 'NeutronRT NrtInc' -> 'RTEC-Full, RTEC-NS, RTEC-UER'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2608.31139",
+   "rel": "https://arxiv.org/html/2608.31139:e602d23d7dd8d44b",
+   "why": "unresolved args 'semantic chunking framework' -> 'BioMedRAG chunk construction stage'"
+  },
+  {
+   "doc": "https://arxiv.org/html/2608.31139",
+   "rel": "https://arxiv.org/html/2608.31139:bc90cbb5c2273671",
+   "why": "unresolved args 'proposition' -> 'hierarchy weight + trigger tier bonus'"
+  },
+  {
+   "doc": "https://arxiv.org/pdf/2006.09610",
+   "rel": "https://arxiv.org/pdf/2006.09610:276dab82f9598479",
+   "why": "unresolved args 'Open KB' -> 'three-layered graph of NP, RP, sentence layers'"
+  },
+  {
+   "doc": "https://arxiv.org/pdf/2006.09610",
+   "rel": "https://arxiv.org/pdf/2006.09610:2f3f1851b5b9bf50",
+   "why": "unresolved args 'MGNN canonical embeddings + HAC' -> 'NPs by entity, RPs by meaning'"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{"ts": "2026-10-26T13:53:00Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d0c0", "status": "error", "latency_ms": 91400, "decisions": 0, "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"}
+{"ts": "2026-10-26T13:54:31Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d1c0", "status": "error", "latency_ms": 91330, "decisions": 0, "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"}
+{"ts": "2026-10-26T13:56:02Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d2c0", "status": "error", "latency_ms": 91461, "decisions": 0, "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"}
+{"ts": "2026-10-26T13:56:37Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d3c0", "status": "ok", "latency_ms": 34837, "decisions": 1}
+{"ts": "2026-10-26T13:57:19Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d4c0", "status": "ok", "latency_ms": 41983, "decisions": 3}
+{"ts": "2026-10-26T13:58:34Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d5c0", "status": "ok", "latency_ms": 74845, "decisions": 8}
+{"ts": "2026-10-26T13:59:32Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d6c0", "status": "ok", "latency_ms": 58231, "decisions": 3}
+{"ts": "2026-10-26T14:01:04Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d7c0", "status": "error", "latency_ms": 91491, "decisions": 0, "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"}
+{"ts": "2026-10-26T14:01:53Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d8c0", "status": "ok", "latency_ms": 49134, "decisions": 4}
+{"ts": "2026-10-26T14:02:25Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d9c0", "status": "ok", "latency_ms": 31672, "decisions": 2}
+{"ts": "2026-10-26T14:02:56Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d10c0", "status": "ok", "latency_ms": 31368, "decisions": 8}
+{"ts": "2026-10-26T14:03:01Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d11c0", "status": "ok", "latency_ms": 4667, "decisions": 1}
+{"ts": "2026-10-26T14:03:12Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d12c0", "status": "ok", "latency_ms": 11600, "decisions": 2}
+{"ts": "2026-10-26T14:04:43Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d13c0", "status": "error", "latency_ms": 91135, "decisions": 0, "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"}
+{"ts": "2026-10-26T14:05:00Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d14c0", "status": "ok", "latency_ms": 16592, "decisions": 2}
+{"ts": "2026-10-26T14:05:17Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d15c0", "status": "ok", "latency_ms": 16564, "decisions": 2}
+{"ts": "2026-10-26T14:06:48Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d16c0", "status": "error", "latency_ms": 91174, "decisions": 0, "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"}
+{"ts": "2026-10-26T14:07:37Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d17c0", "status": "ok", "latency_ms": 49474, "decisions": 4}
+{"ts": "2026-10-26T14:07:44Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d18c0", "status": "ok", "latency_ms": 6460, "decisions": 1}
+{"ts": "2026-10-26T14:08:12Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d19c0", "status": "ok", "latency_ms": 28000, "decisions": 6}
+{"ts": "2026-10-26T14:08:28Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d20c0", "status": "ok", "latency_ms": 16831, "decisions": 3}
+{"ts": "2026-10-26T14:09:03Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d21c0", "status": "ok", "latency_ms": 34117, "decisions": 6}
+{"ts": "2026-10-26T14:09:19Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d22c0", "status": "ok", "latency_ms": 16727, "decisions": 4}
+{"ts": "2026-10-26T14:09:31Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d23c0", "status": "ok", "latency_ms": 11357, "decisions": 2}
+{"ts": "2026-10-26T14:09:50Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d24c0", "status": "ok", "latency_ms": 19089, "decisions": 2}
+{"ts": "2026-10-26T14:11:21Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d25c0", "status": "error", "latency_ms": 91133, "decisions": 0, "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"}
+{"ts": "2026-10-26T14:11:38Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d26c0", "status": "ok", "latency_ms": 17452, "decisions": 1}
+{"ts": "2026-10-26T14:13:04Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d27c0", "status": "ok", "latency_ms": 85435, "decisions": 5}
+{"ts": "2026-10-26T14:13:11Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d28c0", "status": "ok", "latency_ms": 6725, "decisions": 1}
+{"ts": "2026-10-26T14:14:17Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d29c0", "status": "ok", "latency_ms": 66637, "decisions": 3}
+{"ts": "2026-10-26T14:14:30Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d30c0", "status": "ok", "latency_ms": 12268, "decisions": 2}
+{"ts": "2026-10-26T14:14:42Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d31c0", "status": "ok", "latency_ms": 12057, "decisions": 2}
+{"ts": "2026-10-26T14:15:03Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d32c0", "status": "ok", "latency_ms": 21395, "decisions": 6}
+{"ts": "2026-10-26T14:15:24Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d33c0", "status": "ok", "latency_ms": 21185, "decisions": 5}
+{"ts": "2026-10-26T14:15:39Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d34c0", "status": "ok", "latency_ms": 15131, "decisions": 5}
+{"ts": "2026-10-26T14:17:10Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d35c0", "status": "error", "latency_ms": 90882, "decisions": 0, "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"}
+{"ts": "2026-10-26T14:17:38Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d36c0", "status": "ok", "latency_ms": 28039, "decisions": 6}
+{"ts": "2026-10-26T14:17:43Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d37c0", "status": "ok", "latency_ms": 5231, "decisions": 1}
+{"ts": "2026-10-26T14:18:27Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d38c0", "status": "ok", "latency_ms": 43683, "decisions": 7}
+{"ts": "2026-10-26T14:18:42Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d39c0", "status": "ok", "latency_ms": 14470, "decisions": 1}
+{"ts": "2026-10-26T14:18:51Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d40c0", "status": "ok", "latency_ms": 8967, "decisions": 2}
+{"ts": "2026-10-26T14:19:04Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d41c0", "status": "ok", "latency_ms": 13425, "decisions": 4}
+{"ts": "2026-10-26T14:19:23Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d42c0", "status": "ok", "latency_ms": 19327, "decisions": 4}
+{"ts": "2026-10-26T14:19:39Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d43c0", "status": "ok", "latency_ms": 15529, "decisions": 8}
+{"ts": "2026-10-26T14:19:54Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d44c0", "status": "ok", "latency_ms": 15196, "decisions": 2}
+{"ts": "2026-10-26T14:20:11Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d45c0", "status": "ok", "latency_ms": 17019, "decisions": 5}
+{"ts": "2026-10-26T14:20:20Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d46c0", "status": "ok", "latency_ms": 9322, "decisions": 2}
+{"ts": "2026-10-26T14:20:40Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d47c0", "status": "ok", "latency_ms": 19069, "decisions": 4}
+{"ts": "2026-10-26T14:21:23Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d48c0", "status": "ok", "latency_ms": 43625, "decisions": 7}
+{"ts": "2026-10-26T14:21:38Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d49c0", "status": "ok", "latency_ms": 15043, "decisions": 3}
+{"ts": "2026-10-26T14:21:43Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d0c0r0", "status": "ok", "latency_ms": 5163, "decisions": 1}
+{"ts": "2026-10-26T14:21:49Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d0c0r1", "status": "ok", "latency_ms": 5767, "decisions": 1}
+{"ts": "2026-10-26T14:22:01Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d1c0r0", "status": "ok", "latency_ms": 11861, "decisions": 2}
+{"ts": "2026-10-26T14:22:28Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d1c0r2", "status": "ok", "latency_ms": 26763, "decisions": 2}
+{"ts": "2026-10-26T14:22:48Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d1c0r4", "status": "ok", "latency_ms": 20050, "decisions": 1}
+{"ts": "2026-10-26T14:22:52Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d2c0r0", "status": "ok", "latency_ms": 4249, "decisions": 1}
+{"ts": "2026-10-26T14:23:01Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d2c0r1", "status": "ok", "latency_ms": 8592, "decisions": 1}
+{"ts": "2026-10-26T14:23:18Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d7c0r0", "status": "ok", "latency_ms": 17601, "decisions": 3}
+{"ts": "2026-10-26T14:23:59Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d7c0r3", "status": "ok", "latency_ms": 40463, "decisions": 3}
+{"ts": "2026-10-26T14:24:09Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d13c0r0", "status": "ok", "latency_ms": 10667, "decisions": 2}
+{"ts": "2026-10-26T14:24:23Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d13c0r2", "status": "ok", "latency_ms": 13125, "decisions": 2}
+{"ts": "2026-10-26T14:24:28Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d16c0r0", "status": "ok", "latency_ms": 5392, "decisions": 1}
+{"ts": "2026-10-26T14:24:39Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d16c0r1", "status": "ok", "latency_ms": 10894, "decisions": 1}
+{"ts": "2026-10-26T14:24:44Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d16c0r2", "status": "ok", "latency_ms": 4932, "decisions": 1}
+{"ts": "2026-10-26T14:25:02Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d25c0r0", "status": "ok", "latency_ms": 17948, "decisions": 2}
+{"ts": "2026-10-26T14:25:25Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d25c0r2", "status": "ok", "latency_ms": 23714, "decisions": 2}
+{"ts": "2026-10-26T14:26:22Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d35c0r0", "status": "ok", "latency_ms": 56483, "decisions": 2}
+{"ts": "2026-10-26T14:26:38Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d35c0r2", "status": "ok", "latency_ms": 15621, "decisions": 2}
+{"ts": "2026-10-26T14:26:42Z", "model": "openai/gpt-oss-20b", "batch": "arg2-d35c0r4", "status": "ok", "latency_ms": 4683, "decisions": 1}

@@ -1,0 +1,139 @@
+{
+ "doc": "doc-016",
+ "url": "https://proceedings.mlr.press/v306/minegishi26a.html",
+ "original_file": "doc-016.txt",
+ "sha256": "45d68403b2309e7cc201de828ae3b257559e04625f38bc216880d758c7c1fab0",
+ "bytes": 16699,
+ "lines_read": 46,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "Analogical reasoning",
+   "entity_type": "concept",
+   "span": "Abstract"
+  },
+  {
+   "type": "entity",
+   "name": "Transformer",
+   "entity_type": "architecture",
+   "span": "Abstract"
+  },
+  {
+   "type": "entity",
+   "name": "Functor",
+   "entity_type": "concept",
+   "span": "Abstract"
+  },
+  {
+   "type": "entity",
+   "name": "Geometric alignment",
+   "entity_type": "mechanism",
+   "span": "Abstract"
+  },
+  {
+   "type": "entity",
+   "name": "Gouki Minegishi",
+   "entity_type": "person",
+   "span": "Authors"
+  },
+  {
+   "type": "entity",
+   "name": "Yutaka Matsuo",
+   "entity_type": "person",
+   "span": "Authors"
+  },
+  {
+   "type": "entity",
+   "name": "ICML 2026",
+   "entity_type": "venue",
+   "span": "Venue"
+  },
+  {
+   "type": "entity",
+   "name": "PMLR volume 306",
+   "entity_type": "venue",
+   "span": "Venue"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Analogy is framed as a central faculty of human intelligence that applies abstract patterns discovered in one domain to another, while the mechanisms underlying analogical reasoning in Transformers remain poorly understood."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Inspired by functors in category theory, the paper formalizes analogical reasoning as inference of correspondences between entities across categories, and introduces synthetic tasks evaluating its emergence under controlled settings."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Emergence of analogical reasoning is highly sensitive to data characteristics, optimization choices, and model scale."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "Mechanistic analysis decomposes analogical reasoning in Transformers into geometric alignment of relational structure in embedding space and application of a functor within the Transformer, together enabling transfer of relational structure across categories."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Abstract",
+   "text": "The same trends quantified in the synthetic analysis are observed in pretrained LLMs, moving analogy from an abstract cognitive notion to a concrete mechanistically grounded phenomenon in modern neural networks."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Venue",
+   "text": "Bibliographic record: Minegishi, Feng, Furuta, Kojima, Iwasawa, and Matsuo, Emergent Analogical Reasoning in Transformers, Proceedings of the 43rd International Conference on Machine Learning, PMLR 306, pages 89052-89081, 2026, with PDF, OpenReview, and software links."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Analogical reasoning",
+    "Functor"
+   ],
+   "predicate": "formalized-via",
+   "span": "Abstract"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Analogical reasoning",
+    "Geometric alignment"
+   ],
+   "predicate": "decomposes-into",
+   "span": "Abstract"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Analogical reasoning",
+    "Transformer"
+   ],
+   "predicate": "emerges-in",
+   "span": "Abstract"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Gouki Minegishi",
+    "ICML 2026"
+   ],
+   "predicate": "published-at",
+   "span": "Venue"
+  }
+ ],
+ "sections_covered": [
+  "Title and authors",
+  "Venue line",
+  "Abstract",
+  "Cite this Paper (BibTeX, Endnote, APA)",
+  "Related Material"
+ ],
+ "note": "SCOPE HONESTY: the manifest URL is the PMLR abstract page, not the paper PDF; all 46 render lines of the abstract page were read, so full applies to the abstract page as saved. The full paper body was NOT read under this item and must not be cited from it. The three citation formats repeat identical metadata and are covered once. Copy-to-Clipboard, Download, and edit controls are page chrome with no claims."
+}

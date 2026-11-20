@@ -1,0 +1,300 @@
+{
+ "doc": "doc-003",
+ "url": "https://www.mdpi.com/1999-5903/18/6/326",
+ "original_file": "doc-003.txt",
+ "sha256": "3532d26fceff5ea020533e04364537157369d4b2869aebb612698595daff86f8",
+ "bytes": 25063,
+ "lines_read": 131,
+ "read_status": "full",
+ "nodes": {
+  "entities": [
+   {
+    "name": "LLM agent",
+    "type": "concept",
+    "span": "Abstract"
+   },
+   {
+    "name": "Orchestration",
+    "type": "concept",
+    "span": "Section 1"
+   },
+   {
+    "name": "Centralized topology",
+    "type": "topology",
+    "span": "Section 4"
+   },
+   {
+    "name": "Decentralized topology",
+    "type": "topology",
+    "span": "Section 4"
+   },
+   {
+    "name": "Hierarchical topology",
+    "type": "topology",
+    "span": "Section 4"
+   },
+   {
+    "name": "Dynamic-adaptive control",
+    "type": "axis",
+    "span": "Abstract"
+   },
+   {
+    "name": "LangGraph",
+    "type": "framework",
+    "span": "Section 5"
+   },
+   {
+    "name": "CrewAI",
+    "type": "framework",
+    "span": "Section 5"
+   },
+   {
+    "name": "AutoGen/Microsoft Agent Framework",
+    "type": "framework",
+    "span": "Section 5"
+   },
+   {
+    "name": "OpenAI Agents SDK",
+    "type": "framework",
+    "span": "Section 5"
+   },
+   {
+    "name": "MetaGPT",
+    "type": "framework",
+    "span": "Section 5"
+   },
+   {
+    "name": "DSPy",
+    "type": "framework",
+    "span": "Section 5"
+   },
+   {
+    "name": "MCP",
+    "type": "protocol",
+    "span": "Section 6"
+   },
+   {
+    "name": "A2A",
+    "type": "protocol",
+    "span": "Section 6"
+   },
+   {
+    "name": "ACP",
+    "type": "protocol",
+    "span": "Section 6"
+   },
+   {
+    "name": "ANP",
+    "type": "protocol",
+    "span": "Section 6"
+   },
+   {
+    "name": "Agent Card",
+    "type": "artifact",
+    "span": "Section 6"
+   },
+   {
+    "name": "Prompt Infection",
+    "type": "threat",
+    "span": "Section 7"
+   },
+   {
+    "name": "GPTSwarm",
+    "type": "system",
+    "span": "Section 10"
+   },
+   {
+    "name": "MAST-Data",
+    "type": "dataset",
+    "span": "Section 8"
+   }
+  ],
+  "assertions": [
+   {
+    "claim": "Survey proposes a three-topology, one-adaptivity taxonomy: centralized, decentralized, hierarchical, each optionally augmented with a dynamic-adaptive control axis",
+    "polarity": "support",
+    "span": "Abstract"
+   },
+   {
+    "claim": "Orchestration covers five mechanisms: task decomposition and allocation, communication and context sharing, state management, control-flow sequencing, error detection and recovery",
+    "polarity": "support",
+    "span": "Section 1"
+   },
+   {
+    "claim": "Without an orchestration layer, multi-agent systems show task duplication, contradictory outputs, and convergence failure",
+    "polarity": "support",
+    "span": "Section 2"
+   },
+   {
+    "claim": "Pairwise interaction channels grow quadratically: five agents yield ten channels, ten agents forty-five",
+    "polarity": "support",
+    "span": "Section 1"
+   },
+   {
+    "claim": "Each framework answers the organizing primitive differently: LangGraph stateful graph, CrewAI role-playing team, AutoGen multi-turn conversation, OpenAI SDK handoff",
+    "polarity": "support",
+    "span": "Section 5"
+   },
+   {
+    "claim": "Direct cross-framework numeric comparison is not supported because benchmark numbers come from different model versions, task subsets, and evaluation dates",
+    "polarity": "support",
+    "span": "Section 5"
+   },
+   {
+    "claim": "MCP is an agent-to-tool protocol built on JSON-RPC 2.0 and explicitly does not handle agent-to-agent communication",
+    "polarity": "support",
+    "span": "Section 6"
+   },
+   {
+    "claim": "A2A is the agent-to-agent layer with Agent Cards at /.well-known/agent.json and a six-state task lifecycle",
+    "polarity": "support",
+    "span": "Section 6"
+   },
+   {
+    "claim": "IBM and Google merged ACP into A2A under the Linux Foundation in August 2025, signaling protocol convergence",
+    "polarity": "support",
+    "span": "Section 6"
+   },
+   {
+    "claim": "ANP targets decentralized agent discovery on the open internet without centralized registries, using W3C DIDs; adoption remains early-stage",
+    "polarity": "support",
+    "span": "Section 6"
+   },
+   {
+    "claim": "No widely adopted benchmark specifically targets multi-agent orchestration; the field evaluates task outcomes, not collaboration quality",
+    "polarity": "support",
+    "span": "Section 8"
+   },
+   {
+    "claim": "Six-dimension evaluation framework proposed: TaskPerformance, CoordinationEfficiency, Scalability, Robustness, CostEfficiency, EmergentBehavior",
+    "polarity": "support",
+    "span": "Section 8"
+   },
+   {
+    "claim": "Eight open challenges identified, including protocol bridging, self-organization, evaluation methodology, cost optimization, trust/safety, and generalization of learned orchestration",
+    "polarity": "support",
+    "span": "Section 10"
+   },
+   {
+    "claim": "Near-term advances are most likely from interoperable, auditable systems with bounded autonomy and humans in the loop for high-stakes actions",
+    "polarity": "support",
+    "span": "Section 11"
+   }
+  ],
+  "relations": [
+   {
+    "args": [
+     "MCP",
+     "tools"
+    ],
+    "predicate": "CONNECTS_AGENTS_TO",
+    "span": "Section 6"
+   },
+   {
+    "args": [
+     "A2A",
+     "agents"
+    ],
+    "predicate": "CONNECTS_AGENT_TO",
+    "span": "Section 6"
+   },
+   {
+    "args": [
+     "ACP",
+     "A2A"
+    ],
+    "predicate": "MERGED_INTO",
+    "span": "Section 6"
+   },
+   {
+    "args": [
+     "ANP",
+     "A2A"
+    ],
+    "predicate": "EXTENDS_WITH_DECENTRALIZED_DISCOVERY",
+    "span": "Section 6"
+   },
+   {
+    "args": [
+     "LangGraph",
+     "stateful graph"
+    ],
+    "predicate": "ORGANIZES_AS",
+    "span": "Section 5"
+   },
+   {
+    "args": [
+     "CrewAI",
+     "role-playing team"
+    ],
+    "predicate": "ORGANIZES_AS",
+    "span": "Section 5"
+   },
+   {
+    "args": [
+     "AutoGen/Microsoft Agent Framework",
+     "multi-turn conversation"
+    ],
+    "predicate": "ORGANIZES_AS",
+    "span": "Section 5"
+   },
+   {
+    "args": [
+     "OpenAI Agents SDK",
+     "handoff"
+    ],
+    "predicate": "ORGANIZES_AS",
+    "span": "Section 5"
+   },
+   {
+    "args": [
+     "MetaGPT",
+     "Standardized Operating Procedures"
+    ],
+    "predicate": "USES",
+    "span": "Section 2"
+   },
+   {
+    "args": [
+     "Orchestration",
+     "coordination failures"
+    ],
+    "predicate": "PREVENTS",
+    "span": "Section 2"
+   }
+  ],
+  "contradictions": [
+   {
+    "a": "GitHub Copilot speeds developers +55.8 percent on an HTTP-server task (Peng RCT)",
+    "b": "AI assistance increases completion time by 19 percent for experienced developers (Becker/METR RCT)",
+    "span": "Section 7.6",
+    "note": "Both recorded as RCT evidence with different tasks and populations; unresolved in the survey"
+   },
+   {
+    "a": "Microsoft 365 Copilot UK pilot: small time savings observed across most use cases",
+    "b": "Same evaluation found no evidence time savings led to improved productivity",
+    "span": "Section 7.6",
+    "note": "Time savings vs productivity outcome distinguished by the evaluator"
+   }
+  ]
+ },
+ "sections_covered": [
+  "Abstract",
+  "Section 1 Introduction",
+  "Section 2 Background",
+  "Section 3 Survey Methodology",
+  "Section 4 Taxonomy",
+  "Section 5 Frameworks",
+  "Section 6 Protocols",
+  "Section 7 Design Considerations",
+  "Section 7.6 Vendor vs independent discrepancies",
+  "Section 8 Evaluation",
+  "Section 9 Applications",
+  "Section 10 Open Challenges",
+  "Section 11 Conclusions",
+  "Appendices",
+  "Coverage Note"
+ ],
+ "note": "CAVEAT CARRIED FORWARD, NOT UPGRADED: saved file is section-complete verbatim passages from a full browser read (2458/2458 browser lines viewed), NOT a byte-identical transcription; reference-list entries beyond cited ones, table bodies, and figure graphics are not reproduced line-for-line, and no .orig bytes file exists (MDPI direct download denied). read_status full here means full browser read plus section-complete passages, exactly as the entry's coverage note defines it. Appendices yielded nodes only via the Study A/B and bundle descriptions; full reference list yielded no nodes: citation list only.",
+ "byte_verbatim": false
+}

@@ -1,0 +1,229 @@
+{
+ "doc": "doc-002",
+ "url": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/",
+ "original_file": "doc-002.txt",
+ "sha256": "c0df2465bbe4fc79b1d7b9f3b07a8dd8ccbc5dcde8c30e23859bc331e9643e6e",
+ "bytes": 19310,
+ "lines_read": 463,
+ "read_status": "full",
+ "nodes": {
+  "entities": [
+   {
+    "name": "LazyGraphRAG",
+    "type": "technique",
+    "span": "Introduction"
+   },
+   {
+    "name": "Microsoft",
+    "type": "org",
+    "span": "Introduction"
+   },
+   {
+    "name": "Document graph",
+    "type": "concept",
+    "span": "Introduction"
+   },
+   {
+    "name": "Knowledge graph",
+    "type": "concept",
+    "span": "Introduction"
+   },
+   {
+    "name": "KeyBERT",
+    "type": "model",
+    "span": "Introduction"
+   },
+   {
+    "name": "AstraDBVectorStore",
+    "type": "component",
+    "span": "Part 1: Loading Data"
+   },
+   {
+    "name": "Astra DB",
+    "type": "system",
+    "span": "Environment Setup"
+   },
+   {
+    "name": "SpacyNERTransformer",
+    "type": "component",
+    "span": "Create Documents from Wikipedia Articles"
+   },
+   {
+    "name": "2wikimultihop",
+    "type": "dataset",
+    "span": "Create Documents from Wikipedia Articles"
+   },
+   {
+    "name": "Wikipedia",
+    "type": "dataset",
+    "span": "Introduction"
+   },
+   {
+    "name": "langchain-graph-retriever",
+    "type": "library",
+    "span": "Conclusion"
+   },
+   {
+    "name": "GraphRetriever",
+    "type": "component",
+    "span": "Using Lazy GraphRAG in LangChain"
+   },
+   {
+    "name": "RankRAG",
+    "type": "technique",
+    "span": "LangChain for Ranking Claims"
+   },
+   {
+    "name": "gpt-4o",
+    "type": "model",
+    "span": "Part 2"
+   },
+   {
+    "name": "OpenAI embeddings",
+    "type": "component",
+    "span": "Create the AstraDBVectorStore"
+   },
+   {
+    "name": "Bermudan sloop",
+    "type": "example",
+    "span": "Using Lazy GraphRAG in LangChain"
+   }
+  ],
+  "assertions": [
+   {
+    "claim": "Delaying knowledge-graph construction to query time yields cost and performance benefits because not all documents need analysis and the question is already known when documents are analyzed",
+    "polarity": "support",
+    "span": "Introduction"
+   },
+   {
+    "claim": "Building a full knowledge graph for the Wikipedia dataset via the LangChain example was estimated at $70k, while the document graph was basically free",
+    "polarity": "support",
+    "span": "Introduction"
+   },
+   {
+    "claim": "Keyword extraction uses a local KeyBERT model, making document-graph construction fast and cost-effective",
+    "polarity": "support",
+    "span": "Introduction"
+   },
+   {
+    "claim": "LazyGraphRAG steps: traversing retrieval, community identification in the retrieved subgraph, LLM claim extraction per community, ranking and selection of top claims, answer generation",
+    "polarity": "support",
+    "span": "Part 2"
+   },
+   {
+    "claim": "Extracted claims carry claim text plus source document id, and the extraction prompt forbids inventing claims or documents",
+    "polarity": "support",
+    "span": "Part 2"
+   },
+   {
+    "claim": "Claim ranking uses the next-token True/False logprob probability, RankRAG-inspired",
+    "polarity": "support",
+    "span": "LangChain for Ranking Claims"
+   },
+   {
+    "claim": "LazyGraphRAG answered the Bermudan sloop question thoroughly while basic vector RAG could not state why the ships are prized",
+    "polarity": "support",
+    "span": "Using Lazy GraphRAG in LangChain"
+   },
+   {
+    "claim": "Any LangChain VectorStore can be used with LazyGraphRAG without changing or re-ingesting stored documents",
+    "polarity": "support",
+    "span": "Conclusion"
+   },
+   {
+    "claim": "Graph retrievers let agents vary retrieval by question: vector-only for simple questions, mention traversal for deeper ones, citation traversal for newer information",
+    "polarity": "support",
+    "span": "Conclusion"
+   }
+  ],
+  "relations": [
+   {
+    "args": [
+     "LazyGraphRAG",
+     "Knowledge graph"
+    ],
+    "predicate": "DEFERS_CONSTRUCTION_OF",
+    "span": "Introduction"
+   },
+   {
+    "args": [
+     "Document graph",
+     "Knowledge graph"
+    ],
+    "predicate": "CHEAPER_THAN",
+    "span": "Introduction"
+   },
+   {
+    "args": [
+     "Document graph",
+     "mentions"
+    ],
+    "predicate": "LINKS_BY",
+    "span": "Introduction"
+   },
+   {
+    "args": [
+     "Document graph",
+     "keywords"
+    ],
+    "predicate": "LINKS_BY",
+    "span": "Introduction"
+   },
+   {
+    "args": [
+     "langchain-graph-retriever",
+     "AstraDBVectorStore"
+    ],
+    "predicate": "OVERLAYS_ON",
+    "span": "Conclusion"
+   },
+   {
+    "args": [
+     "GraphRetriever",
+     "Document graph"
+    ],
+    "predicate": "TRAVERSES",
+    "span": "Using Lazy GraphRAG in LangChain"
+   },
+   {
+    "args": [
+     "LazyGraphRAG",
+     "claims"
+    ],
+    "predicate": "EXTRACTS_THEN_RANKS",
+    "span": "Part 2"
+   },
+   {
+    "args": [
+     "Ranking chain",
+     "RankRAG"
+    ],
+    "predicate": "INSPIRED_BY",
+    "span": "LangChain for Ranking Claims"
+   },
+   {
+    "args": [
+     "LazyGraphRAG",
+     "Vector RAG"
+    ],
+    "predicate": "OUTPERFORMS_ON_BROAD_QUESTION",
+    "span": "Using Lazy GraphRAG in LangChain"
+   }
+  ],
+  "contradictions": []
+ },
+ "sections_covered": [
+  "Introduction",
+  "Environment Setup",
+  "Part 1: Loading Data",
+  "Create Documents from Wikipedia Articles",
+  "Create the AstraDBVectorStore",
+  "Loading Data into the Store",
+  "Part 2: Lazy Graph RAG via Hierarchical Summarization",
+  "LangChain for Ranking Claims",
+  "LazyGraphRAG in LangChain",
+  "Using Lazy GraphRAG in LangChain",
+  "Conclusion"
+ ],
+ "note": "Exhaustive read of all render lines. Environment Setup yielded no nodes: dependency-install and secrets-list boilerplate only, no claims. Contradictions empty: tutorial with one worked example, no competing claims recorded. Saved original carries a trailing note that flattened duplicate code cells were omitted; all unique content lines preserved."
+}

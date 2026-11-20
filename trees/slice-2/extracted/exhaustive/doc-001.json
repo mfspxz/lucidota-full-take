@@ -1,0 +1,349 @@
+{
+ "doc": "doc-001",
+ "url": "https://llmbook.icsgen-ai.org/part-7-retrieval-information-extraction-with-llms/module-35-advanced-rag/section-35.4.html",
+ "original_file": "doc-001.txt",
+ "sha256": "71da9266cab5545cd65d205ab66bdbbff0a53c174590bc6d2a850ccd7d12a834",
+ "bytes": 60901,
+ "lines_read": 302,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "GraphRAG",
+   "entity_type": "technique",
+   "span": "35.4.2"
+  },
+  {
+   "type": "entity",
+   "name": "Microsoft GraphRAG package",
+   "entity_type": "software",
+   "span": "35.4.2 Library Shortcut"
+  },
+  {
+   "type": "entity",
+   "name": "Leiden algorithm",
+   "entity_type": "algorithm",
+   "span": "35.4.3 Under the Hood"
+  },
+  {
+   "type": "entity",
+   "name": "Louvain algorithm",
+   "entity_type": "algorithm",
+   "span": "35.4.3 Under the Hood"
+  },
+  {
+   "type": "entity",
+   "name": "LazyGraphRAG",
+   "entity_type": "technique",
+   "span": "Research Frontier"
+  },
+  {
+   "type": "entity",
+   "name": "DRIFT search",
+   "entity_type": "technique",
+   "span": "Research Frontier"
+  },
+  {
+   "type": "entity",
+   "name": "Neo4j GraphRAG",
+   "entity_type": "software",
+   "span": "Production Pattern"
+  },
+  {
+   "type": "entity",
+   "name": "LlamaIndex GraphRAGExtractor",
+   "entity_type": "software",
+   "span": "Production Pattern"
+  },
+  {
+   "type": "entity",
+   "name": "Local search",
+   "entity_type": "method",
+   "span": "35.4.2"
+  },
+  {
+   "type": "entity",
+   "name": "Global search",
+   "entity_type": "method",
+   "span": "35.4.2"
+  },
+  {
+   "type": "entity",
+   "name": "Community summary",
+   "entity_type": "artifact",
+   "span": "35.4.3.1"
+  },
+  {
+   "type": "entity",
+   "name": "Knowledge graph",
+   "entity_type": "substrate",
+   "span": "Big Picture"
+  },
+  {
+   "type": "entity",
+   "name": "Vector retrieval",
+   "entity_type": "method",
+   "span": "Key Insight"
+  },
+  {
+   "type": "entity",
+   "name": "AP News dataset",
+   "entity_type": "dataset",
+   "span": "35.4.4.2"
+  },
+  {
+   "type": "entity",
+   "name": "Podcast Transcripts dataset",
+   "entity_type": "dataset",
+   "span": "35.4.4.2"
+  },
+  {
+   "type": "entity",
+   "name": "Edge et al. 2024",
+   "entity_type": "paper",
+   "span": "Further Reading"
+  },
+  {
+   "type": "entity",
+   "name": "Traag et al. 2019",
+   "entity_type": "paper",
+   "span": "Further Reading"
+  },
+  {
+   "type": "entity",
+   "name": "Coreference resolution",
+   "entity_type": "method",
+   "span": "35.4.3.2"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "35.4.2",
+   "text": "GraphRAG indexing has four stages: entity and relation extraction, graph construction with coreference resolution, Leiden community detection, and LLM community summarization."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "35.4.2",
+   "text": "Local search traverses entity neighborhoods; global search map-reduces over community summaries."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Key Insight",
+   "text": "Vector-only retrieval fails on multi-hop reasoning, global queries, and entity disambiguation."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "35.4.2 Tip",
+   "text": "GraphRAG indexing costs about one LLM call per chunk for extraction plus per-community summarization calls; 10,000 chunks estimated at $50-$200 and several hours."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "35.4.3",
+   "text": "Community summaries are GraphRAG's distinctive, load-bearing artifact for corpus-level queries; thematic synthesis happens once at indexing time."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "35.4.3 Under the Hood",
+   "text": "Leiden guarantees connected communities; Louvain could produce disconnected communities, which would mix unrelated groups into one summary."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "35.4.3.2",
+   "text": "A graph with 20 percent entity duplication produces global-search results worse than naive RAG because summaries fragment."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "35.4.3.1 Worked Example",
+   "text": "Worked example: 5,000 diabetes papers yield 847 entities, 1,243 relationships, 52 communities; a global safety query reduces over 12 summaries above a 0.7 relevance threshold."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Real-World Scenario",
+   "text": "Legal pilot: multi-hop citation accuracy rose from 35 percent (vector RAG) to 82 percent (GraphRAG); pilot of 5,000 docs cost $200 and 6 hours, full 50,000 estimated at $2,000 and 48 hours."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "35.4.4.1",
+   "text": "Evaluation dimensions are comprehensiveness, diversity, empowerment, faithfulness, and context relevance, computed via LLM-as-judge pairwise comparison and RAGAS-style metrics."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "35.4.4.2",
+   "text": "Benchmarking datasets AP News and Podcast Transcripts provide pre-annotated entities, communities, and reference summaries."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "35.4.4.2 Code Fragment",
+   "text": "LLM-as-judge example scores GraphRAG 4/5 versus naive RAG 2/5 on comprehensiveness for drug safety themes."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Research Frontier",
+   "text": "LazyGraphRAG defers community summarization to query time via best-first search; DRIFT adds follow-up questions from decomposed sub-questions to local search."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Research Frontier",
+   "text": "Temporal GraphRAG adds time-stamped relationships; multi-modal GraphRAG extends extraction to images, tables, and diagrams; incremental updates avoid full reindexing."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Key Takeaways",
+   "text": "Production guidance: fuse graph traversal, vector similarity, and full-text search; GraphRAG value scales with the relational complexity of the domain."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Exercises",
+   "text": "Exercises cover multi-hop failure modes, 1M-document build-cost prediction (extraction dominates, linear in chunks), hybrid retrieval with reciprocal rank fusion, and duplicate-entity remediation via offline canonicalization."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "GraphRAG",
+    "Leiden algorithm"
+   ],
+   "predicate": "uses",
+   "span": "35.4.3"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "GraphRAG",
+    "Community summary"
+   ],
+   "predicate": "produces",
+   "span": "35.4.3.1"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Global search",
+    "Community summary"
+   ],
+   "predicate": "map-reduces-over",
+   "span": "35.4.2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Local search",
+    "Knowledge graph"
+   ],
+   "predicate": "traverses",
+   "span": "35.4.2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LazyGraphRAG",
+    "GraphRAG"
+   ],
+   "predicate": "variant-of",
+   "span": "Research Frontier"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "DRIFT search",
+    "Local search"
+   ],
+   "predicate": "extends",
+   "span": "Research Frontier"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Neo4j GraphRAG",
+    "GraphRAG"
+   ],
+   "predicate": "implements",
+   "span": "Production Pattern"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Microsoft GraphRAG package",
+    "GraphRAG"
+   ],
+   "predicate": "implements",
+   "span": "35.4.2 Library Shortcut"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Leiden algorithm",
+    "Louvain algorithm"
+   ],
+   "predicate": "refines",
+   "span": "35.4.3 Under the Hood"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Community summary",
+    "Global search"
+   ],
+   "predicate": "enables",
+   "span": "35.4.3.1"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "GraphRAG",
+    "Coreference resolution"
+   ],
+   "predicate": "depends-on",
+   "span": "35.4.3.2"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Vector retrieval",
+    "Global search"
+   ],
+   "predicate": "fails-on",
+   "span": "Key Insight"
+  },
+  {
+   "type": "contradiction",
+   "text": "Tip estimates 10,000-chunk indexing at $50-$200, while the Key Insight box estimates $50-$500 for a 10,000-document corpus.",
+   "span": "35.4.2 Tip / Key Insight"
+  }
+ ],
+ "sections_covered": [
+  "Big Picture",
+  "Prerequisites",
+  "Key Insight: Why Vector-Only Retrieval Falls Short",
+  "35.4.2 The Microsoft GraphRAG Pipeline",
+  "35.4.2.1 Running the Microsoft GraphRAG Pipeline",
+  "35.4.3 What Makes GraphRAG Different From Generic KG-RAG",
+  "35.4.3.1 Community Summaries as Pre-Computed Themes",
+  "35.4.3.2 Quality Bottleneck: Coreference and Extraction",
+  "35.4.4 Evaluation: Faithfulness and Completeness",
+  "35.4.4.1 Evaluation Metrics",
+  "35.4.4.2 Benchmarking Datasets",
+  "Real-World Scenario: Legal Document Analysis",
+  "Research Frontier",
+  "Key Takeaways",
+  "Self-Check",
+  "Exercises 18.7.1-18.7.4",
+  "What Comes Next",
+  "Further Reading"
+ ],
+ "note": "Render: HTML visible-text extraction (main/article), doc-001.render.txt, 302 lines read in full; original sha/bytes verified against slice entry. Sections with no dedicated nodes, with reason: Prerequisites (pointer-only, no new claims); What Comes Next (pointer-only); figure captions (covered by pipeline nodes). Cost contradiction recorded, not resolved."
+}

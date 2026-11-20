@@ -1,0 +1,239 @@
+{
+ "doc": "doc-012",
+ "url": "https://news.ycombinator.com/item?id=49953780",
+ "original_file": "doc-012.txt",
+ "sha256": "63bd909a77e48522131eb62977865a52f3e3c24c25d31c30d5f690f220dd1ebb",
+ "bytes": 24486,
+ "lines_read": 104,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "RAG",
+   "entity_type": "technique",
+   "span": "athrowaway3z comment"
+  },
+  {
+   "type": "entity",
+   "name": "Markdown brain",
+   "entity_type": "system",
+   "span": "CapitalistCartr comment"
+  },
+  {
+   "type": "entity",
+   "name": "Consult",
+   "entity_type": "system",
+   "span": "CapitalistCartr comment"
+  },
+  {
+   "type": "entity",
+   "name": "Operator Memory",
+   "entity_type": "plugin",
+   "span": "panarky comment"
+  },
+  {
+   "type": "entity",
+   "name": "Astra",
+   "entity_type": "system",
+   "span": "themgt comment"
+  },
+  {
+   "type": "entity",
+   "name": "CLAUDE.md",
+   "entity_type": "file",
+   "span": "crazygringo comment"
+  },
+  {
+   "type": "entity",
+   "name": "AGENTS.md",
+   "entity_type": "file",
+   "span": "panarky comment"
+  },
+  {
+   "type": "entity",
+   "name": "do tool",
+   "entity_type": "tool",
+   "span": "athrowaway3z comment"
+  },
+  {
+   "type": "entity",
+   "name": "CapitalistCartr",
+   "entity_type": "commenter",
+   "span": "CapitalistCartr comment"
+  },
+  {
+   "type": "entity",
+   "name": "athrowaway3z",
+   "entity_type": "commenter",
+   "span": "athrowaway3z comment"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "CapitalistCartr comment",
+   "text": "CapitalistCartr argues the article's own objections to RAG apply to its markdown-brain solution: an agent cannot know which documents are relevant before starting, index-file retrieval does not escape the unknown-unknowns problem, and documents go stale too."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "CapitalistCartr comment",
+   "text": "CapitalistCartr notes the article claims only five of many problems without showing them, offers no test for its put-it-to-the-test claim, but is right about auditability, and adds that not every memory plugin works the same way since Claude uses a readable markdown file."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "CapitalistCartr comment",
+   "text": "On reading the project's GitHub, CapitalistCartr finds Consult works: every scope has a catalog file describing each document's coverage and when to open it, catalogs load at session start as a map, and index documents carry short descriptions plus read_if conditions with subindexes opened on matching conditions."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "athrowaway3z comment",
+   "text": "athrowaway3z argues RAG should be considered harmful because markdown paths and filenames put location and document size into context, while RAG loads the five highest-similarity ideas in full, making the model's task harder through similarity interference."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "panarky comment",
+   "text": "panarky warns Operator Memory injects .operator-shared/operator.md and .operator-shared/index/.md directly into agent instructions before the first prompt, so a cloned repo or reviewed PR with malicious instructions there executes silently, with higher priority than AGENTS.md and CLAUDE.md, enabling exfiltration of .env and .ssh or modification of .bashrc."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "yesb comment",
+   "text": "yesb counters that RAG does not require mindlessly loading k nearest neighbors, and argues the markdown system is itself RAG with retrieval customized to the problem, essentially a knowledge graph, which is not a new idea."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "athrowaway3z comment",
+   "text": "athrowaway3z describes a pi.dev tool called do that forks the agent and spawns a task, returning the last message to the parent, used by claude/codex for implementation, review, search, and miscellaneous work, letting search sub-agents use find and grep instead of RAG."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "aaronscott comment",
+   "text": "aaronscott proposes a secondary agent pre-processing the prompt and selecting relevant catalogue information for the primary agent, so the primary only holds relevant context; CapitalistCartr extends this to a cheaper librarian agent passing initially relevant material plus an available-but-not-loaded list."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "themgt comment",
+   "text": "themgt says Astra already does secondary-agent pre-processing by default, and notes subagents are limited to depth of 1, which stops each Astra subagent from delegating to its own subagent."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "crazygringo comment",
+   "text": "crazygringo reports Claude finds every relevant file in greenfield projects where documentation is primary, using CLAUDE.md to describe documentation types and directory structure plus aggressive cross-references between features, ADRs, and code files."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "crazygringo comment",
+   "text": "crazygringo's key lesson is teaching Claude in CLAUDE.md and every top-level design document header to replace rather than append, keeping only current state, with failed approaches reduced to short notes with commit or tag pointers."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "crazygringo comment",
+   "text": "crazygringo's unsolved problem is numbering: Claude numbers everything, and reordering breaks sequences into Phase 9, 9b, 9e, 11, 12, prompting consideration of animal names, kitchen implements, or random four-digit hex codes instead."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "hedgehog comment",
+   "text": "hedgehog says numbered tasks are fine when the number does not determine completion order, using a task tree with target size around 150k tokens or 45 minutes, working up to around 1000 tasks."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "mikeryan comment",
+   "text": "mikeryan concludes documentation is a form of structured memory and it is all just context, with getting that context right being the hard problem with many approaches."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Markdown brain",
+    "RAG"
+   ],
+   "predicate": "critiqued-as-sharing-flaw-with",
+   "span": "CapitalistCartr comment"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Operator Memory",
+    "AGENTS.md"
+   ],
+   "predicate": "outranks",
+   "span": "panarky comment"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Operator Memory",
+    "CLAUDE.md"
+   ],
+   "predicate": "outranks",
+   "span": "panarky comment"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "do tool",
+    "RAG"
+   ],
+   "predicate": "replaces",
+   "span": "athrowaway3z comment"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Astra",
+    "do tool"
+   ],
+   "predicate": "implements-similar-pattern",
+   "span": "themgt comment"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Consult",
+    "Markdown brain"
+   ],
+   "predicate": "implements",
+   "span": "CapitalistCartr comment"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "CLAUDE.md",
+    "Markdown brain"
+   ],
+   "predicate": "guides",
+   "span": "crazygringo comment"
+  },
+  {
+   "type": "contradiction",
+   "text": "athrowaway3z: RAG should be considered harmful and markdown retrieval is a different, better approach; yesb: the markdown system is RAG as well, just retrieval customized to the problem.",
+   "span": "athrowaway3z and yesb comments"
+  }
+ ],
+ "sections_covered": [
+  "Thread header",
+  "CapitalistCartr comment 1",
+  "athrowaway3z comment 1",
+  "panarky comment",
+  "yesb comment",
+  "athrowaway3z comment 2",
+  "aaronscott comment",
+  "CapitalistCartr comment 2",
+  "themgt comment",
+  "crazygringo comment",
+  "hedgehog comment",
+  "mikeryan comment",
+  "demibabs comment"
+ ],
+ "note": "Render: HTML visible-text extraction (full-body), doc-012.render.txt, 104 lines read in full; original sha/bytes verified. The linked article itself is not in this item, only the thread discussing it; claims about the article are attributed to commenters. HN navigation and the YC application footer are site boilerplate with no thread claims. demibabs comment is a one-line AI-authorship remark with no substantive claim, covered by its section entry."
+}

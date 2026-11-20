@@ -1,0 +1,1296 @@
+{
+ "nvidia_calls": [
+  {
+   "ts": "2026-10-26T13:53:00Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d0c0",
+   "status": "error",
+   "latency_ms": 91400,
+   "decisions": 0,
+   "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"
+  },
+  {
+   "ts": "2026-10-26T13:54:31Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d1c0",
+   "status": "error",
+   "latency_ms": 91330,
+   "decisions": 0,
+   "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"
+  },
+  {
+   "ts": "2026-10-26T13:56:02Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d2c0",
+   "status": "error",
+   "latency_ms": 91461,
+   "decisions": 0,
+   "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"
+  },
+  {
+   "ts": "2026-10-26T13:56:37Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d3c0",
+   "status": "ok",
+   "latency_ms": 34837,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T13:57:19Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d4c0",
+   "status": "ok",
+   "latency_ms": 41983,
+   "decisions": 3
+  },
+  {
+   "ts": "2026-10-26T13:58:34Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d5c0",
+   "status": "ok",
+   "latency_ms": 74845,
+   "decisions": 8
+  },
+  {
+   "ts": "2026-10-26T13:59:32Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d6c0",
+   "status": "ok",
+   "latency_ms": 58231,
+   "decisions": 3
+  },
+  {
+   "ts": "2026-10-26T14:01:04Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d7c0",
+   "status": "error",
+   "latency_ms": 91491,
+   "decisions": 0,
+   "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"
+  },
+  {
+   "ts": "2026-10-26T14:01:53Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d8c0",
+   "status": "ok",
+   "latency_ms": 49134,
+   "decisions": 4
+  },
+  {
+   "ts": "2026-10-26T14:02:25Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d9c0",
+   "status": "ok",
+   "latency_ms": 31672,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:02:56Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d10c0",
+   "status": "ok",
+   "latency_ms": 31368,
+   "decisions": 8
+  },
+  {
+   "ts": "2026-10-26T14:03:01Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d11c0",
+   "status": "ok",
+   "latency_ms": 4667,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:03:12Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d12c0",
+   "status": "ok",
+   "latency_ms": 11600,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:04:43Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d13c0",
+   "status": "error",
+   "latency_ms": 91135,
+   "decisions": 0,
+   "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"
+  },
+  {
+   "ts": "2026-10-26T14:05:00Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d14c0",
+   "status": "ok",
+   "latency_ms": 16592,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:05:17Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d15c0",
+   "status": "ok",
+   "latency_ms": 16564,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:06:48Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d16c0",
+   "status": "error",
+   "latency_ms": 91174,
+   "decisions": 0,
+   "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"
+  },
+  {
+   "ts": "2026-10-26T14:07:37Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d17c0",
+   "status": "ok",
+   "latency_ms": 49474,
+   "decisions": 4
+  },
+  {
+   "ts": "2026-10-26T14:07:44Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d18c0",
+   "status": "ok",
+   "latency_ms": 6460,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:08:12Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d19c0",
+   "status": "ok",
+   "latency_ms": 28000,
+   "decisions": 6
+  },
+  {
+   "ts": "2026-10-26T14:08:28Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d20c0",
+   "status": "ok",
+   "latency_ms": 16831,
+   "decisions": 3
+  },
+  {
+   "ts": "2026-10-26T14:09:03Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d21c0",
+   "status": "ok",
+   "latency_ms": 34117,
+   "decisions": 6
+  },
+  {
+   "ts": "2026-10-26T14:09:19Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d22c0",
+   "status": "ok",
+   "latency_ms": 16727,
+   "decisions": 4
+  },
+  {
+   "ts": "2026-10-26T14:09:31Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d23c0",
+   "status": "ok",
+   "latency_ms": 11357,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:09:50Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d24c0",
+   "status": "ok",
+   "latency_ms": 19089,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:11:21Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d25c0",
+   "status": "error",
+   "latency_ms": 91133,
+   "decisions": 0,
+   "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"
+  },
+  {
+   "ts": "2026-10-26T14:11:38Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d26c0",
+   "status": "ok",
+   "latency_ms": 17452,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:13:04Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d27c0",
+   "status": "ok",
+   "latency_ms": 85435,
+   "decisions": 5
+  },
+  {
+   "ts": "2026-10-26T14:13:11Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d28c0",
+   "status": "ok",
+   "latency_ms": 6725,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:14:17Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d29c0",
+   "status": "ok",
+   "latency_ms": 66637,
+   "decisions": 3
+  },
+  {
+   "ts": "2026-10-26T14:14:30Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d30c0",
+   "status": "ok",
+   "latency_ms": 12268,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:14:42Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d31c0",
+   "status": "ok",
+   "latency_ms": 12057,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:15:03Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d32c0",
+   "status": "ok",
+   "latency_ms": 21395,
+   "decisions": 6
+  },
+  {
+   "ts": "2026-10-26T14:15:24Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d33c0",
+   "status": "ok",
+   "latency_ms": 21185,
+   "decisions": 5
+  },
+  {
+   "ts": "2026-10-26T14:15:39Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d34c0",
+   "status": "ok",
+   "latency_ms": 15131,
+   "decisions": 5
+  },
+  {
+   "ts": "2026-10-26T14:17:10Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d35c0",
+   "status": "error",
+   "latency_ms": 90882,
+   "decisions": 0,
+   "error": "ython3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"
+  },
+  {
+   "ts": "2026-10-26T14:17:38Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d36c0",
+   "status": "ok",
+   "latency_ms": 28039,
+   "decisions": 6
+  },
+  {
+   "ts": "2026-10-26T14:17:43Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d37c0",
+   "status": "ok",
+   "latency_ms": 5231,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:18:27Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d38c0",
+   "status": "ok",
+   "latency_ms": 43683,
+   "decisions": 7
+  },
+  {
+   "ts": "2026-10-26T14:18:42Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d39c0",
+   "status": "ok",
+   "latency_ms": 14470,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:18:51Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d40c0",
+   "status": "ok",
+   "latency_ms": 8967,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:19:04Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d41c0",
+   "status": "ok",
+   "latency_ms": 13425,
+   "decisions": 4
+  },
+  {
+   "ts": "2026-10-26T14:19:23Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d42c0",
+   "status": "ok",
+   "latency_ms": 19327,
+   "decisions": 4
+  },
+  {
+   "ts": "2026-10-26T14:19:39Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d43c0",
+   "status": "ok",
+   "latency_ms": 15529,
+   "decisions": 8
+  },
+  {
+   "ts": "2026-10-26T14:19:54Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d44c0",
+   "status": "ok",
+   "latency_ms": 15196,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:20:11Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d45c0",
+   "status": "ok",
+   "latency_ms": 17019,
+   "decisions": 5
+  },
+  {
+   "ts": "2026-10-26T14:20:20Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d46c0",
+   "status": "ok",
+   "latency_ms": 9322,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:20:40Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d47c0",
+   "status": "ok",
+   "latency_ms": 19069,
+   "decisions": 4
+  },
+  {
+   "ts": "2026-10-26T14:21:23Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d48c0",
+   "status": "ok",
+   "latency_ms": 43625,
+   "decisions": 7
+  },
+  {
+   "ts": "2026-10-26T14:21:38Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d49c0",
+   "status": "ok",
+   "latency_ms": 15043,
+   "decisions": 3
+  },
+  {
+   "ts": "2026-10-26T14:21:43Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d0c0r0",
+   "status": "ok",
+   "latency_ms": 5163,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:21:49Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d0c0r1",
+   "status": "ok",
+   "latency_ms": 5767,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:22:01Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d1c0r0",
+   "status": "ok",
+   "latency_ms": 11861,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:22:28Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d1c0r2",
+   "status": "ok",
+   "latency_ms": 26763,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:22:48Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d1c0r4",
+   "status": "ok",
+   "latency_ms": 20050,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:22:52Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d2c0r0",
+   "status": "ok",
+   "latency_ms": 4249,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:23:01Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d2c0r1",
+   "status": "ok",
+   "latency_ms": 8592,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:23:18Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d7c0r0",
+   "status": "ok",
+   "latency_ms": 17601,
+   "decisions": 3
+  },
+  {
+   "ts": "2026-10-26T14:23:59Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d7c0r3",
+   "status": "ok",
+   "latency_ms": 40463,
+   "decisions": 3
+  },
+  {
+   "ts": "2026-10-26T14:24:09Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d13c0r0",
+   "status": "ok",
+   "latency_ms": 10667,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:24:23Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d13c0r2",
+   "status": "ok",
+   "latency_ms": 13125,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:24:28Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d16c0r0",
+   "status": "ok",
+   "latency_ms": 5392,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:24:39Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d16c0r1",
+   "status": "ok",
+   "latency_ms": 10894,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:24:44Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d16c0r2",
+   "status": "ok",
+   "latency_ms": 4932,
+   "decisions": 1
+  },
+  {
+   "ts": "2026-10-26T14:25:02Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d25c0r0",
+   "status": "ok",
+   "latency_ms": 17948,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:25:25Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d25c0r2",
+   "status": "ok",
+   "latency_ms": 23714,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:26:22Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d35c0r0",
+   "status": "ok",
+   "latency_ms": 56483,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:26:38Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d35c0r2",
+   "status": "ok",
+   "latency_ms": 15621,
+   "decisions": 2
+  },
+  {
+   "ts": "2026-10-26T14:26:42Z",
+   "model": "openai/gpt-oss-20b",
+   "batch": "arg2-d35c0r4",
+   "status": "ok",
+   "latency_ms": 4683,
+   "decisions": 1
+  }
+ ],
+ "arg2_judgments": [
+  {
+   "rel_id": "https://arxiv.org/pdf/2006.09610:a6e6efa8a0564ec6",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2402.16823:d21c9cac700d2fd9",
+   "verdict": "same_as_entity",
+   "target_entity_id": "https://arxiv.org/pdf/2402.16823:d8a47777c881e350",
+   "target_name": "computational graph"
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2402.16823:1bc3d67a143dbe9c",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://arxiv.org/pdf/2402.16823:cb7e9e3c285d1d28",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:e26be45a608706dd",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:ef87c6a025aad04a",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:0955deea67506f06",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:492035b3e1a89303",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:f80f27919a254e38",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:530afbb8825ca2cf",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:80d9570f6535525f",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://buzzgrewal.medium.com/ai-agent-memory-in-2026-how-mem0-letta-and-zep-cut-tokens-90-and-rakuten-cut-errors-97-461b5d67e92e:f2f336b79a2d3607",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://community.obsidian.md/plugins/mini-rag:6530575c22bea7e0",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://community.obsidian.md/plugins/mini-rag:2fe271a791d6e173",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://community.obsidian.md/plugins/mini-rag:1a32154fd2bf7a88",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/:3b3f1e472621849e",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/:7f0729825136acfc",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/:8a8bfd71f86e71cf",
+   "verdict": "same_as_entity",
+   "target_entity_id": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/:24ec7c173ec93e2b",
+   "target_name": "Claim"
+  },
+  {
+   "rel_id": "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/:4d3d2f3245af7929",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://deepwiki.com/shreychhedareal/MICROGRAVITY/4.1-persistence-layer:-lmdb-graph-and-vector-stores:443c82391afe5b8a",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://deepwiki.com/shreychhedareal/MICROGRAVITY/4.1-persistence-layer:-lmdb-graph-and-vector-stores:26df95d7e04df14a",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa:2af7defe0e1f759c",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa:40a76d9b457fa17c",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa:4e1b0d1c6f58653e",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa:505c4be38aa39705",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa:d8815d62abb5b9b9",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa:f7b252a305b7f004",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa:33eca4dac42502da",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/agdex_ai/ai-agent-memory-in-2026-mem0-vs-zep-vs-letta-vs-cognee-a-practical-guide-cfa:ba1497979cce21d3",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/aiwithmohit/graphrag-beats-vector-search-by-86-but-92-of-teams-are-building-it-wrong-mno:2dfbdae977fa0ade",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://dev.to/rerere_l_f165d08cdc06148/state-of-the-art-graphrag-rust-implementation-with-modular-ai-architecture-16bg:c180c8b2d81a997a",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/rerere_l_f165d08cdc06148/state-of-the-art-graphrag-rust-implementation-with-modular-ai-architecture-16bg:47a27478278969f1",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-ingestion-scaling-guide/latest/summary.html:bd9947391795412c",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-ingestion-scaling-guide/latest/summary.html:186fc6fe9d2dc3fc",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://docs.nvidia.com/rag/latest/continuous-ingestion-object-storage.html:dc19414fd429a6d9",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://docs.nvidia.com/rag/latest/continuous-ingestion-object-storage.html:8d41201eeda26cd8",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://doi.org/10.1016/0004-3702(89)90077-5:4c757eeb6c8769bf",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://doi.org/10.1016/0004-3702(89)90077-5:049c9ded5481fd9c",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://doi.org/10.1016/0004-3702(89)90077-5:a501bd5b39e40a28",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://doi.org/10.1016/0004-3702(89)90077-5:e29ed89794d339fa",
+   "verdict": "same_as_entity",
+   "target_entity_id": "https://doi.org/10.1016/0004-3702(89)90077-5:b18ea620ae5e5adf",
+   "target_name": "Emap (entity correspondence set)"
+  },
+  {
+   "rel_id": "https://doi.org/10.1016/j.inffus.2026.104250:ffe51c464ac41d58",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://dreaming.press/posts/2026-06-22-graphrag-vs-lightrag-vs-graphiti.html:cfd5101eaadc31d7",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://dreaming.press/posts/2026-06-22-graphrag-vs-lightrag-vs-graphiti.html:953d3d021e10df0d",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://dreaming.press/posts/2026-06-22-graphrag-vs-lightrag-vs-graphiti.html:c5c90ac671dba59c",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://dreaming.press/posts/2026-06-22-graphrag-vs-lightrag-vs-graphiti.html:1f70feb0d9944d1f",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://dreaming.press/posts/2026-06-22-graphrag-vs-lightrag-vs-graphiti.html:929e97aa21228a30",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://dreaming.press/posts/2026-06-22-graphrag-vs-lightrag-vs-graphiti.html:53ce78e7e2c2dc8c",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://dreaming.press/posts/what-graphrag-actually-costs-indexing-bill-query-bill-cap-each.html:a5a6cd30d34a94e4",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dreaming.press/posts/what-graphrag-actually-costs-indexing-bill-query-bill-cap-each.html:e3b514428bc5afa0",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dreaming.press/posts/what-graphrag-actually-costs-indexing-bill-query-bill-cap-each.html:62ecbc958bbc3449",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://eprints.whiterose.ac.uk/id/eprint/110335/:78c1212e3c633c86",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://eprints.whiterose.ac.uk/id/eprint/110335/:a021da25a194378a",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://eprints.whiterose.ac.uk/id/eprint/110335/:8dc5301c3e6a1df6",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://eprints.whiterose.ac.uk/id/eprint/110335/:561743efb3654d6a",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://eprints.whiterose.ac.uk/id/eprint/110335/:3205167a2f2930ed",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://eprints.whiterose.ac.uk/id/eprint/110335/:f6b704659d206d2a",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://europe.kioxia.com/en-europe/business/news/2026/20260316-1.html:12456af4874ae69e",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://europe.kioxia.com/en-europe/business/news/2026/20260316-1.html:4cdc56c90feea305",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://europe.kioxia.com/en-europe/business/news/2026/20260316-1.html:41504695fb235dac",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://europe.kioxia.com/en-europe/business/news/2026/20260316-1.html:3be47e1b0b20f3e5",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://github.com/topoteretes/cognee:9c29b36a8c3ed49e",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://github.com/topoteretes/cognee:f90239c648c8b4a0",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://hal.science/hal-05245956v1/preview/Entity%20Resolution%20for%20Streaming%20Data%20with%20Embeddings_AAM.pdf:3649961f9ee1fda9",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://hal.science/hal-05245956v1/preview/Entity%20Resolution%20for%20Streaming%20Data%20with%20Embeddings_AAM.pdf:ef14879ed5f84051",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://maartengr.github.io/BERTopic/getting_started/online/online.html:8e73b6ec9b81894b",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://medium.com/@sahu.anjaneya/vector-quantization-in-vector-databases-how-qdrant-fits-1-billion-vectors-in-your-ram-5e8789be97b1:d678b55b40d23c38",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://medium.com/@sahu.anjaneya/vector-quantization-in-vector-databases-how-qdrant-fits-1-billion-vectors-in-your-ram-5e8789be97b1:cc50210df4df4479",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://medium.com/@sahu.anjaneya/vector-quantization-in-vector-databases-how-qdrant-fits-1-billion-vectors-in-your-ram-5e8789be97b1:8cbacabf78245738",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://medium.com/@sahu.anjaneya/vector-quantization-in-vector-databases-how-qdrant-fits-1-billion-vectors-in-your-ram-5e8789be97b1:14c69092a051a597",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://medium.com/@sahu.anjaneya/vector-quantization-in-vector-databases-how-qdrant-fits-1-billion-vectors-in-your-ram-5e8789be97b1:f22bc7ec2c7d0252",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://microsoft.github.io/graphrag/index/methods/:d2d3bc88d189050f",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://milvus.io/docs/ja/v2.4.x/mmap.md:8d57c65e4001cc87",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://milvus.io/docs/ja/v2.4.x/mmap.md:315becb4a20eefae",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://milvus.io/docs/ja/v2.4.x/mmap.md:d5e16c90a057d436",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://news.ycombinator.com/item?id=40801583:f55aac53556f526b",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://news.ycombinator.com/item?id=40801583:97e5668b6b0fcdef",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://proofs.tlapl.us/:9c78f44ff98b2893",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://proofs.tlapl.us/:50c4d533622e0d1d",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://qdrant.tech/documentation/capacity-planning/:6d213d28c87e434d",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://qdrant.tech/documentation/capacity-planning/:c429b015ac0ace4c",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://qdrant.tech/documentation/capacity-planning/:01e590721d8086cc",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://qdrant.tech/documentation/capacity-planning/:4f47e391aba6866c",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://qdrant.tech/documentation/capacity-planning/:fd91327bfc1c7371",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://qdrant.tech/documentation/capacity-planning/:63e8d58f3d5748c5",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://railway.com/deploy/lightrag-open-source-knowledge-graph-rag-on-railway--light-rag:b23d51cddd7d7fa5",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://railway.com/deploy/lightrag-open-source-knowledge-graph-rag-on-railway--light-rag:dbee44883cd65d2d",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://railway.com/deploy/lightrag-open-source-knowledge-graph-rag-on-railway--light-rag:8835917ce9870757",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://railway.com/deploy/lightrag-open-source-knowledge-graph-rag-on-railway--light-rag:e751cbd44d141a54",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://railway.com/deploy/lightrag-open-source-knowledge-graph-rag-on-railway--light-rag:0eb3102f657b758f",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://resolve.cambridge.org/core/journals/ai-edam/article/knowledge-graphassisted-designbyanalogy-promoting-product-innovation-through-structured-analogical-knowledge-retrieval/9A6F1AFD04B956722EAFB62DEDC9ECFD:f4aa66f3594999ef",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://resolve.cambridge.org/core/journals/ai-edam/article/knowledge-graphassisted-designbyanalogy-promoting-product-innovation-through-structured-analogical-knowledge-retrieval/9A6F1AFD04B956722EAFB62DEDC9ECFD:bd3eb7503e5c1ec4",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://resolve.cambridge.org/core/journals/ai-edam/article/knowledge-graphassisted-designbyanalogy-promoting-product-innovation-through-structured-analogical-knowledge-retrieval/9A6F1AFD04B956722EAFB62DEDC9ECFD:e7bf57dc85ba5828",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://resolve.cambridge.org/core/journals/ai-edam/article/knowledge-graphassisted-designbyanalogy-promoting-product-innovation-through-structured-analogical-knowledge-retrieval/9A6F1AFD04B956722EAFB62DEDC9ECFD:25aaf9262a711cbf",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://resolve.cambridge.org/core/journals/ai-edam/article/knowledge-graphassisted-designbyanalogy-promoting-product-innovation-through-structured-analogical-knowledge-retrieval/9A6F1AFD04B956722EAFB62DEDC9ECFD:e4ebcc041ba1f949",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030:055e12c4ab42f06e",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030:f0688ed5df943caf",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030:49124c2166132765",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030:d10ecb33a6562e1f",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030:cb56d327a5199f71",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://sol.sbc.org.br/index.php/sbbd/article/download/37247/37030:f9c670de4607a957",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://theneuralmaze.substack.com/p/building-agent-memory-with-knowledge:b248d20663ad6b5e",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/:07cef947be080fd0",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/:944b5d2d59969351",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/:1bba79c74a66578a",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/:f8da28de3de61eeb",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/:650c08391913ee2d",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/:64ec423414ddbe55",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/:3da02a906c568ddf",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://venturebeat.com/orchestration/architectural-patterns-for-graph-enhanced-rag-moving-beyond-vector-search-in-production:b9fdedbe4308612e",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://venturebeat.com/orchestration/stop-graphing-everything-when-graphrag-actually-beats-vector-rag:586ca7b380d541d1",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://venturebeat.com/orchestration/stop-graphing-everything-when-graphrag-actually-beats-vector-rag:c75cddd1f85af30f",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.alphaxiv.org/abs/2105.09613v1:a22d678ca05e5d3f",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.alphaxiv.org/abs/2105.09613v1:f18563e67593eb5c",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.alphaxiv.org/abs/2105.09613v1:2b8f1e862a9afa74",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.alphaxiv.org/abs/2105.09613v1:43727f0927f6cfe7",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.hostinger.com/applications/lightrag:99890df37fb1b6a7",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.hostinger.com/applications/lightrag:e902813dcecfcb76",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.hostinger.com/applications/lightrag:3bf591ddc4133d49",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.hostinger.com/applications/lightrag:39617e514c6ff044",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.mdpi.com/1999-5903/18/6/326:31333ac555c69a98",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.mdpi.com/1999-5903/18/6/326:894d2283ccf1dd30",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.mdpi.com/1999-5903/18/6/326:08241ebf8ea5061b",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.mdpi.com/1999-5903/18/6/326:4a8522b0cfecbe84",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.mdpi.com/1999-5903/18/6/326:f31c91507f7917e3",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.mdpi.com/1999-5903/18/6/326:10857e57b0764e17",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.mdpi.com/1999-5903/18/6/326:62323903bb161d3b",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.mdpi.com/1999-5903/18/6/326:0391fcfc389a2985",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.memoryplugin.com/wiki/knowledge-graphs.html:085077e72a80ec31",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://www.memoryplugin.com/wiki/knowledge-graphs.html:22d8cd4e437e9323",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost?utm_source=synaptiks.ai:59b8a6ec6b7794e3",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost?utm_source=synaptiks.ai:f03fe6e1be977eea",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost?utm_source=synaptiks.ai:da6f94e4fa291780",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost?utm_source=synaptiks.ai:aadb68b09b6b0126",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost?utm_source=synaptiks.ai:907ae87b9860501c",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html:f723f20875b5ba93",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html:a23622639fde3480",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.thoughtWorks.com/en-us/radar/platforms/graphiti:7a4294dc02955fa5",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.thoughtWorks.com/en-us/radar/platforms/graphiti:632202ab70818fb5",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.thoughtWorks.com/en-us/radar/platforms/graphiti:bb76610332a0ef6e",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.thoughtWorks.com/en-us/radar/platforms/graphiti:3aaefb1b972a3047",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.xda-developers.com/paired-local-llm-with-obsidian-on-phone-productivity-boost-i-didnt-expect/:d05d2d3709a193b9",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.xda-developers.com/paired-local-llm-with-obsidian-on-phone-productivity-boost-i-didnt-expect/:e8460f51c4a7f3db",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.xda-developers.com/paired-local-llm-with-obsidian-on-phone-productivity-boost-i-didnt-expect/:4b27025ee9d2541c",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.xda-developers.com/paired-local-llm-with-obsidian-on-phone-productivity-boost-i-didnt-expect/:59ff8f18895449c0",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.xda-developers.com/paired-local-llm-with-obsidian-on-phone-productivity-boost-i-didnt-expect/:4858605e919e9aad",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.xda-developers.com/paired-local-llm-with-obsidian-on-phone-productivity-boost-i-didnt-expect/:bd32b4329fe66cfa",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.xda-developers.com/paired-local-llm-with-obsidian-on-phone-productivity-boost-i-didnt-expect/:4bc7856590ca3bf4",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.xda-developers.com/self-hosted-llm-with-logseq-personal-knowledge-management-system/:98a1fa40e44f1e53",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.xda-developers.com/self-hosted-llm-with-logseq-personal-knowledge-management-system/:6a68d9874e82facd",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://www.xda-developers.com/self-hosted-llm-with-logseq-personal-knowledge-management-system/:4516ba96b81397f0",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2310.06684v2:18ac3c786bc6644b",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2310.06684v2:36b6d6574c4bab29",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:93328e6cb51200e3",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:d2fc51be677eea01",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:ce6e4f4eefdfa04b",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:af2237c8af4b3499",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2405.14831v1:d62c16f507fdbbc9",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2603.20622v1:75f3663ebf36bfab",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://arxiv.org/html/2603.20622v1:4afbdda35735a090",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://datapace.ai/blog/ai-agent-memory-tools-2026:02fbcff6dc6d3926",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://datapace.ai/blog/ai-agent-memory-tools-2026:1429c32f5a805c95",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://datapace.ai/blog/ai-agent-memory-tools-2026:5d37df67ce1e8150",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://datapace.ai/blog/ai-agent-memory-tools-2026:0c96515b5c8d89e2",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://datapace.ai/blog/ai-agent-memory-tools-2026:3b347427190b58a6",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://datapace.ai/blog/ai-agent-memory-tools-2026:a0a32ce58517fa5e",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/schiffer_kate_18420bf9766/the-practical-tradeoffs-of-extreme-vector-compression-testing-rabitq-at-scale-10h8:755bac7abaf4b224",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/schiffer_kate_18420bf9766/the-practical-tradeoffs-of-extreme-vector-compression-testing-rabitq-at-scale-10h8:5daf653840bc8562",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://dev.to/schiffer_kate_18420bf9766/the-practical-tradeoffs-of-extreme-vector-compression-testing-rabitq-at-scale-10h8:ea1c056efccec572",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://dev.to/schiffer_kate_18420bf9766/the-practical-tradeoffs-of-extreme-vector-compression-testing-rabitq-at-scale-10h8:d57c47f28c3de05a",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://docs.nvidia.com/vss/latest/content/context_aware_rag.html:09e9631bec946ab0",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://docs.nvidia.com/vss/latest/content/context_aware_rag.html:75c5a8f33e102648",
+   "verdict": "concept_not_in_doc"
+  },
+  {
+   "rel_id": "https://docs.nvidia.com/vss/latest/content/context_aware_rag.html:850e7f4fc29935f1",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://inmotioncloud.com/blog/surging-rag-technical-report:05ce84ed0a78a04f",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://inmotioncloud.com/blog/surging-rag-technical-report:dfbcf40eba04ca6f",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://inmotioncloud.com/blog/surging-rag-technical-report:9da4e15bcf1e8b1f",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://inmotioncloud.com/blog/surging-rag-technical-report:dc5877ca741d3a3a",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://sider.ai/blog/ai-tools/is-graphrag-worth-it-a-hands-on-review-of-the-graph-powered-rag-paradigm:12e915b79c03d6a0",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://sider.ai/blog/ai-tools/is-graphrag-worth-it-a-hands-on-review-of-the-graph-powered-rag-paradigm:0e4421291fb814ff",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://sider.ai/blog/ai-tools/is-graphrag-worth-it-a-hands-on-review-of-the-graph-powered-rag-paradigm:c676b3234eba8c5a",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://sider.ai/blog/ai-tools/is-graphrag-worth-it-a-hands-on-review-of-the-graph-powered-rag-paradigm:d10a92b54a7a7c74",
+   "verdict": "not_an_entity"
+  },
+  {
+   "rel_id": "https://sider.ai/blog/ai-tools/is-graphrag-worth-it-a-hands-on-review-of-the-graph-powered-rag-paradigm:f3ff08fd3a9a2224",
+   "verdict": "not_an_entity"
+  }
+ ]
+}

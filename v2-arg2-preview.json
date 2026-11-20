@@ -1,0 +1,16 @@
+{
+ "partial": true,
+ "arg1_same_as_entity": 181,
+ "arg2_judged": 181,
+ "arg2_pending": 0,
+ "arg2_same_as_entity": 3,
+ "prospective_nvidia_linked": 3,
+ "prospective_rel_ids": [
+  "https://arxiv.org/pdf/2402.16823:d21c9cac700d2fd9",
+  "https://datastax.github.io/graph-rag/examples/lazy-graph-rag/:8a8bfd71f86e71cf",
+  "https://doi.org/10.1016/0004-3702(89)90077-5:e29ed89794d339fa"
+ ],
+ "target_not_in_db": [],
+ "arg2_not_in_arg1": [],
+ "db_validated": true
+}

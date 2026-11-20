@@ -1,0 +1,258 @@
+{
+ "doc": "doc-007",
+ "url": "https://www.lancedb.com/blog/feature-rabitq-quantization",
+ "original_file": "doc-007.txt",
+ "sha256": "ba19a02824145afc4289255119bcdfe1cba3c85d89cc49d7c474417d5640936c",
+ "bytes": 352595,
+ "lines_read": 268,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "RaBitQ",
+   "entity_type": "method",
+   "span": "Why this matters for you"
+  },
+  {
+   "type": "entity",
+   "name": "IVF_PQ",
+   "entity_type": "method",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "extended-RaBitQ",
+   "entity_type": "method",
+   "span": "Research context: extended-RaBitQ"
+  },
+  {
+   "type": "entity",
+   "name": "LanceDB",
+   "entity_type": "system",
+   "span": "Introduction"
+  },
+  {
+   "type": "entity",
+   "name": "DBpedia 1M",
+   "entity_type": "dataset",
+   "span": "Benchmarks"
+  },
+  {
+   "type": "entity",
+   "name": "GIST1M",
+   "entity_type": "dataset",
+   "span": "Benchmarks"
+  },
+  {
+   "type": "entity",
+   "name": "Corrective factors",
+   "entity_type": "component",
+   "span": "What happens under the hood"
+  },
+  {
+   "type": "entity",
+   "name": "Random orthogonal matrix",
+   "entity_type": "component",
+   "span": "What happens under the hood"
+  },
+  {
+   "type": "entity",
+   "name": "Elastic BBQ",
+   "entity_type": "product",
+   "span": "Proven and ready"
+  },
+  {
+   "type": "entity",
+   "name": "Tensorchord",
+   "entity_type": "company",
+   "span": "Proven and ready"
+  },
+  {
+   "type": "entity",
+   "name": "David Myriel",
+   "entity_type": "person",
+   "span": "Byline"
+  },
+  {
+   "type": "entity",
+   "name": "Yang Cen",
+   "entity_type": "person",
+   "span": "Byline"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Introduction",
+   "text": "A 1024-dimensional float32 vector needs 4 KB; with RaBitQ and corrective factors it takes about 136 bytes, versus IVF_PQ at typically 8-16x reduction."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Introduction",
+   "text": "IVF_PQ remains LanceDB's default, but RaBitQ is available for higher compression, faster indexing, and better recall in high dimensions; IVF_PQ codebook building is expensive and retraining is needed when distributions shift."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Why this matters for you",
+   "text": "RaBitQ stores only the binary sign pattern of each normalized vector; estimation error is O(1/sqrt(D)), asymptotically optimal, so more dimensions give more for free; it is most effective at 512, 768, or 1024 dimensions."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "What happens under the hood",
+   "text": "Vectors are shifted around a centroid, normalized, and snapped to the nearest vertex of a randomly rotated hypercube on the unit sphere, stored as 1 bit per dimension, with two corrective scalars: centroid distance and the dot product of quantized and normalized vectors."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "What happens under the hood",
+   "text": "To remove bias, RaBitQ samples a random orthogonal matrix P and sets the final quantized vector to P times the hypercube vertex; queries use the same rotation for fast binary dot products plus lightweight corrections."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "What happens under the hood",
+   "text": "Unlike PQ, RaBitQ needs no codebook training and no subvector splitting, so indexing is faster, maintenance simpler, and results more stable under dataset updates."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Search in practice",
+   "text": "Both IVF_PQ and RaBitQ benefit from re-ranking with full-precision vectors; RaBitQ's tight approximations mean fewer candidates are needed for the same recall, and candidates should always be re-ranked with full precision."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Research context: extended-RaBitQ",
+   "text": "Extended-RaBitQ generalizes to 2-4 bits per dimension, reducing error further and potentially outperforming product quantization under the same compression budget; it is not yet available in LanceDB."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Benchmarks",
+   "text": "On DBpedia 1M (768d OpenAI embeddings) on a consumer PC (Intel 12400F, 1TB SSD, no GPU): RaBitQ recall@10 96 percent or more versus IVF_PQ about 92 percent, 495 versus about 350 QPS, build 75s versus about 85s."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Benchmarks",
+   "text": "On GIST1M (960d): RaBitQ recall@10 94 percent versus about 90 percent, 540-765 versus about 420 QPS, build about 21s versus about 130s."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Benchmarks",
+   "text": "On CPUs RaBitQ already outperforms IVF_PQ on the test hardware; on GPUs the gap should widen because RaBitQ operations parallelize more easily."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "IVF_PQ vs RaBitQ",
+   "text": "Comparison: compression up to 32x for RaBitQ versus 8-16x typical for IVF_PQ; RaBitQ recall stays high as dimensions grow past 512 while IVF_PQ drops; RaBitQ needs no retraining when distributions shift."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "What you can do today in LanceDB",
+   "text": "Guidance: IVF_PQ for general workloads, RaBitQ for maximum compression, faster indexing, or higher recall in high dimensions, mixable with other modalities for adaptive precision control."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Proven and ready",
+   "text": "Elastic integrated RaBitQ into its BBQ quantization feature and Tensorchord built a cost-efficient vector search service with it, both showing strong recall and speed improvements over classical product quantization."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "RaBitQ",
+    "IVF_PQ"
+   ],
+   "predicate": "alternative-to",
+   "span": "Introduction"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "RaBitQ",
+    "LanceDB"
+   ],
+   "predicate": "available-in",
+   "span": "Introduction"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "extended-RaBitQ",
+    "RaBitQ"
+   ],
+   "predicate": "generalizes",
+   "span": "Research context: extended-RaBitQ"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "RaBitQ",
+    "Corrective factors"
+   ],
+   "predicate": "stores",
+   "span": "What happens under the hood"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "RaBitQ",
+    "Random orthogonal matrix"
+   ],
+   "predicate": "removes-bias-with",
+   "span": "What happens under the hood"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Elastic BBQ",
+    "RaBitQ"
+   ],
+   "predicate": "integrates",
+   "span": "Proven and ready"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Tensorchord",
+    "RaBitQ"
+   ],
+   "predicate": "built-service-with",
+   "span": "Proven and ready"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "David Myriel",
+    "RaBitQ"
+   ],
+   "predicate": "authored-about",
+   "span": "Byline"
+  },
+  {
+   "type": "contradiction",
+   "text": "Search in practice claims recall above 95 percent with lower latency, while the GIST1M benchmark table shows RaBitQ recall@10 of 94 percent (DBpedia meets the claim at 96 percent or more).",
+   "span": "Search in practice / Benchmarks"
+  }
+ ],
+ "sections_covered": [
+  "Title and byline",
+  "Introduction",
+  "Why this matters for you",
+  "What happens under the hood",
+  "Search in practice",
+  "Research context: extended-RaBitQ",
+  "Benchmarks",
+  "IVF_PQ vs RaBitQ",
+  "What you can do today in LanceDB",
+  "Proven and ready",
+  "Author block"
+ ],
+ "note": "Render: targeted article-body extraction from raw HTML (h1 through footer marker), doc-007.render.txt, 268 lines read in full; the page's blog-index cards and newsletter blocks were excluded as site boilerplate and yield no nodes. Original sha/bytes verified. One minor claim-versus-table tension recorded as a contradiction, not resolved."
+}

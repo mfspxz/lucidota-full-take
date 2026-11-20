@@ -1,0 +1,213 @@
+{
+ "doc": "doc-001",
+ "url": "https://dreaming.press/posts/what-graphrag-actually-costs-indexing-bill-query-bill-cap-each",
+ "original_file": "doc-001.txt",
+ "sha256": "3f91610412eeebc143513b01c82b19beb277954a098aed0abf235876ce1a76f8",
+ "bytes": 12503,
+ "lines_read": 129,
+ "read_status": "full",
+ "nodes": {
+  "entities": [
+   {
+    "name": "GraphRAG",
+    "type": "system",
+    "span": "Cost center #1: the index"
+   },
+   {
+    "name": "Vector RAG",
+    "type": "system",
+    "span": "Takeaway"
+   },
+   {
+    "name": "LazyGraphRAG",
+    "type": "system",
+    "span": "Takeaway"
+   },
+   {
+    "name": "DRIFT search",
+    "type": "mode",
+    "span": "Cost center #2: the query"
+   },
+   {
+    "name": "Local search",
+    "type": "mode",
+    "span": "Cost center #2: the query"
+   },
+   {
+    "name": "Global search",
+    "type": "mode",
+    "span": "Cost center #2: the query"
+   },
+   {
+    "name": "Leiden algorithm",
+    "type": "algorithm",
+    "span": "Cost center #1: the index"
+   },
+   {
+    "name": "Community report",
+    "type": "artifact",
+    "span": "Cost center #1: the index"
+   },
+   {
+    "name": "Microsoft",
+    "type": "org",
+    "span": "Takeaway"
+   },
+   {
+    "name": "Neo4j neo4j-graphrag",
+    "type": "tool",
+    "span": "Decision framework"
+   },
+   {
+    "name": "Memgraph",
+    "type": "system",
+    "span": "Freshness tax"
+   },
+   {
+    "name": "FalkorDB",
+    "type": "system",
+    "span": "Freshness tax"
+   },
+   {
+    "name": "HybridRAG",
+    "type": "approach",
+    "span": "Decision framework"
+   }
+  ],
+  "assertions": [
+   {
+    "claim": "GraphRAG's dominant cost is indexing, not querying",
+    "polarity": "support",
+    "span": "Intro"
+   },
+   {
+    "claim": "Vector RAG indexes with one embedding pass and no LLM calls",
+    "polarity": "support",
+    "span": "Cost center #1: the index"
+   },
+   {
+    "claim": "GraphRAG indexing uses LLM calls on every chunk plus an LLM summary per community",
+    "polarity": "support",
+    "span": "Cost center #1: the index"
+   },
+   {
+    "claim": "Index cost is predictable from a 1-2 percent corpus sample before the full build",
+    "polarity": "support",
+    "span": "Cost center #1: the index"
+   },
+   {
+    "claim": "A full GraphRAG re-index requires re-extraction, re-clustering, and re-summarization",
+    "polarity": "support",
+    "span": "Freshness tax"
+   },
+   {
+    "claim": "Local search is cheap; global search map-reduce over community reports is expensive; DRIFT sits between",
+    "polarity": "support",
+    "span": "Cost center #2: the query"
+   },
+   {
+    "claim": "LazyGraphRAG indexing cost equals vector RAG's, about 0.1 percent of full GraphRAG, matching global-search quality at roughly 700x lower query cost (Microsoft vendor claim)",
+    "polarity": "support",
+    "span": "Takeaway"
+   },
+   {
+    "claim": "GraphRAG earns its cost for multi-hop or global/thematic questions over relational data; vector RAG is cheaper and usually better for local factoid lookup",
+    "polarity": "support",
+    "span": "Decision framework"
+   },
+   {
+    "claim": "Hybrid retrieval (vector plus graph) is the pragmatic production default for mixed workloads",
+    "polarity": "support",
+    "span": "Decision framework"
+   },
+   {
+    "claim": "Cap indexing by scoping the corpus, using a cheaper extraction model, caching extractions by content hash, or using a deferred variant",
+    "polarity": "support",
+    "span": "Cost center #1: the index"
+   },
+   {
+    "claim": "Cap querying by routing questions to the cheapest adequate mode and putting a hard per-query token ceiling on global map-reduce",
+    "polarity": "support",
+    "span": "Cost center #2: the query"
+   }
+  ],
+  "relations": [
+   {
+    "args": [
+     "GraphRAG",
+     "LLM calls on every chunk"
+    ],
+    "predicate": "BUILDS_INDEX_WITH",
+    "span": "Cost center #1: the index"
+   },
+   {
+    "args": [
+     "GraphRAG",
+     "Community report"
+    ],
+    "predicate": "SUMMARIZES_EACH_WITH_LLM",
+    "span": "Cost center #1: the index"
+   },
+   {
+    "args": [
+     "Vector RAG",
+     "embedding pass"
+    ],
+    "predicate": "INDEXES_WITH",
+    "span": "Cost center #1: the index"
+   },
+   {
+    "args": [
+     "LazyGraphRAG",
+     "LLM work"
+    ],
+    "predicate": "DEFERS_TO_QUERY_TIME",
+    "span": "Takeaway"
+   },
+   {
+    "args": [
+     "Global search",
+     "Community report"
+    ],
+    "predicate": "MAP_REDUCE_OVER",
+    "span": "Cost center #2: the query"
+   },
+   {
+    "args": [
+     "DRIFT search",
+     "Local search"
+    ],
+    "predicate": "REFINES_WITH",
+    "span": "Cost center #2: the query"
+   },
+   {
+    "args": [
+     "GraphRAG",
+     "Vector RAG"
+    ],
+    "predicate": "COSTLIER_TO_INDEX_THAN",
+    "span": "Takeaway"
+   },
+   {
+    "args": [
+     "HybridRAG",
+     "GraphRAG"
+    ],
+    "predicate": "COMBINES_WITH",
+    "span": "Decision framework"
+   }
+  ],
+  "contradictions": []
+ },
+ "sections_covered": [
+  "Intro",
+  "Takeaway",
+  "Cost center #1: the index",
+  "Freshness tax",
+  "Cost center #2: the query",
+  "Decision framework",
+  "Frequently asked",
+  "Additional Details"
+ ],
+ "note": "Exhaustive read of all render lines. Additional Details yielded no nodes: publication footer, image credits, and image links only, no claims. Contradictions empty: single-voice explainer, no competing claims recorded. LazyGraphRAG cost figures are Microsoft vendor claims as reported by the post, not independently verified."
+}

@@ -1,0 +1,771 @@
+                                                                    Knowledge-Based Systems 341 (2026) 115772
+
+
+                                                                      Contents lists available at ScienceDirect
+
+
+                                                                   Knowledge-Based Systems
+                                                             journal homepage: www.elsevier.com/locate/knosys
+
+
+
+
+Analogy2kg: An automatic pipeline for deriving knowledge graphs from
+long-text analogies
+Kara Combs                 a,b,∗, Lance Champagne                    b , Bruce Cox            b , Christine Schubert Kabban                 c,
+
+Trevor Bihl               a,1 , Grace Lemming                 d
+
+a Sensors Directorate Air Force Research Laboratory, 2241 Avionics Cr. Wright-Patterson AFB, 45433, OH, USA
+b
+    Department of Operational Sciences, Air Force Institute of Technology, 2950 Hobson Way Wright-Patterson AFB, 45433, OH, USA
+c Department of Mathematics and Statistics, Air Force Institute of Technology, 2950 Hobson Way Wright-Patterson AFB, 45433, OH, USA
+d
+    Agile Research and Development, Applied Research Solutions, 51 Plum St. Ste. 240, Beavercreek, 45440, OH, USA
+
+
+
+
+a r t i c l e             i n f o                            a b s t r a c t
+
+Keywords:                                                    Analogical reasoning is an increasingly popular, lightweight solution to enable large language model (LLM)-level
+Analogical reasoning                                         reasoning without computational complexity. Still, it has yet to be adopted due to its reliance on strictly hand-
+Information extraction                                       formatted data. Therefore, we propose Analogy2KG (“Analogy to Knowledge Graph”), as an automatic pipeline
+Knowledge graphs
+                                                             that transforms text into a KG format via a ﬁne-tuned version of information extraction (IE) algorithms for long-
+Natural language processing
+Text mining
+                                                             text analogies. The need to verify that the complex underlying analogical structure of the data is maintained
+                                                             was done via paired samples tests in the creation and validation of this pipeline. Graph density was used to
+                                                             evaluate the structural quality of the resulting KGs. Lastly, causal relationships were optionally detected using a
+                                                             novel, question-and-answer-based method. Analogy2KG was validated on the Rattermann and Wharton long-
+                                                             text datasets, which suggested that the proposed methodology maintains analogical structure when transforming
+                                                             from text to KGs. The resulting RattermannKG and WhartonKG datasets were introduced to the literature, which
+                                                             is the ﬁrst instance of a conversion of long-text analogy dataset into a KG format in the literature. Finally,
+                                                             Analogy2KG had superior performance among three LLM-enabled information extraction algorithms: ChatIE,
+                                                             Code4UIE, and InstructUIE for maintaining analogical structure, despite operating without the need for an LLM
+                                                             backend and a pre-deﬁned relation extractor list; thus, making it an ideal lightweight solution.
+
+
+
+
+1. Introduction                                                                                   cognitive science, systems that embrace analogical reasoning can under-
+                                                                                                  stand and deﬁne relationships between source and target information to
+    The vast majority of artiﬁcial intelligence (AI) research involves deep                       drive new knowledge transfer and inference [4,10]. Analogical reason-
+learning methods and architectures; the training thereof becomes a time-                          ing addresses the previously mentioned limitations by: (i) not requiring
+consuming and power-hungry process [1,2]. Some of these eﬀects have                               additional training data nor the time associated with re-training, and
+been mitigated by transfer learning, during which pre-trained models                              (ii) the frequent recall of source knowledge to minimize concept drift.
+are ﬁne-tuned to new data [3]. However, these models are still sensitive                          Therefore, it has the potential to accurately reason at only a fraction
+to out-of-library observations and are subject to “concept drift” (which                          of the computing power, which would make it more accessible on low
+is when performance on previously known observations decreases over                               size, weight, and power (SWaP) edge devices [11–13]. To encourage
+time as new observations are learned) [4–6].                                                      widespread adoption of these biologically-inspired methods to drive the
+    One promising method to propel current AI methods toward artiﬁcial                            future of AI, there is a need to remove their reliance on inﬂexible, rigid,
+general intelligence is analogical reasoning [7,8]. Within analogical rea-                        and sometimes even human-deﬁned data input formats [14].
+soning, there is prior information called the “source” or “base” knowl-                               The “graph” aspect of knowledge graphs (KGs) allows for com-
+edge that is compared to a new, unfamiliar stimulus called the “target”                           plex, interconnected data to be represented in a human- and machine-
+based on similarities or diﬀerences in their content [9]. Originating from                        readable way, which has historically been limited to textual or
+
+
+    ∗
+    Corresponding author.
+    E-mail addresses: kara.combs.1@us.af.mil (K. Combs), lance.champagne@aﬁt.edu (L. Champagne), bruce.cox@aﬁt.edu (B. Cox),
+christine.shubert_kabban@us.af.mil (C. Schubert Kabban), bihlt@ohio.edu (T. Bihl), glemming@appliedres.com (G. Lemming).
+  1
+    Permanent address is Department of Electrical Engineering and Computer Science, Ohio University, 1 Ohio University, Athens, OH USA
+
+https://doi.org/10.1016/j.knosys.2026.115772
+Received 26 September 2025; Received in revised form 11 February 2026; Accepted 10 March 2026
+Available online 15 March 2026
+0950-7051/Published by Elsevier B.V. This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/).
+K. Combs et al.                                                                                                              Knowledge-Based Systems 341 (2026) 115772
+
+
+tabular form [15]. Current state-of-the-art KG algorithms cannot be used                      Table 1
+out-of-the-box with long-text analogy data, given that most KGs rep-                          Comparison of Rattermann story elements.
+resent real-world concepts and time-series events [16–18]. Contrarily,                                                         Similarity to Base Story
+                                                                                                Story Element
+analogical reasoning datasets tend to involve exclusively ﬁctional infor-
+                                                                                                                               A     B     C     D        E
+mation and emphasize higher-order relationships (such as cause-and-
+eﬀect) [19,20]. To leverage KGs as an input data format for analogical                          Entities                       ✓                 ✓        ✓
+                                                                                                First-order relationships      ✓     ✓     ✓     ✓
+reasoning, the following research questions need to be answered:                                Higher-order relationships     ✓     ✓
+
+1. To what extent do pre-existing information extraction algorithms
+   and embedding models preserve the analogical nature of stories?
+2. What reﬁnement method(s) would be necessary (or optional, but                  be detected and correctly identiﬁed, which is done through named en-
+   beneﬁcial) to further preserve analogical structure within text?               tity recognition, disambiguation, and linking [41]. Next, we have the
+                                                                                  co-reference resolution, which consolidates entities that reference the
+    To answer these questions, we ﬁrst provide background on analogi-             same subject [42]. Lastly, there is a relation extraction step, which de-
+cal reasoning and KG acquisition in Section 2 and then describe the se-           tects relationships (i.e., the edges) between entities from the previously
+lected datasets in Section 3. Next, we look at the applied methodology            mentioned processes [39,41].
+in Section 4 and the evaluation metrics in Section 5. The results and dis-            In general, KG research focuses on matter-of-fact information that
+cussion take place in Section 6 followed by conclusions and future work           can easily be fact-checked against a ground truth [18,38,39]. The lack
+in Section 7. This study contributes Analogy2KG, a customized infor-              of depth in these simple relationships has unintentionally caused algo-
+mation extraction pipeline ﬁne-tuned for transforming long-text analo-            rithms and datasets to ignore circumstances with deeper causal elements
+gies into KGs, which is used to create the KG-version of two long-text            [43,44]. Also, in a hypothetical, narrative-style text, a ground truth may
+analogy standard datasets. The analysis suggested that Analogy2KG is              not exist outside of the source information [44,45]. Due to the lack of
+the best among three LLM-enabled information extractor algorithms for             consideration for complex relationships and the lack of a cross-veriﬁed
+preserving analogical structure.                                                  ground truth, traditional KG evaluation methods have limited applica-
+                                                                                  bility to analogical reasoning data without a human-in-the-loop [45,46].
+2. Background                                                                     Limited research exists at the intersection of analogical reasoning and
+                                                                                  KGs, which falls in three buckets: improvement of KG acquisition and
+2.1. Analogical reasoning                                                         completion [47–52], an increase in the robustness of KG embeddings
+                                                                                  [48,49,53,54], and evaluation of a KG’s analogical reasoning abilities
+    The study of analogical reasoning began in the 1960s with the                 [55,56]. This work, however, focuses on the inverse: how KGs can be
+ANALOGY algorithm for visual tasks in cognitive science [21]. From                used to help with analogical reasoning?
+this point, analogical reasoning has expanded beyond cognitive science
+into AI and other ﬁelds concerned with visual and verbal reasoning
+                                                                                  3. Data
+[4,19,22,23]. However, current methods’ reliance on algorithm-speciﬁc
+representations, sometimes involving human-in-the-loop methods, has
+                                                                                      This study used two long-text analogy datasets named for Ratter-
+limited their scalability within automated systems as the amount of
+                                                                                  mann (see [57]) and Wharton (see [25]), which have previously been
+information within an analogy increases [4,20,22]. A popular type of
+                                                                                  used in several studies [11,12,28]. The Rattermann dataset has more
+verbal analogical reasoning concerns long-text analogies (i.e., stories),
+                                                                                  ﬁne-grained data described in Table 1 and therefore, was used to de-
+which has become a popular intelligence litmus test for humans, algo-
+                                                                                  velop Analogy2KG. The Rattermann dataset consists of eighteen anal-
+rithms, and models [11,24–32]. This is due to their richness in contex-
+                                                                                  ogy sets, consisting of a base story and ﬁve stories with varying degrees
+tual information, inclusion of indirect references (i.e., use of pronouns),
+                                                                                  of similarity (except for two sets where there are only four stories) for
+and the presence of higher-order relationships that drive the plots of the
+                                                                                  a total of 106 stories. The stories are alike or not alike based on three
+stories.
+                                                                                  story elements: (i) entities (nouns such as characters and objects in the
+    Correlation-based statistical methods and natural language inference
+                                                                                  story), (ii) ﬁrst-order relationships (the interaction between two entities,
+can only determine if two things typically occur together, and both fall
+                                                                                  or (iii) higher-order relationships (more complex interactions that may
+short of identifying the root causes [33–36]. The application of tradi-
+                                                                                  be between two lower-order relationships or a lower-order relationship
+tional causal inference methods on long-text analogy data is still dif-
+                                                                                  and an entity. The Wharton dataset was used as a validation dataset to
+ﬁcult due to their assumption that treatment and eﬀects are distinct
+                                                                                  ensure the generalizability of Analogy2KG, and consists of 28 story
+and measurable [33–35]. While the principles of traditional methods
+                                                                                  pairs; however, the elements that make the pair of stories similar are
+are beneﬁcial to help derive cause-and-eﬀect relationships, there needs
+                                                                                  not disclosed.
+to be additional work to make them compatible with analogical reason-
+ing data nuisances. In addition to that, there is a need to translate the
+textual analogical reasoning data into a machine-readable format, such            4. Methodology
+as a KG [20].
+                                                                                      Our methodology is split into three phases: (i) information extrac-
+2.2. Knowledge graph (KG) acquisition                                             tion (Section 4.1), (ii) reﬁnement (Section 4.2), and (iii) validation (Sec-
+                                                                                  tion 4.3).
+    KGs are a popular method to represent data as interconnected nodes
+and edges, where nodes represent concepts (nouns/adjectives) and                  4.1. Phase I: Information extraction
+edges represent relationships between nodes (verbs/predicates) [15,37].
+A “triple” consists of two nodes connected by an edge, which typi-                    We expand on the previous study in [20], which showed that
+cally come in a (subject, predicate, object) format. In terms of                  six relation extractor and co-reference resolver pairs performed sta-
+analogical reasoning vocabulary, nodes are synonymous with entities,              tistically similarly to the semantic-only representation, as assessed by
+and edges are synonymous with relationships. A signiﬁcant amount of               the Wilcoxon Signed-Rank Test (𝛼 = 0.05). The relation extractors in-
+KG research revolves around KG acquisition from textual information               clude ClausIE [58], OLLIE [59], and OpenIE [60] (see Appendix A
+or a knowledge base [18,37,38]. In general, the traditonal KG acqui-              for acronym expansions). The co-reference resolvers were HMTL [61],
+sition process involves three key steps [15,39,40]. First, entities must          SpaCy Neural Coreference [62,63], and Stanford Co-reference [64–66].
+
+                                                                              2
+K. Combs et al.                                                                                                           Knowledge-Based Systems 341 (2026) 115772
+
+
+
+
+                                                              Fig. 1. Phase I process diagram.
+
+
+The statistically similar pairs among these combinations were ClausIE-            Algorithm 1 Text similarity computation method.
+Stanford, OLLIE-HTML, OLLIE-SpaCy, OpenIE-HTML, OpenIE-SpaCy,                     Require: A triple component with two words, 𝑤′1 and 𝑤′2 (from 𝑤′ after
+and OpenIE-Stanford. The process by which we transform the long-text                  KeyBERT) within the original reﬁned triple, 𝑇
+analogies into an embedding is visually shown in Fig. 1. The informa-             Ensure: Word inclusion from 𝑤′ into ﬁnal Phase II version
+tion extraction algorithms process a long text analogy to produce the              1: Calculate 𝐶𝑜𝑠𝑖𝑛𝑒𝑆𝑖𝑚𝑖𝑙𝑎𝑟𝑖𝑡𝑦(𝑇 , 𝑤′1 ) and 𝐶𝑜𝑠𝑖𝑛𝑒𝑆𝑖𝑚𝑖𝑙𝑎𝑟𝑖𝑡𝑦(𝑇 , 𝑤′2 )
+Phase I KGs, which are ﬂattened to be sent into the embedding model                2: if |𝐶𝑜𝑠𝑖𝑛𝑒𝑆𝑖𝑚𝑖𝑙𝑎𝑟𝑖𝑡𝑦(𝑇 , 𝑤′1 ) − 𝐶𝑜𝑠𝑖𝑛𝑒𝑆𝑖𝑚𝑖𝑙𝑎𝑟𝑖𝑡𝑦(𝑇 , 𝑤′2 )| ≤ 𝜓 then
+to obtain their corresponding embedding. The long text analogy itself is           3:     𝑤 = 𝑤′
+also sent through the same embedding model for comparison.                         4: else
+                                                                                   5:     if 𝐶𝑜𝑠𝑖𝑛𝑒𝑆𝑖𝑚𝑖𝑙𝑎𝑟𝑖𝑡𝑦(𝑇 , 𝑤′1 ) > 𝐶𝑜𝑠𝑖𝑛𝑒𝑆𝑖𝑚𝑖𝑙𝑎𝑟𝑖𝑡𝑦(𝑇 , 𝑤′2 ) then
+4.2. Phase II: reﬁnement                                                           6:         𝑤 = {𝑤′1 }
+                                                                                   7:     else 𝐶𝑜𝑠𝑖𝑛𝑒𝑆𝑖𝑚𝑖𝑙𝑎𝑟𝑖𝑡𝑦(𝑇 , 𝑤′2 ) > 𝐶𝑜𝑠𝑖𝑛𝑒𝑆𝑖𝑚𝑖𝑙𝑎𝑟𝑖𝑡𝑦(𝑇 , 𝑤′1 )
+    This phase aims to improve the quality of those KGs with respect to            8:         𝑤 = {𝑤′2 }
+their original analogical structure using the best relation extractor and          9:     end if
+co-referencing resolver pair from Phase I. The reﬁnement portion begins           10: end if
+with addressing redundant triple information. In this section, note that          11: return 𝑤
+“triple component” is used generically to specify a subject, predicate, or
+object. At the component level, we deﬁne redundancy as when a com-
+ponent’s label is found verbatim within at least one other component’s
+label, where the two components are of the same component type (sub-              swer string, which was compared to known triples using the cosine sim-
+jects, predicates, or objects). This typically occurs within the node-based       ilarity of their SBERT embeddings. Consistent with the data and to sim-
+components (i.e., subjects and objects) as opposed to edges. Triple-level         plify calculations, we assumed that the story progressed linearly. The
+redundancy is a special case where each component within a triple has             suggested relationships were down-selected using two thresholds: the
+component-level redundancy with a diﬀerent triple. We eliminated all              top-4 answer-triple pairs (𝜂 = 4) and a cosine similarity of greater than
+triple-level redundancies in this phase. Next, we addressed brevity and           or equal to 0.6 (𝜒 = 0.6) for the Rattermann dataset.
+multi-word entities since the Phase I KG labels often featured extraneous
+information that limited how interconnected the KG was. We leverage
+KeyBERT (see [67]) to identify n-gram keywords for any multi-word la-
+                                                                                  Algorithm 2 Causal relationship detection.
+bel component and reduce to uni- or bigrams as deemed appropriate by
+                                                                                  Require: Knowledge graph 𝐺 with triples 𝑇𝑖 = (𝑠𝑖 , 𝑝𝑖 , 𝑜𝑖 ) for 𝑖 ∈ [1, |𝐺|]
+Algorithm 1. The algorithm has a threshold, 𝜓, which is the minimum
+                                                                                      and its corresponding original story text denoted 
+diﬀerence between the cosine similarity between the triple and each
+                                                                                  Ensure: Inclusion of second-order relationships if applicable within 𝐺
+word in consideration, which we set to 𝜓 = 0.15 based on initial testing
+                                                                                   1: Initialize , the set of tuples (𝑐, 𝑒, sim(𝑐, 𝐴𝑖 )) for 𝑖 ∈ [1, |𝐺|], where 𝑐
+with the Rattermann dataset. Then, we compared eight SBERT back-
+                                                                                      and 𝑒 are the indexes of the “cause” and “eﬀect” ﬁrst-order relation-
+end models [68]: DistilRoBERTa (v1) [69], RoBERTa-large (v1) [70],
+                                                                                      ships, and sim(𝑐, 𝐴𝑖 ) is the cosine similarity between the “cause” rela-
+MiniLM-L6-v2 [71], MiniLM-L12-v2 [71], MPnet-base-v2 [72], GTR-T5-
+                                                                                      tionship and the output 𝐴𝑖 from 𝑓RoBERTa-large-SQuAD2 , and , the set
+large [73], Sentence-T5-base [73], and Sentence-T5-XXL [73].
+                                                                                      of tuples (𝑐, 𝑒) corresponding to the top-𝜂 relationships in  ranked
+    This process is presented in Fig. 2. The Phase I KGs are sent through
+                                                                                      by cosine similarity.
+the reﬁnement algorithms discussed above, which result in the Phase II
+                                                                                   2: for 𝑖 = 1 to |𝐺| do
+KGs. Just as in Phase I, these KGs were ﬂattened and sent into the em-
+                                                                                   3:     Let 𝑇𝑖′ = concat(“Why”, 𝑠𝑖 , 𝑝𝑖 , 𝑜𝑖 , “?”), the string that concatenates
+bedding model to obtain their embedding. This also occurred with the
+                                                                                      the word, “Why,” with an original triple (𝑇𝑖 ), and a question mark
+original long text analogy with its stop words removed with the Natural
+                                                                                   4:     Let 𝐴𝑖 = 𝑓𝑅𝑜𝐵𝐸𝑅𝑇 𝑎−𝑙𝑎𝑟𝑔𝑒−𝑆𝑄𝑢𝐴𝐷2 (question= 𝑇𝑖′ , content=  )
+Language Tool Kit (NLTK)’s stopwords resource along with two addi-
+                                                                                   5:     for 𝑗 = 1 to 𝑖 − 1 do
+tions, “’s” and “n’t” [74]. Unlike in Phase I, eight diﬀerent embedding
+                                                                                   6:         Let 𝑐 = CosineSimilarity(𝐴𝑖 , 𝑇𝑗 )
+models were compared.
+                                                                                   7:         if 𝑐 > 𝜒 then  =  ∪ {(𝑗, 𝑖, 𝑐)}
+    Lastly, there was an optional detection of higher-order relationships
+                                                                                   8:         end if
+step. We focused on the detection of second-order cause-and-eﬀect re-
+                                                                                   9:     end for
+lationships that occurred between two ﬁrst-order relationships. The for-
+                                                                                  10: end for
+mal write-up is presented in Algorithm 2, which used the RoBERTa-                                 (                                )
+                                                                                  11:  = Top𝜂 {(𝑇𝑗 , 𝑇𝑖 ) ∣ (𝑗, 𝑖, 𝑐) ∈ }, by 𝑐 , the top 𝜂 detected causal re-
+large-SQuAD2 model, a ﬁne-tuned version of RoBERTa-large on the
+                                                                                      lationships, where 𝑇𝑗 causes 𝑇𝑖 , based on their cosine similarities,
+Stanford Question Answering Dataset (SQuAD) 2.0 dataset [75,76],
+                                                                                      𝑐
+to ﬁnd a second-order relationship by inputting the question “Why
+                                                                                  12: return 
+[triple]?” and the original story as context. The model returns an an-
+
+                                                                              3
+K. Combs et al.                                                                                                          Knowledge-Based Systems 341 (2026) 115772
+
+
+
+
+                                                             Fig. 2. Phase II process diagram.
+
+
+4.3. Phase III: validation                                                        with a set of nodes/vertices 𝑉 and edges 𝐸, graph density is calculated
+                                                                                  as Density(𝐺) = |𝐸|∕(|𝑉 |(|𝑉 | − 1)). This was calculated for each story
+    This phase veriﬁed the robustness of Analogy2KG. First, Anal-                 within the dataset, and its average was reported for the conﬁguration
+ogy2KG (with the OpenIE relation extractor, the Stanford co-reference             as a whole.
+resolver, and the RoBERTa large SBERT backend model) was applied to                   In Phase III, the robustness of Analogy2KG was compared to three
+the Wharton dataset [25]. For the causal discovery aspect, we allowed             information extractor algorithms on both the Rattermann and Wharton
+the cosine similarity to be greater than or equal to 0.4 (𝜒 = 0.4). Ad-           datasets based on their paired samples test, graph density, precision, and
+ditionally, we validated the robustness of Analogy2KG on the Ratter-              recall. For precision and recall, we deﬁned true positives as extracted
+mann and Wharton datasets by comparing it to three LLM-enhanced in-               triples true to the original text, true negatives as extracted triples that
+formation extraction algorithms (ChatIE (with GPT-4o) [77], Code4UIE              are factually true but not necessarily explicitly stated in the extracted
+(with GPT-3.5-turbo) [78], and InstructUIE (with ﬂan-t5-large) [79]) on           triples, false positives as extracted triples that do not make logical or
+the metrics described below. Both ChatIE and Code4UIE required a pre-             grammatical sense, and then false negatives as extracted triples that con-
+deﬁned relation extractor list/prompt. Therefore, we used the default             tradict the original text.
+relation extractor prompt in ChatIE’s repository and the relationships
+deﬁned for the ACE05 dataset from Code4UIE’s repository.                          6. Results & discussion
+
+5. Metrics                                                                             The results for the methodologies and metrics described earlier are
+                                                                                  presented in the following Sections 6.1, 6.2, and 6.3 for Phases I, II, and
+    Phases I and II focused on the down selection of algorithms and mod-          III, respectively.
+els (which is done through the paired samples test p-value metric) and
+the justiﬁcation of the Phase II reﬁnement portion (which was done                6.1. Phase I: information extraction
+through the graph density metric). The formal algorithmic description
+is presented in Appendix B. Throughout the remainder of this paper,                   A violin plot was used to compare the distribution shapes shown in
+a “conﬁguration” refers to a collection of a relation extractor, a co-            Fig. 4 for the KG (blue) and the textual (yellow) cosine similarities for
+reference resolver, and an embedding model. In Phase I, the relation ex-          each conﬁguration. The conﬁguration is shown on the x-axis with the
+tractor and co-reference resolver vary and were compared to the original          co-reference resolvers in regular font and the relation extractors shown
+Rattermann stories; whereas, in Phase II, the embedding model varies              in bold. If the paired t-test was used to evaluate the conﬁguration, the
+while the rest remain consistent and are compared to the Rattermann               mean is shown as a black solid line; otherwise, the Wilcoxon signed-rank
+stories without stopwords.                                                        test was used and denoted by a dotted line for the median (the sign test
+    In Fig. 3, the long text analogy embeddings (green) for the base              did not apply to any conﬁgurations in this phase). The resulting p-value
+story and one of its corresponding other ﬁve stories (for the Rattermann          of the test utilized is shown below the axis. Only four conﬁgurations
+dataset) were compared via their cosine similarity. The same process              did not have a statistically signiﬁcant diﬀerence when the original text
+occurred with the ﬂattened KG embeddings (purple). The diﬀerence be-              and the KG versions were compared. Those that met this criterion were
+tween the resulting cosine similarity score for the long text analogy and         ClausIE-Stanford and all of the OpenIE conﬁgurations. We continued
+the ﬂattened KG embeddings (denoted by the 𝛿’s) was used by the paired            with the OpenIE-Stanford conﬁguration based on the visual inspection
+samples tests. The diﬀerences between two sets of cosine similarities             of the violin charts in Fig. 4 and the paired samples test results. In re-
+from the textual and KG versions, as deﬁned in Appendix B.5, were the             gards to RQ #1, we observed that information extraction algorithms are
+subject of the tests. We ﬁrst used the Shapiro-Wilk Test to check for nor-        capable of maintaining analogical structure, although this may not hold
+mality. If the data were normal, a paired t-test (𝛼 = 0.05) with a null hy-       for all algorithms. The graph density metric is reported for each conﬁg-
+pothesis of the mean being zero was used. If the data were non-normal,            uration at the bottom of Fig. 4 as well. However, we observed similar,
+the non-parametric Randles-Flinger-Policello-Wolfe (RFPW) Test [80]               relatively low values for each conﬁguration. This was compared to the
+(𝛼 = 0.05) for asymmetry was applied. For symmetric, non-normal data,             Phase II graph density. However, many of the triples were redundant
+we used the non-parametric Wilcoxon Signed-rank test, while for asym-             (based on our deﬁnition in Section 4.2) and therefore, needed revisions
+metric, non-normal data, we used the sign test. In both non-parametric            as conducted in Phase II (in regards to RQ #2).
+cases, the null hypothesis assumes a median of zero, with an 𝛼 = 0.05.
+Our goal was to ﬁnd conﬁgurations where we failed to reject the null              6.2. Phase II: reﬁnement
+hypothesis (p-value > 0.05), which suggests the transformation does not
+signiﬁcantly distort the data’s underlying analogical structure.                      The reﬁnement methodology discussed in Section 4.2 was applied to
+    The graph density metric was used to determine how connected                  the Rattermann dataset with the results shown in Fig. 5. All the SBERT
+the graphs were (thus verifying the need for Phase II) [81]. Most KGs             backend models were compared via a paired-t test at 𝛼 = 0.05 except
+are relatively sparse and thus, have graph density scores close to zero,          for MiniLM-L6 which used the sign test (also 𝛼 = 0.05) given its asym-
+which indicates the graph is not well connected [38,44]. For a graph, 𝐺           metrical, non-normal shape. The only model that performed as desired
+
+                                                                              4
+K. Combs et al.                                                                                                       Knowledge-Based Systems 341 (2026) 115772
+
+
+
+
+                                                                Fig. 3. Evaluation process.
+
+
+
+
+                                                 Fig. 4. Phase I cosine similarity distribution comparison.
+
+
+
+
+                                                 Fig. 5. Phase II cosine similarity distribution comparison.
+
+
+
+was RoBERTa Large since all the remaining models have a statistically            (or prompt) was not needed. However, both ChatIE and Code4UIE re-
+signiﬁcant p-value. The graph density for each model ranged between              quired one be deﬁned, which severely limited the number of relations
+0.08 and 0.09. For the selected conﬁgurations, we observed an 80% in-            that could be extracted from the text. Results from the two other al-
+crease from 0.05 to 0.09. The higher graph density shown here indicated          gorithms produced a sparse set of highly accurate ﬁrst-order relation-
+that the KGs were more connected than before, which suggested that our           ships (e.g., (Alfred, place_lived, Sweden)) but failed to extract any
+consolidation of redundant triples, nodes, and edges earlier in this phase       triples with signiﬁcant narrative content. Additionally, Analogy2KG
+was eﬀective. Of the total number of triples, nodes, and edges from the          could detect higher-order relationships; whereas, substantial changes to
+OpenIE-Stanford conﬁguration from Phase I, 51.4% of triples, 76.3% of            the other algorithms would need to be made for this capability. While
+nodes, and 64.3% of edges were redundant; and thereby, eliminated as             InstructUIE did not require a relation extractor list, its inability to gen-
+a result of Phase II.                                                            erate triples out of the box makes it inferior to the other methods. Three
+                                                                                 examples of outputs from Analogy2KG and the three baselines are in-
+6.3. Phase III: validation                                                       cluded in Appendix C.
+                                                                                     For context, the number of triples generated by all four algorithms
+    The full Analogy2KG pipeline was used on the Wharton dataset                 are shown in Table 2. Analogy2KG generated the most, followed by
+to show the robustness of the pipeline on diﬀerent data in addition to           Code4UIE. However, ChatIE generated very few triples, likely due to
+the Rattermann results reported earlier. In addition to this, these re-          the restrictive relation extractor list. InstructUIE values are not reported
+sults were compared to three general-purpose information extraction or           since its outputs were in a paragraph-like structure. Our primary metric
+uniﬁed information extraction algorithms: ChatIE, Code4UIE, and In-              was the paired-t test p-value (since in all cases the data was normally dis-
+structUIE. The results are presented in Table 2. First, it is important to       tributed at 𝛼 = 0.05). Once again, we are interested in non-statistically
+note that InstructUIE failed to provide outputs in a triple format and           signiﬁcant values, which signiﬁes that the triples format maintains
+resorted to paraphrasing or exact phrase usage from the original text.           the same analogical structure as the textual versions. This is only
+One of the beneﬁts of Analogy2KG was that a relation extractor list              true for Analogy2KG as all the other methods generated statistically
+
+                                                                             5
+K. Combs et al.                                                                                                          Knowledge-Based Systems 341 (2026) 115772
+
+
+    Table 2                                                                          mation extraction algorithms were compared on 162 long-text anal-
+    Phase III comparative analysis.                                                  ogy pairs to transform text into KGs via a paired samples test. Redun-
+      Metric                               Ours     [77]a    [78]     [79]           dant aspects of the KGs were addressed such that graph density was in-
+                                                                                     creased, which suggested that the graphs were more connected after this
+      Triple Format?                       Yes      Yes      Yes      No
+      Required Relation Extractor List?    No       Yes      Yes      No             phase. An optional causal discovery process was also considered, such
+                                                                                     that higher-order relationships could be detected if necessary. Together,
+      Number of Triples (Rattermann)       1359     13       685      –
+      Number of Triples (Wharton)          622      3        433      –
+                                                                                     these processes make up our proposed Analogy2KG pipeline, a ﬁne-
+      Paired-t Test p-value (Rattermann)   0.55     0.04     <0.01    <0.01          tuned method for deriving KGs from long-text analogies. Our primary
+      Paired-t Test p-value (Wharton)      0.1      –        <0.01    0.02           result suggested that there was no statistically signiﬁcant diﬀerence in
+      Average Graph Density (Rattermann)   0.09     0.41     0.3      0              the cosine similarity between analogy pairs when in their textual for-
+      Average Graph Density (Wharton)      0.1      0.25     0.33     0
+                                                                                     mat and the KG form (as produced by Analogy2KG). In comparison to
+      Precision (Rattermann)               0.49     1        0.29     –
+      Precision (Wharton)                  0.44     1        0.19     –              several popular LLM-enabled information extractor algorithms (ChatIE,
+      Recall (Rattermann)                  0.76     1        0.65     –              Code4UIE, and InstructUIE), Analogy2KG transforms text into a triple
+      Recall (Wharton)                     0.83     1        0.69     –              format without the need for an LLM backend (either API or self-hosted)
+      a [77] not enough samples for test and [79] outputs were not in a triple
+                                                                                     or a pre-deﬁned relation extractor list, which makes it a prime candi-
+                                                                                     date for low-SWaP systems. Additionally, we observed Analogy2KG
+    format
+                                                                                     maintains analogical structure better as well as higher precision and
+                                                                                     recall values for triple quality per number of triples generated. Future
+signiﬁcant p-values, if one could be calculated at all. On the graph den-            work should consider the development of additional long-text analogy
+sity metric, Analogy2KG’s performance was surpassed by both ChatIE                   datasets, showcasing Analogy2KG’s performance on more typical in-
+and Code4UIE, this is likely due to the generation of graphs with very               formation extraction datasets, a more sophisticated causal reasoning
+few nodes, which were connected by multiple edges (or relationships).                component, and improved triple quality.
+Since InstructUIE, eﬀectively produces a single node consisting of all of
+the information it reproduced from the original story, its graph density             CRediT authorship contribution statement
+was zero.
+    Lastly, using the deﬁnitions from Section 5 we calculated the preci-                 Kara Combs: Writing – review & editing, Writing – original draft,
+sion and recall score for each algorithm on the datasets. Once again, In-            Visualization, Software, Methodology, Investigation, Formal analysis,
+structUIE could not be calculated given its output format. While ChatIE              Conceptualization; Lance Champagne: Writing – review & editing, Con-
+received a perfect value of one for all of these metrics, there were                 ceptualization; Bruce Cox: Writing – review & editing, Conceptualiza-
+only sixteen triples across both datasets. Among both Analogy2KG and                 tion; Christine Schubert Kabban: Writing – review & editing, Concep-
+Code4UIE, we observed much higher recall scores compared to precision                tualization; Trevor Bihl: Writing – review & editing, Conceptualization;
+because many of the triples did not make logical sense across the board.             Grace Lemming: Writing – review & editing, Software, Investigation.
+However, the higher recall scores suggest that when a triple did make
+logical sense, both algorithms typically produced a triple true to the               Data availability
+story opposed to a contradicting one. While in this setting, we believe
+that Analogy2KG is the best information extraction pipeline, some ex-                   Original Rattermann and Wharton datasets are available here: http:
+pansions to the relation extractor lists for ChatIE and Code4UIE would               //cvl.psych.ucla.edu/resources/AnalogyInventory.zip.
+likely allow them to perform better.
+                                                                                     Declaration of competing interest
+7. Conclusion & future work
+                                                                                         The authors declare that they have no known competing ﬁnancial
+   This study looked at whether the analogical structure of textual                  interests or personal relationships that could have appeared to inﬂuence
+data could be maintained in a knowledge graph (KG) format. Infor-                    the work reported in this paper.
+
+
+
+
+                                                                                 6
+K. Combs et al.                                                                                                          Knowledge-Based Systems 341 (2026) 115772
+
+
+Appendix A. Acronym List
+
+ • DistilRoBERTa: Distilled Robustly optimized BERT approach [69]
+ • ClausIE: Clause-based open Information Extraction [58]
+ • GTR: Generalizable T5-based dense Retrievers (see T5 below) [73]
+ • HMTL: Hierarchical Multi-Task approach for Learning [61]
+ • Mini-LM: Mini Language Model [71]
+ • MPnet: Masked and Permutated language modeling [72]
+ • OpenIE: Open Information Extraction [60]
+ • OLLIE: Open Language Learning for Information Extraction [59]
+ • RoBERTa: Robustly optimized BERT approach [70]
+ • SBERT: Sentence Bidirectional Encoder Representations from Transformers [68]
+ • T5: Text-To-Text Transfer Transformer [73]
+
+
+
+
+Appendix B. Metric deﬁnitions
+
+B.1. Rattermann problem set
+
+    For a problem set in the Rattermann dataset, let the base story be represented as 0𝑖 and let the remaining stories be denoted 𝑆𝑖 = {𝐴𝑖 , 𝐵𝑖 , 𝐶𝑖 , 𝐷𝑖 , 𝐸𝑖 }
+where each set element corresponds to Story A up through Story E (if present), respectively, in a given problem set 𝑖 ∈ 𝐼 = {1, 2, … , 18}. Note that
+for 𝑖 ∈ {3, 16}, we observe that |𝑆𝑖 | = 4 since 𝐸𝑖 does not exist. If referring to all stories within a given problem set 𝑖, this collection is represented as
+{0𝑖 } ∪ 𝑆𝑖 .
+
+B.2. Wharton problem set
+
+   For a problem set in the Wharton dataset, we let the base story be represented as 0𝑖 and let its corresponding story be denoted 𝑆𝑖 = {𝑍𝑖 } in a
+given problem set 𝑖 ∈ 𝐼 = {1, 2, … , 28}. If referring to all stories within a given problem set 𝑖, this collection is represented as {0𝑖 } ∪ 𝑆𝑖 .
+
+B.3. Textual story embedding
+
+     Let 𝑋𝑘 be the embedding for the original textual version of each story for each 𝑘 ∈ {0𝑖 } ∪ 𝑆𝑖 for a given problem set 𝑖 in the Rattermann dataset.
+
+B.4. KG story embedding
+
+   Let 𝑌𝑘 be the embedding for the KG version of each story for each 𝑘 ∈ {0𝑖 } ∪ 𝑆𝑖 for a given problem set 𝑖 in the Rattermann dataset. In this
+deﬁnition, KG is used generically, as opposed to a speciﬁc KG from one of the phases.
+   The cosine similarity (abbreviated to CosSim) is calculated between the base story and its corresponding story/stories from 𝑆𝑖 as shown in Eq. B.1.
+Leveraging the formula in Eq. B.1, we can also calculate CosSim(𝑌0𝑖 , 𝑌𝑗 ) for each 𝑗 ∈ 𝑆𝑖 for a problem set 𝑖. This is dataset agnostic based on the
+deﬁnitions above.
+
+                       𝑋0𝑖 ⋅ 𝑋𝑗
+CosSim(𝑋0𝑖 , 𝑋𝑗 ) =                 for 𝑗 ∈ 𝑆𝑖 , 𝑖 ∈ 𝐼                                                                                                      (B.1)
+                      ‖𝑋0𝑖 ‖‖𝑋𝑗 ‖
+
+B.5. Text and KG CosSim diﬀerences
+
+   For a speciﬁc comparison between the base story, 0𝑖 , and a story 𝑗 ∈ 𝑆𝑖 , in a given problem set 𝑖 ∈ 𝐼, let 𝛿 signify the diﬀerence between the
+textual and KG cosine similarities such that 𝛿 = CosSim(𝑋0𝑖 , 𝑋𝑗 ) − CosSim(𝑌0𝑖 , 𝑌𝑗 ). Let the mean of the diﬀerences be denoted 𝜇𝛿 and let the median
+diﬀerences be denoted Median(𝛿). The set of 𝛿’s for each 𝑖 ∈ 𝐼 and 𝑗 ∈ 𝑆𝑖 can be denoted as Δ. Each conﬁguration (information extraction algorithm
+combination for Phase I or backend embedding model for Phase II) has its own Δ.
+
+Appendix C. Triple extraction examples
+
+    Table C.3 shows the original text and the corresponding outputs from Analogy2KG, Code4UIE, and InstructUIE for the Base Story and Story A
+of Rattermann’s Problem Set 8. For the output columns, text is colored teal if it represents a true positive, black if it is a false positive, and then
+orange if it is a false negative in accordance with our deﬁnitions above; this is used to calculate precision and recall later in this section. Chat4IE did
+not produce an output for either stories, so it was excluded from the table. The last row shows the cosine similarity between the embedding for the
+Base Story and Story A for each version (the original text or the output from one of the algorithms). The same layout was used in Table C.4 for the
+Base Story and Story C of Rattermann’s Problem Set 1. In an ideal scenario, the cosine similarity between the Original Text would match that of an
+algorithm. Table C.3, only Analogy2KG and InstructUIE were able to produce outputs for the Base Story and Story C; Code4UIE was only able to
+produce an output for Story C. Based on the cosine similarity scores, Analogy2KG was the closest to the original. In Table C.4, all three were able
+to create an output for the Base Story and Story A. In this case, Code4UIE produced a similarity value closest to the original (|𝛿| = 0.048); whereas,
+Analogy2KG was close behind with a |𝛿| = 0.059. InstructUIE was the furthest from the original text and did not produce a triple-format. Closer
+evaluation of Analogy2KG and Code4UIE outputs, shows how Analogy2KG produces more triples that helps provide greater context compared to
+the latter. We do acknowledge a formal qualitative analysis would need to be done to conﬁrm this and there are certainly still improvements that
+can be made to Analogy2KG’s outputs.
+
+                                                                               7
+K. Combs et al.                                                                                                                                   Knowledge-Based Systems 341 (2026) 115772
+
+
+   Table C.3
+   Original text and output comparison of Rattermann problem set 1, base story and story C.
+     Version               Original Text                               Analogy2KG (Ours) Output               Code4UIE Output                         InstructUIE Output
+
+     Base Story            William was a patient in a                  Patient is in psychiatric hospital.    No output                               William was a patient in a
+                           psychiatric hospital who was                William was patient psychiatric                                                psychiatric hospital who was
+                           conﬁned indoors almost all the time.        hospital. William was patient.                                                 conﬁned indoors almost all the
+                           He could never pass the monthly             William hated them. William                                                    time. He could never pass the
+                           room inspections so he hated them.          spent his time. Most daydreaming                                               monthly room inspections so he
+                           He spent most of his time                   food. Room was mess. William                                                   hated them. He spent most of his
+                           daydreaming about food. A few day           had done daydream. Inspection                                                  time daydreaming about food. A
+                           before the April inspection William’s       William has room. nurse provide                                                few day before the April
+                           room was still a mess since he had          William. William put room. nurse                                               inspection William’s room was
+                           done nothing but daydream. To               William incentive. nurse                                                       still a mess since he had done
+                           provide William with an incentive,          promised gingerbread. William                                                  nothing but daydream. To
+                           the nurse promised him some                 scrubbed room. William was                                                     provide William with an
+                           gingerbread from the cookie shop if         overjoyed. nurse promised                                                      incentive, the nurse promised
+                           he scrubbed his room and put it in          gingerbread because William was                                                him some gingerbread from the
+                           order once and for all. William was         overjoyed. William scrubbed                                                    cookie shop if he scrubbed his
+                           overjoyed. But there was no longer          room because nurse promised                                                    room and put it in order once and
+                           enough time for him to put it in            gingerbread. William was                                                       for all. William was overjoyed.
+                           order. As a result, he did not pass the     overjoyed because nurse                                                        But there was no longer enough
+                           inspection and did not get any              promised gingerbread. William                                                  time
+                           gingerbread. William sulked all day         spent his time because most
+                           and slammed his door so hard the            daydreaming food.
+                           plaster cracked, but he still didn’t get
+                           any gingerbread.
+     Story C               Karen disliked high school so she           Karen always had getting. Karen        Karen aﬃliated high school.             Karen disliked high school so she
+                           always had trouble getting passing          disliked school. vacations were        Karen in high school. Karen part        always had trouble getting
+                           grades in her classes. Vacations were       school. Karen pass enough              of classes. Karen related father.       passing grades in her classes.
+                           her favorite part of the school year.       graduate. Father trip her classes.     Karen use trip. Trip part of            Vacations were her favorite part
+                           Not long before the end of her fourth       Father motivate Karen. Father          Hawaii. Karen part of weeks.            of the school year. Not long
+                           year of school, Karen was not doing         promised hawaii. Karen has             Karen part of time. Karen part of       before the end of her fourth year
+                           well at all because she despised            father. Father promised Karen.         trip. Karen part of graduate.           of school, Karen was not doing
+                           school. To motivate her, Karen’s            this made Karen. Karen pass            Karen part of go.                       well at all because she despised
+                           father promised her a trip to Hawaii        enough graduate because father                                                 school. To motivate her, Karen’s
+                           if she would just pass enough of her        motivate Karen.                                                                father promised her a trip to
+                           classes to graduate. This made Karen                                                                                       Hawaii if she would just pass
+                           extremely happy. During the last few                                                                                       enough of her classes to graduate.
+                           weeks of school she spent most of                                                                                          This made Karen extremely
+                           her time dreaming about Hawaii and                                                                                         happy. During the last few weeks
+                           preparing for her trip there.                                                                                              of school she spent most of her
+                           Consequently, she failed to graduate                                                                                       time dreaming about Hawaii and
+                           and she did not get to go.                                                                                                 preparing for her trip there.
+                                                                                                                                                      Consequently, she failed to
+                                                                                                                                                      graduate and she did not get to go
+     Cosine Similarity     0.42                                        0.418                                  -/-                                     0.332
+
+     Table C.4
+     Original text and output comparison of Rattermann problem set 8, base story and story A.
+       Version              Original Text                             Analogy2KG (Ours) Output               Code4UIE Output                         InstructUIE Output
+
+       Base Story           A dog named Leonard was                   Dog trotting along dock. Steak         Leonard use steak. Tooth part of        Leonard lost his steak.
+                            trotting along a dock holding a           disappeared lake. Leonard              Leonard. Steak part of Leonard.
+                            steak in his teeth. However, as he        dropped inadvertently steak.           Steak part of dog. Steak part of
+                            trotted he dropped it                     Leonard left without dinner.           lake. Steak part of dock.
+                            inadvertently and it disappeared          Leonard was thus left. Leonard
+                            into the lake. Thus, he was left          take steak. Leonard had lost
+                            without his dinner. Then Leonard          steak. Dog was bigger. Leonard
+                            saw another dog with a steak.             Loosing tooth. Leonard losing
+                            Because he had lost his own steak         tooth scuﬄe. Leonard losing
+                            he tried to take it. Unluckily, the       tooth because dog was bigger.
+                            other dog was much bigger than            Leonard take steak because
+                            he was. Leonard ended up losing           Leonard had lost steak. Leonard
+                            a tooth in the scuﬄe.                     left without dinner because steak
+                                                                      disappeared lake.
+       Story A              Charlie the puppy was running             Puppy running out pier. Puppy          Charlie in pier. Charlie use pork       Charlie the puppy was running
+                            out on a pier with a pork chop in         running out pork. Puppy                chop. Pork chop part of bay.            out on a pier with a pork chop in
+                            his mouth. As he ran he                   vanished bay. Charlie                  Charlie part of pork chop. Charlie      his mouth. As he ran he
+                            accidentally dropped it and it            accidentally dropped puppy.            part of puppy. Puppy part of pork       accidentally dropped it and it
+                            vanished into the bay. Thus, he           Charlie was thus left. Charlie thus    chop.                                   vanished into the bay. Thus, he
+                            was left with nothing to eat. Then        was nothing eat. Pork chop                                                     was left with nothing to eat. Then
+                            Charlie saw another puppy with a          mouth. Charlie take pork. Puppy                                                Charlie saw another puppy with a
+                            pork chop in his mouth. Since he          was larger. Charlie accidentally                                               pork chop in his mouth. Since he
+                            had lost his own pork chop he             dropped puppy because pork                                                     had lost his own pork chop he
+                            reached out to take it.                   chop mouth.                                                                    reached out to take it.
+                            Unfortunately, the other puppy                                                                                           Unfortunately, the other puppy
+                            was much larger than he was.                                                                                             was much larger than he was.
+       Cosine Similarity    0.605                                     0.6635                                 0.557                                   0.342
+
+
+                                                                                               8
+K. Combs et al.                                                                                                                          Knowledge-Based Systems 341 (2026) 115772
+
+
+                                                 Table C.5
+                                                 Story-level metrics.
+                                                   Problem Set & Story     Metric             Analogy2KG (Ours)       Code4UIE
+
+                                                   1-Base                  Graph Density      0.036                   -/-
+                                                   1-Base                  Precision          0.5                     -/-
+                                                   1-Base                  Recall             0.73                    -/-
+                                                   1-C                     Graph Density      0.026                   0.11
+                                                   1-C                     Precision          0.55                    0.09
+                                                   1-C                     Recall             0.71                    1
+                                                   8-Base                  Graph Density      0.042                   0.2
+                                                   8-Base                  Precision          0.75                    1
+                                                   8-Base                  Recall             0.9                     0.33
+                                                   8-A                     Graph Density      0.033                   0.417
+                                                   8-A                     Precision          0.29                    1
+                                                   8-A                     Recall             0.4                     0.33
+
+
+          Table C.6
+          Chat4IE Examples.
+            Problem Set & Story   Original Text and Chat4IE Output
+
+            2-B                   Original Text: Ms. Boyce was in charge of installing heat lamps sold by the Smith Tan Company. In 1980, a supplier for the company
+                                  perfected a ﬁlament that could produce more intense heat than any previous ﬁlament. But later, when Ms. Boyce was using one of
+                                  these new heat lamps herself she was seriously burned. Because of this accident the supplier recommended a warning label that would
+                                  protect people from hurting themselves with the new lamp. After this, Ms. Boyce considered the labels absolutely necessary. The accident
+                                  frightened her so much that she had the labels printed immediately.
+                                  Chat4IE Output: Mr. Boyce person-company Gilette Company
+            5-Base                Original Text: Peter was a young man from Iceland who moved to Florida one summer. He was very self-conscious about his fair skin.
+                                  Peter thought that people would not accept him unless he tanned himself golden-brown like every one else. So Peter spent a whole day
+                                  in the sun, trying to get a tan. He didn’t understand how dangerous the sun could be. Consequently, by evening he had second degree
+                                  burns over most of his body and he had to go to the hospital. Peter decided that Florida was not for him and booked the next ocean liner
+                                  back to Iceland. He spent the whole trip under a large umbrella keeping cool.
+                                  Chat4IE Output: Peter person-nationality Iceland. Peter person-place_lived Florida.
+            18-Base               Original Text: A cobra called Pierre was slithering through the brush when a falcon came towards it. Pierre became frightened and
+                                  struck, wounding the falcon in the abdomen. To teach him a lesson, the falcon grabbed the cobra and ﬂew away with it.Unfortunately
+                                  for both of them, after they were high above the earth the wounded falcon became too weak to ﬂy. Consequently, they plummeted
+                                  straight down to the earth and perished. They landed, strangely enough, in the middle of an outdoor wedding ceremony.
+                                  Chat4IE Output: Falcon deceased_person-place-of-death middle of an outdoor wedding ceremony. Pierre (cobra) deceased_person-place-
+                                  of-death middle of an outdoor wedding ceremony.
+
+
+
+    Table C.5 shows the remaining metrics which were calculated on an individual story-level opposed to a pair of stories as done with the cosine
+similarity values. Only models that produced a triple-formatted output could be evaluated and are thus presented in the table. The metrics shown
+are the graph density, precision, and recall consistent with Section 5. While Analogy2KG in general resulted in lower graph density values than
+Code4UIE, this is not surprising because Code4UIE usually produced fewer triples, so it was easier to be compared to what Analogy2KG produced.
+Analogy2KG and Code4UIE varied in terms of which had the better precision/recall values for each story.
+    Lastly, Chat4IE produced very few triples and in many cases could not generate an output at all. This made the analysis very diﬃcult because if
+an output was not generated for a base story, the entire problem set had to be skipped. For this reason, a few examples of when Chat4IE produced an
+output is shown in Table C.6. Chat4IE required a relation extractor list to be provided such that the model knew which relationships to look for, but
+lacked the ability to infer beyond this initial list while running. For this reason, the number of triples were very low but also highly accurate in terms
+of whether the information was true given the story. Given these examples, Analogy2KG produced the most contextually rich triples (InstructUIE
+had a lot of information but lacked the necessary triple format). While a formal qualitative analysis would need to take place to cement these claims,
+the examples shown makes a compelling case.
+    We have identiﬁed several potential areas of improvement to bring Analogy2KG to human-level standards. First, Analogy2KG will struggled
+with the correct detection of the “cause” and “eﬀect” part of higher-order relationships and often just ﬂipped them. A more sophisticated causal
+inference element would help aid this challenge. Any time a sentence began with a conjunction (i.e., “because” and “but”) or preposition (i.e.,
+“after”), Analogy2KG also struggled in these cases because they deviated from the (subject, predicate, object) format Analogy2KG hoped
+to produce. Again, while several advancements could help improve Analogy2KG outputs, its results in general are better than the other baselines
+give the amount of context captured in Analogy2KG’s triples and the ability to generate triples.
+
+
+
+
+                                                                                         9
+K. Combs et al.                                                                                                                                 Knowledge-Based Systems 341 (2026) 115772
+
+
+References                                                                                         [35] U. Jaimini, A. Sheth, CausalKG: causal knowledge graph explainability using inter-
+                                                                                                        ventional and counterfactual reasoning, IEEE Internet Comput. 26 (1) (2022) 43–50.
+ [1] A. Bandi, P.V. S.R. Adapa, Y.E. V. P.K. Kuchi, The power of generative AI: a review           [36] S. Storks, Q. Gao, J.Y. Chai, Recent advances in natural language inference: A survey
+     of requirements, models, input–output formats, evaluation metrics, and challenges,                 of benchmarks, resources, and approaches, (2019). arXiv preprint arXiv:1904.01172
+     Future Internet 15 (8) (2023) 260.                                                            [37] Z. Ye, Y.J. Kumar, G.O. Sing, F. Song, J. Wang, A comprehensive survey of graph
+ [2] L. Sawalha, T.C. Akinci, Shallow learning versus deep learning in natural language                 neural networks for knowledge graphs, IEEE Access 10 (2022) 75729–75741.
+     processing applications, Shallow Learn. Deep Learn. Pract. Guide Machine Learn.               [38] A. Hogan, E. Blomqvist, M. Cochez, C. d’Amato, G.D. Melo, C. Gutierrez, S. Kirrane,
+     Solutions (2024) 179–206.                                                                          J.E.L. Gayo, R. Navigli, S. Neumaier, et al., Knowledge graphs, ACM Comput. Surv.
+ [3] M. Gholizade, H. Soltanizadeh, M. Rahmanimanesh, S.S. Sana, A review of recent                     54 (4) (2021) 1–37.
+     advances and strategies in transfer learning, Int. J. Syst. Assur. Eng. Manag. (2025)         [39] L. Zhong, J. Wu, Q. Li, H. Peng, X. Wu, A comprehensive survey on automatic knowl-
+     1–40.                                                                                              edge graph construction, ACM Comput. Surv. 56 (4) (2023) 1–62.
+ [4] K. Combs, H. Lu, T. Bihl, Transfer learning and analogical inference: a critical com-         [40] M.Y. Jaradeh, K. Singh, M. Stocker, A. Both, S. Auer, Information extraction
+     parison of algorithms, methods, and applications, Algorithms 16 (3) (2023) 146.                    pipelines for knowledge graphs, Knowl. Inf. Syst. 65 (5) (2023) 1989–2016.
+ [5] V.V. Ramasesh, A. Lewkowycz, E. Dyer, Eﬀect of scale on catastrophic forgetting in            [41] T. Al-Moslmi, M.G. Ocaña, A.L. Opdahl, C. Veres, Named entity extraction for knowl-
+     neural networks, in: International Conference on Learning Representations, 2021,                   edge graphs: a literature overview, IEEE Access 8 (2020) 32862–32881.
+     pp. 1–33.                                                                                     [42] R. Liu, R. Mao, A.T. Luu, E. Cambria, A brief survey on recent advances in corefer-
+ [6] J. Ranjith, S. Baskaran, Sentiment analysis unveiled, CRC Press, 2025, pp. 118–130.                ence resolution, Artif. Intell. Rev. 56 (12) (2023) 14439–14481.
+ [7] E. Firt, Analogical reasoning as a core AGI capability, AI Ethics (2025) 1–15.                [43] R. Schneider, T. Oberhauser, T. Klatt, F.A. Gers, A. Löser, Analysing errors of open
+ [8] M. Mitchell, Abstraction and analogy in AI, Ann. N. Y. Acad. Sci. 1524 (1) (2023)                  information extraction systems, EMNLP 2017 (2017) 11.
+     17–21.                                                                                        [44] H. Paulheim, Knowledge graph reﬁnement: a survey of approaches and evaluation
+ [9] D. Gentner, F. Maravilla, Analogical reasoning, in: L.J. Ball, V. Thompson (Eds.),                 methods, Semant Web 8 (3) (2016) 489–508.
+     International Handbook of Thinking & Reasoning, Psychology Press, 2018, pp.                   [45] B. Xue, L. Zou, Knowledge graph quality management: a comprehensive survey,
+     186–203.                                                                                           IEEE Trans. Knowl. Data Eng. 35 (5) (2022) 4969–4988.
+[10] T. Lombrozo, Learning by thinking in natural and artiﬁcial minds, Trends Cogn. Sci.           [46] G. Lemming, K. Combs, S. Howlett, T. Bihl, Automated data pre-processing for zero-
+     (2024).                                                                                            shot aerial part-matching through analogical reasoning, Proc. 59th Hawaii Int. Conf.
+[11] K. Combs, T. Bihl, S. Howlett, Y. Adams, Zero-shot comparison of large language                    Syst. Sci. (in press).
+     models (LLMs) reasoning abilities on long-text analogies, Proc. 58th Hawaii Int.              [47] S. Wang, S. Li, L. Zou, Analogy-Triple enhanced ﬁne-grained transformer for sparse
+     Conf. Syst. Sci. (2025) 1614–1623.                                                                 knowledge graph completion, in: International Conference on Database Systems for
+[12] K. Combs, I. Goble, S. Howlett, Y. Adams, T.J. Bihl, Evaluating the trade-oﬀ between               Advanced Applications, Springer, 2023, pp. 742–757.
+     analogical reasoning ability and eﬃciency in large language models, IEEE Trans.               [48] X. Zhao, M. Yang, H. Yang, A knowledge graph embedding model based on multi-
+     Cogn. Dev. Syst. 17 (6) (2025) 1401–1410.                                                          level analogical reasoning, Cluster Comput. 27 (8) (2024) 10553–10567.
+[13] T.J. Bihl, P. Farr, G. Di Caterina, P. Kirkland, A. Vicente Sola, D. Manna, J. Liu, K.        [49] J. Wang, Z. Du, T. Sun, Meta-analogy learning based on dynamic graph neural net-
+     Combs, Exploring spiking neural networks (SNN) for low size, weight, and power                     works for inductive knowledge graph link prediction, in: ICASSP 2025-2025 IEEE In-
+     (SWap) beneﬁts, Proc. 57th Hawaii Int. Conf. Syst. Sci. (2024) 7561–7570.                          ternational Conference on Acoustics, Speech and Signal Processing (ICASSP), IEEE,
+[14] R.P. Hall, Computational approaches to analogical reasoning: a comparative analy-                  2025, pp. 1–5.
+     sis, Artif Intell 39 (1) (1989) 39–120.                                                       [50] H. Zhang, X. Zhu, X. Zhang, Analogical reasoning enhanced knowledge graph com-
+[15] C. Peng, F. Xia, M. Naseriparsa, F. Osborne, Knowledge graphs: opportunities and                   pletion, in: International Conference on Intelligent Computing, Springer, 2025, pp.
+     challenges, Artif. Intell. Rev. 56 (11) (2023) 13071–13102.                                        436–447.
+[16] N. Ibrahim, S. Aboulela, A. Ibrahim, R. Kashef, A survey on augmenting knowl-                 [51] X. Zhang, B. Lyu, Can language models serve as analogy annotators?, in: Findings of
+     edge graphs (KGs) with large language models (LLMs): models, evaluation metrics,                   the Association for Computational Linguistics: ACL 2025, 2025, pp. 15853–15883.
+     benchmarks, and challenges, Discover Artif. Intell. 4 (1) (2024) 76.                          [52] G. Tang, Z. Chu, W. Zheng, J. Xiang, Y. Li, W. Zhang, M. Liu, B. Qin, AnRe: analogical
+[17] G. Wang, J. He, A bibliometric analysis of recent developments and trends in knowl-                replay for temporal knowledge graph forecasting, in: Proceedings of the 63rd Annual
+     edge graph research (2013–2022), IEEE Access (2024).                                               Meeting of the Association for Computational Linguistics (Volume 1: Long Papers),
+[18] Z. Zhang, W. You, T. Wu, X. Wang, J. Li, M. Zhang, A survey of generative infor-                   2025, pp. 4632–4650.
+     mation extraction, in: Proceedings of the 31st International Conference on Compu-             [53] H. Cai, X. Shen, S. Li, W. Shen, Q. Xu, Enhancing multimodal analogical reasoning
+     tational Linguistics, 2025, pp. 4840–4870.                                                         through triplet interaction, in: ICASSP 2025-2025 IEEE International Conference on
+[19] N. Ichien, H. Lu, K.J. Holyoak, Verbal analogy problem sets: an inventory of testing               Acoustics, Speech and Signal Processing (ICASSP), IEEE, 2025, pp. 1–5.
+     materials, Behav Res. Methods 52 (2020) 1803–1816.                                            [54] H. Liu, Y. Wu, Y. Yang, Analogical inference for multi-relational embeddings, in:
+[20] K. Combs, L. Champagne, G. Lemming, T. Bihl, Evaluation of information extraction                  International Conference on Machine Learning, PMLR, 2017, pp. 2168–2178.
+     algorithms for preserving analogical semantics within knowledge graphs, Proc. 59th            [55] N. Zhang, L. Li, X. Chen, X. Liang, S. Deng, H. Chen, Multimodal analogical reason-
+     Hawaii Int. Conf. Syst. Sci. (2026) 1814–1823.                                                     ing over knowledge graphs, in: The Eleventh International Conference on Learning
+[21] T.G. Evans, A heuristic program to solve geometric-analogy problems, in: Pro-                      Representations, 2023, pp. 1–33.
+     ceedings of the April 21-23, 1964, Spring Joint Computer Conference, 1964, pp.                [56] S. Yuan, J. Chen, C. Sun, J. Liang, Y. Xiao, D. Yang, AnalogyKB: unlocking analogical
+     327–338.                                                                                           reasoning of language models with a million-scale knowledge base, (2023). arXiv
+[22] K. Combs, T. Bihl, S. Ganapathy, D. Staples, Analogical reasoning: an algorithm                    preprint arXiv:2305.05994
+     comparison for natural language processing, Proc. 55th Hawaii Int. Conf. Syst. Sci.           [57] D. Gentner, M.J. Rattermann, K.D. Forbus, The roles of similarity in transfer: separat-
+     (2022) 1310–1319.                                                                                  ing retrievability from inferential soundness, Cogn. Psychol. 25 (4) (1993) 524–575.
+[23] M. Bayoudh, H. Prade, G. Richard, Evaluation of analogical proportions through                [58] L. Del Corro, R. Gemulla, Clausie: clause-based open information extraction, in:
+     Kolmogorov complexity, Knowl. Based Syst. 29 (2012) 20–30.                                         Proceedings of the 22nd International Conference on World Wide Web, 2013, pp.
+[24] D. Gentner, C. Toupin, Systematicity and surface similarity in the development of                  355–366.
+     analogy, Cogn Sci 10 (3) (1986) 277–300.                                                      [59] M. Schmitz, S. Soderland, R. Bart, O. Etzioni, et al., Open language learning for
+[25] C.M. Wharton, K.J. Holyoak, P.E. Downing, T.E. Lange, T.D. Wickens, E.R. Melz, Be-                 information extraction, in: Proceedings of the 2012 Joint Conference on Empiri-
+     low the surface: analogical similarity and retrieval competition in reminding, Cogn.               cal Methods in Natural Language Processing and Computational Natural Language
+     Psychol. 26 (1) (1994) 64–101.                                                                     Learning, 2012, pp. 523–534.
+[26] M.L. Gick, K.J. Holyoak, Schema induction and analogical transfer, Cogn. Psychol.             [60] G. Angeli, M.J.J. Premkumar, C.D. Manning, Leveraging linguistic structure for open
+     15 (1) (1983) 1–38.                                                                                domain information extraction, in: Proceedings of the 53rd Annual Meeting of the
+[27] U. Goswami, A.L. Brown, Higher-order structure and relational reasoning: contrast-                 Association for Computational Linguistics and the 7th International Joint Confer-
+     ing analogical and thematic relations, Cognition 36 (3) (1990) 207–226.                            ence on Natural Language Processing (Volume 1: Long Papers), 2015, pp. 344–354.
+[28] T. Webb, K.J. Holyoak, H. Lu, Emergent analogical reasoning in large language mod-            [61] V. Sanh, T. Wolf, S. Ruder, A hierarchical multi-task approach for learning embed-
+     els, Nat. Hum. Behav. 7 (9) (2023) 1526–1541.                                                      dings from semantic tasks, in: Proceedings of the AAAI Conference on Artiﬁcial In-
+[29] T. Wijesiriwardene, R. Wickramarachchi, B. Gajera, S. Gowaikar, C. Gupta, A.                       telligence, 33, 2019, pp. 6949–6956.
+     Chadha, A.N. Reganti, A. Sheth, A. Das, ANALOGICAL - A novel benchmark for long               [62] K. Clark, C.D. Manning, Deep reinforcement learning for mention-ranking coref-
+     text analogy evaluation in large language models, in: Findings of the Association for              erence models, in: Proceedings of the 2016 Conference on Empirical Methods in
+     Computational Linguistics: ACL 2023, 2023, pp. 3534–3549.                                          Natural Language Processing, 2016, pp. 2256–2262.
+[30] X. Ye, A. Wang, J. Choi, Y. Lu, S. Sharma, L. Shen, V. Tiyyala, N. Andrews, D.                [63] K. Clark, C.D. Manning, Improving coreference resolution by learning entity-level
+     Khashabi, AnaloBench: benchmarking the identiﬁcation of abstract and long-context                  distributed representations, in: Proceedings of the 54th Annual Meeting of the As-
+     analogies, (2024). arXiv preprint arXiv:2402.12370                                                 sociation for Computational Linguistics (Volume 1: Long Papers), Association for
+[31] Z. Sourati, F. Ilievski, P. Sommerauer, Y. Jiang, ARN: Analogical reasoning on nar-                Computational Linguistics, 2016, pp. 643–653.
+     ratives, Trans. Assoc. Comput. Linguistics 12 (2024) 1063–1086.                               [64] K. Raghunathan, H. Lee, S. Rangarajan, N. Chambers, M. Surdeanu, D. Jurafsky,
+[32] B. Bhavya, C. Palaguachi, Y. Zhou, S. Bhat, C. Zhai, Long-Form analogy evaluation                  C.D. Manning, A multi-pass sieve for coreference resolution, in: Proceedings of the
+     challenge, in: Proceedings of the 17th International Natural Language Generation                   2010 Conference on Empirical Methods in Natural Language Processing, 2010, pp.
+     Conference: Generation Challenges, 2024, pp. 1–16.                                                 492–501.
+[33] L. Yao, Z. Chu, S. Li, Y. Li, J. Gao, A. Zhang, A survey on causal inference, ACM             [65] H. Lee, Y. Peirsman, A. Chang, N. Chambers, M. Surdeanu, D. Jurafsky, Stanford’s
+     Trans. Knowl. Discov. Data (TKDD) 15 (5) (2021) 1–46.                                              multi-pass sieve coreference resolution system at the conll-2011 shared task, in: Pro-
+[34] X. Liu, T. Mao, Y. Shi, Y. Ren, Overview of knowledge reasoning for knowledge                      ceedings of the Fifteenth Conference on Computational Natural Language Learning:
+     graph, Neurocomput. 585 (2024) 127571.                                                             Shared Task, 2011, pp. 28–34.
+
+
+                                                                                              10
+K. Combs et al.                                                                                                                                 Knowledge-Based Systems 341 (2026) 115772
+
+
+[66] M. Recasens, M.-C. De Marneﬀe, C. Potts, The life and death of discourse entities:            [74] S. Bird, E. Klein, E. Loper, Natural Language Processing with Python: Analyzing Text
+     identifying singleton mentions, in: Proceedings of the 2013 Conference of the North                with the Natural Language ToolKit, " O’Reilly Media, Inc.", 2009.
+     American Chapter of the Association for Computational Linguistics: Human Lan-                 [75] deepset, RoBERTa-large for Extractive QA, 2022, (https://huggingface.co/deepset/
+     guage Technologies, 2013, pp. 627–633.                                                             roberta-large-squad2). Accessed: 2025-7-30.
+[67] M. Grootendorst, KeyBERT: minimal keyword extraction with BERT, 2020. https:                  [76] P. Rajpurkar, R. Jia, P. Liang, Know what you don’t know: unanswerable questions
+     //doi.org/10.5281/zenodo.4461265                                                                   for SQuAD, in: Proceedings of the 56th Annual Meeting of the Association for Com-
+[68] N. Reimers, I. Gurevych, Sentence-BERT: sentence embeddings using siamese BERT-                    putational Linguistics (Volume 2: Short Papers), 2018, pp. 784–789.
+     Networks, in: Proceedings of the 2019 Conference on Empirical Methods in Natural              [77] X. Wei, X. Cui, N. Cheng, X. Wang, X. Zhang, S. Huang, P. Xie, J. Xu, Y. Chen, M.
+     Language Processing and the 9th International Joint Conference on Natural Lan-                     Zhang, et al., ChatIE: Zero-shot information extraction via chatting with ChatGPT,
+     guage Processing (EMNLP-IJCNLP), 2019, pp. 3982–3992.                                              (2023). arXiv preprint arXiv:2302.10205
+[69] V. Sanh, L. Debut, J. Chaumond, T. Wolf, DistilBERT, a distilled version of BERT:             [78] Y. Guo, Z. Li, X. Jin, Y. Liu, Y. Zeng, W. Liu, X. Li, P. Yang, L. Bai, J. Guo, et al.,
+     smaller, faster, cheaper and lighter, (2019). arXiv preprint arXiv:1910.01108                      Retrieval-augmented code generation for universal information extraction, in: CCF
+[70] Y. Liu, M. Ott, N. Goyal, J. Du, M. Joshi, D. Chen, O. Levy, M. Lewis, L. Zettlemoyer,             International Conference on Natural Language Processing and Chinese Computing,
+     V. Stoyanov, Roberta: a robustly optimized bert pretraining approach, (2019). arXiv                Springer, 2024, pp. 30–42.
+     preprint arXiv:1907.11692                                                                     [79] H. Gui, S. Qiao, J. Zhang, H. Ye, M. Sun, L. Liang, J.Z. Pan, H. Chen, N. Zhang,
+[71] W. Wang, F. Wei, L. Dong, H. Bao, N. Yang, M. Zhou, Minilm: deep self-attention                    InstructIE: a bilingual instruction-based information extraction dataset, in: Interna-
+     distillation for task-agnostic compression of pre-trained transformers, Adv. Neural.               tional Semantic Web Conference, Springer, 2024, pp. 59–79.
+     Inf. Process. Syst. 33 (2020) 5776–5788.                                                      [80] W.J. Conover, Practical Nonparametric Statistics, john wiley & sons, 1999.
+[72] K. Song, X. Tan, T. Qin, J. Lu, T.-Y. Liu, MPNet: Masked and permuted pre-training            [81] E.W. Weisstein, Graph density, 2025. https://mathworld.wolfram.com/GraphDen-
+     for language understanding, (2020). arXiv preprint arXiv:2004.09297                                sity.html.
+[73] C. Raﬀel, N. Shazeer, A. Roberts, K. Lee, S. Narang, M. Matena, Y. Zhou, W. Li, P.J.
+     Liu, Exploring the limits of transfer learning with a uniﬁed text-to-text transformer,
+     J. Mach. Learn. Res. 21 (140) (2020) 1–67.
+
+
+
+
+                                                                                              11
+

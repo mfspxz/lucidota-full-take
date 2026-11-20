@@ -1,0 +1,458 @@
+{
+ "doc": "doc-008",
+ "url": "http://www.lmdb.tech/media/20151118-BuildStuffLT.pdf",
+ "original_file": "doc-008.txt",
+ "render_file": "doc-008.layout.txt",
+ "sha256": "7b117bb60ab8de5c25bfc9bf6361c58f7de442e5a5810daafc5cc36910c3e104",
+ "bytes": 1119614,
+ "lines_read": 2162,
+ "read_status": "full",
+ "nodes": [
+  {
+   "type": "entity",
+   "name": "LMDB",
+   "entity_type": "database",
+   "span": "LMDB At A Glance"
+  },
+  {
+   "type": "entity",
+   "name": "Howard Chu",
+   "entity_type": "person",
+   "span": "Title"
+  },
+  {
+   "type": "entity",
+   "name": "Symas Corp",
+   "entity_type": "company",
+   "span": "A Word About Symas"
+  },
+  {
+   "type": "entity",
+   "name": "OpenLDAP",
+   "entity_type": "project",
+   "span": "OpenLDAP Project"
+  },
+  {
+   "type": "entity",
+   "name": "Berkeley DB",
+   "entity_type": "database",
+   "span": "Background"
+  },
+  {
+   "type": "entity",
+   "name": "Single-Level Store",
+   "entity_type": "concept",
+   "span": "Design Approach"
+  },
+  {
+   "type": "entity",
+   "name": "MVCC",
+   "entity_type": "concept",
+   "span": "Design Approach"
+  },
+  {
+   "type": "entity",
+   "name": "Copy-on-Write",
+   "entity_type": "concept",
+   "span": "Features"
+  },
+  {
+   "type": "entity",
+   "name": "B+tree",
+   "entity_type": "structure",
+   "span": "LMDB At A Glance"
+  },
+  {
+   "type": "entity",
+   "name": "LevelDB",
+   "entity_type": "database",
+   "span": "Read Performance charts"
+  },
+  {
+   "type": "entity",
+   "name": "SQLite3",
+   "entity_type": "database",
+   "span": "Read Performance charts"
+  },
+  {
+   "type": "entity",
+   "name": "Memcached",
+   "entity_type": "system",
+   "span": "Results"
+  },
+  {
+   "type": "entity",
+   "name": "Armory",
+   "entity_type": "company",
+   "span": "Results"
+  },
+  {
+   "type": "entity",
+   "name": "Martin Hedenfalk",
+   "entity_type": "person",
+   "span": "Implementation Highlights"
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Title",
+   "text": "The Lightning Memory-Mapped Database, by Howard Chu, CTO of Symas Corp. and Chief Architect of OpenLDAP, presented 2015-11-18."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "OpenLDAP Project",
+   "text": "OpenLDAP is an open-source project founded 1998 with four core team members and feature releases every 12-18 months; Symas was founded 1999, self-funded with no debt or VC."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "LMDB At A Glance",
+   "text": "LMDB is a key/value store using B+trees, fully transactional and ACID compliant, with MVCC readers never blocking, memory-mapped files needing no tuning, crash-proof with no recovery needed, under 40KB object code."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Features",
+   "text": "Concurrency: single writer plus N readers, writers do not block readers and vice versa, reads scale linearly with CPUs, no deadlocks, full serializable isolation, nested transactions, batched writes."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Features",
+   "text": "Copy-on-write means live data is never overwritten, so incomplete operations cannot corrupt the structure and no write-ahead logs, log cleanup, or crash recovery are needed."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Features",
+   "text": "Single-level store serves reads directly from the memory map with no malloc or memcpy overhead, and writes directly to the map with no write buffers or app-level caching."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Features",
+   "text": "LMDB slapd configuration is three lines versus BDB's multi-line cache, log, and lock tuning block."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Read Performance charts",
+   "text": "Large Records Sequential linear-chart values in layout order SQLite3/TreeDB/LevelDB/BDB are 7476.36, 18536.37, 194628.26, 9168.76; log-scale LMDB value is 33333333.33. Per-DB pairing is layout-order-inferred."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Read Performance charts",
+   "text": "Large Records Random linear-chart values in layout order are 7690.18, 17207.26, 17114.79, 9347.37; log-scale LMDB value is 2012072.44."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Read Performance charts",
+   "text": "Small Records Sequential and Random charts carry axis labels only in the text layer (0-16,000,000 and 0-900,000); no per-DB numeric labels are present."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Features",
+   "text": "Benchmarking spans filesystems (btrfs, ext2/3/4, jfs, ntfs, reiserfs, xfs, zfs), HDD/SSD/PCIe NVMe, malloc libraries, compressors, VMs and physical servers, 32GB-1TB RAM, 1-64 cores, 16B-100KB records, in-memory to 50x RAM sizes."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Features",
+   "text": "Crash-proofness is cited from independent Usenix OSDI 2014 studies."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Motivation",
+   "text": "BDB slapd problems: three cache layers with different traits, routine deadlocks from two locking levels, data triplicated across filesystem/DB/cache, cache collapse when result sets exceed cache size, heap fragmentation from malloc churn, and unreliable transactions because file-per-database operations cannot be atomically tied to logs."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Obvious Solutions",
+   "text": "The design answers are: do no caching (the filesystem already caches), do no locking (MVCC gives lock-free reads), use one file (no filesystem ordering dependence); since no existing library had the desired characteristics, LMDB was created in 2011 and BDB is now deprecated in OpenLDAP."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Design Approach",
+   "text": "Single-level store dates to Multics in 1964; practical data limits are under 2GB on 32-bit, 128TB on 48-bit address spaces, and 8 exabytes at 63 bits."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Design Approach",
+   "text": "A read-only memory map protects the structure from stray writes (violations raise SEGV); a read-write map is optional for fully in-memory datasets on debugged code."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Design Approach",
+   "text": "Keith Bostic's 2008 account: the hardest mmap-backend problem is write-ahead logging, because the VM may push a modified page to disk before its log record."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "MVCC Details",
+   "text": "Full MVCC with complete histories grows without bound and needs pruning with locking reference counters; LMDB nominally keeps only two versions, reuses old pages as soon as possible via a free list, and tracks in-use status without locks."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Implementation Highlights",
+   "text": "LMDB grew from Martin Hedenfalk's append-only btree for OpenBSD ldapd, stripped of page-cache management, changed to page-reclaiming, resulting in under 32KB of object code versus btree.c at 39KB and BDB at 1.5MB, with a BDB-modeled API for migration."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Implementation Highlights",
+   "text": "Code-size table: db_bench_mdb 7,955 lines of code versus db_bench_bdb 1,746,106, db_bench_rocksdb 81,169, db_bench_tokudb 227,698, db_bench_wiredtiger 91,410."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Btree Operation",
+   "text": "Copy-on-write updates run bottom-up: every branch node from leaf to root is copied for a leaf update, unaltered nodes are untouched, and the root is written last; append-only trees grow without bound with 99 percent or more of space in old versions."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "The LMDB Approach",
+   "text": "LMDB uses two fixed root nodes (pages 0 and 1) in double-buffer fashion; readers use the page with the greater transaction ID stamp, so only two outstanding versions exist and cold start needs no root search."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Free Space Management",
+   "text": "LMDB keeps two B+trees per root: user data and per-transaction freed-page ID lists; freed pages are reused in preference to new pages, so file size stays relatively static with no compaction or garbage collection phase."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Free Space Management",
+   "text": "Caveat: a read transaction open on a version excludes that version and later ones from page reclaiming, so long-lived readers can grow the file rapidly, devolving into append-only behavior."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Transaction Handling",
+   "text": "One mutex serializes all write transactions; readers run lockless but are tracked in a shared readers table (PID, TID, TXN ID, cache-aligned, TLS slot after first acquisition)."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Transaction Handling",
+   "text": "Transaction IDs are monotonically increasing integers incremented only for modifying writes and reused after aborts or no-change commits; commit flushes data pages synchronously before the meta page, giving atomicity via the atomic TXN ID word and durability on success."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Dark Underside",
+   "text": "Under copy-on-write only child pointers are allowed, so pages have no unique parent or sibling; LMDB navigates with a cursor struct holding a fixed-size stack and no malloc/free."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Dark Underside",
+   "text": "Page splitting tallies node sizes up to the insertion point for small pages and takes the N/2 slot for larger ones; on deletion, BDB sets a tombstone, SQLite invalidates cursors, and LMDB updates all open cursors immediately."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Dark Underside",
+   "text": "The free-space B+tree is self-referential: recording a free page in the tree may itself consume a free page."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Special Features",
+   "text": "Reserve mode allocates write-buffer space for dynamically generated data to avoid memcpy; fixed mapping stores pointer-based structures directly with minimal serialization; sub-databases are named B+trees keyed in the main DB; sorted duplicates store multiple sorted values per key; atomic hot backup is write(outfd, map, mapsize) with pure DMA."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Results",
+   "text": "In OpenLDAP slapd, LMDB reads are 5-20x faster than BDB, writes 2-5x faster, using one quarter the RAM; in MemcacheDB, reads 2-200x, writes 5-900x, and multi-thread reads 2-8x faster than pure-memory Memcached."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Results",
+   "text": "Microbenchmarks: 100M records in-memory (16B keys, 100B values); scaling to 64 CPUs and 64 concurrent readers; on-disk 1.6B records with time-axis load charts; 384M records (4000B values) load charts; all load-time charts carry time axes only."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Results",
+   "text": "Memcached read/write charts for single thread and 4 threads use log-scale millisecond axes with max, 99th, 95th, 90th percentile, average, and minimum series across BDB 5.3, LMDB, Memcached, and InnoDB, with no per-bar numeric labels in the text layer."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Results",
+   "text": "HyperDex/YCSB latency charts cover sequential insert and random update/read for LMDB versus LevelDB on log millisecond axes, axis labels only."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Results",
+   "text": "Armory quote: switching from LevelDB to LMDB cut bitcoin 0.10 headers-first load time from 3 days to less than 2 hours."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Results",
+   "text": "LDAP benchmarks compare OpenLDAP 2.4 back-mdb and back-hdb, back-mdb on Windows 2012 x64, OpenDJ 2.4.6, 389DS, ApacheDS 2.0.0-M13, and proprietary CA, Microsoft, Novell, and Oracle servers on a 32GB VM with 10M entries, 0-40000 ops/second across Search, Mixed Search, Modify, and Mixed Mod, axis labels only."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Conclusions",
+   "text": "Memory-mapped operation plus MVCC reduces administrative overhead (no cleanup or tuning) and developer overhead (smaller, simpler code) and improves efficiency, aiding mobile battery life and data-center power and cooling."
+  },
+  {
+   "type": "assertion",
+   "polarity": "support",
+   "span": "Futures",
+   "text": "Work in progress: incremental backup via a txnID stamp in page headers, and a write-ahead log prototype showing 30x improvement on synchronous write speed because fsync on a small log beats fsync on a large DB file."
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LMDB",
+    "Berkeley DB"
+   ],
+   "predicate": "replaces-in-OpenLDAP",
+   "span": "Obvious Solutions"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LMDB",
+    "Single-Level Store"
+   ],
+   "predicate": "based-on",
+   "span": "Design Approach"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LMDB",
+    "MVCC"
+   ],
+   "predicate": "implements-via-COW",
+   "span": "Design Approach"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LMDB",
+    "Copy-on-Write"
+   ],
+   "predicate": "uses",
+   "span": "Features"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LMDB",
+    "B+tree"
+   ],
+   "predicate": "stores-in",
+   "span": "LMDB At A Glance"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Howard Chu",
+    "LMDB"
+   ],
+   "predicate": "created",
+   "span": "Obvious Solutions"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "Howard Chu",
+    "OpenLDAP"
+   ],
+   "predicate": "chief-architect-of",
+   "span": "Title"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LMDB",
+    "Berkeley DB"
+   ],
+   "predicate": "outperforms-on-reads",
+   "span": "Read Performance charts"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LMDB",
+    "LevelDB"
+   ],
+   "predicate": "replaced-at-Armory",
+   "span": "Results"
+  },
+  {
+   "type": "relation",
+   "args": [
+    "LMDB",
+    "Memcached"
+   ],
+   "predicate": "outperforms-multithreaded",
+   "span": "Results"
+  }
+ ],
+ "sections_covered": [
+  "Title",
+  "OpenLDAP Project",
+  "A Word About Symas",
+  "Intro",
+  "Topics",
+  "Background",
+  "Features: LMDB At A Glance",
+  "Features: Concurrency",
+  "Features: Copy-on-Write",
+  "Features: Single-Level Store",
+  "Features: Config",
+  "Features: Read Performance charts",
+  "Features: Benchmarked exhaustively",
+  "Features: Crash-proof",
+  "Design Approach: Motivation",
+  "Design Approach: Obvious Solutions",
+  "Design Approach: Single-Level Store",
+  "Design Approach: Read-only mmap",
+  "Design Approach: WAL problem",
+  "Design Approach: MVCC via COW",
+  "MVCC Details",
+  "Implementation Highlights",
+  "Internals: Btree Operation WAL",
+  "Internals: Btree Operation Append-Only",
+  "Internals: The LMDB Approach",
+  "Internals: Free Space Management",
+  "Internals: Transaction Handling",
+  "Dark Underside: Page Splitting",
+  "Dark Underside: Page Pointers",
+  "Dark Underside: Cursor Tracking",
+  "Dark Underside: Free Space DB",
+  "Special Features",
+  "Results: Adoption and slapd/MemcacheDB",
+  "Results: Microbenchmarks",
+  "Results: Memcached charts",
+  "Results: HyperDex/YCSB",
+  "Results: Armory",
+  "Results: LDAP Benchmarks",
+  "Results: Reports and builds",
+  "Conclusions",
+  "Futures"
+ ],
+ "note": "Render: existing doc-008.layout.txt (pdftotext -layout, 2162 lines) read in full, including all chart regions; original is the raw 135-page PDF (sha/bytes verified). Linear-chart per-DB pairing is layout-order-inferred; log-scale LMDB values are explicit; Small Records, Memcached, YCSB, load-time, and LDAP charts carry axis labels only in the text layer. Diagram-only walkthrough slides are covered by their section nodes. No internal contradictions found; the under-40KB (slide 7) versus under-32KB (slide 34) figures are consistent (the latter is the tighter measurement)."
+}

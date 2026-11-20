@@ -1,0 +1,496 @@
+                                                             The Structure-Mapping Engine*
+
+                                                                         Brian Falkenhainer
+                                                                         Kenneth D . Forbus
+                                                                    Qualitative Reasoning Group
+
+                                                                           Dedre Gentner
+                                                                       Psychology Department
+
+                                                                        University of Illinois
+                                                                      1304 W . Springfield Ave
+                                                                       Urbana, Illinois, 81801
+
+                               ABSTRACT                                                 Gentner, 1983). This theory describes the set of implicit rules by
+                                                                                        which people interpret analogy and similarity . The central intuition
+This paper describes the Structure-Mapping Engine (SHE), a                              is that an analogy is a mapping of knowledge from one domain (the
+cognitive simulation program for studying human analogical                              base) into another (the target) which conveys that a system of
+processing . SHE is based on Gentner's Structure-Mapping theory of                      relations known to hold in the base also holds in the target . The
+analogy, and provides a "tool kit" for constructing matching                            target objects do not have to resemble their corresponding base
+algorithms consistent with this theory . This flexibility enhances                      objects. Objects are placed in correspondence by virtue of their like
+cognitive simulation studies by simplifying experimentation .                           roles in the common relational structure .
+Furthermore, SHE is very efficient, making it a candidate component                           Given collections of objects {b 1 }, {t1 } in the base and target
+for machine learning systems as well . We review the Structure-                         representations, respectively, the tacit rules for constructing the
+Mapping theory and describe the design of the engine . Next we                          analogical mapping H can be formalised as follows :** Objects in the
+demonstrate some examples of its operation . Finally, we discuss our                    base are placed in correspondence with objects in the target :
+plans for using SHE in cognitive simulation studies .                                                                H:    b 1 --> t1
+                                                                                        Predicates are mapped from the base to the target according to the
+1 . INTRODUCTION
+                                                                                        following mapping rules :
+      This paper describes the Structure-Mapping Engine (SHE), a
+cognitive simulation program we have built to explore the                               (1) Attributes of objects are dropped :
+                                                                                                               e .g . RED (b 1 ) -t> RED (t1)
+computational aspects of Gentner's Structure-Mapping theory of
+analogical processing. SHE is both flexible and efficient . It provides                 (2)    Relations between objects in the base tend to be mapped
+a "tool kit" for constructing matchers consistent with the kinds of                            across :
+comparisons sanctioned by Gentner's theory . A matcher is specified                                     e.g. COLLIDE (b1 ,b j ) --> COLLIDE(t1 ,tj )
+by a collection of rules . The rules can include strengths of evidence,
+                                                                                        (3)    The      particular      relations      mapped       are       determined       by
+and the program uses these weights and a novel procedure for
+                                                                                               systematieity, as defined by the existence of higher-order*" *
+combining the local matches constructed by the rules to efficiently
+                                                                                               constraining relations which can themselves be mapped :
+produce and weigh all consistent global matches . The efficiency and
+flexibility of this matching algorithm suggests it would also be a                                   e .g .CAUSE [PUSH (b1 , b 1 ), COLLIDE (b1 . b it))
+viable component for machine-learning systems .                                                        CAUSE (PUSH (t1 , t 1 ), COLLIDE (tj, tit))
+      Cognitive simulation studies can offer important insights for
+                                                                                              For example, consider the analogy between heat-flow and
+understanding the human mind . Unfortunately, cognitive simulation
+                                                                                        water-flow. Figure 1 shows a water-flow situation and an analogous
+programs tend to be complex and computationally expensive (c .f.
+                                                                                        heat-flow situation. Figure 2 shows the representation a learner
+[Anderson, 1983 ; Van Lehn, 1983). Being complex makes the
+                                                                                                                                                        led
+relationship between the program and the theory obscure. In                                                                                            cuss
+addition, it is harder to make computational experiments and
+account for new data if the only way to change the program's
+operation is surgery on the code. Being computationally expensive
+means performing fewer experiments, and thus exploring fewer
+possibilities. There have been several important Al programs that
+study the computational aspects of analogy, but they were not
+designed to satisfy the above criteria (e .g . Burnstein, 1983 ; Winston,
+1980, 1982) .
+      The next section briefly reviews Centner's Structure-Mapping
+theory . Section 3 describes SHE's organization and its novel                                                                                                  WARM   corass
+matching algorithm . Section 4 illustrates SHE's operation on several
+                                                                                                       Figure 1 . Two Physical Situations Involving Flow
+examples, and Section 5 describes our plans for future development
+                                                                                                           (adapted front Buckley, 1979, pp 15-25) .
+and for using it in psychological experimentation .
+                                                                                              " Besides analogy, other kinds of similarity can be characterised by the distri-
+                                                                                        bution of relational and attributional predicates that are mapped . In analogy, only re-
+2. THE STRUCTURE-MAPPING THEORY
+                                                                                        lational predicates are mapped . In literal similarity, both relational predicates and
+     The theoretical framework for this research is the Structure-                      object-attributes are mapped . In mere-appearance matches, it is chiefly object-
+Mapping theory of analogy (Gentner, 1980, 1982, 1983 ; Gentner &                        attributes that are mapped .
+                                                                                              "'" We define the order of an item in a representation as follows : Objects and
+     * This research is supported by the Office of Naval Research, Contract No .        constants we order 0 . The order of a predicate is one plus the maximum of the order
+N00014-e5-K-0559 .                                                                      of its arguments . Thus GREATER-THAN(x, y) is first-order if x and y are object,,
+                                                                                        and CAUSE (GREATER-TIIAN(x . y) . BREAK(x)l is second-order . Examples of
+                                                                                        higher-order relations include CAUSE and IMPLIES .
+
+
+
+
+272 / SCIENCE                        Pro CAM ~, i                 5       O   F    et
+                                                                                                   F, ' L
+                            Water Flow
+                                                                                 The Structure-Mapping theory has received a great deal of
+                           CAUSE                                           convergent theoretical support in artificial intelligence and
+                                                                           psychology . Although there are differences in emphasis, there is
+                    GREATER FLOW(beaker,vial, water, pipe)                 widespread agreement on the basic elements of one-to-one mappings
+                        B1                                                 of objects with carryover of predicates (Burstein, 1983 ; Carbonell,
+                                                                           1983; Hofstadter,1984 ; Kedar-Cabelli, 1985 ; Reed, 1985 ; Rumelhart
+             82            B3                                              & Norman, 1981 ; Winston, 1982) . Moreover, all these researchers
+      PRESSURE(beaker) PRESSURE(vial) GREATER
+                                                  B4                       have adopted something like the systematicity principle, or a special
+                                                                           case of systematicity. For example, Carbonell focuses on plans and
+           LIQUID(water)                  5            \
+                                         Bs            Bs                  goals as the high-order relations that give constraint to a system,
+          FLAT-TOP(water) DIAz        TER(beaker) DIAMETER(vial)           and Winston focuses on causality. Also, some models combine a
+          CLEAR(beaker)
+                                                                           structure-mapping      component,      which    generates     possible
+                                                                           interpretations of a given analogy, with a pragmatic component
+                              Heat Flow
+                                                                           which chooses the relevant interpretation (e.g., Burstein, 1983 ;
+                                                                           Kedar-Cabelli, 1985).
+                              GREATER
+                                 Ti                                              Empirical psychological studies have borne out the prediction
+                                                                           that systematicity is a key element of people's implicit rules for
+                     T2                  T3                                analogical mapping . Adults focus on shared systematic relational
+             TEMPERATURE(coffee) TEMPERATURE(ice cube)                     structure in interpreting analogy . They tend to include relations and
+                                                                           omit attributes in their interpretations of analogy, and they judge
+                     FLOW(ice cube,coEee,heat,bar)
+                                                                           analogies as more sound and more apt if base and target share
+                              LIQUID(coffee)                               systematic relational structure (Gentner, 1980 ; Gentner & Landers,
+                            FLAT-TOP(coffee)                               1985; Gentner & Stuart, 1983). Finally, in developmental work we
+                                                                           have found that children are better at performing difficult mappings
+                                   Figure 2 .                              when the base structure is systematic (Gentner & Toupin, in press) .
+               Simplified Water Flow and Heat Flow Descriptions
+                                                                                 Given the existing theoretical and empirical psychological
+                                                                           support, we have decided that cognitive simulation is needed to
+might have of these situations (simplified for clarity) .                  allow us to explore the theory still more deeply .
+      In order to comprehend the analogy "Heat is like water" a
+                                                                           3 . THE STRUCTURE-MAPPING ENGINES DESIGN
+learner must:
+                                                                                 Given the descriptions of a base and a target, SME constructs
+(1)   Set up the object correspondences between the two domains :
+                                                                           all syntactically consistent analogical mappings between them . As
+           heat --> water, tube --> metal bar,                             noted above, the mappings consist of pairwise matches between
+           beaker --> coffee, vial --> ice cube                            predicates and objects in the base and target, plus a list of predicates
+(2)    Discard object attributes, such as CYLINDRICAL (beaker) .           which exist in the base but not the target . This list of predicates is
+(3)    Map base relations such as                                          the set of candidate inferences sanctioned by the analogy . SME also
+                                                                           provides a syntactic evaluation of each mapping . In accordance with
+           GREATER-THAN (PRESSURE (water, beaker),                         Structure-Mapping theory, no domain information beyond the
+                         PRESSURE(water, vial)]                            representation of the target is used in SME to evaluate the candidate
+       to the corresponding relations in the target domain .               inferences - that is the job of other modules .
+(4)    Observe systematicity : i .e., keep relations belonging to a              The base and target representations provided to SME are
+       systematic relational structure in preference to isolated           collections of facts called description groups . Domain objects and
+       relationships . In this example,                                    constants are collectively referred to as entities . The construction of
+           CAUSE(GREATER-THAN (PRESSURE (water, beaker),                   the analogy is guided by match rules which specify which facts and
+                                                                           entities in the base and target might match and estimate the
+                               PRESSURE(water, vial)],
+                                                                           believability of each possible component of a match . Importantly, to
+                  FLOW (water, pipe, beaker, vial))
+                                                                           build a new match function one simply loads a new set of match
+       is mapped into                                                      rules. These rules are the key to SME's flexibility .
+         CAUSE (GREATER-THAN [TEMPERATURE (heat, coffee),                        An analogy is processed in three steps . First, all potential
+                              TEMPERATURE(heat,ice cube)],                 pairings between items in the base and target are constructed and
+                FLOW(heat, bar, coffee, Ice cube))                         individually evaluated . Second, all sets of consistent combinations of
+       while isolated relations, such as                                   these pairings are constructed to form the possible global matches
+         GREATER-THAN (DIAMETER (beaker), DIAMETER (vial)]                 and their corresponding candidate inference sets . Finally, the global
+       are discarded .                                                     matches are evaluated syntactically to provide a score . We now
+                                                                           describe these computations in detail .
+      The systematicity principle is central to analogy . Analogy
+conveys a system of connected knowledge, not a mere assortment of
+                                                                           3 .1 . Step 1: Construct local match hypotheses
+independent facts . Prefering systems of predicates that contain
+higher-order relations with inferential import is a syntactic                     SME begins by finding for each entity and predicate in the base
+expression of this tacit preference for coherence and deductive power      the set of entities or predicates in the target that could plausibly
+in analogy . It is the higher-order relational structure that determines   match that item . Plausibility is determined by match hypothesis
+which of two possible matches is made . For example, suppose in the        constructor rules, which take the form
+previous example we were concerned with objects differing in specific                        (MHCrule <condition> <body>)
+heat, such as a metal ball-bearing and a marble of equal mass,
+rather than temperatures . Then DIAMETER becomes relevant, since           The body of these rules is run on each pair of items (one from the
+(in a more complete model than we have space for) DIAMETER affects         base and one from the target) that satisfy the condition and installs
+the capacity of a container, the analog to specific heat .                 a match hypothesis which represents the possibility of them
+
+
+
+
+                                                                                COGNITIVE MODELLING AND EDUCATION / 3 - 3
+matching . For example, we state that all predicates whose predicate                    be discarded, such as LIQUID(water) - LIQUID(coffes) and
+name is identical could potentially match with the rule
+                                                                                        DIAMETER (vial) -TEMPERATURE (ice cube) .
+      (MHCrule (equal-functors? 'base-fact* ∎target-facto)
+           (install-MH *base-facto 'target-facts))                                      8 .2 . Step 2t Global Match Construction
+
+      The likelyhood of each match hypothesis is found by running                             Once the individual match hypotheses have been constructed
+match evidence rules and combining their results. The evidence rules                    and analysed, SME builds a set of analogical mappings between the
+provide support for a match hypothesis by examining the syntactic                       base and target . Each mapping is a maximal set of consistent match
+                                                                                        hypotheses plus the candidate inferences supported by those
+properties of the items matched . For example, the rule
+                                                                                        hypotheses . Consistency is enforced by insisting that a match
+   (MHErule (and (equal (mn-type *MH*)      fact)                                       hypothesis MH is in the analogy only if the mapping includes other
+                 (equal-functors? (mh-base-item *MHe)                                   match hypotheses that pair up all the arguments of the base and
+                                     (mb-target-item 'MH .)))                           target items of ME. The mappings are maximal in that adding
+        (MHevidence 'MH' 0 .5 0 .0))                                                    another match hypothesis would lead to a contradiction, as indicated
+states 'If the two items are facts and their functors are the same,                     by a base item being matched to two target items or vice versa .
+then supply 0 .5 evidence in favor of the match hypothesis." The                              The key to forming the mappings is constructing the sets of
+rules may also examine match hypotheses associated with the                             entity correspondences (called Emaps) . Mappings are constructed in
+arguments of these items to provide support based on systematicity .                    four steps. First, fmd all entity justifiers . An entity justifier is a
+This causes evidence for a match hypothesis to increase with the                        match hypothesis that directly justifies one or more Emaps, in that
+amount of higher-order structure supporting it . We use the                             some of its arguments are entities . Second, associate with each
+Dempster-Shafer formalism for probabilities (Shafer, 1978) and                          match hypothesis the set of Emaps that it implies . This step is
+combine evidence with a simplified form of Dempster's rule of                           accomplished by propagating Emaps upwards from entity justifiers .
+combination (Prade, 1983 ; Ginsberg, 1984). By using the simplified                     The set of Emaps that a match hypothesis supports is simply the
+formula we are assuming independence among the match hypotheses,                        union of all Emaps supported by its descendents . Third, create a
+but this is not a problem because we are only using it to produce                       collection of globally consistent matches, called Gmaps. Call a match
+scores for ordering candidates rather than estimating probabilities .                   hypothesis that is not the descendent of any other match hypothesis
+      The state of the match between the water flow and heat flow                       a root. Notice that if the Emaps supported by a root are consistent,
+descriptions of Figure 2 after running these first two sets of rules is                 then the entire structure under it is consistent . In the simplest case,
+shown in Figure 3 . The weights shown in the figure are the support                     the entire collection of descendents may be collected together to form
+for each match hypothesis . Internally the program stores a Shafer                      a globally consistent match . However, if the root is not consistent,
+interval, consisting of the support for the match and the maximum                       then the same procedure is applied recursively to each descendent .
+plausible support (i.e ., one minus the support against it) . The water                 The result is a collection of sets of match hypotheses, within which
+flow - heat flow analogy is made possible by the program being able                     all Emaps are consistent. The final step is to generate all consistent
+to match predicates with different names, such as matching                              combinations of these sets, keeping those combinations that are
+                                                                                        maximal. This is done by first combining Gmaps which are part of
+
+                                                                                                                                        O
+                  Match Hypothesis
+          B e No e             ar t No e                         vide c
+         GREATER r,,,,ef , GREATERT, .,*,. I .s.                  0.850
+         GREATER okm.w           GREATERT,mp„ew.                  0 .850
+         PRESSUREU ..k.,         TEMPERATURE•,,                   0 .712
+         PRESSURE,.,             TEMPERATUREk. .eee               0 .712
+         DIAMETER s. ku          TEMPERATURE,.,.                  0.712
+         DIAMETER,.,             TEMPERATURE., *.a .              0 .712
+         FLOW_ .                 FLOWS.. .                        0.790
+         FLAT„*.,                FLAT,.,„                         0 .790
+         LIQUID_,.,              LIQUID*. ..,                     0.790                                                     (a)
+         vial                    ice cube                         0.932
+         beaker                  coffee                           0.932                 Gmap #1 :     ( (GREATER ., • . GREATER,) (FLOW •+ FLOW)
+         water                   coffee                           0.854                                 (PRESSURE ., ~.. TEMPERATURE T.)
+         water                   beat                             0 .832                                (PRESSURE., TEMPERATURE T,) )
+         pipe                    bar                              0 .632                     Emaps: ( (beaker » coffee) (vial - ice cube)
+                                                                                                         (water .-- heat) (pipe - bar) )
+                                                                                             Weight: 0 .9800
+                             Figure 3 .                                                      Candidate Inferences: ( (CAUSE GREATERTI FLOW) I
+      Water Flow - Heat Flow Match After Running Local Rules                            Gmap #2 :      ( (GREATER, so GREATER TI)
+                                                                                                         (DIAMETER ., so TEMPERATURET I )
+PRESSURE and TEMPERATURE . This behavior is caused by the
+                                                                                                         (DIAMETER ., » TEMPERATURE TI )
+particular set of rules we are using. In these rules, relational
+                                                                                              Emaps : ( (beaker ..- coffee) (vial - ice cube) s
+predicates such as GREATER are limited to matching predicates                                 Weight: 0.0195
+having the same name, while functional predicates such as                                     Candidate Inferences : (
+TEMPERATURE can match other functional predicates . Note that at
+                                                                                        Gmap #3 : ( (LIQUID » LIQUID) (FLAT-TOP •» FLAT-TOP) )
+this stage, SME is entertaining a number of matches that will later
+                                                                                           Emaps: ( (water .» coffee) ;
+                                                                                           Weight : 0 .0004
+      * Evidence is attributed to a match hypothesis in the form of two numbers . The
+                                                                                           Candidate Inferences:
+first number corresponds to evidence in favor of the match and the second number in .                                 (b)
+dicates evidence against the match . The sum of these numbers must be less than or
+equal to one.                                                                                                 Figure 4 . Gmap Construction
+
+
+
+
+274    / SCIENCE
+the same base structure (e .g . the Gmap for the pressure inequality     4.1. Solar System - Rutherford Atom Analogy
+would combine with the Gmap for the flow relation to form a single
+Gmap) and then making any further combinations which are                       The Rutherford model of the hydrogen atom was based on the
+                                                                         well-understood behavior of the solar system .        Given the
+consistent . Figure 4(a) shows how the initial set of Gmaps is formed,
+                                                                         descriptions shown in Figure 5, the Structure-Mapping engine
+while Figure 4(b) shows the final Gmaps created for the water flow -
+                                                                         constructed three possible interpretations . The most preferred
+heat flow analogy .
+      Associated with each Gmap is a (possibly empty) set of
+candidate inferences. Candidate inferences are base predicates that
+would fill in structure which is not in the Gmap (and hence not                                      Solar System
+already in the target) . In Figure 4(b), for example, Gmap 41 has the
+top level CAUSE predicate as its sole candidate inference . If the                                       CAUSE
+FLOW predicate was not present in the target, then the candidate
+inferences for a Gmap corresponding to the pressure inequality                                       AND                ound(planet,sun)
+would be both CAUSE and FLOW . All candidate inferences must be
+consistent with known target facts . In addition, they must be                   ATTRAC (sun,planet) GREATER
+consistent with the Gmap's structure and supported by some
+member of it . For example, GREATER-TRAN(DIAMETER (coffee) .                                             H2       H3
+DIAMETER (ice cube)) is not a valid candidate inference for the                            GREATER MASS(sun) MASS(planet)
+first Gmap because it does not intersect the existing Gmap structure .                        B4
+                                                                                                                        YELLOW(sun)
+                                                                                      86                   Be
+8 .8. Step 8: Global Match Selection                                       TEMPERATURE(sun) TEMPERATURE(planet)
+      Several factors must be taken into account when deciding
+which Gmap is the best analogy. We have identified three factors as                                Rutherford Atom
+particularly important:
+                                                                                                       GREATER
+(1)   The evidence for the individual match hypotheses in the                                              TI
+      Gmap .
+                                                                                                                 T3
+(2)   The candidate inferences sanctioned by the Gmap .                                       MASS(T2
+                                                                                                    nucleus) MASS(electron)
+(3)   The graph-theoretic structure of the Gmap, e.g ., the number
+                                                                                                ATTRACT(nucleus,electron)
+      and relative size of connected components .
+                                                                                            REVOLVE-AROUND(electron,nucleus)
+      Exploring the relative importance of these and other factors is
+part of the desiderata for SHE, hence we have made the criteria                  Figure 5 .   Solar System - Rutherford Atom Analogy
+programmable. Gmap evidence rules, whose form is much the same
+as the other kinds of rules mentioned previously, can provide            mapping (given a weight of 0 .99) pairs up the nucleus with the sun
+evidence for a Gmap based on whatever factors are deemed                 and the planet with the electron. This mapping is based on the mass
+appropriate. To make an appropriate selection, evidence for Gmaps        inequality in the solar system playing the same role as the mass
+is combined under strict adherence to Dempster's rule for combining      inequality in the atom . It sanctions the inference that the inequality,
+probabilities . Thus the set of Gmaps is treated as a set of mutually    together with the mutual attraction of the nucleus and the electron,
+exclusive choices, and evidence in favor of one Gmap implicitly          causes the electron to revolve around the nucleus . The other major
+counts as evidence against the others. Dempster's rule automatically     Gmap (given a weight of 0 .01) has the same , entity correspondences,
+normalizes the weights so that the sum of the weights supporting         but is based on the solar system's temperature inequality mapping to
+each Gmap will always be less than or equal to one . In Figure 4(b),     the atom's mass inequality . There is much less belief in this
+the Gmap which maps the PRESSURE relation is believed more than          interpretation because the temperature and mass predicates are
+the Gmap which maps the DIAMETER relation. This conclusion is            different and because this Gmap does not allow any candidate
+based on two rules. The first rule simply permits the evidence for a     inferences. The third Gmap is a spurious collection of match
+match hypothesis in a Gmap to count as evidence for that Gmap .          hypotheses which imply that the mass of the sun and planet should
+                                                                         correspond to the mass of the electron and nucleus, respectively .
+The second rule gives evidence of 0 .3 to a Gmap for each candidate
+                                                                         There is no higher-level structure to support this interpretation and
+inference it sanctions.
+                                                                         so the final belief is 1x10"0. This example demonstrates how SHE is
+      We suspect mat the ability to "tune" the criteria for choosing     able to generate all syntactically plausible interpretations of a
+a Gmap will be important for modeling individual differences in          potentially analogous situation . It also show that our rules have a
+analogical style and a subject's domain knowledge . For example, a       preference for matching predicates of the same name (e .g. MASS with
+conservative strategy might favor taking Gmaps with some                 MASS), but is able to match predicates with different names (e.g.
+candidate inferences but not too many, in order to maximize the          TEMPERATURE with MASS) .
+probability of being right .
+                                                                         4 .2 . Water Flow - Heat Flow Analogy
+4 . EXAMPLES
+                                                                               The Structure-Mapping engine has applications beyond
+      The Structure-Mapping engine has been tested on a number of        cognitive simulation . For example, we could use this program in
+examples drawn from a variety of domains . We discuss a few              conjunction with a qualitative reasoning program to model the way
+examples to further demonstrate SME's flexibility and generality .       people use analogy to reason about the physical world . Figure 8 (a)
+Our first example is taken from Rutherford's analogy between the         shows a domain description for water now which was used in an
+solar system and the hydrogen atom . The second example                  actual qualitative reasoning program (Forbus 1984 ; Forbus &
+demonstrates how the program reasons about complicated                   Gentner, 1983). Figure 6 (b) shows a greatly reduced version of the
+descriptions of water flow and heat flow which were generated by a       same program's description of heat flow .
+qualitative reasoning program before the inception of SHE .
+                                                                               As with the earlier, simplified descriptions of water flow and
+                                                                         heat flow, SHE was able to make the correct analogical
+                                                                         correspondences, creating all of the possible candidate inferences in
+
+
+
+
+                                                                              COGNITIVE MODELLING AND EDUCATION / 2 7 5
+                                                                              5 . CONCLUSIONS
+                                                                                     SME has significant advantages over more traditional matching
+                                                               DEF OF
+                                                             FLUID-FLOW        algorithms. Methodologically, the advantage of producing all
+                                                                               possible mappings is that one can easily see syntactically consistent
+                                                                               alternatives to the best match . Yet SME's matching algorithm is
+                                                                               very efficient, avoiding the extensive backtracking normally
+                       PROCESS                      se,d-                      associated with pattern-matching systems .' On our large water flow
+    AN                 INSTANC                      Ism
+              7•
+                                                                               - heat flow example, the program took only 0 .7 seconds to perform
+                                   PROCESS                                     the entire match on a Symbolics 3840 . This includes everything
+                                                                               from the construction of local match hypotheses to the gathering of
+                                       DIFF
+                                                                               candidate inferences and Gmap construction . The smaller examples
+                                                       ROP                     average 0.4 seconds. The current program needs to be expanded to
+                                        f                                      properly handle predicates which are commutative (e .g. SUM) or take
+                                       FLOW
+                                       RATE                                    a variable number of arguments (e.g . AND) . In addition, we would
+                                                                               like to add the ability to introduce new entities when required by the
+                                                                               analogical mapping through the use of Skolem functions .
+                                                PRESSURE            OUNT-OF
+                                                                                     The results of SME's operation on the examples above provides
+                                                                               suggestive evidence concerning a currently debated issue in analogy .
+                                                                               The question concerns how much a purely syntactic account of
+                                                                               analogy can do . Although many researchers have adopted variants
+                                                                               of the systematicity principle, often specific domain knowledge or
+                                                                               pragmatic information is used as well . For example, Carbonell
+                                                                               (1981, 1983) focuses on plans and goals as the relevant higher-order
+                                                            beat-
+                                                            do.                relations for analogical mapping. Winston's (1982) system uses
+                                                                               causal relations in its importance-guided matching algorithm .
+                                      ROCES
+                                                                              Winston [personal communication, November 1985] has also
+                                                                               investigated goal-driven importance algorithms . The extreme view
+                                                                               is taken by Holyoak (1985), whose account of analogical mapping
+                                                                               relies solely on the relevance of predicates to the current plan.
+                                                                              Among the claims of these researchers are (1) purely syntactic
+                                              now                             information is insufficient to guide analogical mapping and (2) even
+                                             RATE
+                                                                              if it were sufficient, such a system would be inefficient (e.g.
+                                                                              Burnstein, 1988, p .358). The evidence from SME so far suggests
+                        HEAT                                         HEAT     otherwise, since it generates intuitively plausible answers and does so
+                                                                              rapidly . We intend to explore this issue more fully by using a
+                                                                              variety of examples to see if and when the purely syntactic approach
+                                                                              breaks down. Clearly content knowledge must be invoked at some
+                                                                              point to evaluate whether the candidate inferences from a given
+                                                                              analogy are appropriate . This suggests a model which uses a
+                                                                              context-sensitive, expectation-driven system to evaluate the output
+                                                                              of SME. This extension is compatible with the combination models
+         Figure 8.    Water Flow (a) and Heat Flow (b)                        proposed by Burstein (1983) and Kedar-Cabelli (1985) .
+                                                                                    In addition to tests of the basic algorithm, we plan several
+                                                                              cognitive simulation studies of analogical reasoning and learning .
+                                                                              We mention only one here . Psychological research shows a marked
+the process . Interestingly, only one consistent interpretation arose.        developmental shift in analogical processing . Young children rely on
+AU other match hypotheses were eliminated because they had no                 surface information in analogical mapping ; at older ages, systematic
+descendants to support their existence . The candidate inferences             mappings are preferred (Gentner & Stuart, 1983 ; Gentner & Toupin,
+made were the correct ones, namely that a difference in temperature           in press ; Holyoak, Juin & Billman, 1985 ; Vosniadou, 1985) . Further,
+and an aligned heat path implies an instance of heat flow and that            there is some evidence that a similar shift from surface to systematic
+the rate of heat flow between two objects is proportional to the              mappings occurs in the novice-expert transition in adults (Chi,
+difference in their temperatures .                                            Glaser & Reese 1982 ; Larkin, 1985 ; Novick, 1985; Reed, 1985 ; and
+                                                                              Ross, 1984).
+4 .3 . Summary                                                                      In both cases there are two very different interpretations for
+      Space limitations forbid a detailed account of our experiments          this analogical shift : (1) acquisition of knowledge ; or (2) a change in
+to date ; we summarize two here. First, we have analysed short                the analogy algorithm . The knowledge-based interpretation is that
+stories described in predicate calculus to compare mere appearance,           children and novices lack the necessary higher-order relational
+surface matches with true analogy . Second, we have begun exploring           structures to guide their analogizing . The second explanation is that
+a number of match algorithms . For example, one set of rules focuses          the algorithm for analogical mapping changes, either due to
+on object attributes (mere-appearance matches), thus mimicking                maturation or learning . In human learning it is difficult to decide
+how children tend to treat potentially analogous situations (see              this issue, since exposure to domain knowledge and practice in
+below) . These rules, when run on the water flow - heat flow                                                           aimultaneouy . SME gives us a
+                                                                                        and reasoning teod to occursimultaneously
+descriptions of Figure 2, choose the water to coffee correspondence as        unique opportunity to vary independently the analogy algorithm and
+the best interpretation due to their surface similarity and fall to           the amount and kind of domain knowledge . For example, we can
+notice the relational structure which implies that the role of water          compare identical evaluation algorithms operating on novice versus
+actually corresponds to the role of heat in the water flow and heat
+flow situations.                                                                    • While we have not yet explored this possibility, it appears that a variant of
+                                                                              this matching algorithm could be very useful for connectioniat architectures .
+
+
+
+
+2 76 / SCIENCE
+expert representations, or we can compare different analogy                    New York: Academic Press, 1984 .
+evaluation rules operating on the same representation (act summary           Holyoak, K. J ., Juin, E . N . & Biliman, D . O . (in press) . Development
+above) . The performance of SME under these conditions can be                  of analogical problem-solving skill . Child Development.
+compared with novice versus expert human performance .
+                                                                             Kedar-Cabelli, S . (1985). Purpose-directed analogy . Proceedings of
+                                                                               the Seventh Annual Conference of the Cognitive Science Society,
+                   ACKNOWLEDGEMENTS
+                                                                               Irvine, CA.
+      The authors wish to thank Janice Skorstad for invaluable
+assistance in encoding domain models .                                       Larkin, J . H. Problem representations in physics . In D . Gentner &
+                                                                               A. L . Stevens (Eds .) Mental Models. Hillsdale, N. J ., Lawrence
+                                                                               Erlbaum Associates, 1983.
+                           REFERENCES
+                                                                             Novick, L. R. Transfer and expertise in problem solving : A
+Anderson, J ., The Architecture of Cognition, Harvard University               conceptual analysis. Stanford University : Unpublished manuscript,
+   Press, Cambridge, Mass, 1983 .                                               1985 .
+Buckley, S ., Sun up to sun down, McGraw-Hill Company, New                   Prade,H., A Synthetic View of Approximate Reasoning Techniques.
+   York, 1979                                                                   Proceedings of the 8th International Joint Conference on Artificial
+Burstein, M . H ., Concept formation by incremental analogical                  Intelligence, 1983 .
+   reasoning and debugging. Machine Learning : An Artificial                 Reed, S . K. A structure-mapping model for word problems . Paper
+   Intelligence Approach Vol. II, R.S .Michalski, J .G.Carbonell, and           presented at the meeting of the Psychonomic Society, Boston,
+   T .M .Mitchell (editors), Morgan Kaufmann, 1986 .                            1985 .
+Carbonell, J. G . Learning by analogy : Formulating and generalising         Ross, B. H . Remindings and the ir effects in learning a cognitive skill .
+   plans from past experience . Machine Learning, Michalski, R . S .,           Cognitive Psychology, 16, 371-415, 1984 .
+   Carbonell, J ., and Mitchell, T . (Eds .), Tioga Publishing
+   Company, Palo Alto, California, 1983 .                                    Rumelhart, D . E., & Norman, D . A . Analogical processes in
+                                                                                learning. In J . R. Anderson (Ed .), Cognitive skills and their
+Carbonell, J. G ., Derivational analogy in problem solving and                  acquisition, Hillsdale, N .J. Erlbaum, 1981 .
+   knowledge acquisition . Proceedings of the Second International
+   Machine Learning Workshop, University of Illnois, Monticello,             Shafer,G ., A Mathematical Theory of Evidence, Princeton University
+   Illinois, June, 1983 .                                                      Press, Princeton, New Jersey, 1976 .
+
+Chi, M . T. H ., Glaser, R ., & Reese, E . Expertise in problem solving .    Van Lehn, K . & Brown, J . S . Planning nets : A representation for
+                                                                               formalising analogies and semantic models of procedural skills . In
+   In R . Sternberg (Ed .), Advances in the psychology of human
+    intelligence (Vol .1). Hillsdale, N .J ., Erlbaum, 1982 .                  R. E. Snow, P . A. Federico & W . E. Montague (Eds .), Aptitude,
+                                                                               learning and instruction : Cognitive process analyses. Hillsdale, N .
+Forbus,K .D ., Qualitative Process Theory . MIT Artificial Intelligence        J. Erlbaum, 1980.
+   Laboratory Technical Report No . 789, July, 1984.
+                                                                             Van Lehn, K ., Felicity Conditions for Human Skill Acquisition :
+Forbue,K.D., and D .Gentner, Learning Physical Domains : Towards a             Validating an AI-based Theory . Xerox Palo Alto Research Center
+   Theoretical Framework. Machine Learning: An Artificial                      Technical Report CIS-21, 1983 .
+   Intelligence Approach Vol. 11, R .S .Michalski, J .G .Carbonell, and
+   T .M.Mitchell (editors), Morgan Kaufmann, 1986 .                          Vosniadou, S . On the development of metaphoric competence .
+                                                                               University of Illinois: Manuscript submitted for publication, 1985.
+Gentner, D., The structure of analogical models in science . BBN
+   Tech . Report No . 4451, Cambridge, MA ., Bolt Beranek and                Winston, P .        H . Learning and reasoning by          analogy .
+   Newman Inc ., 1980                                                          Communications of the ACM, 23(12), 1980 .
+Gentner, D ., Are scientific analogies metaphors?. In Miall, D.,             Winston, P . H . Learning new principles from precedents and
+   Metaphor : Problems and perspectives, Harvester Press, Ltd.,                exercises . Artificial Intelligence, 19, 321-350, 1982 .
+   Brighton, England, 1982
+Gentner, D., Structure-mapping: A theoretical framework for
+    analogy . Cognitive Science 7(2), 1983
+ Gentner D ., & Gentner, D . R., Flowing waters or teeming crowds:
+    Mental models of electricity, In D . Centner & A . L . Stevens,
+    (Ede.), Mental Models, Erlbaum Associates, Hillsdale, N .J ., 1983
+ Gentner, D ., & Landers, R . Analogical reminding : A good match is
+    hard to find. In Proceedings of the International Conference on
+    Systems, Man and Cybernetics . Tucson, Arizona, 1985 .
+ Gentner, D ., & Stuart, P . Metaphor as structure-mapping : What
+    develops . Bolt Beranek and Newman Technical Report No . 5479,
+    Cambridge, Massachusetts, 1983 .
+ Gentner, D . & Toupin, C . (in press) . Systematicity and surface
+    similarity in the development of analogy . Cognitive Science .
+ Ginsberg,M.L., Non-Monotonic Reasoning Using Dempster's Rule.
+    Proceedings AAAI, August, 1984 .
+ Hofstadter, D. R . The Copycat project : An experiment in
+    nondeterministic and creative a nalogies. M .I .T . A .I . Laborator y
+     memo 755 . Cambridge, Mass : M.I .T ., 1984 .
+ Holyoak, K . J. The pragmatics of analogical transfer. In G .
+     H.Bower (Ed .) The psychology of learning and motivation . Vol .1 .
+
+
+
+
+                                                                                   COGNITIVE MODELLING AND EDUCATION /                              277
+

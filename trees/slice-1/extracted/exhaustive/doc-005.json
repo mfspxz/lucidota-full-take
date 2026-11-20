@@ -1,0 +1,314 @@
+{
+ "doc": "doc-005",
+ "url": "https://arxiv.org/html/2310.06684v2",
+ "original_file": "doc-005.txt",
+ "sha256": "48a866ae6a62bf87d4b6d7e069a3da18d2534c81f55de99e634a97f81c1955f8",
+ "bytes": 74415,
+ "lines_read": 2012,
+ "read_status": "full",
+ "nodes": {
+  "entities": [
+   {
+    "name": "Metag",
+    "type": "framework",
+    "span": "Abstract"
+   },
+   {
+    "name": "Multiplex text-attributed graph",
+    "type": "concept",
+    "span": "Section 2.1"
+   },
+   {
+    "name": "Relation prior token",
+    "type": "mechanism",
+    "span": "Section 1"
+   },
+   {
+    "name": "Pretrained language model",
+    "type": "model",
+    "span": "Section 1"
+   },
+   {
+    "name": "Multiplex GNN",
+    "type": "approach",
+    "span": "Section 1"
+   },
+   {
+    "name": "DMGI",
+    "type": "baseline",
+    "span": "Section 5.2"
+   },
+   {
+    "name": "HDMI",
+    "type": "baseline",
+    "span": "Section 5.2"
+   },
+   {
+    "name": "SPECTER",
+    "type": "baseline",
+    "span": "Section 5.2"
+   },
+   {
+    "name": "SciNCL",
+    "type": "baseline",
+    "span": "Section 5.2"
+   },
+   {
+    "name": "MPNet-v2",
+    "type": "baseline",
+    "span": "Section 5.2"
+   },
+   {
+    "name": "OpenAI-ada-002",
+    "type": "baseline",
+    "span": "Section 5.2"
+   },
+   {
+    "name": "Vanilla FT",
+    "type": "baseline",
+    "span": "Section 5.2"
+   },
+   {
+    "name": "MTDNN",
+    "type": "baseline",
+    "span": "Section 5.2"
+   },
+   {
+    "name": "BERT",
+    "type": "model",
+    "span": "Section 5.2"
+   },
+   {
+    "name": "LinkBERT",
+    "type": "baseline",
+    "span": "Appendix A.11"
+   },
+   {
+    "name": "GraphFormers",
+    "type": "baseline",
+    "span": "Appendix A.11"
+   },
+   {
+    "name": "MAG Geology",
+    "type": "dataset",
+    "span": "Section 5.1"
+   },
+   {
+    "name": "MAG Mathematics",
+    "type": "dataset",
+    "span": "Section 5.1"
+   },
+   {
+    "name": "Amazon e-commerce graphs",
+    "type": "dataset",
+    "span": "Section 5.1"
+   },
+   {
+    "name": "t-SNE",
+    "type": "method",
+    "span": "Section 5.7"
+   }
+  ],
+  "assertions": [
+   {
+    "claim": "Single-embedding presumption fails on multiplex graphs: Jaccard distribution shift across relations is far from 1 and BERT embeddings trained on one relation transfer poorly to others",
+    "polarity": "support",
+    "span": "Section 3"
+   },
+   {
+    "claim": "Metag uses one shared language-model encoder for cross-relation knowledge plus a small set of relation prior tokens prepended to text to capture relation-specific signals",
+    "polarity": "support",
+    "span": "Section 1"
+   },
+   {
+    "claim": "Separate encoders per relation would multiply parameters by the relation count and prevent relations from benefiting each other",
+    "polarity": "support",
+    "span": "Section 4"
+   },
+   {
+    "claim": "Relation weights in the multi-relation objective balance differing learning speeds; tuned weights balance fast relations (cb, cr, ccb) against slow ones (sa, sv)",
+    "polarity": "support",
+    "span": "Section 5.8"
+   },
+   {
+    "claim": "Direct inference uses the evident source relation with no task training: same-venue for venue recommendation, same-author for author identification, co-brand for brand prediction",
+    "polarity": "support",
+    "span": "Section 4.2"
+   },
+   {
+    "claim": "Learn-to-select inference uses learnable task query embeddings with attention mix-up over source relation embeddings; only the query parameters train",
+    "polarity": "support",
+    "span": "Section 4.2"
+   },
+   {
+    "claim": "Metag beats all baselines on nearly all relation-prediction cells across five graphs, with stated exceptions (co-purchased on Home and Sports)",
+    "polarity": "support",
+    "span": "Section 5.3"
+   },
+   {
+    "claim": "On academic graphs multiplex methods always beat single-representation Vanilla FT; on e-commerce graphs Vanilla FT performs on par because relations are semantically closer",
+    "polarity": "support",
+    "span": "Section 5.3"
+   },
+   {
+    "claim": "Direct-inference results: Metag best on all Venue-Rec, Author-Idf, and Brand-Pred cells except Venue-Rec on Mathematics",
+    "polarity": "support",
+    "span": "Section 5.4"
+   },
+   {
+    "claim": "Efficiency on Geology is on par with baselines: Metag 17h20m and 28,357 MB vs Vanilla FT 15h35m and 24,433 MB, MTDNN 16h23m and 26,201 MB",
+    "polarity": "support",
+    "span": "Section 5.6"
+   },
+   {
+    "claim": "t-SNE visualization shows same-relation neighbors cluster near the center node in that relation's latent subspace, supporting distinct relation semantics",
+    "polarity": "support",
+    "span": "Section 5.7"
+   },
+   {
+    "claim": "Relation embedding initialization (zero, random normal, word) shows no significant difference in representation quality",
+    "polarity": "support",
+    "span": "Appendix A.6"
+   },
+   {
+    "claim": "Learned selection weights reveal task-relation correlations: same-author plus same-venue for citation prediction, cited-by for classification and recommendation, co-viewed for item classification",
+    "polarity": "support",
+    "span": "Appendix A.7"
+   },
+   {
+    "claim": "Relation-description plus OpenAI-ada-002 baseline underperforms Metag by a large margin, showing learned relation embeddings beat natural-language relation descriptions",
+    "polarity": "support",
+    "span": "Appendix A.10"
+   }
+  ],
+  "relations": [
+   {
+    "args": [
+     "Metag",
+     "language-model encoder"
+    ],
+    "predicate": "SHARES_ONE",
+    "span": "Section 4"
+   },
+   {
+    "args": [
+     "Relation prior token",
+     "relation-specific signals"
+    ],
+    "predicate": "CAPTURES",
+    "span": "Section 4"
+   },
+   {
+    "args": [
+     "language-model encoder",
+     "shared knowledge"
+    ],
+    "predicate": "LEARNS",
+    "span": "Section 4"
+   },
+   {
+    "args": [
+     "Metag",
+     "Vanilla FT"
+    ],
+    "predicate": "OUTPERFORMS_ON_ACADEMIC",
+    "span": "Section 5.3"
+   },
+   {
+    "args": [
+     "Metag",
+     "DMGI"
+    ],
+    "predicate": "OUTPERFORMS",
+    "span": "Section 5.3"
+   },
+   {
+    "args": [
+     "Metag",
+     "HDMI"
+    ],
+    "predicate": "OUTPERFORMS",
+    "span": "Section 5.3"
+   },
+   {
+    "args": [
+     "same-author",
+     "author identification"
+    ],
+    "predicate": "SUPPORTS",
+    "span": "Section 4.2"
+   },
+   {
+    "args": [
+     "same-venue",
+     "venue recommendation"
+    ],
+    "predicate": "SUPPORTS",
+    "span": "Section 4.2"
+   },
+   {
+    "args": [
+     "co-viewed",
+     "item classification"
+    ],
+    "predicate": "DOMINATES_FOR",
+    "span": "Appendix A.7"
+   },
+   {
+    "args": [
+     "Metag",
+     "LinkBERT"
+    ],
+    "predicate": "OUTPERFORMS",
+    "span": "Appendix A.11"
+   }
+  ],
+  "contradictions": [
+   {
+    "a": "Metag outperforms baselines significantly and consistently across tasks",
+    "b": "Vanilla FT performs on par with MTDNN and Metag on e-commerce graphs",
+    "span": "Section 5.3",
+    "note": "Paper scopes the headline claim itself: e-commerce relations are semantically closer, so single representations suffice there; not a refutation, a domain qualifier"
+   }
+  ]
+ },
+ "sections_covered": [
+  "Abstract",
+  "Section 1 Introduction",
+  "Section 2 Preliminaries",
+  "Section 2.1 Multiplex Text-Attributed Graphs",
+  "Section 2.2 Problem Definitions",
+  "Section 3 Why multiplex representations?",
+  "Section 4 Proposed Method",
+  "Section 4.1 Metag",
+  "Section 4.2 Inference with Metag",
+  "Section 4.3 Discussions",
+  "Section 5 Experiments",
+  "Section 5.1 Datasets",
+  "Section 5.2 Baselines",
+  "Section 5.3 Multiplex Representation Learning",
+  "Section 5.4 Direct Inference",
+  "Section 5.5 Learning to Select Source Relations",
+  "Section 5.6 Efficiency Analysis",
+  "Section 5.7 Multiplex Embedding Visualization",
+  "Section 5.8 Analysis of Relation Weight",
+  "Section 6 Related Work",
+  "Section 6.1 Learning Embeddings on Multiplex Graphs",
+  "Section 6.2 Text Representations",
+  "Section 7 Conclusions",
+  "Impact Statements",
+  "References",
+  "Appendix A.1 Limitations",
+  "Appendix A.2 Ethical Considerations",
+  "Appendix A.3 Datasets",
+  "Appendix A.4 Distribution Shift",
+  "Appendix A.5 Experimental Setting",
+  "Appendix A.6 Relation Embedding Initialization",
+  "Appendix A.7 More Results on Learn to Select",
+  "Appendix A.8 Relation Token Embedding Visualization",
+  "Appendix A.9 More Comparison with Multiplex GNNs",
+  "Appendix A.10 Comparison with Natural Language Description Baselines",
+  "Appendix A.11 Comparison with LinkBERT and GraphFormers"
+ ],
+ "note": "Exhaustive read of all 2012 render lines. arXiv header/footer navigation chrome yielded no nodes: site boilerplate only. References yielded no nodes: citation list only. Tables 4 and 5 numeric bodies did not render in the saved file (empty cells); no claims drawn from them beyond the Section 5.5 prose summary. Figure bodies (heatmaps, t-SNE plots) yielded nodes only where the text interprets them."
+}

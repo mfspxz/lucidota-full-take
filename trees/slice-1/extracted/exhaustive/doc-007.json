@@ -1,0 +1,259 @@
+{
+ "doc": "doc-007",
+ "url": "https://qdrant.tech/documentation/capacity-planning/",
+ "original_file": "doc-007.txt",
+ "sha256": "35231704e0aaee7c35662bc417beab5418fc271a4dc5a08ee77c429411dc736f",
+ "bytes": 18208,
+ "lines_read": 726,
+ "read_status": "full",
+ "nodes": {
+  "entities": [
+   {
+    "name": "Qdrant",
+    "type": "system",
+    "span": "Capacity Planning"
+   },
+   {
+    "name": "Memory tier pinned",
+    "type": "tier",
+    "span": "Calculating RAM and Disk Size"
+   },
+   {
+    "name": "Memory tier cached",
+    "type": "tier",
+    "span": "Calculating RAM and Disk Size"
+   },
+   {
+    "name": "Memory tier cold",
+    "type": "tier",
+    "span": "Calculating RAM and Disk Size"
+   },
+   {
+    "name": "Dense vector",
+    "type": "structure",
+    "span": "Dense Vectors"
+   },
+   {
+    "name": "Quantized vector",
+    "type": "structure",
+    "span": "Quantized Vectors"
+   },
+   {
+    "name": "TurboQuant",
+    "type": "method",
+    "span": "Quantized Vectors"
+   },
+   {
+    "name": "HNSW vector index",
+    "type": "structure",
+    "span": "HNSW Vector Indexes"
+   },
+   {
+    "name": "Sparse vector",
+    "type": "structure",
+    "span": "Sparse Vectors"
+   },
+   {
+    "name": "Payload",
+    "type": "structure",
+    "span": "Payloads"
+   },
+   {
+    "name": "Payload index",
+    "type": "structure",
+    "span": "Payload Indexes"
+   },
+   {
+    "name": "ID tracker",
+    "type": "structure",
+    "span": "ID Tracker"
+   },
+   {
+    "name": "Shard",
+    "type": "unit",
+    "span": "Shard Count"
+   },
+   {
+    "name": "Replica",
+    "type": "unit",
+    "span": "Shard Count"
+   },
+   {
+    "name": "Qdrant Sizing Calculator",
+    "type": "tool",
+    "span": "Capacity Planning"
+   },
+   {
+    "name": "WAL",
+    "type": "structure",
+    "span": "Putting It Together"
+   }
+  ],
+  "assertions": [
+   {
+    "claim": "Base unit for sizing: base equals number of points multiplied by replication factor, the total points stored across replicas",
+    "polarity": "support",
+    "span": "Calculating RAM and Disk Size"
+   },
+   {
+    "claim": "Dense size equals base times dimensions times bytes per dim: float32 4, float16 2, turbo16 2, uint8 1, turbo8 1, turbo4 0.5 bytes",
+    "polarity": "support",
+    "span": "Dense Vectors"
+   },
+   {
+    "claim": "Worked example: 1M points, 768 dims, replication 2, float32, cached tier gives dense size about 5.72 GB",
+    "polarity": "support",
+    "span": "Dense Vectors"
+   },
+   {
+    "claim": "4-bit TurboQuant at 8x compression with originals cold and quantized vectors pinned cuts dense RAM from 5.72 GB to about 0.72 GB in the example",
+    "polarity": "support",
+    "span": "Quantized Vectors"
+   },
+   {
+    "claim": "Only use quantization if resulting search quality is acceptable; some embedding models do not quantize efficiently, so verify recall against unquantized results",
+    "polarity": "support",
+    "span": "Quantized Vectors"
+   },
+   {
+    "claim": "HNSW index size equals base times m times 2 times 4 bytes times 1.2; example with m 16 gives about 0.29 GB; avoid moving it to cold because graph traversal does many small random reads",
+    "polarity": "support",
+    "span": "HNSW Vector Indexes"
+   },
+   {
+    "claim": "Sparse vectors size by non-zero count: sparse size equals base times nnz times bytes per dim, index equals that times 1.5; vectors need disk only, indexes default pinned",
+    "polarity": "support",
+    "span": "Sparse Vectors"
+   },
+   {
+    "claim": "Payload disk size equals base times average payload size times 1.5; cached RAM equals that times 3; payloads default to cold; example 1M points with 1KB payloads gives about 2.86 GB disk",
+    "polarity": "support",
+    "span": "Payload Storage"
+   },
+   {
+    "claim": "Payload index costs roughly 2x the indexed field size plus about 4 bytes per point per per-element index; only index fields actually filtered on",
+    "polarity": "support",
+    "span": "Payload Indexes"
+   },
+   {
+    "claim": "ID tracker costs base times 52 bytes; example gives about 0.10 GB; pinned by default, cached counts toward RAM but evictable, cold needs no upfront RAM budget",
+    "polarity": "support",
+    "span": "ID Tracker"
+   },
+   {
+    "claim": "Add about 20 percent headroom to RAM and disk totals for page cache, runtime overhead, WAL, snapshots, and optimizer temp segments; example totals about 7.33 GB RAM and 10.76 GB disk",
+    "polarity": "support",
+    "span": "Putting It Together"
+   },
+   {
+    "claim": "Node count equals ceiling of total RAM estimate divided by node RAM times 0.8; a single node typically tops out around 100M vectors as a rough ceiling, not a target",
+    "polarity": "support",
+    "span": "Node Count"
+   },
+   {
+    "claim": "High availability production needs at least three nodes and replication factor two or higher; shard count defaults to node count and cannot change without recreating the collection except via Cloud resharding",
+    "polarity": "support",
+    "span": "Shard Count"
+   },
+   {
+    "claim": "Plan at least two shards per node for growth; 12 shards is a common choice dividing evenly across 1, 2, 3, 4, 6, and 12 nodes; shard counts not multiples of node count leave capacity unused",
+    "polarity": "support",
+    "span": "Shard Count"
+   },
+   {
+    "claim": "As a rule of thumb, storing half as many vectors in RAM roughly doubles search latency; migration scenarios need twice the disk space, and twice the RAM when using the Migration Tool",
+    "polarity": "support",
+    "span": "Choosing Disk over RAM"
+   }
+  ],
+  "relations": [
+   {
+    "args": [
+     "Memory tier",
+     "RAM residency"
+    ],
+    "predicate": "CONTROLS",
+    "span": "Calculating RAM and Disk Size"
+   },
+   {
+    "args": [
+     "Quantization",
+     "RAM usage"
+    ],
+    "predicate": "REDUCES",
+    "span": "Quantized Vectors"
+   },
+   {
+    "args": [
+     "HNSW vector index",
+     "cold tier"
+    ],
+    "predicate": "SUFFERS_ON",
+    "span": "HNSW Vector Indexes"
+   },
+   {
+    "args": [
+     "Shard",
+     "collection"
+    ],
+    "predicate": "DISTRIBUTES",
+    "span": "Shard Count"
+   },
+   {
+    "args": [
+     "Replica",
+     "read throughput"
+    ],
+    "predicate": "INCREASES",
+    "span": "Shard Count"
+   },
+   {
+    "args": [
+     "Replica",
+     "availability"
+    ],
+    "predicate": "INCREASES",
+    "span": "Shard Count"
+   },
+   {
+    "args": [
+     "Payload index",
+     "filtering"
+    ],
+    "predicate": "SPEEDS_UP",
+    "span": "Payload Indexes"
+   },
+   {
+    "args": [
+     "ID tracker",
+     "external ID"
+    ],
+    "predicate": "MAPS_TO_STORAGE_LOCATION",
+    "span": "ID Tracker"
+   }
+  ],
+  "contradictions": []
+ },
+ "sections_covered": [
+  "Capacity Planning",
+  "Calculating RAM and Disk Size",
+  "Dense Vectors",
+  "Quantized Vectors",
+  "HNSW Vector Indexes",
+  "Sparse Vectors",
+  "Payloads",
+  "Payload Storage",
+  "Payload Indexes",
+  "ID Tracker",
+  "Putting It Together",
+  "Cluster Topology",
+  "Node Count",
+  "Shard Count",
+  "Choosing Disk over RAM",
+  "Storage-Focused Configuration",
+  "Subgroup-Oriented Configuration",
+  "Scaling Disk Space in Qdrant Cloud",
+  "Disclaimers"
+ ],
+ "note": "Exhaustive read of all 726 render lines. Duplicated sidebar navigation (rendered twice) and page footer yielded no nodes: site chrome only. Contradictions empty: prescriptive vendor documentation with no competing claims recorded. All formulas and worked examples are Qdrant's estimates, flagged by the source as approximations to verify against real data."
+}
