@@ -1,0 +1,17 @@
+2026-10-26T09:45:31Z doc-001 full nodes=47 (E18/A16/R12/C1) sections=18 seal=01f589124b592f7d9305760af7c0a410d3dba59caeb5f6163617bc56f13f21a6 file=extracted/exhaustive/doc-001.json
+2026-10-26T09:45:51Z doc-002 full nodes=22 (E8/A8/R6/C0) sections=5 seal=6ac0141be8faee99186fe2fcafc787d909c1c3ce91cf5677ebf042aae4475343 file=extracted/exhaustive/doc-002.json
+2026-10-26T09:46:21Z doc-003 full nodes=45 (E15/A19/R10/C1) sections=17 seal=0de131a7ec398c1f9b96d23e1cc77e727ae45385b6d9ae7395176bcc08f70597 file=extracted/exhaustive/doc-003.json
+2026-10-26T09:46:53Z doc-004 full nodes=44 (E16/A18/R10/C0) sections=20 seal=0c5c0129e4b8bbd17a7885ae66302f655f35b3e6bc3ed48d9c9e1a71f4a464c2 file=extracted/exhaustive/doc-004.json
+2026-10-26T09:47:16Z doc-005 full nodes=21 (E8/A7/R6/C0) sections=14 seal=51413d55baafa1dc7895610e3898f0f21929b9ffa160cdeef2d8a1b84bbe1ceb file=extracted/exhaustive/doc-005.json
+2026-10-26T09:47:31Z doc-006 full nodes=30 (E10/A12/R8/C0) sections=3 seal=3c0ac44a4f203d8323c3bc7b3e8e74b1267d85a06c2f186271c50cf4b209680d file=extracted/exhaustive/doc-006.json
+2026-10-26T09:47:56Z doc-007 full nodes=35 (E12/A14/R8/C1) sections=11 seal=abb7f74db76de509361ddd75406f7085e8d3035f99a306a5e52f19f6ed2db8e9 file=extracted/exhaustive/doc-007.json
+2026-10-26T09:49:06Z doc-008 full nodes=62 (E14/A38/R10/C0) sections=40 seal=7710e659371e923e96f520ffa15537932d1150362b9c17c2a2c780f12db5dc6f file=extracted/exhaustive/doc-008.json
+2026-10-26T09:49:17Z doc-009 full nodes=20 (E7/A8/R5/C0) sections=6 seal=97192843b60e075da04bbe19bd1ace83d4ecf2da8ec83f037b582ebbc1f9899a file=extracted/exhaustive/doc-009.json
+2026-10-26T09:49:35Z doc-010 full nodes=35 (E12/A15/R8/C0) sections=12 seal=9405f21c00bc815437cef1391273113d8168e74c2ed046e8574130dad424f70d file=extracted/exhaustive/doc-010.json
+2026-10-26T09:49:55Z doc-011 full nodes=35 (E12/A15/R8/C0) sections=12 seal=0cf53f03a1f847c91584a98475b21a4d46d9e5c0839e03eb3c3321183eb8a5d6 file=extracted/exhaustive/doc-011.json
+2026-10-26T09:51:56Z doc-012 full nodes=32 (E10/A14/R7/C1) sections=13 seal=a76efa6b057bce6e72303f52f20d7dcf6a307aabd82cc98cb48536ca1f1fdfda file=extracted/exhaustive/doc-012.json
+2026-10-26T09:52:17Z doc-013 full nodes=38 (E14/A16/R8/C0) sections=17 seal=178a9f5c8bb4d0633c742561ea0d8c89b5a42dc34c80689bb1d34948adaf392b file=extracted/exhaustive/doc-013.json
+2026-10-26T09:52:38Z doc-014 full nodes=35 (E12/A14/R8/C1) sections=13 seal=ec12cdc91bb3c50eb338cfb22a37ed31a1c5274d8c679210b761fc3429e0902b file=extracted/exhaustive/doc-014.json
+2026-10-26T09:53:05Z doc-015 full nodes=40 (E14/A18/R8/C0) sections=24 seal=0716557f61dfa6b2639d2a9d9e689d202d381060cf74e4f0c5929541ae35bc04 file=extracted/exhaustive/doc-015.json
+2026-10-26T09:53:16Z doc-016 full nodes=18 (E8/A6/R4/C0) sections=5 seal=fde20954b70cbec55058e9c4da591bd67026fd6737fd7e8e593f405a10ffdec2 file=extracted/exhaustive/doc-016.json
+2026-10-26T09:53:41Z doc-017 full nodes=40 (E14/A17/R8/C1) sections=29 seal=3da845b896e72230186ec9ce88c702d968919b6cdd7877c287e72500037e5ef0 file=extracted/exhaustive/doc-017.json

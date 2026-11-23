@@ -1,0 +1,22 @@
+resuming: 39 link judgments already saved
+link-d0c0: ok decisions=5 latency=26190ms total_saved=44
+link-d1c0: ok decisions=8 latency=18197ms total_saved=52
+link-d2c0: ok decisions=8 latency=87506ms total_saved=60
+link-d2c1: ok decisions=1 latency=20571ms total_saved=61
+link-d3c0: ok decisions=5 latency=12006ms total_saved=66
+link-d4c0: ok decisions=2 latency=8242ms total_saved=68
+link-d5c0: ok decisions=8 latency=26498ms total_saved=76
+link-d5c1: ok decisions=1 latency=5468ms total_saved=77
+link-d6c0: FAILED latency=90622ms
+link-d7c0: ok decisions=6 latency=10237ms total_saved=83
+link-d8c0: ok decisions=5 latency=76148ms total_saved=88
+link-d9c0: ok decisions=4 latency=46214ms total_saved=92
+link-d10c0: ok decisions=8 latency=20964ms total_saved=100
+link-d11c0: ok decisions=1 latency=5009ms total_saved=101
+link-d12c0: ok decisions=2 latency=7846ms total_saved=103
+link-d13c0: ok decisions=8 latency=21591ms total_saved=111
+link-d14c0: ok decisions=8 latency=28224ms total_saved=119
+link-d14c1: ok decisions=3 latency=78253ms total_saved=122
+link-d15c0: ok decisions=6 latency=17888ms total_saved=128
+link-d16c0: ok decisions=3 latency=7090ms total_saved=131
+link-d17c0: FAILED latency=45529ms

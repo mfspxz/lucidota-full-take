@@ -1,0 +1,53 @@
+resuming: 131 link judgments already saved
+link-d0c0: ok decisions=0 latency=6633ms total_saved=131
+link-d1c0: ok decisions=3 latency=12739ms total_saved=134
+link-d2c0: ok decisions=2 latency=73755ms total_saved=136
+link-d3c0: ok decisions=4 latency=9232ms total_saved=140
+link-d4c0: ok decisions=8 latency=16360ms total_saved=148
+link-d5c0: ok decisions=8 latency=18145ms total_saved=156
+link-d5c1: ok decisions=1 latency=3648ms total_saved=157
+link-d6c0: ok decisions=3 latency=19081ms total_saved=160
+link-d7c0: ok decisions=5 latency=17621ms total_saved=165
+link-d8c0: ok decisions=1 latency=4216ms total_saved=166
+link-d9c0: ok decisions=6 latency=31759ms total_saved=172
+link-d10c0: ok decisions=1 latency=6125ms total_saved=173
+link-d11c0: ok decisions=6 latency=35448ms total_saved=179
+link-d12c0: ok decisions=5 latency=19729ms total_saved=184
+link-d13c0: ok decisions=2 latency=84590ms total_saved=186
+link-d14c0: ok decisions=6 latency=16439ms total_saved=192
+link-d15c0: ok decisions=8 latency=19560ms total_saved=200
+link-d16c0: ok decisions=6 latency=13521ms total_saved=206
+link-d17c0: ok decisions=5 latency=13835ms total_saved=211
+link-d18c0: ok decisions=8 latency=29284ms total_saved=219
+link-d18c1: ok decisions=1 latency=9457ms total_saved=220
+link-d19c0: ok decisions=8 latency=21567ms total_saved=228
+link-d20c0: ok decisions=8 latency=26535ms total_saved=236
+link-d21c0: ok decisions=1 latency=5081ms total_saved=237
+link-d22c0: ok decisions=7 latency=24440ms total_saved=244
+link-d23c0: ok decisions=4 latency=12447ms total_saved=248
+link-d24c0: ok decisions=8 latency=29907ms total_saved=256
+link-d25c0: ok decisions=7 latency=22519ms total_saved=263
+link-d26c0: ok decisions=1 latency=6608ms total_saved=264
+link-d27c0: ok decisions=4 latency=8501ms total_saved=268
+link-d28c0: ok decisions=8 latency=18896ms total_saved=276
+link-d29c0: ok decisions=2 latency=6851ms total_saved=278
+link-d30c0: ok decisions=3 latency=10672ms total_saved=281
+link-d31c0: ok decisions=5 latency=58850ms total_saved=286
+link-d32c0: ok decisions=8 latency=20239ms total_saved=294
+link-d32c1: ok decisions=2 latency=6079ms total_saved=296
+link-d33c0: ok decisions=4 latency=17628ms total_saved=300
+link-d34c0: ok decisions=8 latency=20566ms total_saved=308
+link-d35c0: ok decisions=7 latency=21388ms total_saved=315
+first pass: 39 batches, 1 failed
+link-d0c0r0: ok decisions=1 latency=15104ms total_saved=316
+vocab-entity_types: FAILED
+vocab-entity_kinds: ok 20 terms latency=28974ms
+vocab-predicates: FAILED
+{
+ "link_judgments": 316,
+ "link_done_of": 319,
+ "vocab_classes": {
+  "entity_kinds": 20
+ },
+ "nvidia_calls": 83
+}

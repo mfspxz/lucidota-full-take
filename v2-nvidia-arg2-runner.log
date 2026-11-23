@@ -1,0 +1,76 @@
+resuming: 0 arg2 judgments already saved, 181 relations in scope
+arg2-d0c0: FAILED latency=91400ms
+arg2-d1c0: FAILED latency=91330ms
+arg2-d2c0: FAILED latency=91461ms
+arg2-d3c0: ok decisions=1 latency=34837ms total_saved=1
+arg2-d4c0: ok decisions=3 latency=41983ms total_saved=4
+arg2-d5c0: ok decisions=8 latency=74845ms total_saved=12
+arg2-d6c0: ok decisions=3 latency=58231ms total_saved=15
+arg2-d7c0: FAILED latency=91491ms
+arg2-d8c0: ok decisions=4 latency=49134ms total_saved=19
+arg2-d9c0: ok decisions=2 latency=31672ms total_saved=21
+arg2-d10c0: ok decisions=8 latency=31368ms total_saved=29
+arg2-d11c0: ok decisions=1 latency=4667ms total_saved=30
+arg2-d12c0: ok decisions=2 latency=11600ms total_saved=32
+arg2-d13c0: FAILED latency=91135ms
+arg2-d14c0: ok decisions=2 latency=16592ms total_saved=34
+arg2-d15c0: ok decisions=2 latency=16564ms total_saved=36
+arg2-d16c0: FAILED latency=91174ms
+arg2-d17c0: ok decisions=4 latency=49474ms total_saved=40
+arg2-d18c0: ok decisions=1 latency=6460ms total_saved=41
+arg2-d19c0: ok decisions=6 latency=28000ms total_saved=47
+arg2-d20c0: ok decisions=3 latency=16831ms total_saved=50
+arg2-d21c0: ok decisions=6 latency=34117ms total_saved=56
+arg2-d22c0: ok decisions=4 latency=16727ms total_saved=60
+arg2-d23c0: ok decisions=2 latency=11357ms total_saved=62
+arg2-d24c0: ok decisions=2 latency=19089ms total_saved=64
+arg2-d25c0: FAILED latency=91133ms
+arg2-d26c0: ok decisions=1 latency=17452ms total_saved=65
+arg2-d27c0: ok decisions=5 latency=85435ms total_saved=70
+arg2-d28c0: ok decisions=1 latency=6725ms total_saved=71
+arg2-d29c0: ok decisions=3 latency=66637ms total_saved=74
+arg2-d30c0: ok decisions=2 latency=12268ms total_saved=76
+arg2-d31c0: ok decisions=2 latency=12057ms total_saved=78
+arg2-d32c0: ok decisions=6 latency=21395ms total_saved=84
+arg2-d33c0: ok decisions=5 latency=21185ms total_saved=89
+arg2-d34c0: ok decisions=5 latency=15131ms total_saved=94
+arg2-d35c0: FAILED latency=90882ms
+arg2-d36c0: ok decisions=6 latency=28039ms total_saved=100
+arg2-d37c0: ok decisions=1 latency=5231ms total_saved=101
+arg2-d38c0: ok decisions=7 latency=43683ms total_saved=108
+arg2-d39c0: ok decisions=1 latency=14470ms total_saved=109
+arg2-d40c0: ok decisions=2 latency=8967ms total_saved=111
+arg2-d41c0: ok decisions=4 latency=13425ms total_saved=115
+arg2-d42c0: ok decisions=4 latency=19327ms total_saved=119
+arg2-d43c0: ok decisions=8 latency=15529ms total_saved=127
+arg2-d44c0: ok decisions=2 latency=15196ms total_saved=129
+arg2-d45c0: ok decisions=5 latency=17019ms total_saved=134
+arg2-d46c0: ok decisions=2 latency=9322ms total_saved=136
+arg2-d47c0: ok decisions=4 latency=19069ms total_saved=140
+arg2-d48c0: ok decisions=7 latency=43625ms total_saved=147
+arg2-d49c0: ok decisions=3 latency=15043ms total_saved=150
+first pass: 50 batches, 8 failed
+arg2-d0c0r0: ok decisions=1 latency=5163ms total_saved=151
+arg2-d0c0r1: ok decisions=1 latency=5767ms total_saved=152
+arg2-d1c0r0: ok decisions=2 latency=11861ms total_saved=154
+arg2-d1c0r2: ok decisions=2 latency=26763ms total_saved=156
+arg2-d1c0r4: ok decisions=1 latency=20050ms total_saved=157
+arg2-d2c0r0: ok decisions=1 latency=4249ms total_saved=158
+arg2-d2c0r1: ok decisions=1 latency=8592ms total_saved=159
+arg2-d7c0r0: ok decisions=3 latency=17601ms total_saved=162
+arg2-d7c0r3: ok decisions=3 latency=40463ms total_saved=165
+arg2-d13c0r0: ok decisions=2 latency=10667ms total_saved=167
+arg2-d13c0r2: ok decisions=2 latency=13125ms total_saved=169
+arg2-d16c0r0: ok decisions=1 latency=5392ms total_saved=170
+arg2-d16c0r1: ok decisions=1 latency=10894ms total_saved=171
+arg2-d16c0r2: ok decisions=1 latency=4932ms total_saved=172
+arg2-d25c0r0: ok decisions=2 latency=17948ms total_saved=174
+arg2-d25c0r2: ok decisions=2 latency=23714ms total_saved=176
+arg2-d35c0r0: ok decisions=2 latency=56483ms total_saved=178
+arg2-d35c0r2: ok decisions=2 latency=15621ms total_saved=180
+arg2-d35c0r4: ok decisions=1 latency=4683ms total_saved=181
+{
+ "arg2_judgments": 181,
+ "arg2_of": 181,
+ "nvidia_calls": 69
+}
